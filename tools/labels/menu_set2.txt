@@ -49,6 +49,14 @@ CEF3 EnterNextState ; Copy NextMode/NextSubState ($17,$18) to the state variable
 CF07 ResetScreenState
 CF37 ScreenOn
 CF68 UpdateSelectorScreen ; Used only by the unused states 2 and 3.
+D07D LoadBlockAnimStep ; Read 8-byte step $0102,X of the block animation at ($56): frame list, x, y, width, height, frames per picture, next step.
+D0AE LoadBlockFrame ; Read entry $0104,X of the step's frame list (4 bytes): tile data pointer to $5A, bank minus $38.
+D0C6 GetBlockAddresses ; Work out where the block goes in the RAM name table ($58) and attribute table ($5E).
+D0CD GetBlockTileAddress ; $58 = $0400 + y*32 + x.
+D0F5 GetBlockAttrAddress ; $5E = $07C0 + y*2 + x/4.
+D10E DrawTileBlock ; Copy the tile rows, then the attribute rows if the block is at least 4x4 tiles.
+D121 CopyTileRows ; Copy a width x height block of tiles from ($5A) to the RAM name table at ($58).
+D15E CopyAttrRows ; Copy (width/4) x (height/4) attribute bytes from ($5A) to ($5E).
 D1BB SilenceApu
 D1E6 WaitVblank
 D216 SpritesOn

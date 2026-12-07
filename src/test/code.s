@@ -12,9 +12,10 @@
 tbl_C000:
     .byte $31, $32, $33, $34, $35, $36, $61, $62, $63, $64, $65, $66, $00
 
-sub_C00D:
+; Jump table: WaitFrames, then $C1EB, $C5C1, $C614, $C54E.
+JmpWaitFrames:
 .xor $00
-    JMP loc_C506                        ; $C00D
+    JMP WaitFrames                      ; $C00D
     JMP loc_C1EB                        ; $C010
     JMP loc_C5C1                        ; $C013
     JMP loc_C614                        ; $C016
@@ -154,18 +155,18 @@ LoadScreen:
     STA PPUMASK                         ; $C0E7
     STA PPUSCROLL                       ; $C0EA
     STA PPUSCROLL                       ; $C0ED
-    JSR sub_C141                        ; $C0F0
-    JSR sub_C66E                        ; $C0F3
-    JSR sub_C6B9                        ; $C0F6
+    JSR SelectScreenNameTable           ; $C0F0
+    JSR DrawPackedNameTable             ; $C0F3
+    JSR UnpackNameTableToRam            ; $C0F6
     LDA $3C                             ; $C0F9
     STA $3A                             ; $C0FB
     LDA $3D                             ; $C0FD
     STA $3B                             ; $C0FF
     LDA #$01                            ; $C101
     STA a:$0075                         ; $C103
-    JSR sub_C66E                        ; $C106
+    JSR DrawPackedNameTable             ; $C106
     DEC a:$0075                         ; $C109
-    JSR sub_C176                        ; $C10C
+    JSR SelectScreenPalettes            ; $C10C
     LDA #$3F                            ; $C10F
     STA PPUADDR                         ; $C111
     LDA #$00                            ; $C114
@@ -178,7 +179,7 @@ loc_C11B:
     INY                                 ; $C120
     CPY #$20                            ; $C121
     BCC loc_C11B                        ; $C123
-    JSR sub_C1BD                        ; $C125
+    JSR LoadSplitTable                  ; $C125
     RTS                                 ; $C128
 
 ; $A000 bank = $08.
@@ -188,7 +189,8 @@ SetPrgA000:
     STA VT_PRG_A000                     ; $C12D
     RTS                                 ; $C130
 
-sub_C131:
+; $34 = pointer to the descriptor of screen $007A (table at $D6D2).
+GetScreenDescriptor:
     LDA a:$007A                         ; $C131
     ASL A                               ; $C134
     TAY                                 ; $C135
@@ -198,9 +200,10 @@ sub_C131:
     STA $35                             ; $C13E
     RTS                                 ; $C140
 
-sub_C141:
+; Name table pointer (+4, +6) to $3A/$3C, sprite x (+10) to $0079, map the name table bank (+11) at $A000.
+SelectScreenNameTable:
     JSR SetPrgA000                      ; $C141
-    JSR sub_C131                        ; $C144
+    JSR GetScreenDescriptor             ; $C144
     LDY #$04                            ; $C147
     LDA ($34),Y                         ; $C149
     STA $3A                             ; $C14B
@@ -228,9 +231,10 @@ sub_C141:
     STA VT_PRG_A000                     ; $C172
     RTS                                 ; $C175
 
-sub_C176:
+; Split table (+0) to $3A, background palettes (+2) to $36, sprite palettes (+8) to $38, their banks to $0073/$0074.
+SelectScreenPalettes:
     JSR SetPrgA000                      ; $C176
-    JSR sub_C131                        ; $C179
+    JSR GetScreenDescriptor             ; $C179
     LDY #$00                            ; $C17C
     LDA ($34),Y                         ; $C17E
     STA $3A                             ; $C180
@@ -262,7 +266,8 @@ sub_C176:
     RTS                                 ; $C1AF
     RTS                                 ; $C1B0
 
-sub_C1B1:
+; Clear the 5-byte split table at $007D.
+ClearSplitTable:
     LDA #$00                            ; $C1B1
     TAX                                 ; $C1B3
 
@@ -273,8 +278,9 @@ loc_C1B4:
     BCC loc_C1B4                        ; $C1BA
     RTS                                 ; $C1BC
 
-sub_C1BD:
-    JSR sub_C176                        ; $C1BD
+; Copy the screen's split table (up to a 0) to $007D.
+LoadSplitTable:
+    JSR SelectScreenPalettes            ; $C1BD
     LDA a:$0073                         ; $C1C0
     STA $08                             ; $C1C3
     STA VT_PRG_A000                     ; $C1C5
@@ -289,7 +295,8 @@ loc_C1CC:
     BNE loc_C1CC                        ; $C1D3
     RTS                                 ; $C1D5
 
-sub_C1D6:
+; PPUADDR = $2000, or $2400 if $0075 is set.
+SetPpuAddrNameTable:
     LDA a:$0075                         ; $C1D6
     BNE loc_C1E0                        ; $C1D9
     LDA #$20                            ; $C1DB
@@ -311,12 +318,13 @@ loc_C1EB:
     ASL A                               ; $C1F2
     ASL A                               ; $C1F3
     TAY                                 ; $C1F4
-    JSR sub_C20B                        ; $C1F5
+    JSR HideSprites                     ; $C1F5
 
 loc_C1F8:
     RTS                                 ; $C1F8
 
-sub_C1F9:
+; Mark the six sprite objects free, then fall into HideSprites with Y = 0.
+HideObjectsAndSprites:
     LDX #$00                            ; $C1F9
 
 loc_C1FB:
@@ -330,7 +338,8 @@ loc_C1FB:
     BCC loc_C1FB                        ; $C207
     LDY #$00                            ; $C209
 
-sub_C20B:
+; Put sprites from Y onwards below the screen (y = $F0).
+HideSprites:
     LDA #$F0                            ; $C20B
 
 loc_C20D:
@@ -346,12 +355,14 @@ loc_C20D:
     RTS                                 ; $C219
     RTS                                 ; $C21A
 
-sub_C21B:
+; Just an RTS.
+EmptyStub:
     RTS                                 ; $C21B
     RTS                                 ; $C21C
     RTS                                 ; $C21D
 
-sub_C21E:
+; Reset the 24 object slots ($0100, $0118, $0130, $0148).
+ClearObjects:
     LDX #$00                            ; $C21E
 
 loc_C220:
@@ -366,12 +377,13 @@ loc_C220:
     BCC loc_C220                        ; $C233
     RTS                                 ; $C235
 
-sub_C236:
-    JSR sub_C4AB                        ; $C236
-    JSR sub_C4C0                        ; $C239
-    JSR sub_C525                        ; $C23C
-    JSR sub_C1F9                        ; $C23F
-    JSR sub_C21E                        ; $C242
+; Silence the PCM and APU, hide the background and sprites, clear the objects, wait 4 frames, then make $17/$18 the current state ($0070/$0071).
+EnterRequestedState:
+    JSR SilencePcm                      ; $C236
+    JSR SilenceApu                      ; $C239
+    JSR BackgroundOff                   ; $C23C
+    JSR HideObjectsAndSprites           ; $C23F
+    JSR ClearObjects                    ; $C242
     JSR WaitVblank                      ; $C245
     JSR WaitVblank                      ; $C248
     JSR WaitVblank                      ; $C24B
@@ -382,12 +394,13 @@ sub_C236:
     STA a:$0071                         ; $C258
     RTS                                 ; $C25B
 
-sub_C25C:
+; Splits, background and sprites off, clear the split table and objects, and zero the screen variables.
+ResetScreenState:
     JSR SetBgSplits                     ; $C25C
-    JSR sub_C525                        ; $C25F
-    JSR sub_C533                        ; $C262
-    JSR sub_C1B1                        ; $C265
-    JSR sub_C21E                        ; $C268
+    JSR BackgroundOff                   ; $C25F
+    JSR SpritesOff                      ; $C262
+    JSR ClearSplitTable                 ; $C265
+    JSR ClearObjects                    ; $C268
     LDA #$00                            ; $C26B
     STA a:$0072                         ; $C26D
     STA $05                             ; $C270
@@ -406,19 +419,21 @@ sub_C25C:
     STA $00                             ; $C290
     RTS                                 ; $C292
 
-sub_C293:
+; Wait 5 frames, then turn the background and sprites on ($0083 = 1).
+ShowScreen:
     JSR WaitVblank                      ; $C293
     JSR WaitVblank                      ; $C296
     JSR WaitVblank                      ; $C299
     JSR WaitVblank                      ; $C29C
     JSR WaitVblank                      ; $C29F
-    JSR sub_C51E                        ; $C2A2
-    JSR sub_C52C                        ; $C2A5
+    JSR BackgroundOn                    ; $C2A2
+    JSR SpritesOn                       ; $C2A5
     LDA #$01                            ; $C2A8
     STA a:$0083                         ; $C2AA
     RTS                                 ; $C2AD
 
-sub_C2AE:
+; $A000 bank = $38.
+MapBank38AtA000:
     LDA #$38                            ; $C2AE
     STA $08                             ; $C2B0
     STA VT_PRG_A000                     ; $C2B2
@@ -431,7 +446,7 @@ UpdateObjects:
     JMP loc_C36B                        ; $C2BB
 
 loc_C2BE:
-    JSR sub_C2AE                        ; $C2BE
+    JSR MapBank38AtA000                 ; $C2BE
     LDA a:$0099                         ; $C2C1
     ASL A                               ; $C2C4
     TAY                                 ; $C2C5
@@ -443,7 +458,7 @@ loc_C2BE:
     STX a:$0098                         ; $C2D2
 
 loc_C2D5:
-    JSR sub_C2AE                        ; $C2D5
+    JSR MapBank38AtA000                 ; $C2D5
     LDA $0100,X                         ; $C2D8
     CMP #$FF                            ; $C2DB
     BEQ loc_C35B                        ; $C2DD
@@ -461,7 +476,7 @@ loc_C2D5:
     INY                                 ; $C2F1
     LDA ($44),Y                         ; $C2F2
     STA a:$007B                         ; $C2F4
-    JSR sub_C36D                        ; $C2F7
+    JSR LoadBlockAnimStep               ; $C2F7
     LDA $0160                           ; $C2FA
     CMP #$FF                            ; $C2FD
     BEQ loc_C32B                        ; $C2FF
@@ -472,7 +487,7 @@ loc_C2D5:
     LDA #$00                            ; $C30C
     STA $0148,X                         ; $C30E
     INC $0130,X                         ; $C311
-    JSR sub_C39E                        ; $C314
+    JSR LoadBlockFrame                  ; $C314
     LDA $4B                             ; $C317
     CMP #$FF                            ; $C319
     BNE loc_C32E                        ; $C31B
@@ -480,10 +495,10 @@ loc_C2D5:
     STA $0118,X                         ; $C320
     LDA #$00                            ; $C323
     STA $0130,X                         ; $C325
-    JSR sub_C36D                        ; $C328
+    JSR LoadBlockAnimStep               ; $C328
 
 loc_C32B:
-    JSR sub_C39E                        ; $C32B
+    JSR LoadBlockFrame                  ; $C32B
 
 loc_C32E:
     LDA $05                             ; $C32E
@@ -502,8 +517,8 @@ loc_C34B:
     LDA $16                             ; $C34B
     STA $08                             ; $C34D
     STA VT_PRG_A000                     ; $C34F
-    JSR sub_C3B6                        ; $C352
-    JSR sub_C3FE                        ; $C355
+    JSR GetBlockAddresses               ; $C352
+    JSR DrawTileBlock                   ; $C355
     INC a:$0098                         ; $C358
 
 loc_C35B:
@@ -515,13 +530,14 @@ loc_C35B:
 loc_C363:
     LDA a:$0098                         ; $C363
     BEQ loc_C36B                        ; $C366
-    JSR sub_C48C                        ; $C368
+    JSR QueueNameTableUpload            ; $C368
 
 loc_C36B:
     RTS                                 ; $C36B
     RTS                                 ; $C36C
 
-sub_C36D:
+; Same as the menu routine: read an 8-byte background-block animation step.
+LoadBlockAnimStep:
     LDA $0118,X                         ; $C36D
     ASL A                               ; $C370
     ASL A                               ; $C371
@@ -552,7 +568,8 @@ sub_C36D:
     STA $0160                           ; $C39A
     RTS                                 ; $C39D
 
-sub_C39E:
+; Same as the menu routine: read a 4-byte frame entry (tile data pointer, bank).
+LoadBlockFrame:
     LDA $0130,X                         ; $C39E
     ASL A                               ; $C3A1
     ASL A                               ; $C3A2
@@ -569,12 +586,14 @@ sub_C39E:
     STA $16                             ; $C3B3
     RTS                                 ; $C3B5
 
-sub_C3B6:
-    JSR sub_C3BD                        ; $C3B6
-    JSR sub_C3E5                        ; $C3B9
+; Same as the menu routine.
+GetBlockAddresses:
+    JSR GetBlockTileAddress             ; $C3B6
+    JSR GetBlockAttrAddress             ; $C3B9
     RTS                                 ; $C3BC
 
-sub_C3BD:
+; $48 = $0400 + y*32 + x.
+GetBlockTileAddress:
     LDA #$00                            ; $C3BD
     STA $0173                           ; $C3BF
     LDA $15                             ; $C3C2
@@ -596,7 +615,8 @@ sub_C3BD:
     STA $49                             ; $C3E2
     RTS                                 ; $C3E4
 
-sub_C3E5:
+; $4E = $07C0 + y*2 + x/4.
+GetBlockAttrAddress:
     LDA $15                             ; $C3E5
     ASL A                               ; $C3E7
     STA $0173                           ; $C3E8
@@ -612,20 +632,22 @@ sub_C3E5:
     STA $4F                             ; $C3FB
     RTS                                 ; $C3FD
 
-sub_C3FE:
-    JSR sub_C411                        ; $C3FE
+; Copy the tile rows, then the attribute rows if the block is at least 4x4 tiles.
+DrawTileBlock:
+    JSR CopyTileRows                    ; $C3FE
     LDA $12                             ; $C401
     CMP #$04                            ; $C403
     BCC loc_C410                        ; $C405
     LDA $13                             ; $C407
     CMP #$04                            ; $C409
     BCC loc_C410                        ; $C40B
-    JSR sub_C44E                        ; $C40D
+    JSR CopyAttrRows                    ; $C40D
 
 loc_C410:
     RTS                                 ; $C410
 
-sub_C411:
+; Copy a width x height block of tiles from ($4A) to ($48).
+CopyTileRows:
     PHP                                 ; $C411
     PHA                                 ; $C412
     TYA                                 ; $C413
@@ -671,7 +693,8 @@ loc_C421:
     PLP                                 ; $C44C
     RTS                                 ; $C44D
 
-sub_C44E:
+; Copy (width/4) x (height/4) attribute bytes from ($4A) to ($4E).
+CopyAttrRows:
     PHP                                 ; $C44E
     PHA                                 ; $C44F
     TYA                                 ; $C450
@@ -716,7 +739,8 @@ loc_C45E:
     PLP                                 ; $C48A
     RTS                                 ; $C48B
 
-sub_C48C:
+; Queue a DMA of page $04 to name table $2000 (or $2400 if $0075 is set).
+QueueNameTableUpload:
     LDA #$00                            ; $C48C
     STA $32                             ; $C48E
     STA $30                             ; $C490
@@ -737,7 +761,8 @@ loc_C49E:
     STA $05                             ; $C4A8
     RTS                                 ; $C4AA
 
-sub_C4AB:
+; Stop the APU and the PCM registers ($4030/$4031/$4012/$4013).
+SilencePcm:
     LDA #$00                            ; $C4AB
     STA APU_STATUS                      ; $C4AD
     STA $4030                           ; $C4B0
@@ -747,7 +772,8 @@ sub_C4AB:
     STA a:$00A3                         ; $C4BC
     RTS                                 ; $C4BF
 
-sub_C4C0:
+; Silence the four tone channels and the DMC.
+SilenceApu:
     LDA #$00                            ; $C4C0
     STA $0C                             ; $C4C2
     LDA #$00                            ; $C4C4
@@ -791,7 +817,8 @@ loc_C4FF:
     BEQ loc_C4FF                        ; $C503
     RTS                                 ; $C505
 
-loc_C506:
+; Wait Y frames (WaitVblank Y times).
+WaitFrames:
     CPY #$00                            ; $C506
     BEQ loc_C510                        ; $C508
 
@@ -815,25 +842,29 @@ loc_C518:
     RTS                                 ; $C51C
     RTS                                 ; $C51D
 
-sub_C51E:
+; Set bit 3 of the PPUMASK shadow ($01).
+BackgroundOn:
     LDA #$08                            ; $C51E
     ORA $01                             ; $C520
     STA $01                             ; $C522
     RTS                                 ; $C524
 
-sub_C525:
+; Clear bit 3 of the PPUMASK shadow.
+BackgroundOff:
     LDA $01                             ; $C525
     AND #$F7                            ; $C527
     STA $01                             ; $C529
     RTS                                 ; $C52B
 
-sub_C52C:
+; Set bit 4 of the PPUMASK shadow.
+SpritesOn:
     LDA #$10                            ; $C52C
     ORA $01                             ; $C52E
     STA $01                             ; $C530
     RTS                                 ; $C532
 
-sub_C533:
+; Clear bit 4 of the PPUMASK shadow.
+SpritesOff:
     LDA #$EF                            ; $C533
     AND $01                             ; $C535
     STA $01                             ; $C537
@@ -992,12 +1023,13 @@ loc_C65E:
     BNE loc_C627                        ; $C66B
     RTS                                 ; $C66D
 
-sub_C66E:
+; Unpack a packed name table (RLE, bytes XOR $FF; see docs/menu.md) from ($3A) straight to the PPU.
+DrawPackedNameTable:
     LDA $3A                             ; $C66E
     PHA                                 ; $C670
     LDA $3B                             ; $C671
     PHA                                 ; $C673
-    JSR sub_C1D6                        ; $C674
+    JSR SetPpuAddrNameTable             ; $C674
 
 loc_C677:
     LDY #$00                            ; $C677
@@ -1049,7 +1081,8 @@ loc_C6B2:
     STA $3A                             ; $C6B6
     RTS                                 ; $C6B8
 
-sub_C6B9:
+; Unpack the same format from ($3A) to RAM at $0400.
+UnpackNameTableToRam:
     LDA #$00                            ; $C6B9
     STA $38                             ; $C6BB
     LDA #$04                            ; $C6BD
@@ -1153,7 +1186,7 @@ loc_C751:
 
 ; Per-frame sound driver update (called from TestNMI).
 SoundUpdate:
-    JSR sub_C8D2                        ; $C752
+    JSR SoundUpdateChannelsIfOn         ; $C752
     JSR SoundRunTracks                  ; $C755
     RTS                                 ; $C758
     TXA                                 ; $C759
@@ -1228,19 +1261,20 @@ SoundStart:
     LDA tbl_D521,Y                      ; $C7C2
     TAY                                 ; $C7C5
     LDA $D8                             ; $C7C6
-    BEQ sub_C7D9                        ; $C7C8
+    BEQ SoundLoadChannel                ; $C7C8
     CMP #$02                            ; $C7CA
     BEQ loc_C7D3                        ; $C7CC
     BCC loc_C7D6                        ; $C7CE
-    JSR sub_C7D9                        ; $C7D0
+    JSR SoundLoadChannel                ; $C7D0
 
 loc_C7D3:
-    JSR sub_C7D9                        ; $C7D3
+    JSR SoundLoadChannel                ; $C7D3
 
 loc_C7D6:
-    JSR sub_C7D9                        ; $C7D6
+    JSR SoundLoadChannel                ; $C7D6
 
-sub_C7D9:
+; (probably) Copy a 4-byte channel record (entry Y of the table at $DC) into channel slot X at $0300.
+SoundLoadChannel:
     STY $D4                             ; $C7D9
     STY $D9                             ; $C7DB
     STX $DA                             ; $C7DD
@@ -1393,16 +1427,18 @@ loc_C87A:
     STA $F9,X                           ; $C8CF
     RTS                                 ; $C8D1
 
-sub_C8D2:
+; Run SoundUpdateChannels when bit 0 of $E4 is set.
+SoundUpdateChannelsIfOn:
     LDA $E4                             ; $C8D2
     AND #$01                            ; $C8D4
     BEQ loc_C8DB                        ; $C8D6
-    JSR sub_C8DC                        ; $C8D8
+    JSR SoundUpdateChannels             ; $C8D8
 
 loc_C8DB:
     RTS                                 ; $C8DB
 
-sub_C8DC:
+; Write one frame of data for all four tone channels.
+SoundUpdateChannels:
     JSR SoundChannelSquare1             ; $C8DC
     JSR SoundChannelSquare2             ; $C8DF
     JSR SoundChannelTriangle            ; $C8E2
@@ -1778,8 +1814,8 @@ loc_CB09:
     BEQ loc_CB8A                        ; $CB21
     CMP #$FF                            ; $CB23
     BEQ loc_CB81                        ; $CB25
-    JSR sub_CED3                        ; $CB27
-    JSR sub_CE4A                        ; $CB2A
+    JSR SoundSetPeriodLow               ; $CB27
+    JSR SoundScaleVolume                ; $CB2A
     INC $030D,X                         ; $CB2D
     LDA $030D,X                         ; $CB30
     CMP $030C,X                         ; $CB33
@@ -1799,7 +1835,7 @@ loc_CB3E:
     CLC                                 ; $CB50
     ADC #$01                            ; $CB51
     STA $0305,X                         ; $CB53
-    JSR sub_CE91                        ; $CB56
+    JSR SoundVolumeSlide                ; $CB56
     LDA $0314,X                         ; $CB59
     BEQ loc_CB61                        ; $CB5C
     DEC $0314,X                         ; $CB5E
@@ -1809,7 +1845,7 @@ loc_CB61:
     BEQ loc_CB6C                        ; $CB64
 
 loc_CB66:
-    JSR sub_CE24                        ; $CB66
+    JSR SoundSetVolumeIfOn              ; $CB66
     JMP loc_CB75                        ; $CB69
 
 loc_CB6C:
@@ -1854,7 +1890,7 @@ loc_CB8A:
     STA $0304,X                         ; $CBAE
     STA $0305,X                         ; $CBB1
     INY                                 ; $CBB4
-    JSR sub_CE0A                        ; $CBB5
+    JSR SoundReadDutyByte               ; $CBB5
     INY                                 ; $CBB8
     LDA ($D6),Y                         ; $CBB9
     ORA $0359                           ; $CBBB
@@ -2013,7 +2049,7 @@ loc_CCB6:
 loc_CCBA:
     CMP #$A2                            ; $CCBA
     BNE loc_CCD2                        ; $CCBC
-    JSR sub_CE0A                        ; $CCBE
+    JSR SoundReadDutyByte               ; $CCBE
     BCS loc_CCCB                        ; $CCC1
     LDA $0306,X                         ; $CCC3
     AND #$1F                            ; $CCC6
@@ -2146,20 +2182,20 @@ loc_CD91:
 loc_CD9A:
     LDA #$00                            ; $CD9A
     STA $030D,X                         ; $CD9C
-    JSR sub_CDFC                        ; $CD9F
+    JSR SoundReturnIfMuted              ; $CD9F
     LDA tbl_CFB5,Y                      ; $CDA2
     ORA $0358                           ; $CDA5
     STA $0358                           ; $CDA8
-    JSR sub_CF3D                        ; $CDAB
+    JSR SoundEnableChannels             ; $CDAB
     LDA $035A                           ; $CDAE
     PHA                                 ; $CDB1
     LDA $0359                           ; $CDB2
     PHA                                 ; $CDB5
-    JSR sub_CE27                        ; $CDB6
+    JSR SoundSetVolume                  ; $CDB6
     LDA $0308,X                         ; $CDB9
-    JSR sub_CF10                        ; $CDBC
+    JSR SoundWrite4001                  ; $CDBC
     PLA                                 ; $CDBF
-    JSR sub_CF1F                        ; $CDC0
+    JSR SoundWrite4002                  ; $CDC0
     CMP #$02                            ; $CDC3
     BCC loc_CDCF                        ; $CDC5
     CMP #$FE                            ; $CDC7
@@ -2175,7 +2211,7 @@ loc_CDD1:
     PLA                                 ; $CDD4
     AND #$07                            ; $CDD5
     ORA #$08                            ; $CDD7
-    JSR sub_CF2E                        ; $CDD9
+    JSR SoundWrite4003                  ; $CDD9
     RTS                                 ; $CDDC
 
 loc_CDDD:
@@ -2190,14 +2226,15 @@ loc_CDEB:
     PLA                                 ; $CDEB
 
 loc_CDEC:
-    JSR sub_CDFC                        ; $CDEC
+    JSR SoundReturnIfMuted              ; $CDEC
     LDA tbl_CFB9,Y                      ; $CDEF
     AND $0358                           ; $CDF2
     STA $0358                           ; $CDF5
-    JSR sub_CF3D                        ; $CDF8
+    JSR SoundEnableChannels             ; $CDF8
     RTS                                 ; $CDFB
 
-sub_CDFC:
+; Return from the caller as well (PLA PLA) if this channel's bit in $0354 is set.
+SoundReturnIfMuted:
     LDY $0355                           ; $CDFC
     LDA tbl_CFB5,Y                      ; $CDFF
     BIT $0354                           ; $CE02
@@ -2208,7 +2245,8 @@ sub_CDFC:
 loc_CE09:
     RTS                                 ; $CE09
 
-sub_CE0A:
+; (probably) Read ($D6),Y into $0359: duty bits, or a 7-bit value when $0356 bit 7 is set.
+SoundReadDutyByte:
     BIT $0356                           ; $CE0A
     BMI loc_CE1B                        ; $CE0D
     LDA ($D6),Y                         ; $CE0F
@@ -2227,10 +2265,12 @@ loc_CE1B:
     SEC                                 ; $CE22
     RTS                                 ; $CE23
 
-sub_CE24:
-    JSR sub_CDFC                        ; $CE24
+; SoundReturnIfMuted, then SoundSetVolume.
+SoundSetVolumeIfOn:
+    JSR SoundReturnIfMuted              ; $CE24
 
-sub_CE27:
+; Write the channel's volume/duty register ($4000/$4004/$400C, or $4008 for the triangle).
+SoundSetVolume:
     CPY #$02                            ; $CE27
     BEQ loc_CE40                        ; $CE29
     LDA $030B,X                         ; $CE2B
@@ -2240,19 +2280,20 @@ sub_CE27:
     ASL A                               ; $CE35
     ORA $0306,X                         ; $CE36
     LDY $0357                           ; $CE39
-    JSR sub_CF01                        ; $CE3C
+    JSR SoundWrite4000                  ; $CE3C
     RTS                                 ; $CE3F
 
 loc_CE40:
     LDA $0306,X                         ; $CE40
     LDY $0357                           ; $CE43
-    JSR sub_CF47                        ; $CE46
+    JSR SoundWriteTriangle              ; $CE46
 
 loc_CE49:
     RTS                                 ; $CE49
 
-sub_CE4A:
-    JSR sub_CDFC                        ; $CE4A
+; (probably) Scale the volume by the envelope ($030B-$030D) through the tables at $D031/$D0D1.
+SoundScaleVolume:
+    JSR SoundReturnIfMuted              ; $CE4A
     CPY #$02                            ; $CE4D
     BEQ loc_CE49                        ; $CE4F
     LDA $030B,X                         ; $CE51
@@ -2290,10 +2331,11 @@ loc_CE6E:
     AND #$C0                            ; $CE85
     ORA tbl_D0D1,Y                      ; $CE87
     LDY $0357                           ; $CE8A
-    JSR sub_CF01                        ; $CE8D
+    JSR SoundWrite4000                  ; $CE8D
     RTS                                 ; $CE90
 
-sub_CE91:
+; (probably) Step the volume up or down every $030F frames.
+SoundVolumeSlide:
     BIT $0356                           ; $CE91
     BMI loc_CEC4                        ; $CE94
     LDA $030E,X                         ; $CE96
@@ -2326,8 +2368,9 @@ loc_CEC5:
     DEC $0306,X                         ; $CECF
     RTS                                 ; $CED2
 
-sub_CED3:
-    JSR sub_CDFC                        ; $CED3
+; (probably) Write the low period byte from the note table ($CFC1) plus the detune ($0311).
+SoundSetPeriodLow:
+    JSR SoundReturnIfMuted              ; $CED3
     BIT $0356                           ; $CED6
     BVS loc_CF00                        ; $CED9
     LDA $0314,X                         ; $CEDB
@@ -2344,14 +2387,15 @@ sub_CED3:
     CLC                                 ; $CEF6
     ADC $0311,X                         ; $CEF7
     LDY $0357                           ; $CEFA
-    JSR sub_CF1F                        ; $CEFD
+    JSR SoundWrite4002                  ; $CEFD
 
 loc_CF00:
     RTS                                 ; $CF00
 
-sub_CF01:
+; Write A to $4000+Y unless a sound effect owns the channel (SoundCheckEffect).
+SoundWrite4000:
     STA $E9                             ; $CF01
-    JSR sub_CF55                        ; $CF03
+    JSR SoundCheckEffect                ; $CF03
     LDA $DF                             ; $CF06
     BNE loc_CF0F                        ; $CF08
     LDA $E9                             ; $CF0A
@@ -2360,9 +2404,10 @@ sub_CF01:
 loc_CF0F:
     RTS                                 ; $CF0F
 
-sub_CF10:
+; Write A to $4001+Y unless a sound effect owns the channel.
+SoundWrite4001:
     STA $E9                             ; $CF10
-    JSR sub_CF55                        ; $CF12
+    JSR SoundCheckEffect                ; $CF12
     LDA $DF                             ; $CF15
     BNE loc_CF1E                        ; $CF17
     LDA $E9                             ; $CF19
@@ -2371,9 +2416,10 @@ sub_CF10:
 loc_CF1E:
     RTS                                 ; $CF1E
 
-sub_CF1F:
+; Write A to $4002+Y unless a sound effect owns the channel.
+SoundWrite4002:
     STA $E9                             ; $CF1F
-    JSR sub_CF55                        ; $CF21
+    JSR SoundCheckEffect                ; $CF21
     LDA $DF                             ; $CF24
     BNE loc_CF2D                        ; $CF26
     LDA $E9                             ; $CF28
@@ -2382,9 +2428,10 @@ sub_CF1F:
 loc_CF2D:
     RTS                                 ; $CF2D
 
-sub_CF2E:
+; Write A to $4003+Y unless a sound effect owns the channel.
+SoundWrite4003:
     STA $E9                             ; $CF2E
-    JSR sub_CF55                        ; $CF30
+    JSR SoundCheckEffect                ; $CF30
     LDA $DF                             ; $CF33
     BNE loc_CF3C                        ; $CF35
     LDA $E9                             ; $CF37
@@ -2393,13 +2440,15 @@ sub_CF2E:
 loc_CF3C:
     RTS                                 ; $CF3C
 
-sub_CF3D:
+; OR A into $035C and write it to $4015.
+SoundEnableChannels:
     ORA $035C                           ; $CF3D
     STA $035C                           ; $CF40
     STA APU_STATUS                      ; $CF43
     RTS                                 ; $CF46
 
-sub_CF47:
+; Write A to $4008 unless bit 2 of $DE (an effect on the triangle) is set.
+SoundWriteTriangle:
     STA $E9                             ; $CF47
     LDA $DE                             ; $CF49
     AND #$04                            ; $CF4B
@@ -2410,7 +2459,8 @@ sub_CF47:
 loc_CF54:
     RTS                                 ; $CF54
 
-sub_CF55:
+; $DF = $FF if the channel at register offset Y (0, 4, 8, 12) is taken by a sound effect ($DE bits 0-3).
+SoundCheckEffect:
     LDA #$00                            ; $CF55
     STA $DF                             ; $CF57
     LDA $DE                             ; $CF59
@@ -2803,9 +2853,10 @@ tbl_E210:
     .byte $E2, $35, $E2, $00, $00, $79, $E2, $00, $00, $55, $E3, $00, $00, $84, $E3, $00
     .byte $00
 
-sub_E221:
+; CLI, ResetScreenState, select name table 0, LoadScreen and enable the NMI.
+StartStateScreen:
     CLI                                 ; $E221
-    JSR sub_C25C                        ; $E222
+    JSR ResetScreenState                ; $E222
     LDA #$00                            ; $E225
     STA a:$0075                         ; $E227
     STA a:$0077                         ; $E22A
@@ -2823,7 +2874,7 @@ State0TestMenu:
     CLI                                 ; $E23A
     LDA #$01                            ; $E23B
     STA a:$007A                         ; $E23D
-    JSR sub_E221                        ; $E240
+    JSR StartStateScreen                ; $E240
     LDA #$00                            ; $E243
     STA $035D                           ; $E245
     JSR SoundInit                       ; $E248
@@ -2832,7 +2883,7 @@ State0TestMenu:
     STA a:$0099                         ; $E24F
     LDA #$03                            ; $E252
     STA $0100                           ; $E254
-    JSR sub_C293                        ; $E257
+    JSR ShowScreen                      ; $E257
 
 loc_E25A:
     LDA $1B                             ; $E25A
@@ -2849,8 +2900,8 @@ loc_E26B:
     LDA a:$0072                         ; $E26B
     BEQ loc_E25A                        ; $E26E
     LDY #$05                            ; $E270
-    JSR sub_C00D                        ; $E272
-    JSR sub_C236                        ; $E275
+    JSR JmpWaitFrames                   ; $E272
+    JSR EnterRequestedState             ; $E275
     RTS                                 ; $E278
 
 ; The pad test that the menu's A+B+Start combination opens.
@@ -2862,7 +2913,7 @@ State1PadTest:
     CLI                                 ; $E281
     LDA #$00                            ; $E282
     STA a:$007A                         ; $E284
-    JSR sub_E221                        ; $E287
+    JSR StartStateScreen                ; $E287
     LDA #$3E                            ; $E28A
     STA $09                             ; $E28C
     STA VT_PRG_A000                     ; $E28E
@@ -2870,7 +2921,7 @@ State1PadTest:
     STA $035D                           ; $E293
     JSR SoundInit                       ; $E296
     INC $0C                             ; $E299
-    JSR sub_C293                        ; $E29B
+    JSR ShowScreen                      ; $E29B
     LDA #$00                            ; $E29E
     STA a:$0099                         ; $E2A0
     LDA #$00                            ; $E2A3
@@ -2951,7 +3002,7 @@ loc_E326:
 loc_E349:
     LDA a:$0072                         ; $E349
     BEQ loc_E326                        ; $E34C
-    JSR sub_C236                        ; $E34E
+    JSR EnterRequestedState             ; $E34E
     JMP ExitToMenu                      ; $E351
     RTS                                 ; $E354
 
@@ -2960,7 +3011,7 @@ State2Unused:
     CLI                                 ; $E355
     LDA #$03                            ; $E356
     STA a:$007A                         ; $E358
-    JSR sub_E221                        ; $E35B
+    JSR StartStateScreen                ; $E35B
     LDA #$3E                            ; $E35E
     STA $09                             ; $E360
     STA VT_PRG_A000                     ; $E362
@@ -2968,7 +3019,7 @@ State2Unused:
     STA $035D                           ; $E367
     JSR SoundInit                       ; $E36A
     INC $0C                             ; $E36D
-    JSR sub_C293                        ; $E36F
+    JSR ShowScreen                      ; $E36F
 
 loc_E372:
     LDA $1B                             ; $E372
@@ -2979,7 +3030,7 @@ loc_E372:
 loc_E37B:
     LDA a:$0072                         ; $E37B
     BEQ loc_E372                        ; $E37E
-    JSR sub_C236                        ; $E380
+    JSR EnterRequestedState             ; $E380
     RTS                                 ; $E383
 
 ; UNUSED: forcing this state shows a blank screen.
@@ -2987,7 +3038,7 @@ State3Unused:
     CLI                                 ; $E384
     LDA #$05                            ; $E385
     STA a:$007A                         ; $E387
-    JSR sub_E221                        ; $E38A
+    JSR StartStateScreen                ; $E38A
     LDA #$3E                            ; $E38D
     STA $09                             ; $E38F
     STA VT_PRG_A000                     ; $E391
@@ -2995,7 +3046,7 @@ State3Unused:
     STA $035D                           ; $E396
     JSR SoundInit                       ; $E399
     INC $0C                             ; $E39C
-    JSR sub_C293                        ; $E39E
+    JSR ShowScreen                      ; $E39E
 
 loc_E3A1:
     LDA $1B                             ; $E3A1
@@ -3005,7 +3056,7 @@ loc_E3A1:
 loc_E3A7:
     LDA a:$0072                         ; $E3A7
     BEQ loc_E3A1                        ; $E3AA
-    JSR sub_C236                        ; $E3AC
+    JSR EnterRequestedState             ; $E3AC
     RTS                                 ; $E3AF
 
 ; UNUSED (only state 2 calls it): a new press of Up alone goes back to state 0.
@@ -3026,7 +3077,7 @@ loc_E3C5:
     STA $54                             ; $E3C8
     LDA #$E3                            ; $E3CA
     STA $55                             ; $E3CC
-    JSR sub_C21B                        ; $E3CE
+    JSR EmptyStub                       ; $E3CE
     RTS                                 ; $E3D1
     .byte $01, $00, $00, $00, $80, $38, $00, $08, $00
 
@@ -3649,24 +3700,25 @@ loc_E94A:
     BNE loc_E94A                        ; $E950
     STA $0745                           ; $E952
     STA $0746                           ; $E955
-    JSR sub_EA63                        ; $E958
-    JSR sub_EA7D                        ; $E95B
+    JSR SerialInit                      ; $E958
+    JSR SerialReadByte                  ; $E95B
     LDX #$00                            ; $E95E
-    JSR sub_EA39                        ; $E960
+    JSR LoadExtRegsFromBuffer           ; $E960
     INX                                 ; $E963
     LDA $0705,X                         ; $E964
     AND #$40                            ; $E967
     BNE loc_E971                        ; $E969
-    JSR sub_E9D3                        ; $E96B
+    JSR SerialSendWordsAlt              ; $E96B
     JMP loc_E974                        ; $E96E
 
 loc_E971:
-    JSR sub_E975                        ; $E971
+    JSR SerialSendWords                 ; $E971
 
 loc_E974:
     RTS                                 ; $E974
 
-sub_E975:
+; UNUSED (probably): send 16-bit words from $0705 MSB first over $412C (bit 0 clock, bit 2 select, bit 3 data).
+SerialSendWords:
     LDA #$05                            ; $E975
     STA VT32_OUTER_PRG                  ; $E977
 
@@ -3716,7 +3768,8 @@ loc_E9BA:
 loc_E9D2:
     RTS                                 ; $E9D2
 
-sub_E9D3:
+; UNUSED (probably): the same with a different start value and select released at the end.
+SerialSendWordsAlt:
     LDA #$01                            ; $E9D3
     STA VT32_OUTER_PRG                  ; $E9D5
 
@@ -3769,7 +3822,8 @@ loc_EA18:
 loc_EA38:
     RTS                                 ; $EA38
 
-sub_EA39:
+; UNUSED: copy buffer bytes from $0705 to $4118, $4121, $4123, $412A, $4120, then $412B = $0D.
+LoadExtRegsFromBuffer:
     LDA $0705,X                         ; $EA39
     AND #$FD                            ; $EA3C
     STA $4118                           ; $EA3E
@@ -3789,7 +3843,8 @@ sub_EA39:
     STA $412B                           ; $EA5F
     RTS                                 ; $EA62
 
-sub_EA63:
+; UNUSED: $412B = $0D, $4116 = 0, $412C = 4, serial address $0703/$0704 = $03C0.
+SerialInit:
     LDA #$0D                            ; $EA63
     STA $412B                           ; $EA65
     LDA #$00                            ; $EA68
@@ -3802,7 +3857,8 @@ sub_EA63:
     STA $0704                           ; $EA79
     RTS                                 ; $EA7C
 
-sub_EA7D:
+; UNUSED: send command $03 and the 16-bit address $0704/$0703 over $412C, read 8 bits (bit 5) into $0705,X, then advance the address.  The $03 READ command looks like an SPI serial EEPROM or flash.
+SerialReadByte:
     LDA $0746                           ; $EA7D
     AND #$01                            ; $EA80
     BNE loc_EA89                        ; $EA82
@@ -3820,8 +3876,8 @@ loc_EA89:
 
 loc_EA9B:
     ASL $0701                           ; $EA9B
-    JSR sub_EB2F                        ; $EA9E
-    JSR sub_EB43                        ; $EAA1
+    JSR SerialDataBit                   ; $EA9E
+    JSR SerialClock                     ; $EAA1
     INY                                 ; $EAA4
     CPY #$08                            ; $EAA5
     BNE loc_EA9B                        ; $EAA7
@@ -3830,8 +3886,8 @@ loc_EA9B:
 
 loc_EAAF:
     ASL $0701                           ; $EAAF
-    JSR sub_EB2F                        ; $EAB2
-    JSR sub_EB43                        ; $EAB5
+    JSR SerialDataBit                   ; $EAB2
+    JSR SerialClock                     ; $EAB5
     INY                                 ; $EAB8
     CPY #$10                            ; $EAB9
     BNE loc_EAAF                        ; $EABB
@@ -3840,8 +3896,8 @@ loc_EAAF:
 
 loc_EAC3:
     ASL $0701                           ; $EAC3
-    JSR sub_EB2F                        ; $EAC6
-    JSR sub_EB43                        ; $EAC9
+    JSR SerialDataBit                   ; $EAC6
+    JSR SerialClock                     ; $EAC9
     INY                                 ; $EACC
     CPY #$18                            ; $EACD
     BNE loc_EAC3                        ; $EACF
@@ -3891,9 +3947,10 @@ loc_EAEB:
     RTS                                 ; $EB2B
 
 loc_EB2C:
-    JMP sub_EA7D                        ; $EB2C
+    JMP SerialReadByte                  ; $EB2C
 
-sub_EB2F:
+; Put the carry on $412C bit 3.
+SerialDataBit:
     BCC loc_EB3A                        ; $EB2F
     LDA VT32_OUTER_PRG                  ; $EB31
     ORA #$08                            ; $EB34
@@ -3906,7 +3963,8 @@ loc_EB3A:
     STA VT32_OUTER_PRG                  ; $EB3F
     RTS                                 ; $EB42
 
-sub_EB43:
+; Pulse $412C bit 0.
+SerialClock:
     LDA VT32_OUTER_PRG                  ; $EB43
     ORA #$01                            ; $EB46
     STA VT32_OUTER_PRG                  ; $EB48
@@ -3914,6 +3972,9 @@ sub_EB43:
     AND #$FE                            ; $EB4E
     STA VT32_OUTER_PRG                  ; $EB50
     RTS                                 ; $EB53
+
+; UNUSED: scan a Family BASIC-style keyboard: $4016 = $05 to reset, then $04/$06 for the two halves of each of 10 rows, 4 bits from $4017 bits 1-4 each; stored inverted (1 = pressed) in $A8-$B1.
+ReadFamilyKeyboard:
     LDA #$05                            ; $EB54
     STA JOY1                            ; $EB56
     NOP                                 ; $EB59
@@ -3953,6 +4014,9 @@ loc_EB61:
     CPX #$0A                            ; $EB8D
     BNE loc_EB61                        ; $EB8F
     RTS                                 ; $EB91
+
+; UNUSED (probably): read a 24-bit report from $4016 bit 0 into $1C-$1E, then decode it (MouseButtons, MouseDirectionDeltas, MoveMouseCursor).
+ReadMouse:
     LDA #$01                            ; $EB92
     STA JOY1                            ; $EB94
     NOP                                 ; $EB97
@@ -3973,18 +4037,19 @@ loc_EBA0:
     AND #$30                            ; $EBAF
     CMP #$20                            ; $EBB1
     BEQ loc_EBBF                        ; $EBB3
-    JSR sub_EBC9                        ; $EBB5
-    JSR sub_EBDE                        ; $EBB8
-    JSR sub_EC5A                        ; $EBBB
+    JSR MouseButtons                    ; $EBB5
+    JSR MouseDirectionDeltas            ; $EBB8
+    JSR MoveMouseCursor                 ; $EBBB
     RTS                                 ; $EBBE
 
 loc_EBBF:
-    JSR sub_EBC9                        ; $EBBF
-    JSR sub_EC12                        ; $EBC2
-    JSR sub_EC5A                        ; $EBC5
+    JSR MouseButtons                    ; $EBBF
+    JSR MouseSignedDeltas               ; $EBC2
+    JSR MoveMouseCursor                 ; $EBC5
     RTS                                 ; $EBC8
 
-sub_EBC9:
+; UNUSED (probably): move the two button bits (7, 6) of $1C to $1F.
+MouseButtons:
     LDA $1C                             ; $EBC9
     ASL A                               ; $EBCB
     ROR $1F                             ; $EBCC
@@ -3998,7 +4063,8 @@ sub_EBC9:
     LSR $1F                             ; $EBDB
     RTS                                 ; $EBDD
 
-sub_EBDE:
+; UNUSED (probably): turn the direction bits of $1C into -1/0/+1 deltas in $1D and $1E.
+MouseDirectionDeltas:
     LDA $1C                             ; $EBDE
     AND #$0F                            ; $EBE0
     BNE loc_EBE5                        ; $EBE2
@@ -4039,8 +4105,9 @@ loc_EC0F:
     STA $1E                             ; $EC0F
     RTS                                 ; $EC11
 
-sub_EC12:
-    JSR sub_ECDD                        ; $EC12
+; UNUSED (probably): turn 7-bit movement counts in $1D/$1E into signed deltas, using the sign bits in $1C.
+MouseSignedDeltas:
+    JSR MouseAcceleration               ; $EC12
     LDA $1D                             ; $EC15
     AND #$7F                            ; $EC17
     STA $1D                             ; $EC19
@@ -4089,7 +4156,8 @@ loc_EC4D:
 loc_EC59:
     RTS                                 ; $EC59
 
-sub_EC5A:
+; UNUSED: move a two-sprite cursor ($02F8, $02FB) by the deltas, clamped to x < $F8 and y < $EE.
+MoveMouseCursor:
     LDA $1D                             ; $EC5A
     BNE loc_EC63                        ; $EC5C
     LDA $1E                             ; $EC5E
@@ -4165,7 +4233,8 @@ loc_ECCD:
     STA $02FF                           ; $ECD9
     RTS                                 ; $ECDC
 
-sub_ECDD:
+; UNUSED: multiply each delta by 1 (under 3), 3 (3-5), 4 (6-15) or 8 (16 and over).  A x2 step after the first test can never be reached.
+MouseAcceleration:
     LDA $1D                             ; $ECDD
     SEC                                 ; $ECDF
     SBC #$03                            ; $ECE0
@@ -4286,14 +4355,14 @@ loc_ED94:
 
 loc_EDAE:
     RTS                                 ; $EDAE
-    JSR sub_EDDF                        ; $EDAF
+    JSR ReadPadsExpansion               ; $EDAF
     RTS                                 ; $EDB2
 
 loc_EDB3:
     LDY a:$00B4                         ; $EDB3
     LDA a:$00B5                         ; $EDB6
     PHA                                 ; $EDB9
-    JSR sub_EDDF                        ; $EDBA
+    JSR ReadPadsExpansion               ; $EDBA
     PLA                                 ; $EDBD
     CMP a:$00B5                         ; $EDBE
     BNE loc_EDB3                        ; $EDC1
@@ -4313,7 +4382,8 @@ loc_EDCA:
     BPL loc_EDCA                        ; $EDDC
     RTS                                 ; $EDDE
 
-sub_EDDF:
+; UNUSED: read bits 0 and 1 of both pad ports (standard and Famicom expansion pads) into $B4-$B7 and combine them.
+ReadPadsExpansion:
     LDX #$00                            ; $EDDF
     INX                                 ; $EDE1
     STX JOY1                            ; $EDE2
@@ -4455,7 +4525,7 @@ loc_EECC:
     LDA #$00                            ; $EEE4
     STA PPUCTRL                         ; $EEE6
     JSR InitVideo                       ; $EEE9
-    JSR sub_C1F9                        ; $EEEC
+    JSR HideObjectsAndSprites           ; $EEEC
     LDA #$01                            ; $EEEF
     STA $017B                           ; $EEF1
     LDA #$80                            ; $EEF4
@@ -4517,15 +4587,15 @@ loc_EF63:
     LDA $05                             ; $EF63
     AND #$40                            ; $EF65
     BEQ loc_EF6F                        ; $EF67
-    JSR sub_F031                        ; $EF69
+    JSR UploadPalettesInNmi             ; $EF69
     JMP loc_EF7B                        ; $EF6C
 
 loc_EF6F:
     LDA $05                             ; $EF6F
     AND #$80                            ; $EF71
     BEQ loc_EF7B                        ; $EF73
-    JSR sub_EFB3                        ; $EF75
-    JSR sub_EFFF                        ; $EF78
+    JSR UploadNameTableInNmi            ; $EF75
+    JSR UploadAttributesInNmi           ; $EF78
 
 loc_EF7B:
     LDA PPUSTATUS                       ; $EF7B
@@ -4558,7 +4628,8 @@ loc_EFA7:
     PLP                                 ; $EFB1
     RTI                                 ; $EFB2
 
-sub_EFB3:
+; DMA two pages of the RAM name table ($0400 up) to the PPU per frame.
+UploadNameTableInNmi:
     LDA PPUSTATUS                       ; $EFB3
     LDA $33                             ; $EFB6
     STA PPUADDR                         ; $EFB8
@@ -4595,7 +4666,8 @@ sub_EFB3:
 loc_EFFE:
     RTS                                 ; $EFFE
 
-sub_EFFF:
+; DMA the attribute table from page $07 to $23C0 or $27C0.
+UploadAttributesInNmi:
     LDA #$00                            ; $EFFF
     STA $11                             ; $F001
     LDA $31                             ; $F003
@@ -4626,7 +4698,8 @@ loc_F01A:
     STA OAMDMA                          ; $F02D
     RTS                                 ; $F030
 
-sub_F031:
+; DMA the palette buffer (page $03) to $3F00.
+UploadPalettesInNmi:
     LDA PPUSTATUS                       ; $F031
     LDA #$3F                            ; $F034
     STA PPUADDR                         ; $F036
@@ -4708,7 +4781,7 @@ loc_F0B4:
 
 loc_F0C4:
     JSR SetBgSplits                     ; $F0C4
-    JSR sub_C525                        ; $F0C7
+    JSR BackgroundOff                   ; $F0C7
     JMP loc_F0C4                        ; $F0CA
 
 loc_F0CD:

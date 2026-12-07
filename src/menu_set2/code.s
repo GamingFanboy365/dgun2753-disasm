@@ -1999,7 +1999,7 @@ loc_CF8B:
     INY                                 ; $CFAB
     LDA ($54),Y                         ; $CFAC
     STA a:$006B                         ; $CFAE
-    JSR sub_D07D                        ; $CFB1
+    JSR LoadBlockAnimStep               ; $CFB1
     LDA $0108                           ; $CFB4
     CMP #$FF                            ; $CFB7
     BEQ loc_CFE5                        ; $CFB9
@@ -2010,7 +2010,7 @@ loc_CF8B:
     LDA #$00                            ; $CFC6
     STA $0106,X                         ; $CFC8
     INC $0104,X                         ; $CFCB
-    JSR sub_D0AE                        ; $CFCE
+    JSR LoadBlockFrame                  ; $CFCE
     LDA $5B                             ; $CFD1
     CMP #$FF                            ; $CFD3
     BNE loc_CFE8                        ; $CFD5
@@ -2018,10 +2018,10 @@ loc_CF8B:
     STA $0102,X                         ; $CFDA
     LDA #$00                            ; $CFDD
     STA $0104,X                         ; $CFDF
-    JSR sub_D07D                        ; $CFE2
+    JSR LoadBlockAnimStep               ; $CFE2
 
 loc_CFE5:
-    JSR sub_D0AE                        ; $CFE5
+    JSR LoadBlockFrame                  ; $CFE5
 
 loc_CFE8:
     LDA NmiFlags                        ; $CFE8
@@ -2040,8 +2040,8 @@ loc_D005:
     LDA $16                             ; $D005
     STA Bank8000                        ; $D007
     STA VT_PRG_8000                     ; $D009
-    JSR sub_D0C6                        ; $D00C
-    JSR sub_D10E                        ; $D00F
+    JSR GetBlockAddresses               ; $D00C
+    JSR DrawTileBlock                   ; $D00F
     INC a:$0097                         ; $D012
 
 loc_D015:
@@ -2103,7 +2103,8 @@ loc_D025:
     STA $34                             ; $D07A
     RTS                                 ; $D07C
 
-sub_D07D:
+; Read 8-byte step $0102,X of the block animation at ($56): frame list, x, y, width, height, frames per picture, next step.
+LoadBlockAnimStep:
     LDA $0102,X                         ; $D07D
     ASL A                               ; $D080
     ASL A                               ; $D081
@@ -2134,7 +2135,8 @@ sub_D07D:
     STA $0108                           ; $D0AA
     RTS                                 ; $D0AD
 
-sub_D0AE:
+; Read entry $0104,X of the step's frame list (4 bytes): tile data pointer to $5A, bank minus $38.
+LoadBlockFrame:
     LDA $0104,X                         ; $D0AE
     ASL A                               ; $D0B1
     ASL A                               ; $D0B2
@@ -2151,12 +2153,14 @@ sub_D0AE:
     STA $16                             ; $D0C3
     RTS                                 ; $D0C5
 
-sub_D0C6:
-    JSR sub_D0CD                        ; $D0C6
-    JSR sub_D0F5                        ; $D0C9
+; Work out where the block goes in the RAM name table ($58) and attribute table ($5E).
+GetBlockAddresses:
+    JSR GetBlockTileAddress             ; $D0C6
+    JSR GetBlockAttrAddress             ; $D0C9
     RTS                                 ; $D0CC
 
-sub_D0CD:
+; $58 = $0400 + y*32 + x.
+GetBlockTileAddress:
     LDA #$00                            ; $D0CD
     STA $011D                           ; $D0CF
     LDA $15                             ; $D0D2
@@ -2178,7 +2182,8 @@ sub_D0CD:
     STA $59                             ; $D0F2
     RTS                                 ; $D0F4
 
-sub_D0F5:
+; $5E = $07C0 + y*2 + x/4.
+GetBlockAttrAddress:
     LDA $15                             ; $D0F5
     ASL A                               ; $D0F7
     STA $011D                           ; $D0F8
@@ -2194,20 +2199,22 @@ sub_D0F5:
     STA $5F                             ; $D10B
     RTS                                 ; $D10D
 
-sub_D10E:
-    JSR sub_D121                        ; $D10E
+; Copy the tile rows, then the attribute rows if the block is at least 4x4 tiles.
+DrawTileBlock:
+    JSR CopyTileRows                    ; $D10E
     LDA $12                             ; $D111
     CMP #$04                            ; $D113
     BCC loc_D120                        ; $D115
     LDA $13                             ; $D117
     CMP #$04                            ; $D119
     BCC loc_D120                        ; $D11B
-    JSR sub_D15E                        ; $D11D
+    JSR CopyAttrRows                    ; $D11D
 
 loc_D120:
     RTS                                 ; $D120
 
-sub_D121:
+; Copy a width x height block of tiles from ($5A) to the RAM name table at ($58).
+CopyTileRows:
     PHP                                 ; $D121
     PHA                                 ; $D122
     TYA                                 ; $D123
@@ -2253,7 +2260,8 @@ loc_D131:
     PLP                                 ; $D15C
     RTS                                 ; $D15D
 
-sub_D15E:
+; Copy (width/4) x (height/4) attribute bytes from ($5A) to ($5E).
+CopyAttrRows:
     PHP                                 ; $D15E
     PHA                                 ; $D15F
     TYA                                 ; $D160

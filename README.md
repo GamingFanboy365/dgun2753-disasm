@@ -15,13 +15,13 @@ It also covers:
 ## Progress
 
 <!-- progress:start -->
-**Overall: 87.8%** `██████████████████████████░░░░`
+**Overall: 92.7%** `████████████████████████████░░`
 
 | Area | Progress | % | Detail |
 |---|---|---:|---|
 | ROM contents identified | `████████████████████` |  99.8% | 81,920 of 32 MiB unidentified |
 | Firmware reassembles byte-for-byte | `████████████████████` | 100.0% | 3 of 3 parts (set 1 menu, set 2 menu, test program); SHA-1 checked by build.py |
-| Firmware routines named | `█████████████░░░░░░░` |  67.3% | 152 of 226 called routines |
+| Firmware routines named | `████████████████████` | 100.0% | 226 of 226 called routines |
 | Menu data decoded (vs. raw hex) | `████████████████░░░░` |  79.1% | 10,269 of 49,152 bytes still raw hex |
 | Launch records catalogued and booted | `████████████████████` | 100.0% | 248 of 248 |
 | Wiki articles written | `████████████████░░░░` |  79.4% | 16 of 16 topic pages; 248 of 248 game pages, 139 with more than a stub |
@@ -37,8 +37,9 @@ _Weights: rom 15, build 20, names 15, data 15, games 15, wiki 20. Regenerate wit
   [docs/unused.md](docs/unused.md).
 * **A hidden factory test program** in the last 16 KiB of the flash. Hold
   A + B + Start on the game menu to open it. Inside it is an unused test
-  menu, a flash checksum whose result is never shown, and two hidden staff
-  credits (programmer and sound).
+  menu, a flash checksum whose result is never shown, two hidden staff
+  credits (programmer and sound), and unused drivers for a keyboard, a
+  mouse and a serial memory chip.
 * **Preview pictures for all 28 unshown games**, including the 5 whose
   program data is gone. The menu's preview table covers every record.
 * **Fake "888888 in 1" counts.** The single-game product settings claim

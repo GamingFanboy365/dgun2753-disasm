@@ -227,9 +227,30 @@ code always starts state 1, the pad test. The rest is unused:
   button-to-lamp mapping) and `BankCompareTest` (`$E513`, which copies a test
   that compares two PRG banks to RAM and hangs on a mismatch) have no
   callers.
-* The code from `$E940` to about `$EDFF` uses registers `$4116`, `$4118`,
-  `$4120-$4123` and `$412A-$412C`. The per-frame table at `$E92D` sends
-  every state to an `RTS`, so it never runs.
+* The code from `$E940` to about `$EDFF` never runs: the per-frame table at
+  `$E92E` sends every state to an `RTS`, and nothing else calls into it. It
+  holds input and hardware drivers that the test program does not use:
+  * **A serial chip driver** (`SerialInit` `$EA63`, `SerialReadByte` `$EA7D`,
+    `SerialSendWords` `$E975`). It bit-bangs `$412C`: bit 0 is the clock,
+    bit 2 the select line, bit 3 data out and bit 5 data in. A read sends
+    the command `$03` and a 16-bit address, then clocks in 8 bits; `$03` is
+    the usual READ command of SPI serial EEPROMs and flash chips. The entry
+    code at `$E940` reads a byte from address `$03C0`, copies buffer bytes
+    to `$4118`, `$4121`, `$4123`, `$412A` and `$4120`
+    (`LoadExtRegsFromBuffer`), and sends 16-bit words back. What those
+    registers do on the VT32 is not known.
+  * **A Family BASIC-style keyboard scan** (`ReadFamilyKeyboard`, `$EB54`):
+    `$4016 = $05`, then `$04`/`$06` for each half-row, 4 bits from `$4017`
+    bits 1-4, 10 rows, stored inverted in `$A8-$B1`. This is the scan
+    sequence the NESdev Wiki documents for the Family BASIC Keyboard.
+  * **A mouse driver** (`ReadMouse`, `$EB92`): reads a 24-bit report from
+    `$4016` bit 0 into `$1C-$1E`, turns it into two buttons and signed x/y
+    movement (`MouseDirectionDeltas`, `MouseSignedDeltas`), accelerates
+    large movements (`MouseAcceleration`) and moves a two-sprite pointer
+    (`MoveMouseCursor`).
+  * **A pad-driven pointer** (`$ED46-$EDAE`) that moves a point at `$B2/$B3`
+    by 4 pixels per frame, read with `ReadPadsExpansion` (`$EDDF`), which
+    also reads Famicom expansion-port pads.
 
 Two credits are hidden in the program. Neither is shown on screen:
 

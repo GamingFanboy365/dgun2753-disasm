@@ -64,6 +64,7 @@ Inside it are more unused parts:
 - a test menu titled "测试" with the options "JOYSTIC TEST" and "JOYSTIC+CHECKSUM";
 - a checksum of the first 8 MiB of the flash, whose result is never displayed;
 - two more program states and several routines that nothing calls;
+- drivers for a serial memory chip, a Family BASIC-style keyboard and a mouse, none of them ever run;
 - two staff credits that are never shown: "Program : Zhang Yuan Shen" and "音效制作：王超" ("Sound effects: Wang Chao").
 
 ## Duplicate names

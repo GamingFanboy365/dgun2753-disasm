@@ -45,7 +45,11 @@ The result is never shown:
 - State 2 draws a garbled screen; pressing Up there returns to the test menu. State 3 is a blank screen.
 - A second button-to-lamp mapping with a different bit order, and a routine that requests an exit when the pad reads `$0B`, are never called.
 - A routine at `$E513` copies a test to RAM that maps two PRG banks and compares them, hanging if they differ. Nothing calls it.
-- The code from about `$E940` to `$EDFF` uses the VT32 registers `$4116`, `$4118`, `$4120-$4123` and `$412A-$412C`. The per-frame table sends every state to an empty routine, so it never runs.
+- The code from about `$E940` to `$EDFF` never runs (the per-frame table sends every state to an empty routine). It holds drivers the test program does not use:
+  - a serial chip driver on register `$412C` (clock, select, data out and data in on separate bits) that sends the command `$03` with a 16-bit address, the READ command of SPI serial EEPROMs and flash chips, and copies what it reads to the VT32 registers `$4118`, `$4120`, `$4121`, `$4123` and `$412A`, whose purpose is unknown;
+  - a keyboard scan that follows the Family BASIC Keyboard protocol documented on the NESdev Wiki;[^fbkb]
+  - a mouse driver that reads a 24-bit report, with acceleration and a two-sprite pointer;
+  - a pointer moved by the D-pad, read together with Famicom expansion-port pads.
 
 ## Credits
 Two staff credits are stored in the program but never displayed:
@@ -64,3 +68,5 @@ appears in 81 of the games on the flash (for example ''[Curly Monkey2](games/Cur
 
 ---
 *Categories: Firmware, Unused content*
+
+[^fbkb]: [Family BASIC Keyboard](https://www.nesdev.org/wiki/Family_BASIC_Keyboard), NESdev Wiki.
