@@ -173,7 +173,7 @@ def main():
         seeds.append(img.rom_of(v))
     img.trace(seeds)
     seeds = []
-    for fn in ('entries', 'static'):
+    for fn in ('entries', 'static', 'manual'):
       entries = os.path.join(HERE, fn, tag + '.txt')
       if os.path.exists(entries):
         for line in open(entries):

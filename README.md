@@ -15,13 +15,13 @@ It also covers:
 ## Progress
 
 <!-- progress:start -->
-**Overall: 74.1%** `██████████████████████░░░░░░░░`
+**Overall: 76.0%** `███████████████████████░░░░░░░`
 
 | Area | Progress | % | Detail |
 |---|---|---:|---|
 | ROM contents identified | `████████████████████` |  99.8% | 81,920 of 32 MiB unidentified |
 | Firmware reassembles byte-for-byte | `████████████████████` | 100.0% | 3 of 3 parts (set 1 menu, set 2 menu, test program); SHA-1 checked by build.py |
-| Firmware routines named | `████████░░░░░░░░░░░░` |  40.0% | 90 of 225 called routines |
+| Firmware routines named | `███████████░░░░░░░░░` |  52.7% | 119 of 226 called routines |
 | Menu data decoded (vs. raw hex) | `███░░░░░░░░░░░░░░░░░` |  14.6% | 41,953 of 49,152 bytes still raw hex |
 | Launch records catalogued and booted | `████████████████████` | 100.0% | 248 of 248 |
 | Wiki articles written | `████████████████░░░░` |  79.5% | 18 of 18 topic pages; 248 of 248 game pages, 139 with more than a stub |
@@ -36,7 +36,9 @@ _Weights: rom 15, build 20, names 15, data 15, games 15, wiki 20. Regenerate wit
   The other 5 point at an erased area of the flash. See
   [docs/unused.md](docs/unused.md).
 * **A hidden factory test program** in the last 16 KiB of the flash. Hold
-  A + B + Start on the game menu to open it.
+  A + B + Start on the game menu to open it. Inside it is an unused test
+  menu, a flash checksum whose result is never shown, and two hidden staff
+  credits (programmer and sound).
 * **Five single-game product versions** of the menu (*Cut Fruit*,
   *Jan Ken Punch*, *Sketchpad*, *Pick Apples*, *Frog Home*), plus an unused
   product-picker screen.

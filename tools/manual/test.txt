@@ -1,0 +1,5 @@
+# Entry points added by hand (not reached in the emulator traces).
+E279    # state 1 handler (pad test), reached through the state table at $E211
+E40A    # unused: request exit when the pad reads $0B
+E469    # unused: pad-to-lamp mapping with a different bit order
+E513    # unused: copy a bank-compare test to $0400/$0600/$0700

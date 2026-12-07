@@ -20,13 +20,15 @@ sub_C00D:
     JMP loc_C614                        ; $C016
     JMP loc_C54E                        ; $C019
 
-sub_C01C:
+; A = next state, X = sub-state ($17/$18); sets $0072 = $FF.
+RequestTestState:
     JMP loc_C747                        ; $C01C
     JMP loc_C751                        ; $C01F
     JMP loc_C751                        ; $C022
     JMP loc_C751                        ; $C025
 
-sub_C028:
+; (probably) Pads, APU and PPU off, then clear RAM (ClearRam).
+InitSystem:
     LDA $0177                           ; $C028
     AND #$02                            ; $C02B
     STA $017A                           ; $C02D
@@ -47,16 +49,17 @@ loc_C03C:
     STA PPUMASK                         ; $C04B
     STA JOY1                            ; $C04E
     STA APU_STATUS                      ; $C051
-    JSR sub_C0CB                        ; $C054
-    JSR sub_C4EE                        ; $C057
-    JSR sub_C4EE                        ; $C05A
+    JSR ClearRam                        ; $C054
+    JSR WaitVblank                      ; $C057
+    JSR WaitVblank                      ; $C05A
     LDA #$C0                            ; $C05D
     STA JOY2                            ; $C05F
     LDA #$0F                            ; $C062
     STA $0177                           ; $C064
     RTS                                 ; $C067
 
-sub_C068:
+; VT32 video mode ($4119 and the video-mode register) and the PPU shadows $00-$07.
+InitVideo:
     LDA #$30                            ; $C068
     STA $00                             ; $C06A
     LDA #$06                            ; $C06C
@@ -85,7 +88,8 @@ loc_C093:
     STA $0D                             ; $C093
     RTS                                 ; $C095
 
-sub_C096:
+; Read both pads into $1C (pad 1) and $1D (pad 2).
+ReadPads:
     PHA                                 ; $C096
     TXA                                 ; $C097
     PHA                                 ; $C098
@@ -128,7 +132,8 @@ loc_C0C0:
     PLA                                 ; $C0C9
     RTS                                 ; $C0CA
 
-sub_C0CB:
+; (probably) Clear $0000 and pages $0300 and $0500-$0700.
+ClearRam:
     LDY #$00                            ; $C0CB
     LDA #$00                            ; $C0CD
 
@@ -142,7 +147,8 @@ loc_C0CF:
     BNE loc_C0CF                        ; $C0DF
     RTS                                 ; $C0E1
 
-sub_C0E2:
+; Draw a screen from the tables into the name table (PPU off).
+LoadScreen:
     LDA #$00                            ; $C0E2
     STA PPUCTRL                         ; $C0E4
     STA PPUMASK                         ; $C0E7
@@ -175,7 +181,8 @@ loc_C11B:
     JSR sub_C1BD                        ; $C125
     RTS                                 ; $C128
 
-sub_C129:
+; $A000 bank = $08.
+SetPrgA000:
     LDA #$38                            ; $C129
     STA $08                             ; $C12B
     STA VT_PRG_A000                     ; $C12D
@@ -192,7 +199,7 @@ sub_C131:
     RTS                                 ; $C140
 
 sub_C141:
-    JSR sub_C129                        ; $C141
+    JSR SetPrgA000                      ; $C141
     JSR sub_C131                        ; $C144
     LDY #$04                            ; $C147
     LDA ($34),Y                         ; $C149
@@ -222,7 +229,7 @@ sub_C141:
     RTS                                 ; $C175
 
 sub_C176:
-    JSR sub_C129                        ; $C176
+    JSR SetPrgA000                      ; $C176
     JSR sub_C131                        ; $C179
     LDY #$00                            ; $C17C
     LDA ($34),Y                         ; $C17E
@@ -365,10 +372,10 @@ sub_C236:
     JSR sub_C525                        ; $C23C
     JSR sub_C1F9                        ; $C23F
     JSR sub_C21E                        ; $C242
-    JSR sub_C4EE                        ; $C245
-    JSR sub_C4EE                        ; $C248
-    JSR sub_C4EE                        ; $C24B
-    JSR sub_C4EE                        ; $C24E
+    JSR WaitVblank                      ; $C245
+    JSR WaitVblank                      ; $C248
+    JSR WaitVblank                      ; $C24B
+    JSR WaitVblank                      ; $C24E
     LDA $17                             ; $C251
     STA a:$0070                         ; $C253
     LDA $18                             ; $C256
@@ -376,7 +383,7 @@ sub_C236:
     RTS                                 ; $C25B
 
 sub_C25C:
-    JSR sub_C544                        ; $C25C
+    JSR SetBgSplits                     ; $C25C
     JSR sub_C525                        ; $C25F
     JSR sub_C533                        ; $C262
     JSR sub_C1B1                        ; $C265
@@ -400,11 +407,11 @@ sub_C25C:
     RTS                                 ; $C292
 
 sub_C293:
-    JSR sub_C4EE                        ; $C293
-    JSR sub_C4EE                        ; $C296
-    JSR sub_C4EE                        ; $C299
-    JSR sub_C4EE                        ; $C29C
-    JSR sub_C4EE                        ; $C29F
+    JSR WaitVblank                      ; $C293
+    JSR WaitVblank                      ; $C296
+    JSR WaitVblank                      ; $C299
+    JSR WaitVblank                      ; $C29C
+    JSR WaitVblank                      ; $C29F
     JSR sub_C51E                        ; $C2A2
     JSR sub_C52C                        ; $C2A5
     LDA #$01                            ; $C2A8
@@ -417,7 +424,8 @@ sub_C2AE:
     STA VT_PRG_A000                     ; $C2B2
     RTS                                 ; $C2B5
 
-sub_C2B6:
+; Animate and draw the sprite objects ($0100-$0177 tables).
+UpdateObjects:
     LDA a:$0072                         ; $C2B6
     BEQ loc_C2BE                        ; $C2B9
     JMP loc_C36B                        ; $C2BB
@@ -756,11 +764,12 @@ sub_C4C0:
     LDA #$00                            ; $C4E0
     STA a:$00A3                         ; $C4E2
     STA $035D                           ; $C4E5
-    JSR sub_C781                        ; $C4E8
+    JSR SoundInit                       ; $C4E8
     INC $0C                             ; $C4EB
     RTS                                 ; $C4ED
 
-sub_C4EE:
+; (probably) Wait for vertical blank.
+WaitVblank:
     LDA $00                             ; $C4EE
     BMI loc_C4FD                        ; $C4F0
 
@@ -787,7 +796,7 @@ loc_C506:
     BEQ loc_C510                        ; $C508
 
 loc_C50A:
-    JSR sub_C4EE                        ; $C50A
+    JSR WaitVblank                      ; $C50A
     DEY                                 ; $C50D
     BNE loc_C50A                        ; $C50E
 
@@ -830,14 +839,16 @@ sub_C533:
     STA $01                             ; $C537
     RTS                                 ; $C539
 
-sub_C53A:
+; Set the NMI bit in the PPUCTRL shadow ($00).
+EnableNmi:
     LDA #$80                            ; $C53A
     ORA $00                             ; $C53C
     STA $00                             ; $C53E
     STA PPUCTRL                         ; $C540
     RTS                                 ; $C543
 
-sub_C544:
+; (probably) Prepare the raster IRQ split table $0162-$016C.
+SetBgSplits:
     LDA #$7F                            ; $C544
     AND $00                             ; $C546
     STA $00                             ; $C548
@@ -1140,9 +1151,10 @@ loc_C747:
 loc_C751:
     RTS                                 ; $C751
 
-sub_C752:
+; Per-frame sound driver update (called from TestNMI).
+SoundUpdate:
     JSR sub_C8D2                        ; $C752
-    JSR sub_CB01                        ; $C755
+    JSR SoundRunTracks                  ; $C755
     RTS                                 ; $C758
     TXA                                 ; $C759
     PHA                                 ; $C75A
@@ -1164,14 +1176,15 @@ sub_C752:
     BEQ loc_C779                        ; $C777
 
 loc_C779:
-    JSR sub_C842                        ; $C779
+    JSR SoundReadChannelByte            ; $C779
     PLA                                 ; $C77C
     TAY                                 ; $C77D
     PLA                                 ; $C77E
     TAX                                 ; $C77F
     RTS                                 ; $C780
 
-sub_C781:
+; Silence the APU, clear the channel slots and run SoundCreditCheck.
+SoundInit:
     TXA                                 ; $C781
     PHA                                 ; $C782
     TYA                                 ; $C783
@@ -1190,15 +1203,16 @@ loc_C790:
     TAY                                 ; $C799
     CMP #$54                            ; $C79A
     BCC loc_C790                        ; $C79C
-    JSR sub_C82D                        ; $C79E
-    JSR sub_C7A9                        ; $C7A1
+    JSR SoundCreditCheck                ; $C79E
+    JSR SoundStart                      ; $C7A1
     PLA                                 ; $C7A4
     TAY                                 ; $C7A5
     PLA                                 ; $C7A6
     TAX                                 ; $C7A7
     RTS                                 ; $C7A8
 
-sub_C7A9:
+; (probably) Start sound $035D.
+SoundStart:
     LDA $035D                           ; $C7A9
     ASL A                               ; $C7AC
     TAY                                 ; $C7AD
@@ -1273,13 +1287,16 @@ loc_C80F:
     INY                                 ; $C82B
     RTS                                 ; $C82C
 
-sub_C82D:
+; Add the 14 bytes of SoundCredit and compare with $25.  If the credit
+; has been changed, jump into the middle of the driver ($CCE4), which pulls from an
+; unbalanced stack and crashes.  The same check is in 75 places on the flash.
+SoundCreditCheck:
     LDA #$00                            ; $C82D
     LDY #$00                            ; $C82F
 
 loc_C831:
     CLC                                 ; $C831
-    ADC tbl_CF8F,Y                      ; $C832
+    ADC SoundCredit,Y                   ; $C832
     INY                                 ; $C835
     CPY #$0E                            ; $C836
     BNE loc_C831                        ; $C838
@@ -1290,7 +1307,8 @@ loc_C831:
 loc_C841:
     RTS                                 ; $C841
 
-sub_C842:
+; (probably) Read a sound data byte for square 1 and start it.
+SoundReadChannelByte:
     INY                                 ; $C842
     LDA ($EA),Y                         ; $C843
     AND #$0F                            ; $C845
@@ -1385,13 +1403,14 @@ loc_C8DB:
     RTS                                 ; $C8DB
 
 sub_C8DC:
-    JSR sub_C8E9                        ; $C8DC
-    JSR sub_C96F                        ; $C8DF
-    JSR sub_C9F5                        ; $C8E2
-    JSR sub_CA7B                        ; $C8E5
+    JSR SoundChannelSquare1             ; $C8DC
+    JSR SoundChannelSquare2             ; $C8DF
+    JSR SoundChannelTriangle            ; $C8E2
+    JSR SoundChannelNoise               ; $C8E5
     RTS                                 ; $C8E8
 
-sub_C8E9:
+; Write one frame of channel data to $4000-$4003.
+SoundChannelSquare1:
     LDA $DE                             ; $C8E9
     AND #$01                            ; $C8EB
     BEQ loc_C96E                        ; $C8ED
@@ -1477,7 +1496,8 @@ loc_C95A:
 loc_C96E:
     RTS                                 ; $C96E
 
-sub_C96F:
+; Write one frame of channel data to $4004-$4007.
+SoundChannelSquare2:
     LDA $DE                             ; $C96F
     AND #$02                            ; $C971
     BEQ loc_C9F4                        ; $C973
@@ -1563,7 +1583,8 @@ loc_C9E0:
 loc_C9F4:
     RTS                                 ; $C9F4
 
-sub_C9F5:
+; Write one frame of channel data to $4008-$400B.
+SoundChannelTriangle:
     LDA $DE                             ; $C9F5
     AND #$04                            ; $C9F7
     BEQ loc_CA7A                        ; $C9F9
@@ -1649,7 +1670,8 @@ loc_CA66:
 loc_CA7A:
     RTS                                 ; $CA7A
 
-sub_CA7B:
+; Write one frame of channel data to $400C-$400F.
+SoundChannelNoise:
     LDA $DE                             ; $CA7B
     AND #$08                            ; $CA7D
     BEQ loc_CB00                        ; $CA7F
@@ -1735,7 +1757,8 @@ loc_CAEC:
 loc_CB00:
     RTS                                 ; $CB00
 
-sub_CB01:
+; (probably) Advance the music and effect tracks.
+SoundRunTracks:
     LDA #$00                            ; $CB01
     STA $0354                           ; $CB03
     INC $035B                           ; $CB06
@@ -1792,7 +1815,7 @@ loc_CB66:
 loc_CB6C:
     LDA $0313,X                         ; $CB6C
     STA $0314,X                         ; $CB6F
-    JSR sub_CBDC                        ; $CB72
+    JSR SoundTrackCommand               ; $CB72
 
 loc_CB75:
     LDY $0355                           ; $CB75
@@ -1848,7 +1871,8 @@ loc_CB8A:
     STA $0300,X                         ; $CBD7
     BNE loc_CB6C                        ; $CBDA
 
-sub_CBDC:
+; Interpret one track command byte.
+SoundTrackCommand:
     LDY #$00                            ; $CBDC
     STY $D7                             ; $CBDE
     LDA $0300,X                         ; $CBE0
@@ -1965,7 +1989,7 @@ loc_CC96:
     STA $0300,X                         ; $CC96
 
 loc_CC99:
-    JMP sub_CBDC                        ; $CC99
+    JMP SoundTrackCommand               ; $CC99
 
 loc_CC9C:
     BNE loc_CCAD                        ; $CC9C
@@ -2101,7 +2125,7 @@ loc_CD64:
     BCS loc_CDEB                        ; $CD79
     ASL A                               ; $CD7B
     TAY                                 ; $CD7C
-    LDA tbl_CF9D,Y                      ; $CD7D
+    LDA SoundNotePeriods,Y              ; $CD7D
     STA $0359                           ; $CD80
     LDA tbl_CF9E,Y                      ; $CD83
     STA $035A                           ; $CD86
@@ -2426,10 +2450,12 @@ loc_CF8A:
 loc_CF8E:
     RTS                                 ; $CF8E
 
-tbl_CF8F:
+; "音效制作：王超" in GB2312: "Sound effects: Wang Chao".
+SoundCredit:
     .byte $D2, $F4, $D0, $A7, $D6, $C6, $D7, $F7, $A3, $BA, $CD, $F5, $B3, $AC
 
-tbl_CF9D:
+; (probably) Note period table.
+SoundNotePeriods:
     .byte $AE
 
 tbl_CF9E:
@@ -2783,10 +2809,15 @@ sub_E221:
     LDA #$00                            ; $E225
     STA a:$0075                         ; $E227
     STA a:$0077                         ; $E22A
-    JSR sub_C0E2                        ; $E22D
-    JSR sub_C53A                        ; $E230
+    JSR LoadScreen                      ; $E22D
+    JSR EnableNmi                       ; $E230
     RTS                                 ; $E233
     RTS                                 ; $E234
+
+; UNUSED: the test menu, titled "测试" ("test") with the options
+; "JOYSTIC TEST" and "JOYSTIC+CHECKSUM".  Start or Select toggles the option ($0130),
+; Up starts state 1 with $00C6 = the option.  Reset never selects this state.
+State0TestMenu:
     LDA #$80                            ; $E235
     STA VT_PRG_SIZE                     ; $E237
     CLI                                 ; $E23A
@@ -2795,7 +2826,7 @@ sub_E221:
     JSR sub_E221                        ; $E240
     LDA #$00                            ; $E243
     STA $035D                           ; $E245
-    JSR sub_C781                        ; $E248
+    JSR SoundInit                       ; $E248
     INC $0C                             ; $E24B
     LDA #$00                            ; $E24D
     STA a:$0099                         ; $E24F
@@ -2810,8 +2841,8 @@ loc_E25A:
     BNE loc_E263                        ; $E261
 
 loc_E263:
-    JSR sub_E3DB                        ; $E263
-    JSR sub_C2B6                        ; $E266
+    JSR TestMenuInput                   ; $E263
+    JSR UpdateObjects                   ; $E266
     INC $1B                             ; $E269
 
 loc_E26B:
@@ -2821,23 +2852,89 @@ loc_E26B:
     JSR sub_C00D                        ; $E272
     JSR sub_C236                        ; $E275
     RTS                                 ; $E278
-    .byte $A9, $80, $8D, $0B, $41, $20, $83, $E8, $58, $A9, $00, $8D, $7A, $00, $20, $21
-    .byte $E2, $A9, $3E, $85, $09, $8D, $08, $41, $A9, $00, $8D, $5D, $03, $20, $81, $C7
-    .byte $E6, $0C, $20, $93, $C2, $A9, $00, $8D, $99, $00, $A9, $00, $8D, $00, $01, $8D
-    .byte $01, $01, $8D, $02, $01, $8D, $03, $01, $8D, $04, $01, $8D, $05, $01, $8D, $06
-    .byte $01, $8D, $07, $01, $8D, $10, $01, $8D, $11, $01, $AA, $8E, $18, $01, $E8, $8E
-    .byte $19, $01, $E8, $8E, $1A, $01, $E8, $8E, $1B, $01, $E8, $8E, $1C, $01, $E8, $8E
-    .byte $1D, $01, $E8, $8E, $1E, $01, $E8, $8E, $1F, $01, $E8, $8E, $28, $01, $E8, $8E
-    .byte $29, $01, $A9, $01, $8D, $08, $01, $8D, $09, $01, $8D, $0A, $01, $8D, $0B, $01
-    .byte $8D, $0C, $01, $8D, $0D, $01, $8D, $0E, $01, $8D, $0F, $01, $A2, $00, $8E, $20
-    .byte $01, $E8, $8E, $21, $01, $E8, $8E, $22, $01, $E8, $8E, $23, $01, $E8, $8E, $24
-    .byte $01, $E8, $8E, $25, $01, $E8, $8E, $26, $01, $E8, $8E, $27, $01
+
+; The pad test that the menu's A+B+Start combination opens.
+; Runs the flash checksum first if $00C6 is not zero (only the unused test menu sets it).
+State1PadTest:
+    LDA #$80                            ; $E279
+    STA VT_PRG_SIZE                     ; $E27B
+    JSR RunFlashChecksum                ; $E27E
+    CLI                                 ; $E281
+    LDA #$00                            ; $E282
+    STA a:$007A                         ; $E284
+    JSR sub_E221                        ; $E287
+    LDA #$3E                            ; $E28A
+    STA $09                             ; $E28C
+    STA VT_PRG_A000                     ; $E28E
+    LDA #$00                            ; $E291
+    STA $035D                           ; $E293
+    JSR SoundInit                       ; $E296
+    INC $0C                             ; $E299
+    JSR sub_C293                        ; $E29B
+    LDA #$00                            ; $E29E
+    STA a:$0099                         ; $E2A0
+    LDA #$00                            ; $E2A3
+    STA $0100                           ; $E2A5
+    STA $0101                           ; $E2A8
+    STA $0102                           ; $E2AB
+    STA $0103                           ; $E2AE
+    STA $0104                           ; $E2B1
+    STA $0105                           ; $E2B4
+    STA $0106                           ; $E2B7
+    STA $0107                           ; $E2BA
+    STA $0110                           ; $E2BD
+    STA $0111                           ; $E2C0
+    TAX                                 ; $E2C3
+    STX $0118                           ; $E2C4
+    INX                                 ; $E2C7
+    STX $0119                           ; $E2C8
+    INX                                 ; $E2CB
+    STX $011A                           ; $E2CC
+    INX                                 ; $E2CF
+    STX $011B                           ; $E2D0
+    INX                                 ; $E2D3
+    STX $011C                           ; $E2D4
+    INX                                 ; $E2D7
+    STX $011D                           ; $E2D8
+    INX                                 ; $E2DB
+    STX $011E                           ; $E2DC
+    INX                                 ; $E2DF
+    STX $011F                           ; $E2E0
+    INX                                 ; $E2E3
+    STX $0128                           ; $E2E4
+    INX                                 ; $E2E7
+    STX $0129                           ; $E2E8
+    LDA #$01                            ; $E2EB
+    STA $0108                           ; $E2ED
+    STA $0109                           ; $E2F0
+    STA $010A                           ; $E2F3
+    STA $010B                           ; $E2F6
+    STA $010C                           ; $E2F9
+    STA $010D                           ; $E2FC
+    STA $010E                           ; $E2FF
+    STA $010F                           ; $E302
+    LDX #$00                            ; $E305
+    STX $0120                           ; $E307
+    INX                                 ; $E30A
+    STX $0121                           ; $E30B
+    INX                                 ; $E30E
+    STX $0122                           ; $E30F
+    INX                                 ; $E312
+    STX $0123                           ; $E313
+    INX                                 ; $E316
+    STX $0124                           ; $E317
+    INX                                 ; $E31A
+    STX $0125                           ; $E31B
+    INX                                 ; $E31E
+    STX $0126                           ; $E31F
+    INX                                 ; $E322
+    STX $0127                           ; $E323
 
 loc_E326:
     LDA $1B                             ; $E326
     BNE loc_E349                        ; $E328
-    JSR sub_E414                        ; $E32A
-    JSR sub_E4BE                        ; $E32D
+    JSR MapPad1ToLamps                  ; $E32A
+    JSR MapPad2ToLamps                  ; $E32D
     LDA VT32_JUMPER                     ; $E330
     EOR #$FF                            ; $E333
     AND #$03                            ; $E335
@@ -2848,15 +2945,18 @@ loc_E326:
     LSR A                               ; $E33E
     AND #$01                            ; $E33F
     STA $0140                           ; $E341
-    JSR sub_C2B6                        ; $E344
+    JSR UpdateObjects                   ; $E344
     INC $1B                             ; $E347
 
 loc_E349:
     LDA a:$0072                         ; $E349
     BEQ loc_E326                        ; $E34C
     JSR sub_C236                        ; $E34E
-    JMP loc_E74D                        ; $E351
+    JMP ExitToMenu                      ; $E351
     RTS                                 ; $E354
+
+; UNUSED: forcing this state shows a garbled screen.
+State2Unused:
     CLI                                 ; $E355
     LDA #$03                            ; $E356
     STA a:$007A                         ; $E358
@@ -2866,14 +2966,14 @@ loc_E349:
     STA VT_PRG_A000                     ; $E362
     LDA #$00                            ; $E365
     STA $035D                           ; $E367
-    JSR sub_C781                        ; $E36A
+    JSR SoundInit                       ; $E36A
     INC $0C                             ; $E36D
     JSR sub_C293                        ; $E36F
 
 loc_E372:
     LDA $1B                             ; $E372
     BNE loc_E37B                        ; $E374
-    JSR sub_E3B0                        ; $E376
+    JSR State2Input                     ; $E376
     INC $1B                             ; $E379
 
 loc_E37B:
@@ -2881,6 +2981,9 @@ loc_E37B:
     BEQ loc_E372                        ; $E37E
     JSR sub_C236                        ; $E380
     RTS                                 ; $E383
+
+; UNUSED: forcing this state shows a blank screen.
+State3Unused:
     CLI                                 ; $E384
     LDA #$05                            ; $E385
     STA a:$007A                         ; $E387
@@ -2890,7 +2993,7 @@ loc_E37B:
     STA VT_PRG_A000                     ; $E391
     LDA #$00                            ; $E394
     STA $035D                           ; $E396
-    JSR sub_C781                        ; $E399
+    JSR SoundInit                       ; $E399
     INC $0C                             ; $E39C
     JSR sub_C293                        ; $E39E
 
@@ -2905,7 +3008,8 @@ loc_E3A7:
     JSR sub_C236                        ; $E3AC
     RTS                                 ; $E3AF
 
-sub_E3B0:
+; UNUSED (only state 2 calls it): a new press of Up alone goes back to state 0.
+State2Input:
     LDA $1C                             ; $E3B0
     CMP a:$0078                         ; $E3B2
     BEQ loc_E3C5                        ; $E3B5
@@ -2914,7 +3018,7 @@ sub_E3B0:
     BNE loc_E3C5                        ; $E3BC
     LDA #$00                            ; $E3BE
     LDX #$00                            ; $E3C0
-    JSR sub_C01C                        ; $E3C2
+    JSR RequestTestState                ; $E3C2
 
 loc_E3C5:
     RTS                                 ; $E3C5
@@ -2926,7 +3030,8 @@ loc_E3C5:
     RTS                                 ; $E3D1
     .byte $01, $00, $00, $00, $80, $38, $00, $08, $00
 
-sub_E3DB:
+; Test menu input: Start/Select toggle the option, Up confirms it.
+TestMenuInput:
     LDA $1C                             ; $E3DB
     CMP a:$0078                         ; $E3DD
     BEQ loc_E409                        ; $E3E0
@@ -2941,7 +3046,7 @@ sub_E3DB:
     STA a:$00C6                         ; $E3F4
     LDA #$00                            ; $E3F7
     LDX #$01                            ; $E3F9
-    JSR sub_C01C                        ; $E3FB
+    JSR RequestTestState                ; $E3FB
     JMP loc_E409                        ; $E3FE
 
 loc_E401:
@@ -2951,6 +3056,9 @@ loc_E401:
 
 loc_E409:
     RTS                                 ; $E409
+
+; UNUSED: request the exit state when the pad reads $0B.
+RequestExitOnPad0B:
     LDA $1C                             ; $E40A
     CMP #$0B                            ; $E40C
     BNE loc_E413                        ; $E40E
@@ -2959,7 +3067,8 @@ loc_E409:
 loc_E413:
     RTS                                 ; $E413
 
-sub_E414:
+; Copy each pad 1 button bit ($1C) into a lamp flag $0130-$0137.
+MapPad1ToLamps:
     LDA $1C                             ; $E414
     AND #$01                            ; $E416
     STA $0133                           ; $E418
@@ -3013,6 +3122,9 @@ sub_E414:
     AND #$01                            ; $E463
     STA $0136                           ; $E465
     RTS                                 ; $E468
+
+; UNUSED: the same as MapPad1ToLamps with a different bit order.
+MapPad1ToLampsAlt:
     LDA $1C                             ; $E469
     AND #$01                            ; $E46B
     STA $0136                           ; $E46D
@@ -3067,7 +3179,8 @@ sub_E414:
     STA $0133                           ; $E4BA
     RTS                                 ; $E4BD
 
-sub_E4BE:
+; Copy each pad 2 button bit ($1D) into a lamp flag $0138-$013F.
+MapPad2ToLamps:
     LDA $1D                             ; $E4BE
     AND #$01                            ; $E4C0
     STA $013B                           ; $E4C2
@@ -3121,6 +3234,10 @@ sub_E4BE:
     AND #$01                            ; $E50D
     STA $013E                           ; $E50F
     RTS                                 ; $E512
+
+; UNUSED: copy a test to $0400/$0600/$0700 that maps two PRG banks
+; and compares them, then hangs (JMP to itself) on a mismatch.
+BankCompareTest:
     LDY #$00                            ; $E513
     LDX #$02                            ; $E515
 
@@ -3258,7 +3375,9 @@ tbl_E6CD:
     .byte $3F, $3E, $3F, $3E, $00, $00, $00, $31, $7F, $7E, $7F, $7E, $00, $00, $00, $31
     .byte $BF, $BE, $BF, $BE, $00, $00, $00, $31, $FF, $FE, $FF, $FE, $00, $00, $00, $31
 
-loc_E74D:
+; Silence the APU, turn the PPU off, restore the boot banking and
+; jump through the reset vector to restart the menu.
+ExitToMenu:
     LDA #$00                            ; $E74D
     STA PPUCTRL                         ; $E74F
     STA PPUMASK                         ; $E752
@@ -3364,6 +3483,11 @@ loc_E7F7:
     STA JOY2                            ; $E824
     JMP (tbl_FFFC)                      ; $E827
     RTS                                 ; $E82A
+
+; UNUSED (nothing calls it): set up eight sprite objects and split
+; the 32-bit sum in $C0-$C3 into eight hex digits ($0140-$0147).  Without it the test
+; screen only shows the placeholder "CHECKSUM 01234567".
+ShowChecksumDigits:
     LDA #$02                            ; $E82B
     STA $0110                           ; $E82D
     STA $0111                           ; $E830
@@ -3409,13 +3533,16 @@ loc_E86A:
     DEY                                 ; $E87F
     BPL loc_E86A                        ; $E880
     RTS                                 ; $E882
+
+; If $00C6 is set, copy FlashChecksum to $0400 and run it there.
+RunFlashChecksum:
     LDA a:$00C6                         ; $E883
     BEQ loc_E899                        ; $E886
     LDA #$00                            ; $E888
     TAY                                 ; $E88A
 
 loc_E88B:
-    LDA loc_E89A,Y                      ; $E88B
+    LDA FlashChecksum,Y                 ; $E88B
     STA $0400,Y                         ; $E88E
     INY                                 ; $E891
     CPY #$93                            ; $E892
@@ -3425,7 +3552,12 @@ loc_E88B:
 loc_E899:
     RTS                                 ; $E899
 
-loc_E89A:
+; Runs from RAM at $0400.  Sums every byte of the first 8 MiB of the
+; flash (4 x 2 MiB outer banks via $4100, 256 x 8 KiB via $4107) into $C0-$C3 with the
+; PPU off.  Set 1 sums to $5D7D8FB3, set 2 to $5D884C5A.  On return it sets $4100 = $33
+; and $410B = $85, which is not the test program's own mapping ($4100 = $FF, $410B = $80);
+; in Furbtendulator the screen stays white afterwards.
+FlashChecksum:
     LDA #$00                            ; $E89A
     STA a:$00C0                         ; $E89C
     STA a:$00C1                         ; $E89F
@@ -3503,7 +3635,7 @@ tbl_E92E:
     .byte $E9, $3F, $E9, $01, $00, $3F, $E9, $01, $00, $3F, $E9, $01, $00, $3F, $E9, $01
     .byte $00
     RTS                                 ; $E93F
-    LDA #$00                            ; $E940
+    LDA #$00                            ; UNUSED code from here to about $EDFF: uses $4116, $4118, $4120-$4123, $412A-$412C\nand a buffer at $0705.  The per-frame table (tbl_E92E) never reaches it.
     STA $0700                           ; $E942
     JMP loc_E948                        ; $E945
 
@@ -4215,6 +4347,7 @@ loc_EDEB:
 
 ; Entry point (reset vector).  Entered from the menu's stub at $0300
 ; with the PRG window pointing at the last 16 KiB of the flash.
+; Sets $0071 = 1, so the program starts in state 1 (pad test) and state 0 (the test menu) is never shown.
 TestReset:
     SEI                                 ; $EE20
     LDA #$C0                            ; $EE21
@@ -4321,7 +4454,7 @@ loc_EECC:
     STA PPUSCROLL                       ; $EEE1
     LDA #$00                            ; $EEE4
     STA PPUCTRL                         ; $EEE6
-    JSR sub_C068                        ; $EEE9
+    JSR InitVideo                       ; $EEE9
     JSR sub_C1F9                        ; $EEEC
     LDA #$01                            ; $EEEF
     STA $017B                           ; $EEF1
@@ -4336,7 +4469,7 @@ loc_EECC:
     STA a:$0082                         ; $EF08
 
 loc_EF0B:
-    JSR sub_F0CE                        ; $EF0B
+    JSR RunTestState                    ; $EF0B
     JMP loc_EF0B                        ; $EF0E
 
 TestNMI:
@@ -4408,11 +4541,11 @@ loc_EF7B:
     STA PPUSCROLL                       ; $EF94
     CLI                                 ; $EF97
     INC $06                             ; $EF98
-    JSR sub_C096                        ; $EF9A
-    JSR sub_F109                        ; $EF9D
+    JSR ReadPads                        ; $EF9A
+    JSR RunFrameHook                    ; $EF9D
     LDA $0C                             ; $EFA0
     BEQ loc_EFA7                        ; $EFA2
-    JSR sub_C752                        ; $EFA4
+    JSR SoundUpdate                     ; $EFA4
 
 loc_EFA7:
     LDA $08                             ; $EFA7
@@ -4574,14 +4707,15 @@ loc_F0B4:
     JMP loc_F0CD                        ; $F0C1
 
 loc_F0C4:
-    JSR sub_C544                        ; $F0C4
+    JSR SetBgSplits                     ; $F0C4
     JSR sub_C525                        ; $F0C7
     JMP loc_F0C4                        ; $F0CA
 
 loc_F0CD:
     RTS                                 ; $F0CD
 
-sub_F0CE:
+; Jump to the handler for state $0071 through StateHandlers ($E211).
+RunTestState:
     LDA a:$0070                         ; $F0CE
     ASL A                               ; $F0D1
     TAX                                 ; $F0D2
@@ -4600,11 +4734,15 @@ sub_F0CE:
     STA $53                             ; $F0EA
     JMP ($0052)                         ; $F0EC
     RTS                                 ; $F0EF
+
+; "Program : Zhang Yuan Shen" in ASCII.  Nothing reads it.
+ProgrammerCredit:
     .byte $50, $72, $6F, $67, $72, $61, $6D, $20, $3A, $20, $5A, $68, $61, $6E, $67, $20
     .byte $59, $75, $61, $6E, $20, $53, $68, $65, $6E
 
-sub_F109:
-    JSR sub_C028                        ; $F109
+; Call the per-frame routine for state $0071 through tbl_E92E (all four are an RTS).
+RunFrameHook:
+    JSR InitSystem                      ; $F109
     LDA $0177                           ; $F10C
     BNE loc_F116                        ; $F10F
     LDA #$0F                            ; $F111

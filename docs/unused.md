@@ -146,6 +146,46 @@ The test screen shows a controller diagram for player 1 and player 2 and
 lights each button as it is pressed. It also tests the volume buttons V+/V-
 and prints `CHECKSUM 01234567`, which never changes.
 
+The program has four states (`$0071`, handlers listed at `$E211`). Its reset
+code always starts state 1, the pad test. The rest is unused:
+
+* **A test menu (state 0, `State0TestMenu`, `$E235`).** It is titled "测试"
+  ("test") and offers `JOYSTIC TEST` and `JOYSTIC+CHECKSUM`. Start or Select
+  moves between them and Up confirms. To see it, change the `#$01` at ROM
+  `$1FFEF02` to `#$00`.
+* **A flash checksum.** If the menu's second option was chosen,
+  `RunFlashChecksum` (`$E883`) copies `FlashChecksum` (`$E89A`) to `$0400`
+  and runs it with the screen off. It adds up every byte of the first 8 MiB
+  of the flash (`$0000000-$07FFFFF`) into a 32-bit sum at `$C0-$C3`. For set 1
+  the sum is `$5D7D8FB3`, for set 2 `$5D884C5A`. A RAM snapshot taken during
+  the run matches the running total of those bytes.
+  * The routine that would show the sum, `ShowChecksumDigits` (`$E82B`),
+    splits it into eight hex digits for sprite objects, but nothing calls it.
+    That is why the screen only shows the placeholder `01234567`.
+  * When it finishes, the checksum sets `$4100 = $33` and `$410B = $85`. The
+    test program itself runs with `$4100 = $FF` and `$410B = $80`. In
+    Furbtendulator the screen stays white after the checksum.
+* **States 2 and 3** (`$E355`, `$E384`). Forced on, state 2 draws a garbled
+  screen, and pressing Up there goes back to the test menu (`State2Input`).
+  State 3 is a blank screen.
+* `RequestExitOnPad0B` (`$E40A`), `MapPad1ToLampsAlt` (`$E469`, a second
+  button-to-lamp mapping) and `BankCompareTest` (`$E513`, which copies a test
+  that compares two PRG banks to RAM and hangs on a mismatch) have no
+  callers.
+* The code from `$E940` to about `$EDFF` uses registers `$4116`, `$4118`,
+  `$4120-$4123` and `$412A-$412C`. The per-frame table at `$E92D` sends
+  every state to an `RTS`, so it never runs.
+
+Two credits are hidden in the program. Neither is shown on screen:
+
+* `$F0F0`: `Program : Zhang Yuan Shen` (ASCII).
+* `$CF8F`: `音效制作：王超` (GB2312), "Sound effects: Wang Chao". It belongs to the
+  sound driver. `SoundCreditCheck` (`$C82D`) adds up its 14 bytes when the
+  driver starts. If the total is not `$25`, the driver jumps into the middle
+  of its own code and crashes, so the credit cannot be edited out. The same
+  string is in 81 of the games on the flash, and the check code is in 75
+  places.
+
 ## Differences between the two dumps
 
 * The menu's hardware and LCD set-up code (`$C001-$C3B4`) differs.

@@ -52,6 +52,12 @@ there. This looks like support for a second flash chip or a cartridge slot.
 == Factory test mode ==
 {{main|Factory test mode}}
 A controller test program hidden in the last 16 KiB of the flash, opened with A + B + Start.
+Inside it are more unused parts:
+* a test menu titled "测试" with the options "JOYSTIC TEST" and "JOYSTIC+CHECKSUM";
+* a checksum of the first 8 MiB of the flash, whose result is never displayed;
+* two more program states and several routines that nothing calls;
+* two staff credits that are never shown: "Program : Zhang Yuan Shen" and "音效制作：王超"
+  ("Sound effects: Wang Chao").
 
 == Duplicate names ==
 Two different games are both called [[Fishing (record 12)|Fishing]] ([[Fishing (record 119)|record 119]]),

@@ -1,5 +1,55 @@
 # Names and comments for the hidden factory test program (ROM $1FFC000-$1FFFFFF).
 # It is started from the menu by holding A+B+Start (menu routine CheckTestModeCombo).
-EE20 TestReset ; Entry point (reset vector).  Entered from the menu's stub at $0300\nwith the PRG window pointing at the last 16 KiB of the flash.
+# Names marked (probably) are guesses from what the routine touches.
+EE20 TestReset ; Entry point (reset vector).  Entered from the menu's stub at $0300\nwith the PRG window pointing at the last 16 KiB of the flash.\nSets $0071 = 1, so the program starts in state 1 (pad test) and state 0 (the test menu) is never shown.
 EF11 TestNMI
 F04F TestIRQ
+F0CE RunTestState ; Jump to the handler for state $0071 through StateHandlers ($E211).
+F0F0 ProgrammerCredit ; "Program : Zhang Yuan Shen" in ASCII.  Nothing reads it.
+F109 RunFrameHook ; Call the per-frame routine for state $0071 through tbl_E92E (all four are an RTS).
+
+# --- states ($0071) ---
+E235 State0TestMenu ; UNUSED: the test menu, titled "测试" ("test") with the options\n"JOYSTIC TEST" and "JOYSTIC+CHECKSUM".  Start or Select toggles the option ($0130),\nUp starts state 1 with $00C6 = the option.  Reset never selects this state.
+E279 State1PadTest ; The pad test that the menu's A+B+Start combination opens.\nRuns the flash checksum first if $00C6 is not zero (only the unused test menu sets it).
+E355 State2Unused ; UNUSED: forcing this state shows a garbled screen.
+E384 State3Unused ; UNUSED: forcing this state shows a blank screen.
+E3B0 State2Input ; UNUSED (only state 2 calls it): a new press of Up alone goes back to state 0.
+E3DB TestMenuInput ; Test menu input: Start/Select toggle the option, Up confirms it.
+E40A RequestExitOnPad0B ; UNUSED: request the exit state when the pad reads $0B.
+E414 MapPad1ToLamps ; Copy each pad 1 button bit ($1C) into a lamp flag $0130-$0137.
+E469 MapPad1ToLampsAlt ; UNUSED: the same as MapPad1ToLamps with a different bit order.
+E4BE MapPad2ToLamps ; Copy each pad 2 button bit ($1D) into a lamp flag $0138-$013F.
+E513 BankCompareTest ; UNUSED: copy a test to $0400/$0600/$0700 that maps two PRG banks\nand compares them, then hangs (JMP to itself) on a mismatch.
+E74D ExitToMenu ; Silence the APU, turn the PPU off, restore the boot banking and\njump through the reset vector to restart the menu.
+E82B ShowChecksumDigits ; UNUSED (nothing calls it): set up eight sprite objects and split\nthe 32-bit sum in $C0-$C3 into eight hex digits ($0140-$0147).  Without it the test\nscreen only shows the placeholder "CHECKSUM 01234567".
+E883 RunFlashChecksum ; If $00C6 is set, copy FlashChecksum to $0400 and run it there.
+E89A FlashChecksum ; Runs from RAM at $0400.  Sums every byte of the first 8 MiB of the\nflash (4 x 2 MiB outer banks via $4100, 256 x 8 KiB via $4107) into $C0-$C3 with the\nPPU off.  Set 1 sums to $5D7D8FB3, set 2 to $5D884C5A.  On return it sets $4100 = $33\nand $410B = $85, which is not the test program's own mapping ($4100 = $FF, $410B = $80);\nin Furbtendulator the screen stays white afterwards.
+E940 ; UNUSED code from here to about $EDFF: uses $4116, $4118, $4120-$4123, $412A-$412C\nand a buffer at $0705.  The per-frame table (tbl_E92E) never reaches it.
+
+# --- general ---
+C01C RequestTestState ; A = next state, X = sub-state ($17/$18); sets $0072 = $FF.
+C028 InitSystem ; (probably) Pads, APU and PPU off, then clear RAM (ClearRam).
+C068 InitVideo ; VT32 video mode ($4119 and the video-mode register) and the PPU shadows $00-$07.
+C096 ReadPads ; Read both pads into $1C (pad 1) and $1D (pad 2).
+C0CB ClearRam ; (probably) Clear $0000 and pages $0300 and $0500-$0700.
+C0E2 LoadScreen ; Draw a screen from the tables into the name table (PPU off).
+C129 SetPrgA000 ; $A000 bank = $08.
+C2B6 UpdateObjects ; Animate and draw the sprite objects ($0100-$0177 tables).
+C4EE WaitVblank ; (probably) Wait for vertical blank.
+C53A EnableNmi ; Set the NMI bit in the PPUCTRL shadow ($00).
+C544 SetBgSplits ; (probably) Prepare the raster IRQ split table $0162-$016C.
+
+# --- sound driver (81 games on the flash carry the same credit string) ---
+C752 SoundUpdate ; Per-frame sound driver update (called from TestNMI).
+C781 SoundInit ; Silence the APU, clear the channel slots and run SoundCreditCheck.
+C7A9 SoundStart ; (probably) Start sound $035D.
+C82D SoundCreditCheck ; Add the 14 bytes of SoundCredit and compare with $25.  If the credit\nhas been changed, jump into the middle of the driver ($CCE4), which pulls from an\nunbalanced stack and crashes.  The same check is in 75 places on the flash.
+C842 SoundReadChannelByte ; (probably) Read a sound data byte for square 1 and start it.
+C8E9 SoundChannelSquare1 ; Write one frame of channel data to $4000-$4003.
+C96F SoundChannelSquare2 ; Write one frame of channel data to $4004-$4007.
+C9F5 SoundChannelTriangle ; Write one frame of channel data to $4008-$400B.
+CA7B SoundChannelNoise ; Write one frame of channel data to $400C-$400F.
+CB01 SoundRunTracks ; (probably) Advance the music and effect tracks.
+CBDC SoundTrackCommand ; Interpret one track command byte.
+CF8F SoundCredit ; "音效制作：王超" in GB2312: "Sound effects: Wang Chao".
+CF9D SoundNotePeriods ; (probably) Note period table.
