@@ -32,15 +32,14 @@ METRICS = [
 ]
 # Topic pages planned besides one page per game.
 WIKI_TOPICS = [
-    'Main_Page', 'My_Arcade_Gamer_V_Portable', 'VT32', 'Opcode_encryption', 'Game_menu',
+    'README', 'My_Arcade_Gamer_V_Portable', 'VT32', 'Opcode_encryption', 'Game_menu',
     'Launch_record', 'Factory_test_mode', 'Single-game_product_configurations',
     'Unused_content', 'List_of_games', 'Hidden_games', 'ROM_map', 'Furbtendulator',
     'Nice_Code_Software', 'Curly_Monkey_(series)', 'Track_and_field_games',
-    'Template_Infobox_game', 'Template_Main',
 ]
 # A game page counts as written once it has more than the generated stub:
 # a Background or Gameplay section (wiki/extra/) besides the screenshot note.
-GAME_DONE = ('== Background ==', '== Gameplay ==')
+GAME_DONE = ('## Background', '## Gameplay')
 
 
 def read(p):
@@ -90,12 +89,12 @@ def m_games():
 
 def m_wiki():
     d = os.path.join(ROOT, 'wiki')
-    topics = sum(os.path.exists(os.path.join(d, t + '.wiki')) for t in WIKI_TOPICS)
+    topics = sum(os.path.exists(os.path.join(d, t + '.md')) for t in WIKI_TOPICS)
     gdir = os.path.join(d, 'games')
     games = full = 0
     if os.path.isdir(gdir):
         for f in os.listdir(gdir):
-            if f.endswith('.wiki'):
+            if f.endswith('.md'):
                 games += 1
                 t = open(os.path.join(gdir, f), encoding='utf-8').read()
                 full += any(h in t for h in GAME_DONE) or 'erased in both' in t

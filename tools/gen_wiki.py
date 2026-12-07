@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Generate the per-game wiki pages, wiki/List_of_games.wiki and the screenshots.
+"""Generate the per-game wiki pages, wiki/List_of_games.md and the screenshots.
+
+Pages are put together in MediaWiki markup and written as GitHub Markdown by
+wiki2md.py (pandoc -f gfm -t mediawiki turns them back into wikitext).
 
 Usage: gen_wiki.py ROM [--shots DIR]
 
@@ -18,6 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import romdb  # noqa: E402
+import wiki2md  # noqa: E402
 
 GENRES = {
     'action': 'Action games', 'platform': 'Platform games', 'shooter': 'Shooting games',
@@ -48,7 +52,12 @@ def page_names(recs):
 
 
 def fname(page):
+    """Name of the page's wikitext snippet in wiki/extra/."""
     return page.replace(' ', '_') + '.wiki'
+
+
+def mdname(page):
+    return page.replace(' ', '_') + '.md'
 
 
 def notes():
@@ -84,6 +93,7 @@ def main():
     romdb.locate_chr(rom, recs)
     st = romdb.status(rom)
     pages = page_names(recs)
+    pmap = wiki2md.page_map(['games/' + mdname(p) for p in pages] + ['List_of_games.md'])
     nt = notes()
     gdir = os.path.join(ROOT, 'wiki', 'games')
     idir = os.path.join(ROOT, 'wiki', 'images')
@@ -173,8 +183,8 @@ def main():
             L.append('[[Category:%s]]' % cat)
         if missing:
             L.append('[[Category:Missing games]]')
-        with open(os.path.join(gdir, fname(page)), 'w', encoding='utf-8') as f:
-            f.write('\n'.join(L) + '\n')
+        with open(os.path.join(gdir, mdname(page)), 'w', encoding='utf-8') as f:
+            f.write(wiki2md.convert('\n'.join(L) + '\n', 'games/' + mdname(page), pmap))
         rows.append((r, page, genre, st.get(r.num), missing))
 
     # List of games
@@ -192,8 +202,8 @@ def main():
                   'product only' if s else 'unlisted')
         L += ['|-', '| %s || %d || [[%s]] || %s || %s' % (num, r.num, page, '' if genre == '-' else genre, status)]
     L += ['|}', '', '[[Category:Lists]]']
-    with open(os.path.join(ROOT, 'wiki', 'List_of_games.wiki'), 'w', encoding='utf-8') as f:
-        f.write('\n'.join(L) + '\n')
+    with open(os.path.join(ROOT, 'wiki', 'List_of_games.md'), 'w', encoding='utf-8') as f:
+        f.write(wiki2md.convert('\n'.join(L) + '\n', 'List_of_games.md', pmap))
     print('%d game pages' % len(rows))
 
 

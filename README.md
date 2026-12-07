@@ -10,12 +10,12 @@ It also covers:
 * every game on the flash ([docs/games.md](docs/games.md)),
 * what each part of the 32 MiB flash holds ([docs/rommap.md](docs/rommap.md)),
 * the content the menu never shows ([docs/unused.md](docs/unused.md)),
-* a MediaWiki-style wiki about the system and its games ([wiki/](wiki/)).
+* a wiki about the system and its games ([wiki/](wiki/README.md)).
 
 ## Progress
 
 <!-- progress:start -->
-**Overall: 78.2%** `███████████████████████░░░░░░░`
+**Overall: 78.1%** `███████████████████████░░░░░░░`
 
 | Area | Progress | % | Detail |
 |---|---|---:|---|
@@ -24,7 +24,7 @@ It also covers:
 | Firmware routines named | `█████████████░░░░░░░` |  67.3% | 152 of 226 called routines |
 | Menu data decoded (vs. raw hex) | `███░░░░░░░░░░░░░░░░░` |  14.6% | 41,953 of 49,152 bytes still raw hex |
 | Launch records catalogued and booted | `████████████████████` | 100.0% | 248 of 248 |
-| Wiki articles written | `████████████████░░░░` |  79.5% | 18 of 18 topic pages; 248 of 248 game pages, 139 with more than a stub |
+| Wiki articles written | `████████████████░░░░` |  79.4% | 16 of 16 topic pages; 248 of 248 game pages, 139 with more than a stub |
 
 _Weights: rom 15, build 20, names 15, data 15, games 15, wiki 20. Regenerate with `python3 tools/progress.py`._
 <!-- progress:end -->
@@ -64,7 +64,7 @@ _Weights: rom 15, build 20, names 15, data 15, games 15, wiki 20. Regenerate wit
 | `tools/progress.py` | Updates the progress table above. |
 | `tools/furb/vt32-chr16.patch` | Fix that lets Furbtendulator run VT32 games. |
 | `docs/` | Technical notes. |
-| `wiki/` | MediaWiki-style articles (`.wiki` files, wikitext). |
+| `wiki/` | Wiki articles in GitHub Markdown; start at [wiki/README.md](wiki/README.md). `pandoc -f gfm -t mediawiki` converts a page to MediaWiki markup. |
 
 ## Building
 
