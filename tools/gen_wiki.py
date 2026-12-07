@@ -56,6 +56,12 @@ def fname(page):
     return page.replace(' ', '_') + '.wiki'
 
 
+def has_gameplay(page):
+    """True if wiki/extra/ has a hand-written Gameplay section for the page."""
+    p = os.path.join(ROOT, 'wiki', 'extra', fname(page))
+    return os.path.exists(p) and '== Gameplay ==' in open(p, encoding='utf-8').read()
+
+
 def mdname(page):
     return page.replace(' ', '_') + '.md'
 
@@ -154,7 +160,7 @@ def main():
                   '[[Unused content#Unused preview pictures]].' + (
                       ' The picture is the only part of the game left on the flash.' if missing else '')]
             L += ['{{clear}}', ''] if not missing else ['']
-        else:
+        elif not has_gameplay(page):
             L += ['== Description ==', desc + ' (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)', '']
         for sub in ('', 'bootleg'):
             extra = os.path.join(ROOT, 'wiki', 'extra', sub, fname(page))
