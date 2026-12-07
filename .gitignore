@@ -2,3 +2,4 @@
 *.bin
 *.nes
 build/
+__pycache__/
