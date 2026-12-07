@@ -11,6 +11,9 @@ worked out from the menu code (see the comments in src/menu/code.s):
   n >= $80 = n & $7F literal bytes, 0 = end; every data byte is XORed with $FF).
 * Font maps (bank $3A, $8E53): top and bottom tile of each character $20-$5F,
   one map per product (LoadProductConfig copies it to $03D8).
+* Selector animations (UpdateSelectorScreen, unused states 2 and 3): scene
+  table ($808E), scenes, 8-byte animation steps, frame lists and tile blocks
+  (banks $3A and $3B).
 * Preview pictures: an 8x8 tile map (banks $3C/$3D) and a 32-byte palette
   (bank $39) for every launch record, found through the table at $EAC5.
 """
@@ -60,6 +63,91 @@ def structs(rom, names):
         if o in S:
             return
         S[o] = (label, lines, size)
+
+    # ---------------------------------------------------------- selector animations
+    # UpdateSelectorScreen (unused states 2 and 3) animates rectangular blocks of
+    # background tiles.  Scene table ($808E, indexed by $0098) -> scene: 4-byte
+    # entries (animation, page $0066, screen $006B) -> animation: 8-byte steps
+    # (frame list, x, y, width, height, frames per picture, next step or $FF) ->
+    # frame list: 4-byte entries (tile block, bank - $38, 0) up to $FFFF ->
+    # tile block: width x height tiles (height - 2 rows when height >= 32), then
+    # (width / 4) x (height / 4) attribute bytes (DrawTileBlock).
+    st = off(0x38, 0x808E)
+    scenes = [w16(rom, st + 2 * i) for i in range(4)]
+    add(st, 'SelectorSceneTable',
+        ['; scene of each selector screen ($0098): state 3 uses 0, state 2 uses 3.',
+         '; Screen 0\'s descriptor pointer ($808E) also points here, so screen 0 has no real descriptor.'] +
+        ['    .word SelectorScene_%04X   ; %d' % (p, i) for i, p in enumerate(scenes)], 8)
+    sel_anims = {}
+    for p in sorted(set(scenes)):
+        o = off(0x38, p)
+        ents = []
+        while True:
+            e = rom[o + 4 * len(ents):o + 4 * len(ents) + 4]
+            ents.append(e)
+            if any(off(0x38, w16(x, 0)) <= o + 4 * len(ents) for x in ents):
+                break
+        lines = ['; selector scene: animation, page ($0066), screen ($006B)']
+        for k, e in enumerate(ents):
+            sel_anims[w16(e, 0)] = True
+            lines.append('    .word SelectorAnim_%04X\n    .byte $%02X, $%02X   ; slot entry %d'
+                         % (w16(e, 0), e[2], e[3], k))
+        add(o, 'SelectorScene_%04X' % p, lines, 4 * len(ents))
+    # an animation's steps run up to the next animation or frame list
+    flists = {}
+    anim_steps = {}
+    first_lists = [off(0x38, w16(rom, off(0x38, a))) for a in sel_anims]
+    for a in sorted(sel_anims):
+        o = off(0x38, a)
+        steps = []
+        while True:
+            e = rom[o + 8 * len(steps):o + 8 * len(steps) + 8]
+            steps.append(e)
+            nxt = o + 8 * len(steps)
+            bounds = [off(0x38, x) for x in sel_anims if off(0x38, x) > o] + \
+                     [off(0x38, w16(s, 0)) for s in steps] + first_lists
+            if any(o < b <= nxt for b in bounds):
+                break
+        anim_steps[a] = steps
+        lines = ['; selector animation: frame list, x, y, width, height (tiles), frames per picture, next step']
+        for k, e in enumerate(steps):
+            flists.setdefault(w16(e, 0), []).append(e)
+            lines.append('    .word SelectorFrames_%04X\n    .byte %d, %d, %d, %d, %d, $%02X   ; step %d%s' % (
+                w16(e, 0), e[2], e[3], e[4], e[5], e[6], e[7], k,
+                '' if e[7] == 0xFF else ' (then step %d)' % e[7]))
+        add(o, 'SelectorAnim_%04X' % a, lines, 8 * len(steps))
+    blocks = {}
+    for p, users in sorted(flists.items()):
+        o = off(0x38, p)
+        ents = []
+        while rom[o + 4 * len(ents) + 1] != 0xFF:
+            ents.append(rom[o + 4 * len(ents):o + 4 * len(ents) + 4])
+        width, height = users[0][4], users[0][5]
+        lines = ['; selector frame list: tile block, bank - $38, 0; $FFFF ends (%s)'
+                 % ('empty' if not ents else '%d x %d tiles' % (width, height))]
+        for e in ents:
+            bp, bb = w16(e, 0), e[2] + 0x38
+            blocks.setdefault((off(bb, bp), bp, bb), (width, height))
+            lines.append('    .word $%04X\n    .byte $%02X, $%02X' % (bp, e[2], e[3]))
+        lines.append('    .word $FFFF')
+        add(o, 'SelectorFrames_%04X' % p, lines, 4 * len(ents) + 2)
+    starts = sorted(b[0] for b in blocks)
+    for (o, bp, bb), (width, height) in sorted(blocks.items()):
+        rows = height - 2 if height >= 32 else height
+        size = width * rows + (width // 4) * (height // 4)
+        lines = ['; tile block, %d x %d tiles, then %d x %d attribute bytes (DrawTileBlock)'
+                 % (width, rows, width // 4, height // 4)]
+        for r in range(rows):
+            lines.append('    .byte %s   ; row %d' % (hx(rom[o + width * r:o + width * r + width]), r))
+        a0 = o + width * rows
+        for r in range(height // 4):
+            lines.append('    .byte %s   ; attributes' % hx(rom[a0 + (width // 4) * r:a0 + (width // 4) * (r + 1)]))
+        later = [s for s in starts if s > o]
+        gap = later[0] - (o + size) if later else 0
+        if 0 < gap <= 16:
+            lines.append('    .byte %s   ; not read (padding)' % hx(rom[o + size:o + size + gap]))
+            size += gap
+        add(o, 'TileBlock_%04X_%02X' % (bp, bb), lines, size)
 
     # ---------------------------------------------------------- screens
     scr_ptr = [w16(rom, BASE + 2 + 2 * k) for k in range(10)]

@@ -36,7 +36,10 @@ The menu's state machine has five sub-states, but only sub-state 0 (the game men
 | 4 | `$D879` | nothing (a single RTS) |
 
 Forcing sub-states 1-3 in an emulator shows garbled screens, because their screen data no longer
-matches. The start-up code even chooses sub-state 2 on a cold boot (when `$4134` is not `$55`), but
+matches. Sub-states 2 and 3 also animate blocks of the background, and that data survives: ten frames
+of a full-width animation (8 KiB bank `$3B` is given over to it) and a 3 × 2 grid of highlight cells,
+one for each product. Forced on, the animation plays, but the graphics it was made for are no longer in
+the flash, so only garbled tiles move. The start-up code even chooses sub-state 2 on a cold boot (when `$4134` is not `$55`), but
 overwrites the choice with 0 straight away.
 
 ### External cartridge boot

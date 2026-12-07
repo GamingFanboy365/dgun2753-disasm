@@ -159,7 +159,13 @@ menu) is ever entered:
 | 4 | `State4_Empty` `$D879` | a lone `RTS` |
 
 Forcing states 1-3 shows corrupted screens: their screen descriptors (0-3)
-point at data that no longer matches.
+point at data that no longer matches. States 2 and 3 also run
+`UpdateSelectorScreen`, which animates blocks of background tiles. Its data
+is still there: bank `$3B` (7,520 bytes) holds ten frames of a 32 x 22 tile
+animation for the product picker, and bank `$3A` a 3 x 2 grid of highlight
+cells, one per product. With state 2 forced on, the animation plays, but the
+graphics it was drawn for are gone, so it shows only garbled tiles. See
+[menu.md](menu.md#selector-animations-unused-states-2-and-3).
 
 The reset code checks `$4134` for `$55` (a warm-boot marker) and picks a
 starting sub-state of 2 for a cold boot. It then overwrites that with 0,

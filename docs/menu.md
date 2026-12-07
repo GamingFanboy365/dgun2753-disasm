@@ -12,7 +12,7 @@ in `src/menu/code.s`.
 | `$38` | `$70000` | screen descriptors, sprite objects, product settings, game lists, names, launch records |
 | `$39` | `$72000` | preview palettes (32 bytes per launch record) |
 | `$3A` | `$74000` | menu screens (palettes and packed name tables), metasprites, font maps |
-| `$3B` | `$76000` | data for the unused menu states (format not worked out) |
+| `$3B` | `$76000` | ten animation frames for the unused selector screen (below) |
 | `$3C`, `$3D` | `$78000` | preview tile maps (64 bytes per launch record) |
 
 The end of each bank is erased (`$FF`) and shows as `.res` in the source.
@@ -36,9 +36,9 @@ Ten pointers, indexed by `ScreenIndex` (`$006A`), to 15-byte descriptors:
 
 Screen 4 is the 220-in-1 menu and screens 5-9 belong to the single-game
 products. Screens 0-3 belong to the unused menu states. Screen 3's data is
-laid out like the others and is decoded. The pointers of screens 0-2 lead
-into unrelated data, which is why forcing those states shows garbled
-screens.
+laid out like the others and is decoded. Screens 1 and 2 share a descriptor
+whose pointers lead into unrelated data, and screen 0's pointer (`$808E`)
+points just past the last descriptor, at the selector scene table below.
 
 ### Palettes
 
@@ -105,6 +105,40 @@ number, tile map bank minus `$38`, palette bank minus `$38`.
 * Palette (`PreviewPal_NNN`, bank `$39`): 32 colour indexes.
 
 All 248 records have both, including the 28 that the menu never shows.
+
+## Selector animations (unused states 2 and 3)
+
+`UpdateSelectorScreen` animates rectangular blocks of background tiles in
+the RAM copy of the name table, for up to two slots (`X` = 0, 1):
+
+* `SelectorSceneTable` (`$808E`): one scene pointer per value of `$0098`.
+  State 3 uses scene 0 and state 2 uses scene 3.
+* Scene: 4-byte entries (animation, page for `$0066`, screen for `$006B`).
+  Slot `X` uses entry `$0100,X` (`$FF` = slot off).
+* Animation (`LoadBlockAnimStep`): 8-byte steps: frame list, x and y in
+  tiles, width and height in tiles, frames to show each picture, and the
+  step to go to when the frame list ends (`$FF` = stay). Slot `X` is on step
+  `$0102,X`.
+* Frame list (`LoadBlockFrame`): 4-byte entries (tile block, bank minus
+  `$38`, 0) up to `$FFFF`.
+* Tile block (`DrawTileBlock`): `width x height` tile numbers (`height - 2`
+  rows when the height is 32 or more), then `(width / 4) x (height / 4)`
+  attribute bytes, copied only when both sizes are at least 4.
+
+Scene 3 (state 2, the product picker) alternates two steps: step 0 draws a
+32 x 30 picture, step 1 plays 11 frames of 32 x 22 tiles from row 8 (one
+frame in bank `$3A` at `$95EE`, ten in bank `$3B` at `$8000-$9D5F`, 752
+bytes each, of which the code reads 744), each for 6 frames.
+Scene 0 (state 3) has a full-screen 32 x 32 block and a second animation
+whose six steps are a 3 x 2 grid of cells 8 to 16 tiles wide and 12 tall: step
+`$0103` (the product number) picks the highlighted cell. The last cell
+(`$9FDB`) runs 116 bytes into the first bank `$3B` frame, so the data no
+longer fits together.
+
+Forcing state 2 (change the encrypted `STA SubState` at ROM `$7F2EE` from
+`$2C` to `$8D`, a `BIT`, so the cold-boot value 2 stays) shows the animation
+running, but with the wrong graphics: the tile numbers refer to a CHR set
+that is not in the flash.
 
 ## Sound (VT32 PCM)
 
