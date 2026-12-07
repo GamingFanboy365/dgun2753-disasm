@@ -517,7 +517,7 @@ graphics run from its CHR offset up to the next known region.
 | `$17FC000` | `$17FFFFF` | prg | rec 113 TWIN CARDS |
 | `$1800000` | `$1803FFF` | prg | rec 114 TWIN FISH |
 | `$1804000` | `$187FFFF` | erased |  |
-| `$1880000` | `$19C6FFF` | pcm | unsigned 8-bit PCM sound samples (centred on $80); user not yet identified |
+| `$1880000` | `$19C6FFF` | pcm | VT32 PCM samples (unsigned 8-bit), played by the menu: menu music $1880000-$194EDE5, unused sample $1950000-$19C593E, cursor sound $19C5A00-$19C6203 (see docs/menu.md) |
 | `$19C7000` | `$1FF9FFF` | erased |  |
 | `$1FFA000` | `$1FFBFFF` | test | factory test program font tiles |
 | `$1FFC000` | `$1FFFFFF` | test | factory test program (src/test/) |

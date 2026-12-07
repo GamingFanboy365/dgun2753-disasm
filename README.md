@@ -47,6 +47,10 @@ _Weights: rom 15, build 20, names 15, data 15, games 15, wiki 20. Regenerate wit
   *Jan Ken Punch*, *Sketchpad*, *Pick Apples*, *Frog Home*), plus an unused
   product-picker screen.
 * **Unused code to boot from a second flash chip or an external cartridge.**
+* **An unused PCM recording.** The menu's music and cursor sound are 8-bit
+  samples on the VT32's PCM channels; a third sample (481,599 bytes at
+  `$1950000`) is in the sound table but never played
+  ([docs/menu.md](docs/menu.md#sound-vt32-pcm)).
 
 ## Layout
 

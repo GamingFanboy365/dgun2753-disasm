@@ -59,16 +59,18 @@ D232 EnableNmi
 D366 DrawScreenText
 D3B1 RunScreenScript ; Interpret the screen's command list; a command can request a state change.
 D52B Multiply8x8 ; $0136-$0137 = $0134 × $0135 (shift-and-add).
-D56E StartPcmChannelA ; VT32 PCM channel A: address from $C4-$C6 into $4012/$4035/$4036.
+D56E StartPcmChannelA ; VT32 PCM channel A: start address (64-byte units) from $C4-$C6 into $4012/$4035/$4036.
 D598 StartPcmChannelB
 D5C6 StopPcmChannelA
 D5D9 StopPcmChannelB
-D5EC PlayCursorSound
-D61A PlayMenuMusic
-D64E UpdateSound
+D5EC PlayCursorSound ; Start PcmSampleTable entry CursorSoundIndex on channel A.
+D61A PlayMenuMusic ; Start PcmSampleTable entry MusicIndex on channel B and set MusicPlaying.
+D64E UpdateSound ; Called every frame: restart the menu music once channel B ($4014 bit 1) has stopped.
 D66D StopSoundA
 D671 StopSoundB
 D67A SilenceAll
+D6AE Pcm4032Table ; Channel B start writes the first byte to $4032; the other 8 are never read.
+D6B7 PcmSampleTable ; 3 VT32 PCM samples, 4 bytes each: 24-bit start in 64-byte units, 0.  0 = unused sample ($1950000), 1 = cursor sound ($19C5A00), 2 = menu music ($1880000).
 D6CF StateTables ; Pointer to each mode's sub-state table.  Only mode 0 exists.
 D6D1 StateTable0 ; Sub-state handlers.  Only sub-state 0 (the game menu) is ever entered;\n1-3 are complete but unreachable screens (see docs/unused.md).
 D709 InitScreen
@@ -176,3 +178,9 @@ E5E6 PlayPageSound ; (probably) Sound for an input in GameMenuInput (calls Resta
 E7B0 DrawTextRecord ; Read a 5-byte header (row, column, colour, ...) at ($4E) and draw the text after it.
 E7E8 DrawTextRecord2 ; (probably) The same with a different header layout.
 E915 UploadPictureInNmi ; Run the preview-picture upload ($E6F6) as a deferred NMI job and wait for it.
+00C9 =CursorSoundIndex ; PcmSampleTable entry for channel A (always 1)
+00CA =MusicIndex ; PcmSampleTable entry for channel B (0 at reset, 2 before every PlayMenuMusic call)
+00CB =MusicPlaying ; set by PlayMenuMusic, cleared by StopSoundB; UpdateSound restarts the music when this is set and channel B has stopped ($4014 bit 1 clear)
+00C4 =PcmAddrLo ; sample start (in 64-byte units) for $4012/$4035/$4036
+00C5 =PcmAddrMid
+00C6 =PcmAddrHi

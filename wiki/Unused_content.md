@@ -45,6 +45,13 @@ copies one of two short routines to `$0700`. Each selects PRG addresses above th
 (register `$412C` = 3), sets the outer bank register `$4100` and jumps through the reset vector found
 there. This looks like support for a second flash chip or a cartridge slot.
 
+### Unused sound sample
+The menu's sound table has three PCM recordings, but only two are ever played: the cursor sound and
+the menu music. The first entry points at a 481,599-byte recording at ROM `$1950000`, a little over
+half as long as the menu music and loud from start to end. The menu sets the music to this entry only
+at reset and always replaces it with the real menu music before playing. What the recording is
+(another tune or something else) has not been checked by ear yet. See [Game menu#Sound](Game_menu.md#sound).
+
 ### Other code
 - A copy routine at `$F603` that would copy 75 bytes from `$FF00` to `$6100`. The menu uses the similar routine at `$F611` instead.
 - The plaintext start of the reset handler contains undocumented NOP opcodes.

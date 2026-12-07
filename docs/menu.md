@@ -105,3 +105,45 @@ number, tile map bank minus `$38`, palette bank minus `$38`.
 * Palette (`PreviewPal_NNN`, bank `$39`): 32 colour indexes.
 
 All 248 records have both, including the 28 that the menu never shows.
+
+## Sound (VT32 PCM)
+
+The menu plays all its sound as 8-bit unsigned PCM (centred on `$80`) from
+ROM `$1880000-$19C6FFF`, using two of the VT32's PCM channels. There is no
+public description of these registers (the NESdev Wiki's VT02+ Sound page
+covers only `$4030`, `$4031` and `$4035`), so what follows comes from the
+menu code and the data.
+
+`PcmSampleTable` (`$D6B7`) has three 4-byte entries. `PlayCursorSound` and
+`PlayMenuMusic` read an entry and split it into `PcmAddrLo/Mid/Hi`
+(`$C4-$C6`): byte 0, byte 1 without its top bit, and byte 2 shifted left
+with byte 1's top bit. `StartPcmChannelA`/`B` write these three bytes to
+`$4012`, `$4035` and `$4036`. Taken as one 24-bit number and multiplied by
+64, each entry is the first byte of a sample:
+
+| Entry | Table bytes | Start | End | Length | Use |
+|---:|---|---|---|---:|---|
+| 0 | `00 54 06 00` | `$1950000` | `$19C593E` | 481,599 | never played (see [unused.md](unused.md)) |
+| 1 | `68 71 06 00` | `$19C5A00` | `$19C6203` | 2,052 | `PlayCursorSound`, channel A: the cursor/page sound |
+| 2 | `00 20 06 00` | `$1880000` | `$194EDE5` | 847,334 | `PlayMenuMusic`, channel B: the menu music |
+
+Each sample is followed by `$FF` bytes up to the next one, and the table
+gives no lengths, so `$FF` probably marks the end of a sample. The bytes
+after entry 2 are not a fourth entry: they differ between the two dumps,
+while the three entries and all the sample data are identical.
+
+* `CursorSoundIndex` (`$C9`) is only ever set to 1 (`RestartCursorSound`,
+  called by `SetProduct` and `PlayPageSound`).
+* `MusicIndex` (`$CA`) is set to 0 at reset and to 2 just before each
+  `PlayMenuMusic` call (when the game menu and unused state 3 start), so
+  entry 0 is never played.
+* Channel B also writes `$4038` and the first byte of `Pcm4032Table`
+  (`$6F`) to `$4032`. `$4033` turns the channels on: `$90` for A, `$88` for
+  B, `$98` for both. Reading `$4014` gives the channel status: bit 0 is
+  set while channel A plays and bit 1 while channel B plays (the start and
+  stop routines use it to keep the other channel's bit).
+* `UpdateSound` (called every frame) restarts the music when `MusicPlaying`
+  (`$CB`) is set and channel B has stopped, so the music loops.
+
+Furbtendulator implements only the `$4030`/`$4031` PCM registers, so the
+menu is silent there.

@@ -51,6 +51,21 @@ The preview picture comes from a table at `$EAC5` in the menu program with 8 byt
 picture for every record, including the 28 games the menu never shows (see
 [Unused content#Unused preview pictures](Unused_content.md#unused-preview-pictures)).
 
+### Sound
+The menu has no tune in the usual NES sense: its music and its cursor sound are 8-bit recordings
+played on two of the [VT32](VT32.md)'s PCM channels. A three-entry table at `$D6B7` gives where
+each recording starts in the flash, in 64-byte units:
+
+| Entry | ROM | Length (bytes) | Use |
+|---:|---|---:|---|
+| 0 | `$1950000` | 481,599 | never played ([unused](Unused_content.md#unused-sound-sample)) |
+| 1 | `$19C5A00` | 2,052 | cursor sound, channel A |
+| 2 | `$1880000` | 847,334 | menu music, channel B, restarted whenever it ends |
+
+The PCM registers (`$4012`, `$4032-$4038`) are not described in public documentation; the NESdev
+Wiki's VT02+ sound page covers only `$4030`, `$4031` and `$4035`.[^vt02snd] What they do here was worked out
+from the menu code. [Furbtendulator](Furbtendulator.md) does not play these channels, so the menu is silent in it.
+
 ### Starting a game
 When Start is pressed, the menu fades out, stops the sound, clears RAM and video memory, and copies
 the selected game's 12-byte [launch record](Launch_record.md) to `$0400`. It then copies the game launcher to `$0408`
@@ -63,3 +78,5 @@ The disassembly is in `src/menu/` (set 1) and `src/menu_set2/` (set 2).
 
 ---
 *Categories: Firmware*
+
+[^vt02snd]: [VT02+ Sound](https://www.nesdev.org/wiki/VT02%2B_Sound), NESdev Wiki.

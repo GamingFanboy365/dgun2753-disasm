@@ -173,6 +173,16 @@ The stubs set `$412C` = 3 (PRG address bits above 32 MiB) and `$4100` = `$08`
 or `$8C`, then jump through the new reset vector. This would boot from a
 second flash chip or an external cartridge port.
 
+### Unused PCM sample
+
+`PcmSampleTable` (`$D6B7`) points at three PCM samples, but the menu only
+plays entries 1 (the cursor sound) and 2 (the menu music); `MusicIndex`
+(`$00CA`) is 0 only between reset and the start of the menu. Entry 0 is a
+481,599-byte sample at ROM `$1950000-$19C593E`, about 57% as long as the menu
+music, and loud throughout. Its sample rate is not known, so its length in
+seconds is not known either. The data is the same in both dumps. See
+[menu.md](menu.md#sound-vt32-pcm).
+
 ### Other code
 
 * `CopyGameNmiHook` (`$F603`): copies a 75-byte routine from `$FF00` to

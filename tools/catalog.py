@@ -21,7 +21,8 @@ KNOWN = [
     (0x0000000, 0x70000, 'menugfx',
      'menu graphics: the menu reads CHR with $4100 = 0 and $2018 = 0 (bottom of the flash)'),
     (0x1880000, 0x147000, 'pcm',
-     'unsigned 8-bit PCM sound samples (centred on $80); user not yet identified'),
+     'VT32 PCM samples (unsigned 8-bit), played by the menu: menu music $1880000-$194EDE5, '
+     'unused sample $1950000-$19C593E, cursor sound $19C5A00-$19C6203 (see docs/menu.md)'),
     (0x1FFA000, 0x2000, 'test', 'factory test program font tiles'),
 ]
 

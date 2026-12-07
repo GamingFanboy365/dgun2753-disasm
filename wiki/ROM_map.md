@@ -27,7 +27,7 @@ missing games should be (see [Hidden games](Hidden_games.md)).
 | `$007C000-$007FFFF` | menu program (encrypted, see [opcode encryption](Opcode_encryption.md)) |
 | `$0100000` onwards | games, each with its graphics and program |
 | `$0380000-$05FFFFF` | erased: where records 0-4 point |
-| `$1880000-$19C6FFF` | 8-bit unsigned PCM samples (which program plays them is not known yet) |
+| `$1880000-$19C6FFF` | the menu's sound: three 8-bit PCM samples (menu music, cursor sound and an [unused sample](Unused_content.md#unused-sound-sample)) |
 | `$1FFA000-$1FFBFFF` | font for the test program |
 | `$1FFC000-$1FFFFFF` | [factory test mode](Factory_test_mode.md) program |
 

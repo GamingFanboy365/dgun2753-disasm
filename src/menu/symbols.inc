@@ -22,6 +22,12 @@ StateExit                = $0062
 PadPrevious              = $0068
 ScreenIndex              = $006A
 RowGameIndexHi           = $009E
+PcmAddrLo                = $00C4    ; sample start (in 64-byte units) for $4012/$4035/$4036
+PcmAddrMid               = $00C5
+PcmAddrHi                = $00C6
+CursorSoundIndex         = $00C9    ; PcmSampleTable entry for channel A (always 1)
+MusicIndex               = $00CA    ; PcmSampleTable entry for channel B (0 at reset, 2 before every PlayMenuMusic call)
+MusicPlaying             = $00CB    ; set by PlayMenuMusic, cleared by StopSoundB; UpdateSound restarts the music when this is set and channel B has stopped ($4014 bit 1 clear)
 ProductIndex             = $0111    ; 0 = 220-in-1; 1-5 = single-game products (never set)
 RandomSeed               = $0120    ; 16-bit LFSR state ($0120-$0121), see NextRandom
 ListTotal                = $0354    ; 32-bit number of entries the menu claims (220; 888,888 or 999,999 in products 1-5)

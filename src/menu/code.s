@@ -2574,15 +2574,15 @@ loc_D54F:
     STA $4010                           ; $D56A
     RTS                                 ; $D56D
 
-; VT32 PCM channel A: address from $C4-$C6 into $4012/$4035/$4036.
+; VT32 PCM channel A: start address (64-byte units) from $C4-$C6 into $4012/$4035/$4036.
 StartPcmChannelA:
     LDA #$80                            ; $D56E
     STA $4031                           ; $D570
-    LDA a:$00C4                         ; $D573
+    LDA a:PcmAddrLo                     ; $D573
     STA $4012                           ; $D576
-    LDA a:$00C5                         ; $D579
+    LDA a:PcmAddrMid                    ; $D579
     STA $4035                           ; $D57C
-    LDA a:$00C6                         ; $D57F
+    LDA a:PcmAddrHi                     ; $D57F
     STA $4036                           ; $D582
     LDA OAMDMA                          ; $D585
     AND #$02                            ; $D588
@@ -2600,11 +2600,11 @@ StartPcmChannelB:
     STA $4038                           ; $D598
     LDA a:$00C7                         ; $D59B
     STA $4032                           ; $D59E
-    LDA a:$00C4                         ; $D5A1
+    LDA a:PcmAddrLo                     ; $D5A1
     STA $4012                           ; $D5A4
-    LDA a:$00C5                         ; $D5A7
+    LDA a:PcmAddrMid                    ; $D5A7
     STA $4035                           ; $D5AA
-    LDA a:$00C6                         ; $D5AD
+    LDA a:PcmAddrHi                     ; $D5AD
     STA $4036                           ; $D5B0
     LDA OAMDMA                          ; $D5B3
     AND #$01                            ; $D5B6
@@ -2644,54 +2644,57 @@ loc_D5E6:
     STA $4033                           ; $D5E8
     RTS                                 ; $D5EB
 
+; Start PcmSampleTable entry CursorSoundIndex on channel A.
 PlayCursorSound:
-    LDA a:$00C9                         ; $D5EC
+    LDA a:CursorSoundIndex              ; $D5EC
     ASL A                               ; $D5EF
     ASL A                               ; $D5F0
     TAY                                 ; $D5F1
-    LDA tbl_D6B7,Y                      ; $D5F2
-    STA a:$00C4                         ; $D5F5
+    LDA PcmSampleTable,Y                ; $D5F2
+    STA a:PcmAddrLo                     ; $D5F5
     LDA tbl_D6B8,Y                      ; $D5F8
     PHA                                 ; $D5FB
     AND #$7F                            ; $D5FC
-    STA a:$00C5                         ; $D5FE
+    STA a:PcmAddrMid                    ; $D5FE
     PLA                                 ; $D601
     STA a:$00CC                         ; $D602
     LDA tbl_D6B9,Y                      ; $D605
-    STA a:$00C6                         ; $D608
+    STA a:PcmAddrHi                     ; $D608
     ASL a:$00CC                         ; $D60B
-    ROL a:$00C6                         ; $D60E
+    ROL a:PcmAddrHi                     ; $D60E
     LDA #$0C                            ; $D611
     STA $4010                           ; $D613
     JSR StartPcmChannelA                ; $D616
     RTS                                 ; $D619
 
+; Start PcmSampleTable entry MusicIndex on channel B and set MusicPlaying.
 PlayMenuMusic:
-    LDA a:$00CA                         ; $D61A
+    LDA a:MusicIndex                    ; $D61A
     ASL A                               ; $D61D
     ASL A                               ; $D61E
     TAY                                 ; $D61F
-    LDA tbl_D6B7,Y                      ; $D620
-    STA a:$00C4                         ; $D623
+    LDA PcmSampleTable,Y                ; $D620
+    STA a:PcmAddrLo                     ; $D623
     LDA tbl_D6B8,Y                      ; $D626
     PHA                                 ; $D629
     AND #$7F                            ; $D62A
-    STA a:$00C5                         ; $D62C
+    STA a:PcmAddrMid                    ; $D62C
     PLA                                 ; $D62F
     STA a:$00CD                         ; $D630
     LDA tbl_D6B9,Y                      ; $D633
-    STA a:$00C6                         ; $D636
+    STA a:PcmAddrHi                     ; $D636
     ASL a:$00CD                         ; $D639
-    ROL a:$00C6                         ; $D63C
-    LDA tbl_D6AE                        ; $D63F
+    ROL a:PcmAddrHi                     ; $D63C
+    LDA Pcm4032Table                    ; $D63F
     STA a:$00C7                         ; $D642
     JSR StartPcmChannelB                ; $D645
     LDA #$FF                            ; $D648
-    STA a:$00CB                         ; $D64A
+    STA a:MusicPlaying                  ; $D64A
     RTS                                 ; $D64D
 
+; Called every frame: restart the menu music once channel B ($4014 bit 1) has stopped.
 UpdateSound:
-    LDA a:$00CB                         ; $D64E
+    LDA a:MusicPlaying                  ; $D64E
     BEQ loc_D66C                        ; $D651
     LDA OAMDMA                          ; $D653
     AND #$02                            ; $D656
@@ -2716,7 +2719,7 @@ StopSoundA:
 StopSoundB:
     JSR StopPcmChannelB                 ; $D671
     LDA #$00                            ; $D674
-    STA a:$00CB                         ; $D676
+    STA a:MusicPlaying                  ; $D676
     RTS                                 ; $D679
 
 SilenceAll:
@@ -2739,10 +2742,12 @@ SilenceAll:
     RTS                                 ; $D6A6
     .byte $45, $2B, $A5, $74, $86, $A5, $DE
 
-tbl_D6AE:
+; Channel B start writes the first byte to $4032; the other 8 are never read.
+Pcm4032Table:
     .byte $6F, $DE, $69, $5E, $54, $4F, $46, $3F, $38
 
-tbl_D6B7:
+; 3 VT32 PCM samples, 4 bytes each: 24-bit start in 64-byte units, 0.  0 = unused sample ($1950000), 1 = cursor sound ($19C5A00), 2 = menu music ($1880000).
+PcmSampleTable:
     .byte $00
 
 tbl_D6B8:
@@ -2808,7 +2813,7 @@ State0_GameMenu:
     JSR UpdateGameMenu                  ; $D74B
     JSR StopSoundB                      ; $D74E
     LDA #$02                            ; $D751
-    STA a:$00CA                         ; $D753
+    STA a:MusicIndex                    ; $D753
     JSR PlayMenuMusic                   ; $D756
     JSR ScreenOn                        ; $D759
     LDA #$00                            ; $D75C
@@ -2938,7 +2943,7 @@ State3_Unused:
     STA $0103                           ; $D843
     JSR StopSoundB                      ; $D846
     LDA #$02                            ; $D849
-    STA a:$00CA                         ; $D84B
+    STA a:MusicIndex                    ; $D84B
     JSR PlayMenuMusic                   ; $D84E
     LDA #$0F                            ; $D851
     STA APU_STATUS                      ; $D853
@@ -3167,7 +3172,7 @@ SetProduct:
 RestartCursorSound:
     JSR StopSoundA                      ; $D9BA
     LDA #$01                            ; $D9BD
-    STA a:$00C9                         ; $D9BF
+    STA a:CursorSoundIndex              ; $D9BF
     JSR PlayCursorSound                 ; $D9C2
     RTS                                 ; $D9C5
 
@@ -5521,7 +5526,7 @@ loc_F2EC:
     LDA #$20                            ; $F2F4
     STA $010D                           ; $F2F6
     LDA #$00                            ; $F2F9
-    STA a:$00CA                         ; $F2FB
+    STA a:MusicIndex                    ; $F2FB
     LDA #$60                            ; $F2FE
     STA VT32_4149                       ; $F300
     LDA VT32_4147                       ; $F303
