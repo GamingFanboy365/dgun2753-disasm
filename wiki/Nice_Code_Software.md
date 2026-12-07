@@ -40,8 +40,8 @@ and the casino and casual games page. Titles starting B-E or T-Z (for example [C
 not checked this way, so the 116 unmatched records are not necessarily by other developers.
 
 Two title screens, [Mirror Devil Word](games/Mirror_Devil_Word.md) and [Pindable](games/Pindable.md), carry a "Nature Clan" label. The
-single-game product settings in the menu contain codes beginning "NCC" (NCC308315, NCC309315,
-NCC505315). What they stand for is not known.
+single-game product settings in the menu would print a code beginning "NCC" in the corner of the
+menu (NCC308315, NCC309315, NCC505315). What it stands for is not known.
 
 ---
 *Categories: Companies*

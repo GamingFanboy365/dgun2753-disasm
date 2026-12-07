@@ -3175,7 +3175,8 @@ RestartCursorSound:
 EmptyStub3:
     RTS                                 ; $D9C6
 
-; $03D5 = ProductIndex; copy its 128-byte settings block from bank $3A.
+; $03D5 = ProductIndex; copy its 128-byte font map from bank $3A to $03D8
+; (top and bottom tile of each character $20-$5F).
 LoadProductConfig:
     LDA #$3A                            ; $D9C7
     STA Bank8000                        ; $D9C9

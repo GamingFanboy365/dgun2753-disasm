@@ -29,37 +29,200 @@ ScreenTable:
     .word $8034        ; screen 7
     .word $8061        ; screen 8
     .word $8043        ; screen 9
-    .byte $00, $80, $02, $80, $82, $80, $82, $80, $02, $80, $D8, $02, $02, $02, $01, $8D   ; $70016
-    .byte $82, $8F, $82, $0F, $83, $0F, $83, $8F, $82, $BC, $02, $02, $02, $01, $E7, $84   ; $70026
-    .byte $E9, $84, $69, $85, $69, $85, $E9, $84, $C4, $02, $02, $02, $01, $58, $87, $5A   ; $70036
-    .byte $87, $DA, $87, $DA, $87, $5A, $87, $CC, $02, $02, $02, $01, $A2, $89, $A4, $89   ; $70046
-    .byte $24, $8A, $24, $8A, $A4, $89, $D4, $02, $02, $02, $01, $FF, $8B, $01, $8C, $81   ; $70056
-    .byte $8C, $81, $8C, $01, $8C, $98, $02, $02, $02, $01, $A6, $A0, $AA, $A0, $DE, $98   ; $70066
-    .byte $DE, $98, $AA, $A0, $A0, $02, $02, $02, $00, $5F, $91, $6E, $91, $EE, $91, $EE   ; $70076
-    .byte $91, $6E, $91, $00, $02, $02, $02, $00, $08, $81, $FA, $80, $08, $81, $96, $80   ; $70086
-    .byte $9A, $80, $00, $00, $C2, $80, $00, $00, $20, $1E, $06, $01, $C8, $80, $00, $08   ; $70096
-    .byte $20, $16, $06, $00, $F6, $80, $00, $00, $20, $20, $06, $03, $F6, $80, $00, $00   ; $700A6
-    .byte $20, $20, $08, $FF, $F8, $80, $00, $08, $20, $0C, $08, $FF, $EE, $91, $02, $00   ; $700B6
-    .byte $FF, $FF, $EE, $95, $02, $00, $00, $80, $03, $00, $F0, $82, $03, $00, $E0, $85   ; $700C6
-    .byte $03, $00, $D0, $88, $03, $00, $C0, $8B, $03, $00, $B0, $8E, $03, $00, $A0, $91   ; $700D6
-    .byte $03, $00, $90, $94, $03, $00, $80, $97, $03, $00, $70, $9A, $03, $00, $FF, $FF   ; $700E6
-    .byte $FF, $FF, $FF, $FF, $FE, $80, $00, $00, $06, $81, $04, $08, $18, $10, $08, $FF   ; $700F6
-    .byte $FF, $FF, $10, $81, $00, $00, $18, $81, $00, $00, $48, $81, $00, $00, $20, $20   ; $70106
-    .byte $08, $FF, $4E, $81, $00, $04, $0C, $0C, $08, $FF, $54, $81, $0C, $04, $08, $0C   ; $70116
-    .byte $08, $FF, $5A, $81, $14, $04, $0C, $0C, $08, $FF, $60, $81, $00, $0C, $0C, $0C   ; $70126
-    .byte $08, $FF, $66, $81, $08, $0C, $10, $0C, $08, $FF, $6C, $81, $14, $0C, $0C, $0C   ; $70136
-    .byte $08, $FF, $DE, $98, $02, $00, $FF, $FF, $DE, $9C, $02, $00, $FF, $FF, $77, $9D   ; $70146
-    .byte $02, $00, $FF, $FF, $DD, $9D, $02, $00, $FF, $FF, $76, $9E, $02, $00, $FF, $FF   ; $70156
-    .byte $0F, $9F, $02, $00, $FF, $FF, $DB, $9F, $02, $00, $FF, $FF, $76, $81, $84, $81   ; $70166
-    .byte $7E, $81, $A0, $00, $20, $00, $00, $00, $74, $A0, $0A, $02, $FF, $FF, $B4, $81   ; $70176
-    .byte $D8, $00, $20, $00, $00, $00, $BE, $81, $BC, $00, $20, $01, $00, $00, $C8, $81   ; $70186
-    .byte $C4, $00, $20, $02, $00, $00, $D2, $81, $CC, $00, $20, $03, $00, $00, $DC, $81   ; $70196
-    .byte $D4, $00, $20, $04, $00, $00, $E6, $81, $98, $00, $20, $05, $00, $00, $61, $82   ; $701A6
-    .byte $0A, $02, $77, $82, $0A, $02, $FF, $FF, $BB, $84, $0A, $02, $D1, $84, $0A, $02   ; $701B6
-    .byte $FF, $FF, $2C, $87, $0A, $02, $42, $87, $0A, $02, $FF, $FF, $76, $89, $0A, $02   ; $701C6
-    .byte $8C, $89, $0A, $02, $FF, $FF, $D3, $8B, $0A, $02, $E9, $8B, $0A, $02, $FF, $FF   ; $701D6
-    .byte $27, $8E, $0A, $02, $3D, $8E, $0A, $02, $FF, $FF, $F2, $81, $7A, $00, $01, $FF   ; $701E6
-    .byte $7A, $00, $02, $FF, $7A, $00, $01, $01, $FF, $FF, $FF, $FF   ; $701F6
+
+Screen_4:
+; screen 4
+    .word $8000        ; +0 scanline split table (bank +12)
+    .word $8002        ; +2 background palettes (bank +12)
+    .word $8082        ; +4 name table (bank +11)
+    .word $8082        ; +6 copy of the name table pointer ($3C)
+    .word $8002        ; +8 sprite palettes (bank +13)
+    .byte $D8          ; +10 $0069 (x of the screen's first object)
+    .byte $02, $02, $02  ; +11 banks - $38: name table, palettes/split, sprite palettes
+    .byte $01          ; +14 1 = name table is RLE-packed
+
+Screen_5:
+; screen 5
+    .word $828D        ; +0 scanline split table (bank +12)
+    .word $828F        ; +2 background palettes (bank +12)
+    .word $830F        ; +4 name table (bank +11)
+    .word $830F        ; +6 copy of the name table pointer ($3C)
+    .word $828F        ; +8 sprite palettes (bank +13)
+    .byte $BC          ; +10 $0069 (x of the screen's first object)
+    .byte $02, $02, $02  ; +11 banks - $38: name table, palettes/split, sprite palettes
+    .byte $01          ; +14 1 = name table is RLE-packed
+
+Screen_7:
+; screen 7
+    .word $84E7        ; +0 scanline split table (bank +12)
+    .word $84E9        ; +2 background palettes (bank +12)
+    .word $8569        ; +4 name table (bank +11)
+    .word $8569        ; +6 copy of the name table pointer ($3C)
+    .word $84E9        ; +8 sprite palettes (bank +13)
+    .byte $C4          ; +10 $0069 (x of the screen's first object)
+    .byte $02, $02, $02  ; +11 banks - $38: name table, palettes/split, sprite palettes
+    .byte $01          ; +14 1 = name table is RLE-packed
+
+Screen_9:
+; screen 9
+    .word $8758        ; +0 scanline split table (bank +12)
+    .word $875A        ; +2 background palettes (bank +12)
+    .word $87DA        ; +4 name table (bank +11)
+    .word $87DA        ; +6 copy of the name table pointer ($3C)
+    .word $875A        ; +8 sprite palettes (bank +13)
+    .byte $CC          ; +10 $0069 (x of the screen's first object)
+    .byte $02, $02, $02  ; +11 banks - $38: name table, palettes/split, sprite palettes
+    .byte $01          ; +14 1 = name table is RLE-packed
+
+Screen_6:
+; screen 6
+    .word $89A2        ; +0 scanline split table (bank +12)
+    .word $89A4        ; +2 background palettes (bank +12)
+    .word $8A24        ; +4 name table (bank +11)
+    .word $8A24        ; +6 copy of the name table pointer ($3C)
+    .word $89A4        ; +8 sprite palettes (bank +13)
+    .byte $D4          ; +10 $0069 (x of the screen's first object)
+    .byte $02, $02, $02  ; +11 banks - $38: name table, palettes/split, sprite palettes
+    .byte $01          ; +14 1 = name table is RLE-packed
+
+Screen_8:
+; screen 8
+    .word $8BFF        ; +0 scanline split table (bank +12)
+    .word $8C01        ; +2 background palettes (bank +12)
+    .word $8C81        ; +4 name table (bank +11)
+    .word $8C81        ; +6 copy of the name table pointer ($3C)
+    .word $8C01        ; +8 sprite palettes (bank +13)
+    .byte $98          ; +10 $0069 (x of the screen's first object)
+    .byte $02, $02, $02  ; +11 banks - $38: name table, palettes/split, sprite palettes
+    .byte $01          ; +14 1 = name table is RLE-packed
+
+Screen_1_2:
+; screen 1, 2  (unused menu states; its pointers lead into other data)
+    .word $A0A6        ; +0 scanline split table (bank +12)
+    .word $A0AA        ; +2 background palettes (bank +12)
+    .word $98DE        ; +4 name table (bank +11)
+    .word $98DE        ; +6 copy of the name table pointer ($3C)
+    .word $A0AA        ; +8 sprite palettes (bank +13)
+    .byte $A0          ; +10 $0069 (x of the screen's first object)
+    .byte $02, $02, $02  ; +11 banks - $38: name table, palettes/split, sprite palettes
+    .byte $00          ; +14 1 = name table is RLE-packed
+
+Screen_3:
+; screen 3
+    .word $915F        ; +0 scanline split table (bank +12)
+    .word $916E        ; +2 background palettes (bank +12)
+    .word $91EE        ; +4 name table (bank +11)
+    .word $91EE        ; +6 copy of the name table pointer ($3C)
+    .word $916E        ; +8 sprite palettes (bank +13)
+    .byte $00          ; +10 $0069 (x of the screen's first object)
+    .byte $02, $02, $02  ; +11 banks - $38: name table, palettes/split, sprite palettes
+    .byte $00          ; +14 1 = name table is RLE-packed
+
+Screen_0:
+; screen 0  (unused menu states; its pointers lead into other data)
+    .word $8108        ; +0 scanline split table (bank +12)
+    .word $80FA        ; +2 background palettes (bank +12)
+    .word $8108        ; +4 name table (bank +11)
+    .word $8096        ; +6 copy of the name table pointer ($3C)
+    .word $809A        ; +8 sprite palettes (bank +13)
+    .byte $00          ; +10 $0069 (x of the screen's first object)
+    .byte $00, $C2, $80  ; +11 banks - $38: name table, palettes/split, sprite palettes
+    .byte $00          ; +14 1 = name table is RLE-packed
+    .byte $00, $20, $1E, $06, $01, $C8, $80, $00, $08, $20, $16, $06, $00, $F6, $80, $00   ; $7009D
+    .byte $00, $20, $20, $06, $03, $F6, $80, $00, $00, $20, $20, $08, $FF, $F8, $80, $00   ; $700AD
+    .byte $08, $20, $0C, $08, $FF, $EE, $91, $02, $00, $FF, $FF, $EE, $95, $02, $00, $00   ; $700BD
+    .byte $80, $03, $00, $F0, $82, $03, $00, $E0, $85, $03, $00, $D0, $88, $03, $00, $C0   ; $700CD
+    .byte $8B, $03, $00, $B0, $8E, $03, $00, $A0, $91, $03, $00, $90, $94, $03, $00, $80   ; $700DD
+    .byte $97, $03, $00, $70, $9A, $03, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FE, $80, $00   ; $700ED
+    .byte $00, $06, $81, $04, $08, $18, $10, $08, $FF, $FF, $FF, $10, $81, $00, $00, $18   ; $700FD
+    .byte $81, $00, $00, $48, $81, $00, $00, $20, $20, $08, $FF, $4E, $81, $00, $04, $0C   ; $7010D
+    .byte $0C, $08, $FF, $54, $81, $0C, $04, $08, $0C, $08, $FF, $5A, $81, $14, $04, $0C   ; $7011D
+    .byte $0C, $08, $FF, $60, $81, $00, $0C, $0C, $0C, $08, $FF, $66, $81, $08, $0C, $10   ; $7012D
+    .byte $0C, $08, $FF, $6C, $81, $14, $0C, $0C, $0C, $08, $FF, $DE, $98, $02, $00, $FF   ; $7013D
+    .byte $FF, $DE, $9C, $02, $00, $FF, $FF, $77, $9D, $02, $00, $FF, $FF, $DD, $9D, $02   ; $7014D
+    .byte $00, $FF, $FF, $76, $9E, $02, $00, $FF, $FF, $0F, $9F, $02, $00, $FF, $FF, $DB   ; $7015D
+    .byte $9F, $02, $00, $FF, $FF   ; $7016D
+
+ObjectSets:
+; sprite object set of each menu screen ($8172 + 2 x set)
+    .word $8176
+    .word $8184
+
+ObjectSet0:
+; objects, 8 bytes each: animation list, x, attributes, y, -, bank - $38, -
+    .word $817E
+    .byte $A0, $00, $20, $00, $00, $00   ; object 0: x 160, y 32
+
+Anim_817E:
+; animation: frame pointer, frames to show it, frame bank - $38; $FFFF ends
+    .word $A074
+    .byte 10, $02
+    .word $FFFF
+
+ObjectSet1:
+; objects, 8 bytes each: animation list, x, attributes, y, -, bank - $38, -
+    .word $81B4
+    .byte $D8, $00, $20, $00, $00, $00   ; object 0: x 216, y 32
+    .word $81BE
+    .byte $BC, $00, $20, $01, $00, $00   ; object 1: x 188, y 32
+    .word $81C8
+    .byte $C4, $00, $20, $02, $00, $00   ; object 2: x 196, y 32
+    .word $81D2
+    .byte $CC, $00, $20, $03, $00, $00   ; object 3: x 204, y 32
+    .word $81DC
+    .byte $D4, $00, $20, $04, $00, $00   ; object 4: x 212, y 32
+    .word $81E6
+    .byte $98, $00, $20, $05, $00, $00   ; object 5: x 152, y 32
+
+Anim_81B4:
+; animation: frame pointer, frames to show it, frame bank - $38; $FFFF ends
+    .word $8261
+    .byte 10, $02
+    .word $8277
+    .byte 10, $02
+    .word $FFFF
+
+Anim_81BE:
+; animation: frame pointer, frames to show it, frame bank - $38; $FFFF ends
+    .word $84BB
+    .byte 10, $02
+    .word $84D1
+    .byte 10, $02
+    .word $FFFF
+
+Anim_81C8:
+; animation: frame pointer, frames to show it, frame bank - $38; $FFFF ends
+    .word $872C
+    .byte 10, $02
+    .word $8742
+    .byte 10, $02
+    .word $FFFF
+
+Anim_81D2:
+; animation: frame pointer, frames to show it, frame bank - $38; $FFFF ends
+    .word $8976
+    .byte 10, $02
+    .word $898C
+    .byte 10, $02
+    .word $FFFF
+
+Anim_81DC:
+; animation: frame pointer, frames to show it, frame bank - $38; $FFFF ends
+    .word $8BD3
+    .byte 10, $02
+    .word $8BE9
+    .byte 10, $02
+    .word $FFFF
+
+Anim_81E6:
+; animation: frame pointer, frames to show it, frame bank - $38; $FFFF ends
+    .word $8E27
+    .byte 10, $02
+    .word $8E3D
+    .byte 10, $02
+    .word $FFFF
+    .byte $F2, $81, $7A, $00, $01, $FF, $7A, $00, $02, $FF, $7A, $00, $01, $01, $FF, $FF   ; $701F0
+    .byte $FF, $FF   ; $70200
 
 ProductListTable:
 ; Game list of each product configuration ($03D5 = 0..5).
@@ -69,22 +232,105 @@ ProductListTable:
     .word GameList_Single_866E     ; product 3
     .word GameList_Single_8674     ; product 4
     .word GameList_Single_867A     ; product 5
-    .byte $2D, $82   ; $7020E
 
-ProductConfigTable:
-    .byte $26, $82, $4C, $82, $3D, $82, $6B, $82, $5C, $82, $8A, $82, $7B, $82, $A9, $82   ; $70210
-    .byte $9A, $82, $C8, $82, $B9, $82, $16, $16, $01, $01, $00, $20, $FF, $DC, $00, $00   ; $70220
-    .byte $00, $08, $01, $0C, $06, $D8, $82, $FE, $81, $00, $82, $DC, $00, $16, $16, $09   ; $70230
-    .byte $01, $00, $4E, $43, $43, $33, $30, $38, $33, $31, $35, $FF, $38, $90, $0D, $00   ; $70240
-    .byte $08, $01, $0C, $06, $62, $86, $FE, $81, $00, $82, $01, $00, $16, $16, $09, $01   ; $70250
-    .byte $00, $4E, $43, $43, $33, $30, $38, $33, $31, $35, $FF, $38, $90, $0D, $00, $08   ; $70260
-    .byte $01, $0C, $06, $68, $86, $FE, $81, $00, $82, $01, $00, $16, $16, $09, $01, $00   ; $70270
-    .byte $4E, $43, $43, $33, $30, $39, $33, $31, $35, $FF, $38, $90, $0D, $00, $08, $01   ; $70280
-    .byte $0C, $06, $6E, $86, $FE, $81, $00, $82, $01, $00, $16, $16, $09, $01, $00, $4E   ; $70290
-    .byte $43, $43, $35, $30, $35, $33, $31, $35, $FF, $38, $90, $0D, $00, $08, $01, $0C   ; $702A0
-    .byte $06, $74, $86, $FE, $81, $00, $82, $01, $00, $16, $16, $09, $01, $00, $4E, $43   ; $702B0
-    .byte $43, $33, $30, $39, $33, $31, $35, $FF, $3F, $42, $0F, $00, $08, $01, $0C, $06   ; $702C0
-    .byte $7A, $86, $FE, $81, $00, $82, $01, $00   ; $702D0
+ProductSettingsTable:
+; per product: game-list settings, product text (DrawGameMenu, DrawGameListPage)
+    .word Product0_List, Product0_Text
+    .word Product1_List, Product1_Text
+    .word Product2_List, Product2_Text
+    .word Product3_List, Product3_Text
+    .word Product4_List, Product4_Text
+    .word Product5_List, Product5_Text
+
+Product0_Text:
+; text drawn on the menu (DrawTextRecord): 5-byte header, then the text
+    .byte $16, $16, $01, $01, $00   ; column, row, then 3 bytes
+    .byte " ", $FF
+
+Product0_List:
+; game-list settings, copied to $0354-$0363
+    .byte $DC, $00, $00, $00   ; ListTotal = 220 entries claimed
+    .byte $08          ; rows per page
+    .byte $01          ; row spacing - 1
+    .byte $0C, $06     ; x, y of the first row (in tiles)
+    .word $82D8        ; game list
+    .word $81FE, $8200 ; two more lists (both empty)
+    .word 220           ; RealGameLimit: later entries are random repeats
+
+Product1_Text:
+; text drawn on the menu (DrawTextRecord): 5-byte header, then the text
+    .byte $16, $16, $09, $01, $00   ; column, row, then 3 bytes
+    .byte "NCC308315", $FF
+
+Product1_List:
+; game-list settings, copied to $0354-$0363
+    .byte $38, $90, $0D, $00   ; ListTotal = 888,888 entries claimed
+    .byte $08          ; rows per page
+    .byte $01          ; row spacing - 1
+    .byte $0C, $06     ; x, y of the first row (in tiles)
+    .word $8662        ; game list
+    .word $81FE, $8200 ; two more lists (both empty)
+    .word 1           ; RealGameLimit: later entries are random repeats
+
+Product2_Text:
+; text drawn on the menu (DrawTextRecord): 5-byte header, then the text
+    .byte $16, $16, $09, $01, $00   ; column, row, then 3 bytes
+    .byte "NCC308315", $FF
+
+Product2_List:
+; game-list settings, copied to $0354-$0363
+    .byte $38, $90, $0D, $00   ; ListTotal = 888,888 entries claimed
+    .byte $08          ; rows per page
+    .byte $01          ; row spacing - 1
+    .byte $0C, $06     ; x, y of the first row (in tiles)
+    .word $8668        ; game list
+    .word $81FE, $8200 ; two more lists (both empty)
+    .word 1           ; RealGameLimit: later entries are random repeats
+
+Product3_Text:
+; text drawn on the menu (DrawTextRecord): 5-byte header, then the text
+    .byte $16, $16, $09, $01, $00   ; column, row, then 3 bytes
+    .byte "NCC309315", $FF
+
+Product3_List:
+; game-list settings, copied to $0354-$0363
+    .byte $38, $90, $0D, $00   ; ListTotal = 888,888 entries claimed
+    .byte $08          ; rows per page
+    .byte $01          ; row spacing - 1
+    .byte $0C, $06     ; x, y of the first row (in tiles)
+    .word $866E        ; game list
+    .word $81FE, $8200 ; two more lists (both empty)
+    .word 1           ; RealGameLimit: later entries are random repeats
+
+Product4_Text:
+; text drawn on the menu (DrawTextRecord): 5-byte header, then the text
+    .byte $16, $16, $09, $01, $00   ; column, row, then 3 bytes
+    .byte "NCC505315", $FF
+
+Product4_List:
+; game-list settings, copied to $0354-$0363
+    .byte $38, $90, $0D, $00   ; ListTotal = 888,888 entries claimed
+    .byte $08          ; rows per page
+    .byte $01          ; row spacing - 1
+    .byte $0C, $06     ; x, y of the first row (in tiles)
+    .word $8674        ; game list
+    .word $81FE, $8200 ; two more lists (both empty)
+    .word 1           ; RealGameLimit: later entries are random repeats
+
+Product5_Text:
+; text drawn on the menu (DrawTextRecord): 5-byte header, then the text
+    .byte $16, $16, $09, $01, $00   ; column, row, then 3 bytes
+    .byte "NCC309315", $FF
+
+Product5_List:
+; game-list settings, copied to $0354-$0363
+    .byte $3F, $42, $0F, $00   ; ListTotal = 999,999 entries claimed
+    .byte $08          ; rows per page
+    .byte $01          ; row spacing - 1
+    .byte $0C, $06     ; x, y of the first row (in tiles)
+    .word $867A        ; game list
+    .word $81FE, $8200 ; two more lists (both empty)
+    .word 1           ; RealGameLimit: later entries are random repeats
 
 GameList_Main:
 ; 226 entries, each: name pointer, launch record number, 0
@@ -3054,1059 +3300,2566 @@ Rec_247:
     .byte $05, $00, $06, $00   ; PRG size ($410B), -, CHR size ($201A), -
     .word $0F24, $0FE6         ; PRG offset / $1000, CHR offset word
     .byte $00, $00, $00, $00   ; CHR bank init, CHR bank init 2, $411D, mirroring
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $71ED5
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $71EE5
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $71EF5
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $71F05
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $71F15
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $71F25
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $71F35
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $71F45
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $71F55
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $71F65
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $71F75
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $71F85
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $71F95
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $71FA5
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $71FB5
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $71FC5
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $71FD5
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $71FE5
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $71FF5
+    .res 299, $FF          ; $71ED5-$71FFF erased (unused)
 
 ; ----------------------------------------------------------------------------
 ; bank $39: ROM $72000-$73FFF, CPU $8000-$9FFF when $4107 = $39
 ; ----------------------------------------------------------------------------
 .base $8000
-    .byte $30, $00, $2C, $3D, $00, $11, $1C, $10, $10, $2D, $00, $1B, $3D, $00, $3D, $FF   ; $72000
-    .byte $03, $26, $17, $33, $35, $3E, $00, $15, $1D, $0A, $00, $0D, $19, $02, $2E, $FF   ; $72010
-    .byte $30, $15, $00, $30, $30, $00, $2D, $0C, $0D, $3D, $2D, $19, $0B, $FF, $FF, $FF   ; $72020
-    .byte $03, $3E, $00, $3E, $3F, $03, $03, $00, $02, $3F, $1E, $01, $3D, $FF, $FF, $FF   ; $72030
-    .byte $30, $27, $3D, $3A, $00, $0C, $20, $1D, $09, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72040
-    .byte $03, $17, $3F, $2E, $00, $14, $3D, $03, $04, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72050
-    .byte $30, $3C, $22, $2C, $3D, $30, $24, $1C, $26, $2A, $1B, $00, $29, $21, $04, $FF   ; $72060
-    .byte $03, $3F, $19, $17, $2B, $24, $3E, $00, $00, $0E, $03, $00, $05, $03, $16, $FF   ; $72070
-    .byte $30, $12, $07, $2D, $15, $2B, $20, $07, $10, $10, $31, $00, $10, $23, $FF, $FF   ; $72080
-    .byte $03, $3E, $01, $0A, $00, $37, $01, $22, $05, $06, $0D, $0B, $13, $1B, $FF, $FF   ; $72090
-    .byte $30, $00, $00, $11, $25, $1A, $14, $1C, $2A, $3B, $2B, $2B, $1B, $25, $2A, $FF   ; $720A0
-    .byte $03, $00, $2C, $14, $21, $1E, $15, $0E, $2A, $14, $05, $33, $04, $35, $1B, $FF   ; $720B0
-    .byte $30, $11, $00, $21, $14, $16, $24, $1A, $04, $19, $2B, $1A, $2A, $1B, $3A, $FF   ; $720C0
-    .byte $0B, $14, $00, $20, $11, $12, $25, $1E, $36, $00, $37, $23, $32, $0D, $10, $FF   ; $720D0
-    .byte $30, $0B, $1B, $00, $00, $3C, $10, $25, $3D, $2B, $FF, $FF, $FF, $FF, $FF, $FF   ; $720E0
-    .byte $03, $01, $37, $00, $22, $2B, $0E, $19, $3F, $00, $FF, $FF, $FF, $FF, $FF, $FF   ; $720F0
-    .byte $30, $26, $27, $1B, $29, $1B, $2B, $34, $04, $3A, $29, $3B, $00, $1C, $3D, $FF   ; $72100
-    .byte $03, $19, $15, $1A, $11, $16, $1E, $08, $0D, $2A, $2A, $1E, $00, $2B, $3B, $FF   ; $72110
-    .byte $30, $07, $25, $29, $22, $22, $11, $14, $30, $2B, $2A, $11, $00, $2A, $22, $FF   ; $72120
-    .byte $03, $17, $12, $16, $0D, $25, $3A, $3B, $39, $37, $2E, $14, $00, $0D, $24, $FF   ; $72130
-    .byte $0D, $2B, $29, $06, $13, $34, $12, $00, $14, $24, $09, $38, $3B, $19, $3D, $FF   ; $72140
-    .byte $3C, $23, $1B, $0F, $0A, $0E, $05, $00, $11, $04, $1A, $15, $26, $04, $3B, $FF   ; $72150
-    .byte $30, $2D, $2C, $00, $12, $35, $29, $15, $27, $39, $2B, $06, $24, $34, $21, $FF   ; $72160
-    .byte $03, $2B, $37, $00, $18, $25, $32, $2E, $15, $38, $22, $26, $15, $35, $24, $FF   ; $72170
-    .byte $30, $13, $13, $34, $05, $11, $17, $00, $37, $22, $0B, $09, $28, $2B, $1C, $FF   ; $72180
-    .byte $03, $21, $19, $25, $2A, $10, $2E, $00, $1D, $08, $22, $0D, $04, $3E, $3F, $FF   ; $72190
-    .byte $30, $2A, $1B, $2B, $15, $23, $00, $12, $24, $04, $1D, $1B, $18, $0B, $1C, $FF   ; $721A0
-    .byte $07, $00, $01, $15, $19, $24, $00, $14, $25, $35, $02, $17, $36, $3F, $03, $FF   ; $721B0
-    .byte $30, $00, $20, $31, $20, $04, $22, $39, $14, $2C, $34, $03, $35, $3D, $FF, $FF   ; $721C0
-    .byte $07, $04, $14, $14, $0C, $15, $25, $2A, $32, $37, $20, $2A, $2C, $3F, $FF, $FF   ; $721D0
-    .byte $30, $14, $00, $30, $0B, $2B, $2D, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $721E0
-    .byte $03, $13, $00, $39, $01, $00, $2B, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $721F0
-    .byte $30, $1D, $31, $0B, $3D, $20, $00, $38, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72200
-    .byte $03, $2B, $14, $01, $0E, $37, $00, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72210
-    .byte $30, $09, $37, $17, $17, $2A, $38, $23, $24, $00, $2B, $1A, $00, $34, $28, $FF   ; $72220
-    .byte $03, $2F, $2A, $26, $1E, $37, $1E, $15, $21, $00, $11, $04, $14, $31, $12, $FF   ; $72230
-    .byte $30, $06, $00, $00, $10, $17, $00, $1B, $3D, $3D, $FF, $FF, $FF, $FF, $FF, $FF   ; $72240
-    .byte $03, $00, $00, $01, $0E, $07, $00, $3F, $19, $3F, $FF, $FF, $FF, $FF, $FF, $FF   ; $72250
-    .byte $30, $00, $24, $13, $13, $2B, $14, $2B, $13, $1B, $14, $1A, $1A, $16, $25, $FF   ; $72260
-    .byte $03, $00, $14, $28, $0D, $3B, $2E, $32, $25, $15, $35, $1E, $08, $1B, $1A, $FF   ; $72270
-    .byte $30, $03, $00, $1C, $1B, $22, $22, $2B, $27, $28, $1A, $24, $02, $16, $2A, $FF   ; $72280
-    .byte $03, $18, $00, $17, $16, $2C, $09, $0D, $29, $3A, $3B, $39, $0B, $0A, $28, $FF   ; $72290
-    .byte $30, $24, $22, $35, $29, $2A, $1B, $39, $06, $00, $1B, $1B, $08, $13, $13, $FF   ; $722A0
-    .byte $03, $15, $09, $29, $2A, $36, $3B, $2D, $0F, $00, $12, $2B, $29, $14, $0E, $FF   ; $722B0
-    .byte $30, $21, $1B, $14, $1C, $2A, $19, $25, $28, $14, $00, $29, $0C, $14, $1B, $FF   ; $722C0
-    .byte $03, $3E, $3B, $2A, $2F, $26, $1A, $1D, $1D, $15, $00, $0D, $1F, $1C, $0C, $FF   ; $722D0
-    .byte $0D, $3C, $35, $06, $35, $05, $34, $00, $06, $18, $3A, $2D, $3A, $1B, $00, $FF   ; $722E0
-    .byte $3C, $3B, $28, $35, $34, $29, $18, $00, $09, $10, $04, $2F, $10, $00, $03, $FF   ; $722F0
-    .byte $30, $11, $3D, $1B, $32, $30, $1D, $0B, $31, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72300
-    .byte $03, $04, $3F, $37, $38, $39, $0E, $01, $14, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72310
-    .byte $30, $10, $00, $3C, $1D, $2C, $2A, $29, $2C, $1C, $1C, $2C, $35, $3B, $14, $FF   ; $72320
-    .byte $03, $01, $00, $12, $0E, $05, $00, $10, $19, $26, $27, $3B, $15, $2A, $16, $FF   ; $72330
-    .byte $30, $00, $10, $21, $02, $2B, $3D, $2C, $2B, $1C, $19, $28, $01, $00, $1A, $FF   ; $72340
-    .byte $03, $00, $02, $05, $0B, $26, $3B, $2B, $12, $17, $09, $04, $18, $24, $2D, $FF   ; $72350
-    .byte $30, $00, $2B, $1B, $0D, $3B, $3A, $10, $03, $10, $27, $01, $30, $2C, $2B, $FF   ; $72360
-    .byte $03, $00, $16, $0A, $13, $22, $0D, $18, $1D, $28, $3E, $35, $34, $2B, $3F, $FF   ; $72370
-    .byte $30, $00, $3D, $1B, $30, $2D, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72380
-    .byte $03, $00, $3F, $37, $39, $2B, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72390
-    .byte $30, $3D, $11, $30, $2B, $00, $06, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $723A0
-    .byte $03, $3F, $04, $39, $00, $00, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $723B0
-    .byte $30, $2B, $2A, $1D, $25, $09, $2B, $25, $0B, $05, $2D, $3C, $0C, $00, $04, $FF   ; $723C0
-    .byte $03, $04, $04, $00, $08, $0D, $2A, $15, $33, $0D, $37, $3F, $2F, $00, $1C, $FF   ; $723D0
-    .byte $30, $00, $00, $00, $3D, $06, $18, $1D, $37, $19, $28, $00, $24, $31, $13, $FF   ; $723E0
-    .byte $03, $3C, $30, $10, $3F, $0D, $04, $37, $14, $0C, $08, $00, $11, $04, $0D, $FF   ; $723F0
-    .byte $0D, $34, $24, $00, $1C, $08, $14, $15, $01, $22, $2C, $3B, $1B, $29, $29, $FF   ; $72400
-    .byte $3C, $0A, $0E, $00, $27, $17, $11, $26, $05, $21, $37, $22, $12, $09, $04, $FF   ; $72410
-    .byte $30, $1B, $2B, $2D, $1D, $3D, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72420
-    .byte $03, $37, $00, $2B, $0E, $3F, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72430
-    .byte $30, $3C, $07, $22, $14, $1B, $24, $31, $10, $18, $00, $18, $1B, $0D, $2B, $FF   ; $72440
-    .byte $03, $3F, $07, $05, $02, $2B, $2A, $25, $1C, $26, $00, $09, $12, $1B, $04, $FF   ; $72450
-    .byte $30, $30, $3D, $00, $1D, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72460
-    .byte $03, $04, $3F, $00, $0E, $2E, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72470
-    .byte $30, $11, $20, $02, $00, $02, $37, $1A, $33, $34, $31, $00, $3C, $28, $17, $FF   ; $72480
-    .byte $03, $29, $31, $3A, $29, $19, $36, $37, $25, $19, $14, $00, $3B, $26, $26, $FF   ; $72490
-    .byte $30, $11, $3D, $1B, $32, $30, $31, $1D, $0B, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $724A0
-    .byte $03, $04, $3F, $37, $38, $39, $14, $0E, $01, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $724B0
-    .byte $30, $11, $12, $21, $34, $00, $16, $36, $08, $3B, $09, $24, $17, $1B, $06, $FF   ; $724C0
-    .byte $03, $1D, $11, $0C, $21, $00, $11, $11, $1E, $1A, $12, $14, $1D, $37, $26, $FF   ; $724D0
-    .byte $30, $14, $14, $14, $27, $00, $1B, $19, $1C, $1C, $28, $27, $3B, $0B, $1A, $FF   ; $724E0
-    .byte $03, $2C, $20, $14, $11, $00, $1A, $2E, $1B, $33, $25, $18, $0D, $0A, $04, $FF   ; $724F0
-    .byte $30, $30, $31, $1B, $2B, $10, $3C, $00, $3D, $2D, $1D, $FF, $FF, $FF, $FF, $FF   ; $72500
-    .byte $03, $39, $14, $37, $00, $0E, $2B, $00, $3F, $2B, $0E, $FF, $FF, $FF, $FF, $FF   ; $72510
-    .byte $0D, $03, $33, $12, $20, $35, $0B, $2A, $3C, $1C, $00, $3D, $29, $2C, $1B, $FF   ; $72520
-    .byte $3C, $17, $16, $0E, $01, $04, $0E, $09, $16, $17, $00, $37, $19, $25, $2A, $FF   ; $72530
-    .byte $30, $00, $3D, $14, $15, $15, $0B, $36, $24, $26, $FF, $FF, $FF, $FF, $FF, $FF   ; $72540
-    .byte $03, $00, $3F, $32, $3B, $28, $31, $1D, $1A, $27, $FF, $FF, $FF, $FF, $FF, $FF   ; $72550
-    .byte $0D, $10, $13, $24, $3C, $23, $00, $2B, $10, $1D, $28, $2A, $2D, $2B, $10, $FF   ; $72560
-    .byte $38, $36, $37, $25, $37, $12, $00, $2A, $20, $13, $0D, $04, $25, $0E, $03, $FF   ; $72570
-    .byte $30, $10, $00, $2B, $2B, $2B, $2C, $33, $39, $21, $2B, $29, $34, $14, $16, $FF   ; $72580
-    .byte $03, $3E, $00, $2A, $1A, $2F, $3F, $2D, $2D, $05, $11, $04, $24, $0A, $17, $FF   ; $72590
-    .byte $30, $23, $1A, $2C, $0D, $2D, $3B, $00, $1B, $24, $2A, $12, $2D, $1C, $11, $FF   ; $725A0
-    .byte $03, $05, $00, $16, $06, $05, $19, $00, $1B, $13, $27, $06, $3F, $26, $18, $FF   ; $725B0
-    .byte $30, $35, $12, $1B, $18, $28, $00, $1A, $16, $04, $14, $2A, $2A, $17, $2B, $FF   ; $725C0
-    .byte $03, $1D, $09, $37, $26, $05, $00, $27, $1A, $0A, $0B, $1B, $25, $28, $3A, $FF   ; $725D0
-    .byte $0D, $26, $24, $19, $1A, $16, $33, $39, $00, $2B, $3C, $1B, $2C, $24, $11, $FF   ; $725E0
-    .byte $3C, $16, $06, $1B, $23, $0F, $09, $2A, $00, $09, $1D, $04, $3B, $25, $20, $FF   ; $725F0
-    .byte $30, $30, $21, $13, $2B, $2A, $1A, $3B, $1B, $3C, $3D, $00, $3B, $34, $1D, $FF   ; $72600
-    .byte $03, $21, $19, $2A, $2A, $21, $1A, $09, $04, $12, $2F, $00, $3F, $35, $06, $FF   ; $72610
-    .byte $30, $00, $31, $30, $0B, $06, $2D, $10, $14, $24, $07, $2B, $1D, $3D, $10, $FF   ; $72620
-    .byte $03, $00, $14, $04, $01, $00, $2B, $02, $3E, $00, $3C, $00, $2B, $3F, $0E, $FF   ; $72630
-    .byte $30, $0D, $2D, $00, $00, $0C, $3D, $2C, $10, $3C, $00, $24, $28, $34, $20, $FF   ; $72640
-    .byte $03, $1F, $27, $00, $3C, $00, $01, $0B, $3E, $3F, $02, $0B, $2A, $15, $01, $FF   ; $72650
-    .byte $31, $3C, $04, $13, $28, $15, $38, $00, $06, $11, $1A, $14, $20, $3C, $1B, $FF   ; $72660
-    .byte $07, $3F, $29, $15, $3A, $2D, $2A, $00, $1A, $14, $2B, $0F, $02, $11, $04, $FF   ; $72670
-    .byte $30, $31, $10, $29, $13, $00, $13, $02, $23, $2B, $2A, $1B, $14, $2B, $0B, $FF   ; $72680
-    .byte $03, $2C, $31, $36, $15, $00, $14, $26, $36, $19, $29, $22, $3F, $3B, $2F, $FF   ; $72690
-    .byte $30, $00, $00, $30, $06, $2B, $1D, $10, $1D, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $726A0
-    .byte $03, $01, $00, $04, $00, $00, $0E, $0E, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $726B0
-    .byte $30, $30, $07, $00, $2B, $3D, $30, $2D, $1D, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $726C0
-    .byte $03, $39, $1C, $00, $00, $0E, $04, $2B, $0E, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $726D0
-    .byte $0D, $2B, $2B, $3B, $3D, $3D, $1B, $14, $38, $2D, $05, $1A, $34, $34, $00, $FF   ; $726E0
-    .byte $3C, $11, $04, $19, $26, $2B, $16, $05, $18, $37, $0F, $17, $0A, $14, $00, $FF   ; $726F0
-    .byte $30, $24, $00, $21, $2A, $3B, $18, $39, $14, $39, $2B, $1A, $29, $18, $0B, $FF   ; $72700
-    .byte $0B, $32, $00, $08, $3F, $3E, $29, $28, $3B, $2A, $2B, $16, $0D, $09, $1B, $FF   ; $72710
-    .byte $30, $36, $07, $07, $14, $2B, $00, $2C, $1C, $17, $3B, $36, $2A, $2B, $34, $FF   ; $72720
-    .byte $03, $05, $06, $16, $09, $16, $00, $2B, $1B, $26, $37, $1D, $26, $09, $3A, $FF   ; $72730
-    .byte $30, $10, $21, $20, $18, $00, $17, $11, $28, $3A, $13, $24, $3C, $1C, $0D, $FF   ; $72740
-    .byte $07, $3E, $29, $39, $37, $00, $1E, $31, $32, $3B, $15, $18, $11, $16, $17, $FF   ; $72750
-    .byte $30, $3D, $30, $31, $00, $11, $1D, $2B, $30, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72760
-    .byte $03, $3F, $39, $14, $22, $04, $0E, $00, $04, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72770
-    .byte $30, $20, $12, $00, $3C, $2A, $13, $19, $2B, $2B, $2C, $20, $03, $12, $25, $FF   ; $72780
-    .byte $03, $01, $0A, $00, $33, $26, $25, $09, $12, $04, $17, $24, $13, $31, $3A, $FF   ; $72790
-    .byte $30, $00, $2B, $2C, $1D, $1B, $3A, $29, $26, $2B, $2C, $14, $04, $12, $21, $FF   ; $727A0
-    .byte $03, $00, $1A, $2B, $17, $0A, $2E, $05, $29, $3E, $3F, $21, $33, $3B, $2E, $FF   ; $727B0
-    .byte $30, $33, $04, $00, $36, $36, $18, $25, $04, $3C, $33, $0B, $1B, $0B, $16, $FF   ; $727C0
-    .byte $03, $04, $01, $00, $19, $2E, $22, $0D, $11, $3B, $10, $2F, $33, $23, $16, $FF   ; $727D0
-    .byte $30, $10, $14, $00, $30, $3D, $39, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $727E0
-    .byte $03, $0E, $13, $00, $39, $3F, $2F, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $727F0
-    .byte $30, $24, $17, $29, $2B, $00, $08, $3B, $25, $29, $12, $29, $2A, $16, $08, $FF   ; $72800
-    .byte $03, $3A, $3F, $3F, $26, $00, $15, $10, $14, $0C, $01, $11, $05, $12, $06, $FF   ; $72810
-    .byte $30, $24, $21, $15, $12, $1B, $13, $13, $3B, $2D, $00, $14, $33, $2C, $2B, $FF   ; $72820
-    .byte $07, $19, $20, $05, $14, $1B, $0B, $16, $3B, $01, $00, $32, $29, $39, $38, $FF   ; $72830
-    .byte $30, $0D, $1D, $00, $0D, $08, $29, $2D, $0D, $2D, $0C, $2D, $2A, $3D, $3B, $FF   ; $72840
-    .byte $03, $3F, $3F, $00, $27, $16, $11, $2B, $1B, $16, $0A, $0A, $05, $0E, $05, $FF   ; $72850
-    .byte $30, $37, $29, $00, $2A, $24, $24, $13, $1A, $1A, $1B, $1B, $20, $15, $34, $FF   ; $72860
-    .byte $03, $25, $11, $00, $04, $09, $0B, $06, $16, $26, $33, $13, $24, $2A, $39, $FF   ; $72870
-    .byte $30, $00, $10, $3D, $3D, $20, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72880
-    .byte $03, $00, $01, $3F, $0E, $37, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72890
-    .byte $30, $10, $00, $13, $00, $12, $00, $14, $19, $2A, $2A, $2D, $1B, $3B, $2B, $FF   ; $728A0
-    .byte $07, $35, $35, $3E, $14, $19, $00, $22, $27, $08, $14, $29, $37, $2E, $26, $FF   ; $728B0
-    .byte $30, $14, $24, $00, $3D, $04, $39, $04, $09, $0A, $2B, $3B, $1D, $0C, $1D, $FF   ; $728C0
-    .byte $03, $35, $2D, $00, $3F, $25, $3E, $2D, $21, $23, $0C, $0C, $00, $2F, $2F, $FF   ; $728D0
-    .byte $30, $3D, $00, $2C, $1B, $1C, $2B, $0B, $3B, $2B, $23, $34, $24, $23, $02, $FF   ; $728E0
-    .byte $03, $3F, $00, $27, $12, $1B, $04, $05, $14, $26, $14, $20, $2D, $0A, $0B, $FF   ; $728F0
-    .byte $30, $00, $30, $29, $3D, $33, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72900
-    .byte $03, $00, $39, $3F, $3F, $3E, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72910
-    .byte $30, $30, $00, $3D, $34, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72920
-    .byte $03, $04, $00, $3F, $27, $19, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72930
-    .byte $31, $01, $33, $02, $13, $00, $22, $13, $24, $2B, $0B, $24, $19, $3D, $2C, $FF   ; $72940
-    .byte $07, $2C, $39, $36, $18, $00, $05, $0A, $15, $17, $2F, $29, $28, $26, $1A, $FF   ; $72950
-    .byte $30, $28, $01, $00, $05, $24, $18, $2B, $39, $0A, $39, $36, $18, $2B, $1A, $FF   ; $72960
-    .byte $03, $08, $18, $00, $11, $1D, $2E, $37, $2E, $0D, $1D, $22, $22, $0D, $2B, $FF   ; $72970
-    .byte $30, $0D, $00, $10, $3D, $20, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72980
-    .byte $03, $3F, $00, $0E, $3F, $37, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72990
-    .byte $30, $00, $00, $11, $11, $2C, $14, $29, $1B, $2A, $1C, $0C, $29, $25, $2A, $FF   ; $729A0
-    .byte $03, $01, $00, $14, $2C, $3F, $31, $3A, $12, $26, $2B, $1B, $04, $19, $11, $FF   ; $729B0
-    .byte $30, $00, $14, $04, $34, $2B, $3A, $34, $2A, $0B, $04, $27, $39, $18, $0B, $FF   ; $729C0
-    .byte $03, $00, $06, $01, $06, $13, $12, $0F, $06, $0F, $07, $01, $23, $16, $23, $FF   ; $729D0
-    .byte $30, $31, $02, $00, $28, $2A, $2B, $13, $12, $23, $26, $2D, $1B, $3A, $2D, $FF   ; $729E0
-    .byte $03, $3D, $36, $00, $0D, $31, $08, $23, $0B, $0E, $10, $1B, $3A, $30, $3B, $FF   ; $729F0
-    .byte $0D, $2B, $2C, $00, $0B, $2B, $2A, $13, $24, $14, $36, $12, $3B, $04, $38, $FF   ; $72A00
-    .byte $3C, $2F, $1A, $00, $23, $2E, $11, $12, $1B, $0D, $24, $14, $21, $36, $39, $FF   ; $72A10
-    .byte $30, $00, $22, $33, $17, $1B, $2B, $2B, $3B, $11, $20, $33, $20, $13, $13, $FF   ; $72A20
-    .byte $03, $00, $08, $10, $25, $3F, $3E, $35, $3F, $10, $24, $39, $34, $3A, $2A, $FF   ; $72A30
-    .byte $30, $00, $11, $11, $21, $11, $11, $15, $27, $29, $1C, $11, $2A, $24, $2D, $FF   ; $72A40
-    .byte $03, $00, $19, $21, $18, $05, $06, $16, $2E, $04, $37, $24, $11, $3D, $23, $FF   ; $72A50
-    .byte $30, $20, $10, $12, $3D, $00, $1D, $1D, $10, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72A60
-    .byte $03, $02, $01, $20, $3F, $00, $2B, $0E, $0E, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72A70
-    .byte $0D, $05, $06, $34, $24, $16, $24, $22, $12, $2A, $2B, $2B, $34, $1A, $00, $FF   ; $72A80
-    .byte $3C, $0B, $17, $06, $16, $2F, $2A, $21, $0D, $3B, $2A, $1A, $14, $0D, $00, $FF   ; $72A90
-    .byte $30, $25, $3D, $30, $11, $14, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72AA0
-    .byte $03, $19, $3F, $04, $04, $3E, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72AB0
-    .byte $30, $00, $28, $29, $1C, $0C, $1C, $2C, $1D, $3D, $19, $1B, $3B, $3D, $2C, $FF   ; $72AC0
-    .byte $03, $00, $11, $05, $23, $06, $12, $06, $17, $2B, $09, $01, $01, $12, $17, $FF   ; $72AD0
-    .byte $30, $10, $20, $00, $33, $2B, $3D, $15, $3D, $3A, $1B, $1B, $3B, $3A, $3B, $FF   ; $72AE0
-    .byte $03, $01, $01, $00, $00, $2A, $3E, $19, $3F, $12, $12, $1B, $1B, $13, $27, $FF   ; $72AF0
-    .byte $30, $0D, $35, $39, $19, $0A, $06, $2B, $39, $1B, $00, $3B, $1D, $1B, $1B, $FF   ; $72B00
-    .byte $03, $2B, $04, $04, $0D, $16, $09, $1E, $19, $1A, $00, $26, $33, $00, $26, $FF   ; $72B10
-    .byte $30, $00, $3D, $09, $07, $20, $30, $06, $0B, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72B20
-    .byte $03, $00, $3F, $3E, $3C, $02, $04, $00, $01, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72B30
-    .byte $30, $02, $3C, $13, $13, $26, $00, $12, $01, $35, $3B, $1B, $19, $1B, $1B, $FF   ; $72B40
-    .byte $07, $28, $3B, $18, $29, $19, $00, $0A, $0B, $09, $2D, $0E, $2A, $36, $17, $FF   ; $72B50
-    .byte $30, $00, $12, $00, $1D, $30, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72B60
-    .byte $03, $00, $20, $01, $2B, $04, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72B70
-    .byte $30, $12, $00, $0B, $1D, $30, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72B80
-    .byte $03, $20, $00, $01, $2B, $04, $01, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72B90
-    .byte $31, $3B, $1B, $2B, $2A, $1B, $21, $12, $21, $00, $3C, $24, $16, $17, $3A, $FF   ; $72BA0
-    .byte $07, $27, $13, $0D, $0C, $1A, $0A, $07, $09, $00, $3B, $29, $3A, $30, $3D, $FF   ; $72BB0
-    .byte $30, $12, $12, $10, $00, $2B, $20, $11, $29, $2B, $24, $23, $2A, $2A, $19, $FF   ; $72BC0
-    .byte $07, $24, $36, $39, $00, $2F, $34, $3F, $1B, $12, $0E, $09, $2E, $09, $29, $FF   ; $72BD0
-    .byte $30, $00, $06, $2B, $12, $13, $14, $18, $04, $37, $07, $24, $3A, $1B, $04, $FF   ; $72BE0
-    .byte $03, $00, $00, $2F, $05, $11, $0E, $1A, $1C, $19, $2A, $31, $32, $09, $24, $FF   ; $72BF0
-    .byte $30, $09, $07, $11, $30, $10, $3D, $1D, $0B, $3D, $FF, $FF, $FF, $FF, $FF, $FF   ; $72C00
-    .byte $03, $3E, $3C, $04, $04, $0E, $3F, $0E, $01, $19, $FF, $FF, $FF, $FF, $FF, $FF   ; $72C10
-    .byte $30, $00, $22, $14, $08, $36, $3D, $3B, $18, $35, $2A, $1B, $2B, $04, $3B, $FF   ; $72C20
-    .byte $03, $00, $0C, $15, $26, $19, $3B, $2A, $0A, $09, $0F, $1F, $1E, $0D, $05, $FF   ; $72C30
-    .byte $30, $00, $02, $32, $28, $2B, $25, $1C, $0A, $28, $24, $03, $3B, $0B, $3B, $FF   ; $72C40
-    .byte $03, $00, $09, $14, $2A, $3B, $11, $2B, $16, $36, $29, $29, $09, $0A, $10, $FF   ; $72C50
-    .byte $30, $30, $10, $11, $1D, $0B, $3D, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72C60
-    .byte $03, $04, $0E, $04, $0E, $01, $19, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72C70
-    .byte $30, $14, $30, $00, $0B, $1D, $3D, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72C80
-    .byte $03, $13, $04, $00, $01, $0E, $19, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72C90
-    .byte $30, $1B, $00, $1D, $3D, $06, $2D, $0B, $0A, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72CA0
-    .byte $03, $37, $00, $0E, $3F, $00, $2B, $3F, $2C, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72CB0
-    .byte $30, $12, $22, $00, $30, $00, $24, $3D, $29, $26, $2A, $17, $1C, $0A, $04, $FF   ; $72CC0
-    .byte $03, $06, $11, $00, $2C, $14, $21, $3F, $2A, $1E, $3A, $04, $15, $2B, $1B, $FF   ; $72CD0
-    .byte $30, $00, $3D, $1D, $30, $07, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72CE0
-    .byte $03, $00, $3F, $0E, $39, $3C, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72CF0
-    .byte $30, $00, $21, $00, $11, $1A, $0B, $2D, $1C, $18, $39, $0A, $0D, $3B, $27, $FF   ; $72D00
-    .byte $03, $3C, $01, $00, $06, $16, $27, $3B, $1F, $0D, $0D, $25, $3F, $28, $18, $FF   ; $72D10
-    .byte $30, $00, $21, $11, $17, $2A, $2C, $34, $1C, $17, $2D, $28, $18, $3B, $1B, $FF   ; $72D20
-    .byte $03, $00, $01, $06, $00, $16, $32, $1A, $1F, $11, $3B, $10, $21, $24, $29, $FF   ; $72D30
-    .byte $30, $00, $25, $22, $00, $00, $3D, $1B, $3C, $2D, $0C, $18, $0B, $05, $10, $10   ; $72D40
-    .byte $03, $34, $2D, $28, $1C, $00, $3F, $12, $1E, $2B, $01, $00, $3C, $24, $02, $01   ; $72D50
-    .byte $30, $2D, $00, $06, $3D, $1C, $29, $25, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72D60
-    .byte $03, $02, $00, $01, $3F, $01, $2A, $19, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72D70
-    .byte $30, $00, $3D, $09, $07, $20, $30, $1D, $0B, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72D80
-    .byte $03, $00, $3F, $3E, $3C, $02, $04, $0E, $01, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72D90
-    .byte $30, $2A, $2A, $2B, $0B, $00, $1B, $2B, $27, $16, $2D, $36, $18, $3D, $0D, $FF   ; $72DA0
-    .byte $03, $33, $33, $37, $2B, $00, $1E, $2A, $15, $0D, $1F, $04, $04, $11, $12, $FF   ; $72DB0
-    .byte $0D, $00, $32, $00, $24, $1C, $3C, $0B, $14, $29, $17, $21, $33, $25, $12, $FF   ; $72DC0
-    .byte $3C, $06, $05, $00, $15, $2F, $3B, $17, $16, $2A, $36, $20, $35, $29, $14, $FF   ; $72DD0
-    .byte $30, $0C, $00, $2C, $01, $28, $29, $3C, $04, $00, $14, $26, $04, $34, $35, $FF   ; $72DE0
-    .byte $03, $3E, $20, $35, $14, $2A, $20, $3F, $04, $00, $32, $36, $37, $2D, $18, $FF   ; $72DF0
-    .byte $30, $14, $30, $00, $0B, $1D, $3D, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72E00
-    .byte $03, $13, $04, $00, $01, $0E, $19, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72E10
-    .byte $30, $31, $1D, $3D, $00, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72E20
-    .byte $03, $14, $0E, $3F, $22, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72E30
-    .byte $30, $30, $12, $00, $11, $2D, $1D, $0B, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72E40
-    .byte $03, $39, $20, $28, $04, $2B, $0E, $01, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72E50
-    .byte $30, $15, $22, $25, $26, $3D, $10, $2A, $24, $2D, $1B, $2D, $25, $1C, $FF, $FF   ; $72E60
-    .byte $03, $31, $08, $0D, $00, $3F, $01, $2E, $02, $0E, $01, $01, $00, $23, $FF, $FF   ; $72E70
-    .byte $32, $20, $3D, $00, $2D, $2C, $2B, $0C, $08, $19, $25, $34, $0B, $1B, $FF, $FF   ; $72E80
-    .byte $03, $02, $3F, $00, $03, $0E, $09, $27, $05, $22, $15, $0C, $3F, $00, $FF, $FF   ; $72E90
-    .byte $30, $23, $3D, $00, $25, $38, $0C, $3D, $2A, $2A, $2D, $00, $09, $00, $00, $FF   ; $72EA0
-    .byte $03, $3E, $03, $00, $04, $00, $03, $3F, $0A, $0D, $1A, $01, $37, $2D, $0E, $FF   ; $72EB0
-    .byte $30, $20, $29, $2C, $04, $23, $17, $05, $23, $32, $3C, $0D, $2D, $06, $FF, $FF   ; $72EC0
-    .byte $03, $3E, $2E, $3F, $16, $19, $1F, $2A, $08, $18, $01, $1E, $06, $09, $FF, $FF   ; $72ED0
-    .byte $30, $00, $02, $1C, $2D, $3D, $13, $04, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72EE0
-    .byte $03, $00, $2C, $01, $02, $3F, $21, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72EF0
-    .byte $2A, $23, $04, $02, $3D, $28, $3D, $1C, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72F00
-    .byte $2D, $01, $3D, $2C, $3F, $1C, $3A, $01, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72F10
-    .byte $30, $11, $1B, $25, $24, $2B, $31, $1D, $00, $0A, $3D, $3D, $FF, $FF, $FF, $FF   ; $72F20
-    .byte $03, $04, $37, $19, $00, $00, $14, $0E, $00, $2C, $3D, $3F, $FF, $FF, $FF, $FF   ; $72F30
-    .byte $30, $3D, $11, $30, $1D, $2B, $00, $00, $3D, $33, $1B, $09, $3D, $3D, $FF, $FF   ; $72F40
-    .byte $03, $3F, $04, $04, $0E, $00, $00, $22, $2E, $3E, $3F, $04, $3D, $19, $FF, $FF   ; $72F50
-    .byte $30, $24, $11, $1D, $06, $2B, $31, $36, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72F60
-    .byte $03, $00, $04, $0E, $00, $00, $14, $1D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72F70
-    .byte $30, $3D, $00, $07, $1C, $3D, $06, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72F80
-    .byte $03, $0D, $00, $02, $0B, $3F, $01, $27, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72F90
-    .byte $30, $32, $00, $3D, $14, $20, $11, $1D, $0B, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72FA0
-    .byte $03, $38, $00, $3F, $13, $02, $04, $0E, $01, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72FB0
-    .byte $30, $11, $3D, $10, $1B, $3D, $00, $20, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72FC0
-    .byte $03, $04, $3F, $0E, $37, $0E, $00, $02, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72FD0
-    .byte $30, $10, $0B, $00, $30, $20, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72FE0
-    .byte $03, $02, $01, $00, $04, $37, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $72FF0
-    .byte $30, $00, $3D, $1D, $1B, $10, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73000
-    .byte $03, $00, $3F, $0E, $37, $0E, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73010
-    .byte $0D, $10, $30, $3D, $2B, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73020
-    .byte $3C, $01, $39, $3F, $00, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73030
-    .byte $30, $1D, $3D, $1B, $00, $1D, $3C, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73040
-    .byte $03, $2B, $3F, $37, $00, $0E, $2B, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73050
-    .byte $30, $00, $3D, $00, $1D, $20, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73060
-    .byte $03, $00, $3F, $22, $0E, $02, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73070
-    .byte $30, $30, $00, $1D, $10, $3D, $14, $20, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73080
-    .byte $03, $39, $00, $0E, $0E, $3F, $13, $02, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73090
-    .byte $30, $0B, $1B, $00, $00, $3C, $10, $25, $3D, $2B, $FF, $FF, $FF, $FF, $FF, $FF   ; $730A0
-    .byte $03, $01, $37, $00, $22, $2B, $0E, $19, $3F, $00, $FF, $FF, $FF, $FF, $FF, $FF   ; $730B0
-    .byte $30, $25, $00, $1D, $3B, $24, $23, $1C, $3D, $2D, $3B, $3D, $FF, $FF, $FF, $FF   ; $730C0
-    .byte $03, $3E, $00, $2B, $01, $1A, $11, $01, $27, $02, $3E, $3F, $FF, $FF, $FF, $FF   ; $730D0
-    .byte $30, $00, $20, $38, $07, $07, $3D, $1B, $09, $25, $31, $FF, $FF, $FF, $FF, $FF   ; $730E0
-    .byte $03, $00, $37, $3F, $3C, $1C, $3F, $37, $3E, $19, $14, $FF, $FF, $FF, $FF, $FF   ; $730F0
-    .byte $30, $32, $12, $00, $0C, $39, $0A, $3D, $1D, $2D, $FF, $FF, $FF, $FF, $FF, $FF   ; $73100
-    .byte $03, $38, $20, $00, $14, $2F, $2C, $3D, $0E, $2B, $FF, $FF, $FF, $FF, $FF, $FF   ; $73110
-    .byte $30, $00, $20, $3D, $2B, $1D, $2D, $30, $12, $07, $25, $1B, $FF, $FF, $FF, $FF   ; $73120
-    .byte $03, $00, $02, $3F, $00, $0E, $2B, $39, $20, $1C, $19, $37, $FF, $FF, $FF, $FF   ; $73130
-    .byte $30, $31, $00, $1D, $3D, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73140
-    .byte $03, $14, $00, $0E, $3F, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73150
-    .byte $30, $00, $3D, $30, $2B, $3D, $14, $0A, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73160
-    .byte $03, $00, $3F, $39, $00, $2D, $13, $2C, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73170
-    .byte $30, $00, $3D, $10, $2B, $1D, $07, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73180
-    .byte $03, $00, $3F, $0E, $00, $0E, $3C, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73190
-    .byte $30, $00, $3D, $1D, $09, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $731A0
-    .byte $03, $00, $3F, $0E, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $731B0
-    .byte $30, $00, $00, $25, $1D, $07, $0D, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $731C0
-    .byte $03, $22, $00, $19, $2B, $3C, $37, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $731D0
-    .byte $30, $33, $00, $2B, $1D, $11, $2D, $14, $0B, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $731E0
-    .byte $03, $3E, $00, $00, $0E, $04, $2B, $13, $01, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $731F0
-    .byte $30, $11, $30, $2D, $0B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73200
-    .byte $03, $04, $04, $2B, $01, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73210
-    .byte $30, $33, $00, $3D, $32, $1D, $20, $3C, $30, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73220
-    .byte $03, $3E, $00, $3F, $38, $0E, $02, $2B, $04, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73230
-    .byte $30, $00, $25, $1B, $3D, $2D, $3D, $2B, $30, $14, $10, $1D, $37, $09, $FF, $FF   ; $73240
-    .byte $03, $00, $19, $37, $3F, $2B, $3D, $00, $04, $13, $0E, $0E, $01, $00, $FF, $FF   ; $73250
-    .byte $30, $20, $14, $1D, $06, $3D, $3D, $00, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73260
-    .byte $03, $02, $13, $0E, $00, $3F, $19, $00, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73270
-    .byte $30, $00, $1D, $0B, $3D, $2D, $06, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73280
-    .byte $03, $00, $0E, $01, $3F, $2B, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73290
-    .byte $30, $3D, $00, $30, $2D, $2B, $09, $1D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $732A0
-    .byte $03, $0E, $00, $39, $2B, $00, $00, $0E, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $732B0
-    .byte $30, $20, $00, $00, $3D, $1B, $31, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $732C0
-    .byte $03, $37, $00, $22, $3F, $3F, $14, $19, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $732D0
-    .byte $30, $10, $00, $12, $3D, $2B, $1D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $732E0
-    .byte $03, $0E, $00, $20, $3F, $00, $0E, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $732F0
-    .byte $30, $3D, $00, $3D, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73300
-    .byte $03, $3D, $00, $3F, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73310
-    .byte $30, $14, $33, $00, $07, $3A, $2B, $2D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73320
-    .byte $03, $3E, $3E, $00, $1C, $2E, $00, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73330
-    .byte $30, $09, $1D, $3D, $30, $00, $00, $10, $30, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73340
-    .byte $03, $00, $0E, $3F, $39, $00, $01, $0E, $04, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73350
-    .byte $30, $00, $14, $3D, $2B, $20, $30, $20, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73360
-    .byte $03, $00, $13, $3F, $00, $37, $39, $02, $2D, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73370
-    .byte $30, $04, $1D, $3D, $2D, $00, $07, $31, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73380
-    .byte $03, $24, $0E, $3F, $2B, $00, $1C, $14, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73390
-    .byte $30, $00, $30, $10, $1B, $3D, $0B, $24, $37, $00, $1D, $14, $FF, $FF, $FF, $FF   ; $733A0
-    .byte $03, $00, $04, $0E, $37, $3F, $01, $00, $01, $00, $0E, $13, $FF, $FF, $FF, $FF   ; $733B0
-    .byte $30, $33, $00, $2B, $3D, $07, $1D, $2D, $0B, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $733C0
-    .byte $03, $3E, $00, $00, $3F, $3C, $0E, $2B, $01, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $733D0
-    .byte $30, $32, $10, $14, $2D, $1D, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $733E0
-    .byte $03, $38, $01, $13, $2B, $0E, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $733F0
-    .byte $30, $00, $33, $00, $09, $07, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73400
-    .byte $03, $00, $3E, $28, $3E, $3C, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73410
-    .byte $30, $33, $07, $3D, $2D, $1D, $3D, $06, $07, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73420
-    .byte $03, $3E, $3C, $2D, $2B, $0E, $3F, $00, $1C, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73430
-    .byte $30, $00, $33, $30, $20, $2B, $0B, $06, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73440
-    .byte $03, $00, $3E, $04, $02, $00, $01, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73450
-    .byte $30, $12, $00, $1D, $2D, $3D, $3D, $07, $07, $00, $00, $FF, $FF, $FF, $FF, $FF   ; $73460
-    .byte $03, $20, $00, $0E, $2B, $19, $3F, $3C, $1C, $22, $01, $FF, $FF, $FF, $FF, $FF   ; $73470
-    .byte $30, $3D, $12, $30, $00, $14, $2B, $2D, $30, $1D, $FF, $FF, $FF, $FF, $FF, $FF   ; $73480
-    .byte $03, $3F, $20, $39, $00, $13, $00, $2B, $04, $0E, $FF, $FF, $FF, $FF, $FF, $FF   ; $73490
-    .byte $30, $3C, $0B, $1D, $00, $10, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $734A0
-    .byte $03, $2B, $01, $0E, $00, $0E, $0E, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $734B0
-    .byte $30, $00, $31, $37, $3D, $0B, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $734C0
-    .byte $03, $00, $14, $01, $3F, $01, $19, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $734D0
-    .byte $30, $34, $00, $3D, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $734E0
-    .byte $03, $27, $00, $3F, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $734F0
-    .byte $30, $12, $00, $3D, $2B, $3D, $0D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73500
-    .byte $03, $20, $00, $3F, $00, $19, $37, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73510
-    .byte $30, $00, $07, $0B, $06, $38, $00, $30, $2D, $36, $3D, $30, $20, $FF, $FF, $FF   ; $73520
-    .byte $03, $00, $1C, $01, $00, $3F, $22, $04, $2B, $1D, $3F, $39, $02, $FF, $FF, $FF   ; $73530
-    .byte $30, $14, $00, $1D, $3D, $0A, $2D, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73540
-    .byte $03, $13, $00, $0E, $3F, $2C, $2B, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73550
-    .byte $30, $20, $00, $2D, $2B, $20, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73560
-    .byte $03, $37, $00, $2B, $00, $02, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73570
-    .byte $30, $3D, $00, $30, $07, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73580
-    .byte $03, $3F, $00, $39, $1C, $19, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73590
-    .byte $30, $00, $3D, $2B, $0B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $735A0
-    .byte $03, $00, $3F, $00, $01, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $735B0
-    .byte $30, $04, $02, $25, $00, $24, $3D, $1C, $2D, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $735C0
-    .byte $03, $3E, $2C, $3E, $00, $06, $3F, $01, $02, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $735D0
-    .byte $30, $10, $00, $3D, $0B, $2B, $1D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $735E0
-    .byte $03, $01, $00, $3F, $01, $00, $0E, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $735F0
-    .byte $30, $00, $31, $30, $0B, $06, $2D, $10, $14, $24, $07, $2B, $1D, $3D, $10, $FF   ; $73600
-    .byte $03, $00, $14, $04, $01, $00, $2B, $02, $3E, $00, $3C, $00, $2B, $3F, $0E, $FF   ; $73610
-    .byte $30, $00, $0B, $1D, $33, $20, $30, $3D, $14, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73620
-    .byte $03, $00, $01, $0E, $3E, $37, $39, $3F, $13, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73630
-    .byte $30, $30, $3D, $2D, $00, $3D, $0C, $20, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73640
-    .byte $03, $39, $19, $2B, $00, $3F, $14, $02, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73650
-    .byte $30, $3D, $00, $2B, $3D, $30, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73660
-    .byte $03, $3D, $00, $00, $3F, $39, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73670
-    .byte $30, $00, $30, $33, $20, $0B, $07, $2B, $09, $3D, $3D, $3C, $FF, $FF, $FF, $FF   ; $73680
-    .byte $03, $00, $39, $3E, $37, $3F, $3C, $00, $00, $3F, $2D, $2B, $FF, $FF, $FF, $FF   ; $73690
-    .byte $30, $3D, $00, $20, $1D, $09, $29, $30, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $736A0
-    .byte $03, $3F, $00, $02, $0E, $04, $3F, $39, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $736B0
-    .byte $30, $3D, $00, $1D, $38, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $736C0
-    .byte $03, $3F, $00, $0E, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $736D0
-    .byte $30, $1B, $00, $3D, $2B, $30, $29, $0B, $2D, $07, $FF, $FF, $FF, $FF, $FF, $FF   ; $736E0
-    .byte $03, $37, $00, $3F, $00, $39, $3F, $01, $2B, $3C, $FF, $FF, $FF, $FF, $FF, $FF   ; $736F0
-    .byte $30, $24, $3D, $10, $00, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73700
-    .byte $03, $00, $3F, $0E, $00, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73710
-    .byte $30, $00, $3D, $3A, $2B, $2D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73720
-    .byte $03, $00, $3F, $2E, $00, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73730
-    .byte $30, $00, $10, $30, $00, $1D, $2B, $3D, $09, $3D, $24, $FF, $FF, $FF, $FF, $FF   ; $73740
-    .byte $03, $01, $0E, $04, $00, $0E, $00, $0E, $3E, $3F, $00, $FF, $FF, $FF, $FF, $FF   ; $73750
-    .byte $30, $20, $00, $3D, $1D, $2D, $1D, $2B, $30, $37, $FF, $FF, $FF, $FF, $FF, $FF   ; $73760
-    .byte $03, $02, $00, $3F, $0E, $2B, $2B, $00, $04, $01, $FF, $FF, $FF, $FF, $FF, $FF   ; $73770
-    .byte $30, $1D, $00, $0A, $3D, $2D, $10, $3C, $30, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73780
-    .byte $03, $0E, $00, $2C, $3F, $2B, $0E, $2B, $39, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73790
-    .byte $30, $10, $00, $30, $25, $1B, $3D, $31, $20, $00, $1D, $2D, $FF, $FF, $FF, $FF   ; $737A0
-    .byte $03, $0E, $00, $04, $19, $37, $3F, $14, $37, $22, $0E, $2B, $FF, $FF, $FF, $FF   ; $737B0
-    .byte $30, $30, $00, $10, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $737C0
-    .byte $03, $04, $01, $0E, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $737D0
-    .byte $30, $10, $20, $00, $25, $2B, $33, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $737E0
-    .byte $03, $0E, $02, $00, $19, $00, $3E, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $737F0
-    .byte $30, $00, $3D, $10, $2B, $00, $2D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73800
-    .byte $03, $00, $0E, $02, $00, $01, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73810
-    .byte $30, $00, $0B, $1D, $20, $10, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73820
-    .byte $03, $00, $01, $0E, $02, $02, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73830
-    .byte $30, $00, $07, $3D, $1D, $10, $20, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73840
-    .byte $03, $00, $3C, $3F, $0E, $01, $02, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73850
-    .byte $1A, $02, $25, $00, $2D, $3D, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73860
-    .byte $29, $2C, $3E, $00, $02, $3F, $3A, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73870
-    .byte $30, $10, $00, $3D, $3D, $2B, $25, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73880
-    .byte $03, $0E, $00, $3F, $2D, $00, $19, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73890
-    .byte $30, $24, $00, $02, $0D, $3D, $2D, $3D, $36, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $738A0
-    .byte $03, $3D, $00, $2C, $2F, $3F, $02, $27, $13, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $738B0
-    .byte $30, $00, $39, $24, $2D, $06, $13, $15, $3D, $23, $FF, $FF, $FF, $FF, $FF, $FF   ; $738C0
-    .byte $03, $00, $3F, $06, $02, $01, $21, $3B, $27, $01, $FF, $FF, $FF, $FF, $FF, $FF   ; $738D0
-    .byte $30, $29, $31, $00, $25, $00, $2B, $2D, $1D, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $738E0
-    .byte $03, $3F, $14, $01, $19, $28, $00, $2B, $0E, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $738F0
-    .byte $30, $1D, $11, $3D, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73900
-    .byte $03, $0E, $04, $3F, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73910
-    .byte $30, $30, $00, $0A, $14, $3D, $1B, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73920
-    .byte $03, $39, $00, $2C, $13, $3F, $37, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73930
-    .byte $30, $1D, $3D, $00, $2B, $09, $32, $29, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73940
-    .byte $03, $0E, $3F, $00, $00, $00, $38, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73950
-    .byte $30, $07, $00, $3C, $10, $00, $3D, $30, $12, $25, $FF, $FF, $FF, $FF, $FF, $FF   ; $73960
-    .byte $03, $1C, $00, $2B, $0E, $22, $3F, $39, $20, $19, $FF, $FF, $FF, $FF, $FF, $FF   ; $73970
-    .byte $30, $30, $11, $3D, $29, $2B, $17, $3D, $1D, $14, $FF, $FF, $FF, $FF, $FF, $FF   ; $73980
-    .byte $03, $04, $04, $0E, $3F, $00, $07, $3F, $0E, $13, $FF, $FF, $FF, $FF, $FF, $FF   ; $73990
-    .byte $30, $14, $1D, $0B, $00, $3D, $07, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $739A0
-    .byte $03, $13, $0E, $01, $00, $3F, $3C, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $739B0
-    .byte $30, $0B, $00, $0C, $1D, $10, $3D, $30, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $739C0
-    .byte $03, $3F, $00, $14, $0E, $0E, $3F, $39, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $739D0
-    .byte $30, $00, $32, $2B, $3D, $24, $1D, $2D, $12, $14, $FF, $FF, $FF, $FF, $FF, $FF   ; $739E0
-    .byte $03, $00, $38, $00, $3F, $00, $0E, $2B, $20, $3E, $FF, $FF, $FF, $FF, $FF, $FF   ; $739F0
-    .byte $30, $00, $12, $3D, $2B, $1D, $31, $00, $38, $1B, $29, $FF, $FF, $FF, $FF, $FF   ; $73A00
-    .byte $03, $00, $20, $3F, $00, $0E, $14, $22, $3F, $37, $3F, $FF, $FF, $FF, $FF, $FF   ; $73A10
-    .byte $30, $10, $10, $10, $00, $1B, $2D, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73A20
-    .byte $03, $0E, $01, $02, $00, $37, $2B, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73A30
-    .byte $30, $30, $00, $30, $3D, $25, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73A40
-    .byte $03, $39, $00, $04, $3F, $19, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73A50
-    .byte $30, $10, $00, $3D, $09, $00, $20, $3D, $07, $2D, $FF, $FF, $FF, $FF, $FF, $FF   ; $73A60
-    .byte $03, $0E, $00, $0E, $00, $01, $02, $3F, $1C, $2B, $FF, $FF, $FF, $FF, $FF, $FF   ; $73A70
-    .byte $30, $12, $00, $2D, $29, $1D, $09, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73A80
-    .byte $03, $20, $00, $2B, $3F, $0E, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73A90
-    .byte $39, $00, $1C, $2D, $3B, $24, $1D, $23, $3D, $02, $FF, $FF, $FF, $FF, $FF, $FF   ; $73AA0
-    .byte $28, $00, $01, $02, $23, $1A, $2B, $11, $27, $2C, $FF, $FF, $FF, $FF, $FF, $FF   ; $73AB0
-    .byte $30, $12, $3D, $00, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73AC0
-    .byte $03, $20, $3F, $00, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73AD0
-    .byte $30, $00, $00, $1D, $31, $2B, $1D, $2D, $1B, $30, $FF, $FF, $FF, $FF, $FF, $FF   ; $73AE0
-    .byte $03, $00, $22, $2B, $14, $00, $0E, $2B, $37, $04, $FF, $FF, $FF, $FF, $FF, $FF   ; $73AF0
-    .byte $30, $00, $20, $10, $1D, $38, $09, $30, $20, $2D, $06, $FF, $FF, $FF, $FF, $FF   ; $73B00
-    .byte $03, $00, $02, $02, $0E, $3F, $00, $04, $37, $2B, $00, $FF, $FF, $FF, $FF, $FF   ; $73B10
-    .byte $30, $00, $30, $00, $1D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73B20
-    .byte $03, $00, $04, $01, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73B30
-    .byte $30, $00, $3D, $2B, $1D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73B40
-    .byte $03, $00, $3F, $00, $0E, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73B50
-    .byte $30, $00, $0B, $3D, $12, $29, $38, $20, $33, $25, $FF, $FF, $FF, $FF, $FF, $FF   ; $73B60
-    .byte $03, $00, $3F, $3D, $20, $3F, $3F, $37, $3E, $19, $FF, $FF, $FF, $FF, $FF, $FF   ; $73B70
-    .byte $30, $30, $20, $1B, $12, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73B80
-    .byte $03, $39, $02, $3F, $20, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73B90
-    .byte $30, $24, $3D, $1C, $00, $23, $02, $06, $2D, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73BA0
-    .byte $03, $3D, $3F, $01, $00, $11, $2C, $01, $02, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73BB0
-    .byte $30, $12, $1B, $3D, $20, $00, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73BC0
-    .byte $03, $20, $3F, $3F, $37, $00, $22, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73BD0
-    .byte $0D, $00, $24, $3B, $1C, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73BE0
-    .byte $3C, $00, $06, $23, $01, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73BF0
-    .byte $30, $1D, $3C, $00, $10, $25, $1B, $2D, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73C00
-    .byte $03, $0E, $2B, $00, $01, $19, $37, $2B, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73C10
-    .byte $30, $00, $12, $29, $38, $31, $2B, $2D, $1D, $30, $20, $3C, $FF, $FF, $FF, $FF   ; $73C20
-    .byte $03, $00, $20, $3F, $3F, $14, $00, $2B, $0E, $04, $02, $2B, $FF, $FF, $FF, $FF   ; $73C30
-    .byte $30, $0C, $00, $1D, $12, $10, $3D, $00, $3C, $3D, $0B, $24, $FF, $FF, $FF, $FF   ; $73C40
-    .byte $03, $14, $00, $0E, $20, $02, $3F, $28, $2B, $0E, $01, $00, $FF, $FF, $FF, $FF   ; $73C50
-    .byte $30, $00, $0B, $07, $3D, $2D, $2B, $1D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73C60
-    .byte $03, $00, $01, $1C, $3F, $2B, $00, $0E, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73C70
-    .byte $30, $20, $36, $1D, $00, $14, $10, $1B, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73C80
-    .byte $03, $37, $1D, $2B, $00, $13, $01, $37, $2E, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73C90
-    .byte $30, $1D, $00, $3D, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73CA0
-    .byte $03, $0E, $00, $3F, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73CB0
-    .byte $30, $20, $00, $1D, $2D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73CC0
-    .byte $03, $37, $00, $0E, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73CD0
-    .byte $30, $00, $10, $2B, $2D, $3D, $3D, $09, $0A, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73CE0
-    .byte $03, $00, $0E, $00, $2B, $3F, $2D, $3E, $2C, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73CF0
-    .byte $30, $3D, $33, $00, $1D, $30, $20, $1B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73D00
-    .byte $03, $3F, $3E, $00, $2B, $04, $37, $37, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73D10
-    .byte $30, $00, $3D, $2B, $30, $10, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73D20
-    .byte $03, $00, $3F, $00, $04, $0E, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73D30
-    .byte $30, $00, $1D, $3C, $10, $1D, $2B, $33, $0B, $06, $2D, $FF, $FF, $FF, $FF, $FF   ; $73D40
-    .byte $03, $00, $2B, $2B, $0E, $0E, $00, $3E, $01, $00, $2B, $FF, $FF, $FF, $FF, $FF   ; $73D50
-    .byte $30, $00, $0B, $1D, $14, $00, $30, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73D60
-    .byte $03, $22, $01, $0E, $13, $00, $04, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73D70
-    .byte $30, $30, $00, $3D, $3D, $20, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73D80
-    .byte $03, $39, $00, $3F, $0E, $02, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73D90
-    .byte $30, $37, $30, $00, $09, $1D, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73DA0
-    .byte $03, $01, $04, $00, $00, $0E, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73DB0
-    .byte $30, $00, $07, $09, $2D, $38, $1D, $3D, $0A, $0B, $2B, $3D, $FF, $FF, $FF, $FF   ; $73DC0
-    .byte $03, $00, $3C, $3E, $2B, $3F, $0E, $3D, $2C, $3F, $00, $0E, $FF, $FF, $FF, $FF   ; $73DD0
-    .byte $30, $02, $36, $0D, $2D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73DE0
-    .byte $03, $2C, $13, $2F, $02, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73DF0
-    .byte $30, $1D, $2B, $1D, $2D, $00, $0C, $30, $00, $3A, $FF, $FF, $FF, $FF, $FF, $FF   ; $73E00
-    .byte $03, $2B, $00, $0E, $2B, $00, $14, $04, $22, $2E, $FF, $FF, $FF, $FF, $FF, $FF   ; $73E10
-    .byte $30, $30, $06, $1D, $2D, $00, $3D, $1B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73E20
-    .byte $03, $39, $00, $0E, $2B, $00, $3F, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73E30
-    .byte $30, $06, $00, $0B, $1B, $09, $1D, $3D, $20, $12, $FF, $FF, $FF, $FF, $FF, $FF   ; $73E40
-    .byte $03, $00, $00, $01, $37, $00, $2B, $3F, $37, $20, $FF, $FF, $FF, $FF, $FF, $FF   ; $73E50
-    .byte $30, $14, $00, $1D, $3D, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73E60
-    .byte $03, $13, $00, $0E, $3F, $2D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73E70
-    .byte $30, $00, $10, $33, $09, $0D, $3D, $07, $2D, $3D, $3C, $06, $1D, $FF, $FF, $FF   ; $73E80
-    .byte $03, $00, $0E, $3E, $00, $3F, $2D, $3C, $2B, $3F, $2B, $00, $0E, $FF, $FF, $FF   ; $73E90
-    .byte $30, $2B, $00, $10, $38, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73EA0
-    .byte $03, $00, $00, $0E, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73EB0
-    .byte $30, $00, $31, $20, $00, $30, $1D, $10, $06, $0B, $3D, $FF, $FF, $FF, $FF, $FF   ; $73EC0
-    .byte $03, $00, $14, $37, $22, $04, $2B, $02, $00, $01, $3F, $FF, $FF, $FF, $FF, $FF   ; $73ED0
-    .byte $30, $12, $30, $00, $1D, $2D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73EE0
-    .byte $03, $20, $39, $00, $0E, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73EF0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73F00
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73F10
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73F20
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73F30
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73F40
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73F50
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73F60
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73F70
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73F80
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73F90
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73FA0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73FB0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73FC0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73FD0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73FE0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $73FF0
+
+PreviewPal_000:
+; preview palette of record 0 (PICK APPLES): 2 x 16 colour indexes
+    .byte $30, $00, $2C, $3D, $00, $11, $1C, $10, $10, $2D, $00, $1B, $3D, $00, $3D, $FF
+    .byte $03, $26, $17, $33, $35, $3E, $00, $15, $1D, $0A, $00, $0D, $19, $02, $2E, $FF
+
+PreviewPal_001:
+; preview palette of record 1 (SKETCHPAD): 2 x 16 colour indexes
+    .byte $30, $15, $00, $30, $30, $00, $2D, $0C, $0D, $3D, $2D, $19, $0B, $FF, $FF, $FF
+    .byte $03, $3E, $00, $3E, $3F, $03, $03, $00, $02, $3F, $1E, $01, $3D, $FF, $FF, $FF
+
+PreviewPal_002:
+; preview palette of record 2 (GOT ON): 2 x 16 colour indexes
+    .byte $30, $27, $3D, $3A, $00, $0C, $20, $1D, $09, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $17, $3F, $2E, $00, $14, $3D, $03, $04, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_003:
+; preview palette of record 3 (MERRY CHRISTMAS): 2 x 16 colour indexes
+    .byte $30, $3C, $22, $2C, $3D, $30, $24, $1C, $26, $2A, $1B, $00, $29, $21, $04, $FF
+    .byte $03, $3F, $19, $17, $2B, $24, $3E, $00, $00, $0E, $03, $00, $05, $03, $16, $FF
+
+PreviewPal_004:
+; preview palette of record 4 (FROG HOME): 2 x 16 colour indexes
+    .byte $30, $12, $07, $2D, $15, $2B, $20, $07, $10, $10, $31, $00, $10, $23, $FF, $FF
+    .byte $03, $3E, $01, $0A, $00, $37, $01, $22, $05, $06, $0D, $0B, $13, $1B, $FF, $FF
+
+PreviewPal_005:
+; preview palette of record 5 (CURLY MONKEY2): 2 x 16 colour indexes
+    .byte $30, $00, $00, $11, $25, $1A, $14, $1C, $2A, $3B, $2B, $2B, $1B, $25, $2A, $FF
+    .byte $03, $00, $2C, $14, $21, $1E, $15, $0E, $2A, $14, $05, $33, $04, $35, $1B, $FF
+
+PreviewPal_006:
+; preview palette of record 6 (THUNDER MAN): 2 x 16 colour indexes
+    .byte $30, $11, $00, $21, $14, $16, $24, $1A, $04, $19, $2B, $1A, $2A, $1B, $3A, $FF
+    .byte $0B, $14, $00, $20, $11, $12, $25, $1E, $36, $00, $37, $23, $32, $0D, $10, $FF
+
+PreviewPal_007:
+; preview palette of record 7 (VANGUARD): 2 x 16 colour indexes
+    .byte $30, $0B, $1B, $00, $00, $3C, $10, $25, $3D, $2B, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $01, $37, $00, $22, $2B, $0E, $19, $3F, $00, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_008:
+; preview palette of record 8 (BATTLE PLAN): 2 x 16 colour indexes
+    .byte $30, $26, $27, $1B, $29, $1B, $2B, $34, $04, $3A, $29, $3B, $00, $1C, $3D, $FF
+    .byte $03, $19, $15, $1A, $11, $16, $1E, $08, $0D, $2A, $2A, $1E, $00, $2B, $3B, $FF
+
+PreviewPal_009:
+; preview palette of record 9 (CHAMPION BOAT): 2 x 16 colour indexes
+    .byte $30, $07, $25, $29, $22, $22, $11, $14, $30, $2B, $2A, $11, $00, $2A, $22, $FF
+    .byte $03, $17, $12, $16, $0D, $25, $3A, $3B, $39, $37, $2E, $14, $00, $0D, $24, $FF
+
+PreviewPal_010:
+; preview palette of record 10 (CURLY MONKEY): 2 x 16 colour indexes
+    .byte $0D, $2B, $29, $06, $13, $34, $12, $00, $14, $24, $09, $38, $3B, $19, $3D, $FF
+    .byte $3C, $23, $1B, $0F, $0A, $0E, $05, $00, $11, $04, $1A, $15, $26, $04, $3B, $FF
+
+PreviewPal_011:
+; preview palette of record 11 (ENCHANTER): 2 x 16 colour indexes
+    .byte $30, $2D, $2C, $00, $12, $35, $29, $15, $27, $39, $2B, $06, $24, $34, $21, $FF
+    .byte $03, $2B, $37, $00, $18, $25, $32, $2E, $15, $38, $22, $26, $15, $35, $24, $FF
+
+PreviewPal_012:
+; preview palette of record 12 (FISHING): 2 x 16 colour indexes
+    .byte $30, $13, $13, $34, $05, $11, $17, $00, $37, $22, $0B, $09, $28, $2B, $1C, $FF
+    .byte $03, $21, $19, $25, $2A, $10, $2E, $00, $1D, $08, $22, $0D, $04, $3E, $3F, $FF
+
+PreviewPal_013:
+; preview palette of record 13 (KING): 2 x 16 colour indexes
+    .byte $30, $2A, $1B, $2B, $15, $23, $00, $12, $24, $04, $1D, $1B, $18, $0B, $1C, $FF
+    .byte $07, $00, $01, $15, $19, $24, $00, $14, $25, $35, $02, $17, $36, $3F, $03, $FF
+
+PreviewPal_014:
+; preview palette of record 14 (HARD MISSION): 2 x 16 colour indexes
+    .byte $30, $00, $20, $31, $20, $04, $22, $39, $14, $2C, $34, $03, $35, $3D, $FF, $FF
+    .byte $07, $04, $14, $14, $0C, $15, $25, $2A, $32, $37, $20, $2A, $2C, $3F, $FF, $FF
+
+PreviewPal_015:
+; preview palette of record 15 (SKY DREAMER): 2 x 16 colour indexes
+    .byte $30, $14, $00, $30, $0B, $2B, $2D, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $13, $00, $39, $01, $00, $2B, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_016:
+; preview palette of record 16 (SKYWING): 2 x 16 colour indexes
+    .byte $30, $1D, $31, $0B, $3D, $20, $00, $38, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $2B, $14, $01, $0E, $37, $00, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_017:
+; preview palette of record 17 (ZOOMING): 2 x 16 colour indexes
+    .byte $30, $09, $37, $17, $17, $2A, $38, $23, $24, $00, $2B, $1A, $00, $34, $28, $FF
+    .byte $03, $2F, $2A, $26, $1E, $37, $1E, $15, $21, $00, $11, $04, $14, $31, $12, $FF
+
+PreviewPal_018:
+; preview palette of record 18 (ABSCONDEE): 2 x 16 colour indexes
+    .byte $30, $06, $00, $00, $10, $17, $00, $1B, $3D, $3D, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $00, $01, $0E, $07, $00, $3F, $19, $3F, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_019:
+; preview palette of record 19 (AGILE MICE): 2 x 16 colour indexes
+    .byte $30, $00, $24, $13, $13, $2B, $14, $2B, $13, $1B, $14, $1A, $1A, $16, $25, $FF
+    .byte $03, $00, $14, $28, $0D, $3B, $2E, $32, $25, $15, $35, $1E, $08, $1B, $1A, $FF
+
+PreviewPal_020:
+; preview palette of record 20 (ALONE): 2 x 16 colour indexes
+    .byte $30, $03, $00, $1C, $1B, $22, $22, $2B, $27, $28, $1A, $24, $02, $16, $2A, $FF
+    .byte $03, $18, $00, $17, $16, $2C, $09, $0D, $29, $3A, $3B, $39, $0B, $0A, $28, $FF
+
+PreviewPal_021:
+; preview palette of record 21 (AMUSEMENT PARK2): 2 x 16 colour indexes
+    .byte $30, $24, $22, $35, $29, $2A, $1B, $39, $06, $00, $1B, $1B, $08, $13, $13, $FF
+    .byte $03, $15, $09, $29, $2A, $36, $3B, $2D, $0F, $00, $12, $2B, $29, $14, $0E, $FF
+
+PreviewPal_022:
+; preview palette of record 22 (AVIATOR): 2 x 16 colour indexes
+    .byte $30, $21, $1B, $14, $1C, $2A, $19, $25, $28, $14, $00, $29, $0C, $14, $1B, $FF
+    .byte $03, $3E, $3B, $2A, $2F, $26, $1A, $1D, $1D, $15, $00, $0D, $1F, $1C, $0C, $FF
+
+PreviewPal_023:
+; preview palette of record 23 (BACK GAMMON): 2 x 16 colour indexes
+    .byte $0D, $3C, $35, $06, $35, $05, $34, $00, $06, $18, $3A, $2D, $3A, $1B, $00, $FF
+    .byte $3C, $3B, $28, $35, $34, $29, $18, $00, $09, $10, $04, $2F, $10, $00, $03, $FF
+
+PreviewPal_024:
+; preview palette of record 24 (BACK STROKE): 2 x 16 colour indexes
+    .byte $30, $11, $3D, $1B, $32, $30, $1D, $0B, $31, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $04, $3F, $37, $38, $39, $0E, $01, $14, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_025:
+; preview palette of record 25 (BALLOON LABYRINTH): 2 x 16 colour indexes
+    .byte $30, $10, $00, $3C, $1D, $2C, $2A, $29, $2C, $1C, $1C, $2C, $35, $3B, $14, $FF
+    .byte $03, $01, $00, $12, $0E, $05, $00, $10, $19, $26, $27, $3B, $15, $2A, $16, $FF
+
+PreviewPal_026:
+; preview palette of record 26 (BREAST STROKE): 2 x 16 colour indexes
+    .byte $30, $00, $10, $21, $02, $2B, $3D, $2C, $2B, $1C, $19, $28, $01, $00, $1A, $FF
+    .byte $03, $00, $02, $05, $0B, $26, $3B, $2B, $12, $17, $09, $04, $18, $24, $2D, $FF
+
+PreviewPal_027:
+; preview palette of record 27 (BUTTERFLY STROKE): 2 x 16 colour indexes
+    .byte $30, $00, $2B, $1B, $0D, $3B, $3A, $10, $03, $10, $27, $01, $30, $2C, $2B, $FF
+    .byte $03, $00, $16, $0A, $13, $22, $0D, $18, $1D, $28, $3E, $35, $34, $2B, $3F, $FF
+
+PreviewPal_028:
+; preview palette of record 28 (CHECKERS): 2 x 16 colour indexes
+    .byte $30, $00, $3D, $1B, $30, $2D, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $3F, $37, $39, $2B, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_029:
+; preview palette of record 29 (CHINESE CHECKERS): 2 x 16 colour indexes
+    .byte $30, $3D, $11, $30, $2B, $00, $06, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $3F, $04, $39, $00, $00, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_030:
+; preview palette of record 30 (CRAPS): 2 x 16 colour indexes
+    .byte $30, $2B, $2A, $1D, $25, $09, $2B, $25, $0B, $05, $2D, $3C, $0C, $00, $04, $FF
+    .byte $03, $04, $04, $00, $08, $0D, $2A, $15, $33, $0D, $37, $3F, $2F, $00, $1C, $FF
+
+PreviewPal_031:
+; preview palette of record 31 (CRAZY EIGHTS): 2 x 16 colour indexes
+    .byte $30, $00, $00, $00, $3D, $06, $18, $1D, $37, $19, $28, $00, $24, $31, $13, $FF
+    .byte $03, $3C, $30, $10, $3F, $0D, $04, $37, $14, $0C, $08, $00, $11, $04, $0D, $FF
+
+PreviewPal_032:
+; preview palette of record 32 (DEFIER): 2 x 16 colour indexes
+    .byte $0D, $34, $24, $00, $1C, $08, $14, $15, $01, $22, $2C, $3B, $1B, $29, $29, $FF
+    .byte $3C, $0A, $0E, $00, $27, $17, $11, $26, $05, $21, $37, $22, $12, $09, $04, $FF
+
+PreviewPal_033:
+; preview palette of record 33 (DEFORMABLE): 2 x 16 colour indexes
+    .byte $30, $1B, $2B, $2D, $1D, $3D, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $37, $00, $2B, $0E, $3F, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_034:
+; preview palette of record 34 (DISTINCTION): 2 x 16 colour indexes
+    .byte $30, $3C, $07, $22, $14, $1B, $24, $31, $10, $18, $00, $18, $1B, $0D, $2B, $FF
+    .byte $03, $3F, $07, $05, $02, $2B, $2A, $25, $1C, $26, $00, $09, $12, $1B, $04, $FF
+
+PreviewPal_035:
+; preview palette of record 35 (DOMINOES): 2 x 16 colour indexes
+    .byte $30, $30, $3D, $00, $1D, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $04, $3F, $00, $0E, $2E, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_036:
+; preview palette of record 36 (FATEFUL BATTLE): 2 x 16 colour indexes
+    .byte $30, $11, $20, $02, $00, $02, $37, $1A, $33, $34, $31, $00, $3C, $28, $17, $FF
+    .byte $03, $29, $31, $3A, $29, $19, $36, $37, $25, $19, $14, $00, $3B, $26, $26, $FF
+
+PreviewPal_037:
+; preview palette of record 37 (FREESTYLE STROKE): 2 x 16 colour indexes
+    .byte $30, $11, $3D, $1B, $32, $30, $31, $1D, $0B, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $04, $3F, $37, $38, $39, $14, $0E, $01, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_038:
+; preview palette of record 38 (FRONTAL FIRE): 2 x 16 colour indexes
+    .byte $30, $11, $12, $21, $34, $00, $16, $36, $08, $3B, $09, $24, $17, $1B, $06, $FF
+    .byte $03, $1D, $11, $0C, $21, $00, $11, $11, $1E, $1A, $12, $14, $1D, $37, $26, $FF
+
+PreviewPal_039:
+; preview palette of record 39 (FRUIT BOXES): 2 x 16 colour indexes
+    .byte $30, $14, $14, $14, $27, $00, $1B, $19, $1C, $1C, $28, $27, $3B, $0B, $1A, $FF
+    .byte $03, $2C, $20, $14, $11, $00, $1A, $2E, $1B, $33, $25, $18, $0D, $0A, $04, $FF
+
+PreviewPal_040:
+; preview palette of record 40 (GALLAGANT): 2 x 16 colour indexes
+    .byte $30, $30, $31, $1B, $2B, $10, $3C, $00, $3D, $2D, $1D, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $39, $14, $37, $00, $0E, $2B, $00, $3F, $2B, $0E, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_041:
+; preview palette of record 41 (GREEDY): 2 x 16 colour indexes
+    .byte $0D, $03, $33, $12, $20, $35, $0B, $2A, $3C, $1C, $00, $3D, $29, $2C, $1B, $FF
+    .byte $3C, $17, $16, $0E, $01, $04, $0E, $09, $16, $17, $00, $37, $19, $25, $2A, $FF
+
+PreviewPal_042:
+; preview palette of record 42 (STAR): 2 x 16 colour indexes
+    .byte $30, $00, $3D, $14, $15, $15, $0B, $36, $24, $26, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $3F, $32, $3B, $28, $31, $1D, $1A, $27, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_043:
+; preview palette of record 43 (HEROES MICE): 2 x 16 colour indexes
+    .byte $0D, $10, $13, $24, $3C, $23, $00, $2B, $10, $1D, $28, $2A, $2D, $2B, $10, $FF
+    .byte $38, $36, $37, $25, $37, $12, $00, $2A, $20, $13, $0D, $04, $25, $0E, $03, $FF
+
+PreviewPal_044:
+; preview palette of record 44 (HEROES MICE2): 2 x 16 colour indexes
+    .byte $30, $10, $00, $2B, $2B, $2B, $2C, $33, $39, $21, $2B, $29, $34, $14, $16, $FF
+    .byte $03, $3E, $00, $2A, $1A, $2F, $3F, $2D, $2D, $05, $11, $04, $24, $0A, $17, $FF
+
+PreviewPal_045:
+; preview palette of record 45 (HOMING CHICKEN): 2 x 16 colour indexes
+    .byte $30, $23, $1A, $2C, $0D, $2D, $3B, $00, $1B, $24, $2A, $12, $2D, $1C, $11, $FF
+    .byte $03, $05, $00, $16, $06, $05, $19, $00, $1B, $13, $27, $06, $3F, $26, $18, $FF
+
+PreviewPal_046:
+; preview palette of record 46 (INVINCIBLE GIRL): 2 x 16 colour indexes
+    .byte $30, $35, $12, $1B, $18, $28, $00, $1A, $16, $04, $14, $2A, $2A, $17, $2B, $FF
+    .byte $03, $1D, $09, $37, $26, $05, $00, $27, $1A, $0A, $0B, $1B, $25, $28, $3A, $FF
+
+PreviewPal_047:
+; preview palette of record 47 (IRRIGATE): 2 x 16 colour indexes
+    .byte $0D, $26, $24, $19, $1A, $16, $33, $39, $00, $2B, $3C, $1B, $2C, $24, $11, $FF
+    .byte $3C, $16, $06, $1B, $23, $0F, $09, $2A, $00, $09, $1D, $04, $3B, $25, $20, $FF
+
+PreviewPal_048:
+; preview palette of record 48 (JIG CHICK): 2 x 16 colour indexes
+    .byte $30, $30, $21, $13, $2B, $2A, $1A, $3B, $1B, $3C, $3D, $00, $3B, $34, $1D, $FF
+    .byte $03, $21, $19, $2A, $2A, $21, $1A, $09, $04, $12, $2F, $00, $3F, $35, $06, $FF
+
+PreviewPal_049:
+; preview palette of record 49 (JUMPING KID): 2 x 16 colour indexes
+    .byte $30, $00, $31, $30, $0B, $06, $2D, $10, $14, $24, $07, $2B, $1D, $3D, $10, $FF
+    .byte $03, $00, $14, $04, $01, $00, $2B, $02, $3E, $00, $3C, $00, $2B, $3F, $0E, $FF
+
+PreviewPal_050:
+; preview palette of record 50 (JUMPING WEALD): 2 x 16 colour indexes
+    .byte $30, $0D, $2D, $00, $00, $0C, $3D, $2C, $10, $3C, $00, $24, $28, $34, $20, $FF
+    .byte $03, $1F, $27, $00, $3C, $00, $01, $0B, $3E, $3F, $02, $0B, $2A, $15, $01, $FF
+
+PreviewPal_051:
+; preview palette of record 51 (KNOCKING): 2 x 16 colour indexes
+    .byte $31, $3C, $04, $13, $28, $15, $38, $00, $06, $11, $1A, $14, $20, $3C, $1B, $FF
+    .byte $07, $3F, $29, $15, $3A, $2D, $2A, $00, $1A, $14, $2B, $0F, $02, $11, $04, $FF
+
+PreviewPal_052:
+; preview palette of record 52 (KNOCK IT): 2 x 16 colour indexes
+    .byte $30, $31, $10, $29, $13, $00, $13, $02, $23, $2B, $2A, $1B, $14, $2B, $0B, $FF
+    .byte $03, $2C, $31, $36, $15, $00, $14, $26, $36, $19, $29, $22, $3F, $3B, $2F, $FF
+
+PreviewPal_053:
+; preview palette of record 53 (MAD XMAS): 2 x 16 colour indexes
+    .byte $30, $00, $00, $30, $06, $2B, $1D, $10, $1D, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $01, $00, $04, $00, $00, $0E, $0E, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_054:
+; preview palette of record 54 (MAN IN RED): 2 x 16 colour indexes
+    .byte $30, $30, $07, $00, $2B, $3D, $30, $2D, $1D, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $39, $1C, $00, $00, $0E, $04, $2B, $0E, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_055:
+; preview palette of record 55 (MERRY CHRISTMAS): 2 x 16 colour indexes
+    .byte $0D, $2B, $2B, $3B, $3D, $3D, $1B, $14, $38, $2D, $05, $1A, $34, $34, $00, $FF
+    .byte $3C, $11, $04, $19, $26, $2B, $16, $05, $18, $37, $0F, $17, $0A, $14, $00, $FF
+
+PreviewPal_056:
+; preview palette of record 56 (MIKE PIG): 2 x 16 colour indexes
+    .byte $30, $24, $00, $21, $2A, $3B, $18, $39, $14, $39, $2B, $1A, $29, $18, $0B, $FF
+    .byte $0B, $32, $00, $08, $3F, $3E, $29, $28, $3B, $2A, $2B, $16, $0D, $09, $1B, $FF
+
+PreviewPal_057:
+; preview palette of record 57 (MONSTER CHASER): 2 x 16 colour indexes
+    .byte $30, $36, $07, $07, $14, $2B, $00, $2C, $1C, $17, $3B, $36, $2A, $2B, $34, $FF
+    .byte $03, $05, $06, $16, $09, $16, $00, $2B, $1B, $26, $37, $1D, $26, $09, $3A, $FF
+
+PreviewPal_058:
+; preview palette of record 58 (MOTORBOAT): 2 x 16 colour indexes
+    .byte $30, $10, $21, $20, $18, $00, $17, $11, $28, $3A, $13, $24, $3C, $1C, $0D, $FF
+    .byte $07, $3E, $29, $39, $37, $00, $1E, $31, $32, $3B, $15, $18, $11, $16, $17, $FF
+
+PreviewPal_059:
+; preview palette of record 59 (OCTOPUS): 2 x 16 colour indexes
+    .byte $30, $3D, $30, $31, $00, $11, $1D, $2B, $30, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $3F, $39, $14, $22, $04, $0E, $00, $04, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_060:
+; preview palette of record 60 (OUTRUN): 2 x 16 colour indexes
+    .byte $30, $20, $12, $00, $3C, $2A, $13, $19, $2B, $2B, $2C, $20, $03, $12, $25, $FF
+    .byte $03, $01, $0A, $00, $33, $26, $25, $09, $12, $04, $17, $24, $13, $31, $3A, $FF
+
+PreviewPal_061:
+; preview palette of record 61 (PATTERNMAKER): 2 x 16 colour indexes
+    .byte $30, $00, $2B, $2C, $1D, $1B, $3A, $29, $26, $2B, $2C, $14, $04, $12, $21, $FF
+    .byte $03, $00, $1A, $2B, $17, $0A, $2E, $05, $29, $3E, $3F, $21, $33, $3B, $2E, $FF
+
+PreviewPal_062:
+; preview palette of record 62 (POLEAXE): 2 x 16 colour indexes
+    .byte $30, $33, $04, $00, $36, $36, $18, $25, $04, $3C, $33, $0B, $1B, $0B, $16, $FF
+    .byte $03, $04, $01, $00, $19, $2E, $22, $0D, $11, $3B, $10, $2F, $33, $23, $16, $FF
+
+PreviewPal_063:
+; preview palette of record 63 (PONG PONG): 2 x 16 colour indexes
+    .byte $30, $10, $14, $00, $30, $3D, $39, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $0E, $13, $00, $39, $3F, $2F, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_064:
+; preview palette of record 64 (PREY): 2 x 16 colour indexes
+    .byte $30, $24, $17, $29, $2B, $00, $08, $3B, $25, $29, $12, $29, $2A, $16, $08, $FF
+    .byte $03, $3A, $3F, $3F, $26, $00, $15, $10, $14, $0C, $01, $11, $05, $12, $06, $FF
+
+PreviewPal_065:
+; preview palette of record 65 (PUPPET SHOW): 2 x 16 colour indexes
+    .byte $30, $24, $21, $15, $12, $1B, $13, $13, $3B, $2D, $00, $14, $33, $2C, $2B, $FF
+    .byte $07, $19, $20, $05, $14, $1B, $0B, $16, $3B, $01, $00, $32, $29, $39, $38, $FF
+
+PreviewPal_066:
+; preview palette of record 66 (PUZZLE BLOCKS): 2 x 16 colour indexes
+    .byte $30, $0D, $1D, $00, $0D, $08, $29, $2D, $0D, $2D, $0C, $2D, $2A, $3D, $3B, $FF
+    .byte $03, $3F, $3F, $00, $27, $16, $11, $2B, $1B, $16, $0A, $0A, $05, $0E, $05, $FF
+
+PreviewPal_067:
+; preview palette of record 67 (REPAIR URGENTLY): 2 x 16 colour indexes
+    .byte $30, $37, $29, $00, $2A, $24, $24, $13, $1A, $1A, $1B, $1B, $20, $15, $34, $FF
+    .byte $03, $25, $11, $00, $04, $09, $0B, $06, $16, $26, $33, $13, $24, $2A, $39, $FF
+
+PreviewPal_068:
+; preview palette of record 68 (REVERSI): 2 x 16 colour indexes
+    .byte $30, $00, $10, $3D, $3D, $20, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $01, $3F, $0E, $37, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_069:
+; preview palette of record 69 (ROAD MOUND): 2 x 16 colour indexes
+    .byte $30, $10, $00, $13, $00, $12, $00, $14, $19, $2A, $2A, $2D, $1B, $3B, $2B, $FF
+    .byte $07, $35, $35, $3E, $14, $19, $00, $22, $27, $08, $14, $29, $37, $2E, $26, $FF
+
+PreviewPal_070:
+; preview palette of record 70 (ROULETTE): 2 x 16 colour indexes
+    .byte $30, $14, $24, $00, $3D, $04, $39, $04, $09, $0A, $2B, $3B, $1D, $0C, $1D, $FF
+    .byte $03, $35, $2D, $00, $3F, $25, $3E, $2D, $21, $23, $0C, $0C, $00, $2F, $2F, $FF
+
+PreviewPal_071:
+; preview palette of record 71 (SLOTS): 2 x 16 colour indexes
+    .byte $30, $3D, $00, $2C, $1B, $1C, $2B, $0B, $3B, $2B, $23, $34, $24, $23, $02, $FF
+    .byte $03, $3F, $00, $27, $12, $1B, $04, $05, $14, $26, $14, $20, $2D, $0A, $0B, $FF
+
+PreviewPal_072:
+; preview palette of record 72 (SNOW BALL): 2 x 16 colour indexes
+    .byte $30, $00, $30, $29, $3D, $33, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $39, $3F, $3F, $3E, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_073:
+; preview palette of record 73 (SPADES): 2 x 16 colour indexes
+    .byte $30, $30, $00, $3D, $34, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $04, $00, $3F, $27, $19, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_074:
+; preview palette of record 74 (SPEED MAN): 2 x 16 colour indexes
+    .byte $31, $01, $33, $02, $13, $00, $22, $13, $24, $2B, $0B, $24, $19, $3D, $2C, $FF
+    .byte $07, $2C, $39, $36, $18, $00, $05, $0A, $15, $17, $2F, $29, $28, $26, $1A, $FF
+
+PreviewPal_075:
+; preview palette of record 75 (SPRING JESTER): 2 x 16 colour indexes
+    .byte $30, $28, $01, $00, $05, $24, $18, $2B, $39, $0A, $39, $36, $18, $2B, $1A, $FF
+    .byte $03, $08, $18, $00, $11, $1D, $2E, $37, $2E, $0D, $1D, $22, $22, $0D, $2B, $FF
+
+PreviewPal_076:
+; preview palette of record 76 (SUDOKU): 2 x 16 colour indexes
+    .byte $30, $0D, $00, $10, $3D, $20, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $3F, $00, $0E, $3F, $37, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_077:
+; preview palette of record 77 (SWING): 2 x 16 colour indexes
+    .byte $30, $00, $00, $11, $11, $2C, $14, $29, $1B, $2A, $1C, $0C, $29, $25, $2A, $FF
+    .byte $03, $01, $00, $14, $2C, $3F, $31, $3A, $12, $26, $2B, $1B, $04, $19, $11, $FF
+
+PreviewPal_078:
+; preview palette of record 78 (SYMBOL PUZZLE): 2 x 16 colour indexes
+    .byte $30, $00, $14, $04, $34, $2B, $3A, $34, $2A, $0B, $04, $27, $39, $18, $0B, $FF
+    .byte $03, $00, $06, $01, $06, $13, $12, $0F, $06, $0F, $07, $01, $23, $16, $23, $FF
+
+PreviewPal_079:
+; preview palette of record 79 (TEAM STAR): 2 x 16 colour indexes
+    .byte $30, $31, $02, $00, $28, $2A, $2B, $13, $12, $23, $26, $2D, $1B, $3A, $2D, $FF
+    .byte $03, $3D, $36, $00, $0D, $31, $08, $23, $0B, $0E, $10, $1B, $3A, $30, $3B, $FF
+
+PreviewPal_080:
+; preview palette of record 80 (TOWER): 2 x 16 colour indexes
+    .byte $0D, $2B, $2C, $00, $0B, $2B, $2A, $13, $24, $14, $36, $12, $3B, $04, $38, $FF
+    .byte $3C, $2F, $1A, $00, $23, $2E, $11, $12, $1B, $0D, $24, $14, $21, $36, $39, $FF
+
+PreviewPal_081:
+; preview palette of record 81 (U F O): 2 x 16 colour indexes
+    .byte $30, $00, $22, $33, $17, $1B, $2B, $2B, $3B, $11, $20, $33, $20, $13, $13, $FF
+    .byte $03, $00, $08, $10, $25, $3F, $3E, $35, $3F, $10, $24, $39, $34, $3A, $2A, $FF
+
+PreviewPal_082:
+; preview palette of record 82 (UNUSUAL SPACE): 2 x 16 colour indexes
+    .byte $30, $00, $11, $11, $21, $11, $11, $15, $27, $29, $1C, $11, $2A, $24, $2D, $FF
+    .byte $03, $00, $19, $21, $18, $05, $06, $16, $2E, $04, $37, $24, $11, $3D, $23, $FF
+
+PreviewPal_083:
+; preview palette of record 83 (WARRIOR): 2 x 16 colour indexes
+    .byte $30, $20, $10, $12, $3D, $00, $1D, $1D, $10, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $02, $01, $20, $3F, $00, $2B, $0E, $0E, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_084:
+; preview palette of record 84 (WORM DREAM): 2 x 16 colour indexes
+    .byte $0D, $05, $06, $34, $24, $16, $24, $22, $12, $2A, $2B, $2B, $34, $1A, $00, $FF
+    .byte $3C, $0B, $17, $06, $16, $2F, $2A, $21, $0D, $3B, $2A, $1A, $14, $0D, $00, $FF
+
+PreviewPal_085:
+; preview palette of record 85 (ARCHERY): 2 x 16 colour indexes
+    .byte $30, $25, $3D, $30, $11, $14, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $19, $3F, $04, $04, $3E, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_086:
+; preview palette of record 86 (BUBBLES): 2 x 16 colour indexes
+    .byte $30, $00, $28, $29, $1C, $0C, $1C, $2C, $1D, $3D, $19, $1B, $3B, $3D, $2C, $FF
+    .byte $03, $00, $11, $05, $23, $06, $12, $06, $17, $2B, $09, $01, $01, $12, $17, $FF
+
+PreviewPal_087:
+; preview palette of record 87 (CARIBBEAN): 2 x 16 colour indexes
+    .byte $30, $10, $20, $00, $33, $2B, $3D, $15, $3D, $3A, $1B, $1B, $3B, $3A, $3B, $FF
+    .byte $03, $01, $01, $00, $00, $2A, $3E, $19, $3F, $12, $12, $1B, $1B, $13, $27, $FF
+
+PreviewPal_088:
+; preview palette of record 88 (CRYSTAL): 2 x 16 colour indexes
+    .byte $30, $0D, $35, $39, $19, $0A, $06, $2B, $39, $1B, $00, $3B, $1D, $1B, $1B, $FF
+    .byte $03, $2B, $04, $04, $0D, $16, $09, $1E, $19, $1A, $00, $26, $33, $00, $26, $FF
+
+PreviewPal_089:
+; preview palette of record 89 (DISCUS THROW): 2 x 16 colour indexes
+    .byte $30, $00, $3D, $09, $07, $20, $30, $06, $0B, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $3F, $3E, $3C, $02, $04, $00, $01, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_090:
+; preview palette of record 90 (EARTH FIGHTER): 2 x 16 colour indexes
+    .byte $30, $02, $3C, $13, $13, $26, $00, $12, $01, $35, $3B, $1B, $19, $1B, $1B, $FF
+    .byte $07, $28, $3B, $18, $29, $19, $00, $0A, $0B, $09, $2D, $0E, $2A, $36, $17, $FF
+
+PreviewPal_091:
+; preview palette of record 91 (FALLING): 2 x 16 colour indexes
+    .byte $30, $00, $12, $00, $1D, $30, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $20, $01, $2B, $04, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_092:
+; preview palette of record 92 (FIVE DAYS): 2 x 16 colour indexes
+    .byte $30, $12, $00, $0B, $1D, $30, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $20, $00, $01, $2B, $04, $01, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_093:
+; preview palette of record 93 (GHOST PALACE): 2 x 16 colour indexes
+    .byte $31, $3B, $1B, $2B, $2A, $1B, $21, $12, $21, $00, $3C, $24, $16, $17, $3A, $FF
+    .byte $07, $27, $13, $0D, $0C, $1A, $0A, $07, $09, $00, $3B, $29, $3A, $30, $3D, $FF
+
+PreviewPal_094:
+; preview palette of record 94 (GIRL): 2 x 16 colour indexes
+    .byte $30, $12, $12, $10, $00, $2B, $20, $11, $29, $2B, $24, $23, $2A, $2A, $19, $FF
+    .byte $07, $24, $36, $39, $00, $2F, $34, $3F, $1B, $12, $0E, $09, $2E, $09, $29, $FF
+
+PreviewPal_095:
+; preview palette of record 95 (HARBOR): 2 x 16 colour indexes
+    .byte $30, $00, $06, $2B, $12, $13, $14, $18, $04, $37, $07, $24, $3A, $1B, $04, $FF
+    .byte $03, $00, $00, $2F, $05, $11, $0E, $1A, $1C, $19, $2A, $31, $32, $09, $24, $FF
+
+PreviewPal_096:
+; preview palette of record 96 (HIGH JUMP): 2 x 16 colour indexes
+    .byte $30, $09, $07, $11, $30, $10, $3D, $1D, $0B, $3D, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $3E, $3C, $04, $04, $0E, $3F, $0E, $01, $19, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_097:
+; preview palette of record 97 (HUNTER ALONE): 2 x 16 colour indexes
+    .byte $30, $00, $22, $14, $08, $36, $3D, $3B, $18, $35, $2A, $1B, $2B, $04, $3B, $FF
+    .byte $03, $00, $0C, $15, $26, $19, $3B, $2A, $0A, $09, $0F, $1F, $1E, $0D, $05, $FF
+
+PreviewPal_098:
+; preview palette of record 98 (ICARIAN): 2 x 16 colour indexes
+    .byte $30, $00, $02, $32, $28, $2B, $25, $1C, $0A, $28, $24, $03, $3B, $0B, $3B, $FF
+    .byte $03, $00, $09, $14, $2A, $3B, $11, $2B, $16, $36, $29, $29, $09, $0A, $10, $FF
+
+PreviewPal_099:
+; preview palette of record 99 (JAVELIN): 2 x 16 colour indexes
+    .byte $30, $30, $10, $11, $1D, $0B, $3D, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $04, $0E, $04, $0E, $01, $19, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_100:
+; preview palette of record 100 (LONG JUMP): 2 x 16 colour indexes
+    .byte $30, $14, $30, $00, $0B, $1D, $3D, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $13, $04, $00, $01, $0E, $19, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_101:
+; preview palette of record 101 (LUNATION): 2 x 16 colour indexes
+    .byte $30, $1B, $00, $1D, $3D, $06, $2D, $0B, $0A, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $37, $00, $0E, $3F, $00, $2B, $3F, $2C, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_102:
+; preview palette of record 102 (MAGIC POND): 2 x 16 colour indexes
+    .byte $30, $12, $22, $00, $30, $00, $24, $3D, $29, $26, $2A, $17, $1C, $0A, $04, $FF
+    .byte $03, $06, $11, $00, $2C, $14, $21, $3F, $2A, $1E, $3A, $04, $15, $2B, $1B, $FF
+
+PreviewPal_103:
+; preview palette of record 103 (OLDMAID): 2 x 16 colour indexes
+    .byte $30, $00, $3D, $1D, $30, $07, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $3F, $0E, $39, $3C, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_104:
+; preview palette of record 104 (100M DASH): 2 x 16 colour indexes
+    .byte $30, $00, $21, $00, $11, $1A, $0B, $2D, $1C, $18, $39, $0A, $0D, $3B, $27, $FF
+    .byte $03, $3C, $01, $00, $06, $16, $27, $3B, $1F, $0D, $0D, $25, $3F, $28, $18, $FF
+
+PreviewPal_105:
+; preview palette of record 105 (110M HURDLES): 2 x 16 colour indexes
+    .byte $30, $00, $21, $11, $17, $2A, $2C, $34, $1C, $17, $2D, $28, $18, $3B, $1B, $FF
+    .byte $03, $00, $01, $06, $00, $16, $32, $1A, $1F, $11, $3B, $10, $21, $24, $29, $FF
+
+PreviewPal_106:
+; preview palette of record 106 (SHARK): 2 x 16 colour indexes
+    .byte $30, $00, $25, $22, $00, $00, $3D, $1B, $3C, $2D, $0C, $18, $0B, $05, $10, $10
+    .byte $03, $34, $2D, $28, $1C, $00, $3F, $12, $1E, $2B, $01, $00, $3C, $24, $02, $01
+
+PreviewPal_107:
+; preview palette of record 107 (SHOOT): 2 x 16 colour indexes
+    .byte $30, $2D, $00, $06, $3D, $1C, $29, $25, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $02, $00, $01, $3F, $01, $2A, $19, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_108:
+; preview palette of record 108 (SHOT PUT): 2 x 16 colour indexes
+    .byte $30, $00, $3D, $09, $07, $20, $30, $1D, $0B, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $3F, $3E, $3C, $02, $04, $0E, $01, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_109:
+; preview palette of record 109 (SWIFT RIDER): 2 x 16 colour indexes
+    .byte $30, $2A, $2A, $2B, $0B, $00, $1B, $2B, $27, $16, $2D, $36, $18, $3D, $0D, $FF
+    .byte $03, $33, $33, $37, $2B, $00, $1E, $2A, $15, $0D, $1F, $04, $04, $11, $12, $FF
+
+PreviewPal_110:
+; preview palette of record 110 (TELEPORT): 2 x 16 colour indexes
+    .byte $0D, $00, $32, $00, $24, $1C, $3C, $0B, $14, $29, $17, $21, $33, $25, $12, $FF
+    .byte $3C, $06, $05, $00, $15, $2F, $3B, $17, $16, $2A, $36, $20, $35, $29, $14, $FF
+
+PreviewPal_111:
+; preview palette of record 111 (THINICE): 2 x 16 colour indexes
+    .byte $30, $0C, $00, $2C, $01, $28, $29, $3C, $04, $00, $14, $26, $04, $34, $35, $FF
+    .byte $03, $3E, $20, $35, $14, $2A, $20, $3F, $04, $00, $32, $36, $37, $2D, $18, $FF
+
+PreviewPal_112:
+; preview palette of record 112 (TRIPLE JUMP): 2 x 16 colour indexes
+    .byte $30, $14, $30, $00, $0B, $1D, $3D, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $13, $04, $00, $01, $0E, $19, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_113:
+; preview palette of record 113 (TWIN CARDS): 2 x 16 colour indexes
+    .byte $30, $31, $1D, $3D, $00, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $14, $0E, $3F, $22, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_114:
+; preview palette of record 114 (TWIN FISH): 2 x 16 colour indexes
+    .byte $30, $30, $12, $00, $11, $2D, $1D, $0B, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $39, $20, $28, $04, $2B, $0E, $01, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_115:
+; preview palette of record 115 (GUARD RADISH): 2 x 16 colour indexes
+    .byte $30, $15, $22, $25, $26, $3D, $10, $2A, $24, $2D, $1B, $2D, $25, $1C, $FF, $FF
+    .byte $03, $31, $08, $0D, $00, $3F, $01, $2E, $02, $0E, $01, $01, $00, $23, $FF, $FF
+
+PreviewPal_116:
+; preview palette of record 116 (JAN KEN PUNCH): 2 x 16 colour indexes
+    .byte $32, $20, $3D, $00, $2D, $2C, $2B, $0C, $08, $19, $25, $34, $0B, $1B, $FF, $FF
+    .byte $03, $02, $3F, $00, $03, $0E, $09, $27, $05, $22, $15, $0C, $3F, $00, $FF, $FF
+
+PreviewPal_117:
+; preview palette of record 117 (HORSE RACING): 2 x 16 colour indexes
+    .byte $30, $23, $3D, $00, $25, $38, $0C, $3D, $2A, $2A, $2D, $00, $09, $00, $00, $FF
+    .byte $03, $3E, $03, $00, $04, $00, $03, $3F, $0A, $0D, $1A, $01, $37, $2D, $0E, $FF
+
+PreviewPal_118:
+; preview palette of record 118 (CUT FRUIT): 2 x 16 colour indexes
+    .byte $30, $20, $29, $2C, $04, $23, $17, $05, $23, $32, $3C, $0D, $2D, $06, $FF, $FF
+    .byte $03, $3E, $2E, $3F, $16, $19, $1F, $2A, $08, $18, $01, $1E, $06, $09, $FF, $FF
+
+PreviewPal_119:
+; preview palette of record 119 (FISHING): 2 x 16 colour indexes
+    .byte $30, $00, $02, $1C, $2D, $3D, $13, $04, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $2C, $01, $02, $3F, $21, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_120:
+; preview palette of record 120 (F22): 2 x 16 colour indexes
+    .byte $2A, $23, $04, $02, $3D, $28, $3D, $1C, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $2D, $01, $3D, $2C, $3F, $1C, $3A, $01, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_121:
+; preview palette of record 121 (PRIMITIVE MAN): 2 x 16 colour indexes
+    .byte $30, $11, $1B, $25, $24, $2B, $31, $1D, $00, $0A, $3D, $3D, $FF, $FF, $FF, $FF
+    .byte $03, $04, $37, $19, $00, $00, $14, $0E, $00, $2C, $3D, $3F, $FF, $FF, $FF, $FF
+
+PreviewPal_122:
+; preview palette of record 122 (PRIMITIVE WOMAN): 2 x 16 colour indexes
+    .byte $30, $3D, $11, $30, $1D, $2B, $00, $00, $3D, $33, $1B, $09, $3D, $3D, $FF, $FF
+    .byte $03, $3F, $04, $04, $0E, $00, $00, $22, $2E, $3E, $3F, $04, $3D, $19, $FF, $FF
+
+PreviewPal_123:
+; preview palette of record 123 (SUNKEN SHIP): 2 x 16 colour indexes
+    .byte $30, $24, $11, $1D, $06, $2B, $31, $36, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $04, $0E, $00, $00, $14, $1D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_124:
+; preview palette of record 124 (SUPER HERO): 2 x 16 colour indexes
+    .byte $30, $3D, $00, $07, $1C, $3D, $06, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $0D, $00, $02, $0B, $3F, $01, $27, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_125:
+; preview palette of record 125 (THE HACKER): 2 x 16 colour indexes
+    .byte $30, $32, $00, $3D, $14, $20, $11, $1D, $0B, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $38, $00, $3F, $13, $02, $04, $0E, $01, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_126:
+; preview palette of record 126 (EXTREME RALLY): 2 x 16 colour indexes
+    .byte $30, $11, $3D, $10, $1B, $3D, $00, $20, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $04, $3F, $0E, $37, $0E, $00, $02, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_127:
+; preview palette of record 127 (FRONTLINE GALLOP): 2 x 16 colour indexes
+    .byte $30, $10, $0B, $00, $30, $20, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $02, $01, $00, $04, $37, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_128:
+; preview palette of record 128 (HIGHWAY RIDER): 2 x 16 colour indexes
+    .byte $30, $00, $3D, $1D, $1B, $10, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $3F, $0E, $37, $0E, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_129:
+; preview palette of record 129 (MAHJONG): 2 x 16 colour indexes
+    .byte $0D, $10, $30, $3D, $2B, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $3C, $01, $39, $3F, $00, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_130:
+; preview palette of record 130 (RACING FIGHTER): 2 x 16 colour indexes
+    .byte $30, $1D, $3D, $1B, $00, $1D, $3C, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $2B, $3F, $37, $00, $0E, $2B, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_131:
+; preview palette of record 131 (SPEED CHALLENGE): 2 x 16 colour indexes
+    .byte $30, $00, $3D, $00, $1D, $20, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $3F, $22, $0E, $02, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_132:
+; preview palette of record 132 (SUPER TENNIS): 2 x 16 colour indexes
+    .byte $30, $30, $00, $1D, $10, $3D, $14, $20, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $39, $00, $0E, $0E, $3F, $13, $02, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_133:
+; preview palette of record 133 (VANGVARD): 2 x 16 colour indexes
+    .byte $30, $0B, $1B, $00, $00, $3C, $10, $25, $3D, $2B, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $01, $37, $00, $22, $2B, $0E, $19, $3F, $00, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_134:
+; preview palette of record 134 (WONDER RABBIT): 2 x 16 colour indexes
+    .byte $30, $25, $00, $1D, $3B, $24, $23, $1C, $3D, $2D, $3B, $3D, $FF, $FF, $FF, $FF
+    .byte $03, $3E, $00, $2B, $01, $1A, $11, $01, $27, $02, $3E, $3F, $FF, $FF, $FF, $FF
+
+PreviewPal_135:
+; preview palette of record 135 (AETHER MISSION): 2 x 16 colour indexes
+    .byte $30, $00, $20, $38, $07, $07, $3D, $1B, $09, $25, $31, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $37, $3F, $3C, $1C, $3F, $37, $3E, $19, $14, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_136:
+; preview palette of record 136 (FISHING CHALLENGE): 2 x 16 colour indexes
+    .byte $30, $32, $12, $00, $0C, $39, $0A, $3D, $1D, $2D, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $38, $20, $00, $14, $2F, $2C, $3D, $0E, $2B, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_137:
+; preview palette of record 137 (MAGIC JONY): 2 x 16 colour indexes
+    .byte $30, $00, $20, $3D, $2B, $1D, $2D, $30, $12, $07, $25, $1B, $FF, $FF, $FF, $FF
+    .byte $03, $00, $02, $3F, $00, $0E, $2B, $39, $20, $1C, $19, $37, $FF, $FF, $FF, $FF
+
+PreviewPal_138:
+; preview palette of record 138 (SEETHING): 2 x 16 colour indexes
+    .byte $30, $31, $00, $1D, $3D, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $14, $00, $0E, $3F, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_139:
+; preview palette of record 139 (AETHER CRUISER): 2 x 16 colour indexes
+    .byte $30, $00, $3D, $30, $2B, $3D, $14, $0A, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $3F, $39, $00, $2D, $13, $2C, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_140:
+; preview palette of record 140 (AIM CRUISE): 2 x 16 colour indexes
+    .byte $30, $00, $3D, $10, $2B, $1D, $07, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $3F, $0E, $00, $0E, $3C, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_141:
+; preview palette of record 141 (ANIMAL BLOCKS): 2 x 16 colour indexes
+    .byte $30, $00, $3D, $1D, $09, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $3F, $0E, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_142:
+; preview palette of record 142 (ANIMAL CONTEST): 2 x 16 colour indexes
+    .byte $30, $00, $00, $25, $1D, $07, $0D, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $22, $00, $19, $2B, $3C, $37, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_143:
+; preview palette of record 143 (BALLOON SHOOT): 2 x 16 colour indexes
+    .byte $30, $33, $00, $2B, $1D, $11, $2D, $14, $0B, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $3E, $00, $00, $0E, $04, $2B, $13, $01, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_144:
+; preview palette of record 144 (BLOCKS WORLD): 2 x 16 colour indexes
+    .byte $30, $11, $30, $2D, $0B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $04, $04, $2B, $01, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_145:
+; preview palette of record 145 (BROTHER BALL): 2 x 16 colour indexes
+    .byte $30, $33, $00, $3D, $32, $1D, $20, $3C, $30, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $3E, $00, $3F, $38, $0E, $02, $2B, $04, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_146:
+; preview palette of record 146 (BUG CATCHER): 2 x 16 colour indexes
+    .byte $30, $00, $25, $1B, $3D, $2D, $3D, $2B, $30, $14, $10, $1D, $37, $09, $FF, $FF
+    .byte $03, $00, $19, $37, $3F, $2B, $3D, $00, $04, $13, $0E, $0E, $01, $00, $FF, $FF
+
+PreviewPal_147:
+; preview palette of record 147 (BUSY BAR): 2 x 16 colour indexes
+    .byte $30, $20, $14, $1D, $06, $3D, $3D, $00, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $02, $13, $0E, $00, $3F, $19, $00, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_148:
+; preview palette of record 148 (CANDY WORKSHOP): 2 x 16 colour indexes
+    .byte $30, $00, $1D, $0B, $3D, $2D, $06, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $0E, $01, $3F, $2B, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_149:
+; preview palette of record 149 (CLIMBING): 2 x 16 colour indexes
+    .byte $30, $3D, $00, $30, $2D, $2B, $09, $1D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $0E, $00, $39, $2B, $00, $00, $0E, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_150:
+; preview palette of record 150 (CONTEST): 2 x 16 colour indexes
+    .byte $30, $20, $00, $00, $3D, $1B, $31, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $37, $00, $22, $3F, $3F, $14, $19, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_151:
+; preview palette of record 151 (COOKIES LABYRINTH): 2 x 16 colour indexes
+    .byte $30, $10, $00, $12, $3D, $2B, $1D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $0E, $00, $20, $3F, $00, $0E, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_152:
+; preview palette of record 152 (CRAZY EIGHTES): 2 x 16 colour indexes
+    .byte $30, $3D, $00, $3D, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $3D, $00, $3F, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_153:
+; preview palette of record 153 (CRYSTAL BLAST): 2 x 16 colour indexes
+    .byte $30, $14, $33, $00, $07, $3A, $2B, $2D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $3E, $3E, $00, $1C, $2E, $00, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_154:
+; preview palette of record 154 (DANGER BRIDGE): 2 x 16 colour indexes
+    .byte $30, $09, $1D, $3D, $30, $00, $00, $10, $30, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $0E, $3F, $39, $00, $01, $0E, $04, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_155:
+; preview palette of record 155 (DEJECTILE): 2 x 16 colour indexes
+    .byte $30, $00, $14, $3D, $2B, $20, $30, $20, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $13, $3F, $00, $37, $39, $02, $2D, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_156:
+; preview palette of record 156 (DIFFERENCE): 2 x 16 colour indexes
+    .byte $30, $04, $1D, $3D, $2D, $00, $07, $31, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $24, $0E, $3F, $2B, $00, $1C, $14, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_157:
+; preview palette of record 157 (EGG CONTEST): 2 x 16 colour indexes
+    .byte $30, $00, $30, $10, $1B, $3D, $0B, $24, $37, $00, $1D, $14, $FF, $FF, $FF, $FF
+    .byte $03, $00, $04, $0E, $37, $3F, $01, $00, $01, $00, $0E, $13, $FF, $FF, $FF, $FF
+
+PreviewPal_158:
+; preview palette of record 158 (ESCAPEWAY): 2 x 16 colour indexes
+    .byte $30, $33, $00, $2B, $3D, $07, $1D, $2D, $0B, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $3E, $00, $00, $3F, $3C, $0E, $2B, $01, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_159:
+; preview palette of record 159 (FAIRY'S TREASURE): 2 x 16 colour indexes
+    .byte $30, $32, $10, $14, $2D, $1D, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $38, $01, $13, $2B, $0E, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_160:
+; preview palette of record 160 (FALLING BLOCKS): 2 x 16 colour indexes
+    .byte $30, $00, $33, $00, $09, $07, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $3E, $28, $3E, $3C, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_161:
+; preview palette of record 161 (FATED PIRATE): 2 x 16 colour indexes
+    .byte $30, $33, $07, $3D, $2D, $1D, $3D, $06, $07, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $3E, $3C, $2D, $2B, $0E, $3F, $00, $1C, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_162:
+; preview palette of record 162 (FINAL BLOOD): 2 x 16 colour indexes
+    .byte $30, $00, $33, $30, $20, $2B, $0B, $06, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $3E, $04, $02, $00, $01, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_163:
+; preview palette of record 163 (FISH STORY): 2 x 16 colour indexes
+    .byte $30, $12, $00, $1D, $2D, $3D, $3D, $07, $07, $00, $00, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $20, $00, $0E, $2B, $19, $3F, $3C, $1C, $22, $01, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_164:
+; preview palette of record 164 (FLING BALL): 2 x 16 colour indexes
+    .byte $30, $3D, $12, $30, $00, $14, $2B, $2D, $30, $1D, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $3F, $20, $39, $00, $13, $00, $2B, $04, $0E, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_165:
+; preview palette of record 165 (FRUIT GIFT): 2 x 16 colour indexes
+    .byte $30, $3C, $0B, $1D, $00, $10, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $2B, $01, $0E, $00, $0E, $0E, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_166:
+; preview palette of record 166 (GHOST CASTLE): 2 x 16 colour indexes
+    .byte $30, $00, $31, $37, $3D, $0B, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $14, $01, $3F, $01, $19, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_167:
+; preview palette of record 167 (GIN RUMMY): 2 x 16 colour indexes
+    .byte $30, $34, $00, $3D, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $27, $00, $3F, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_168:
+; preview palette of record 168 (GO FISH): 2 x 16 colour indexes
+    .byte $30, $12, $00, $3D, $2B, $3D, $0D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $20, $00, $3F, $00, $19, $37, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_169:
+; preview palette of record 169 (GOLDEN BIRD): 2 x 16 colour indexes
+    .byte $30, $00, $07, $0B, $06, $38, $00, $30, $2D, $36, $3D, $30, $20, $FF, $FF, $FF
+    .byte $03, $00, $1C, $01, $00, $3F, $22, $04, $2B, $1D, $3F, $39, $02, $FF, $FF, $FF
+
+PreviewPal_170:
+; preview palette of record 170 (HAMMER AND NAIL): 2 x 16 colour indexes
+    .byte $30, $14, $00, $1D, $3D, $0A, $2D, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $13, $00, $0E, $3F, $2C, $2B, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_171:
+; preview palette of record 171 (HANG MAN): 2 x 16 colour indexes
+    .byte $30, $20, $00, $2D, $2B, $20, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $37, $00, $2B, $00, $02, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_172:
+; preview palette of record 172 (HAPPY MATCH): 2 x 16 colour indexes
+    .byte $30, $3D, $00, $30, $07, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $3F, $00, $39, $1C, $19, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_173:
+; preview palette of record 173 (HIGHCARD): 2 x 16 colour indexes
+    .byte $30, $00, $3D, $2B, $0B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $3F, $00, $01, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_174:
+; preview palette of record 174 (ICE OCEAN): 2 x 16 colour indexes
+    .byte $30, $04, $02, $25, $00, $24, $3D, $1C, $2D, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $3E, $2C, $3E, $00, $06, $3F, $01, $02, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_175:
+; preview palette of record 175 (ISLAND): 2 x 16 colour indexes
+    .byte $30, $10, $00, $3D, $0B, $2B, $1D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $01, $00, $3F, $01, $00, $0E, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_176:
+; preview palette of record 176 (JUMPING KID): 2 x 16 colour indexes
+    .byte $30, $00, $31, $30, $0B, $06, $2D, $10, $14, $24, $07, $2B, $1D, $3D, $10, $FF
+    .byte $03, $00, $14, $04, $01, $00, $2B, $02, $3E, $00, $3C, $00, $2B, $3F, $0E, $FF
+
+PreviewPal_177:
+; preview palette of record 177 (JUMP JUMP): 2 x 16 colour indexes
+    .byte $30, $00, $0B, $1D, $33, $20, $30, $3D, $14, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $01, $0E, $3E, $37, $39, $3F, $13, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_178:
+; preview palette of record 178 (LATTICE WINNER): 2 x 16 colour indexes
+    .byte $30, $30, $3D, $2D, $00, $3D, $0C, $20, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $39, $19, $2B, $00, $3F, $14, $02, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_179:
+; preview palette of record 179 (LIGHTNING): 2 x 16 colour indexes
+    .byte $30, $3D, $00, $2B, $3D, $30, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $3D, $00, $00, $3F, $39, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_180:
+; preview palette of record 180 (LITTLE WITCH): 2 x 16 colour indexes
+    .byte $30, $00, $30, $33, $20, $0B, $07, $2B, $09, $3D, $3D, $3C, $FF, $FF, $FF, $FF
+    .byte $03, $00, $39, $3E, $37, $3F, $3C, $00, $00, $3F, $2D, $2B, $FF, $FF, $FF, $FF
+
+PreviewPal_181:
+; preview palette of record 181 (MAGIC EGG): 2 x 16 colour indexes
+    .byte $30, $3D, $00, $20, $1D, $09, $29, $30, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $3F, $00, $02, $0E, $04, $3F, $39, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_182:
+; preview palette of record 182 (MECCANO): 2 x 16 colour indexes
+    .byte $30, $3D, $00, $1D, $38, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $3F, $00, $0E, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_183:
+; preview palette of record 183 (METRO MANIA): 2 x 16 colour indexes
+    .byte $30, $1B, $00, $3D, $2B, $30, $29, $0B, $2D, $07, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $37, $00, $3F, $00, $39, $3F, $01, $2B, $3C, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_184:
+; preview palette of record 184 (MIRROR DEVIL WORD): 2 x 16 colour indexes
+    .byte $30, $24, $3D, $10, $00, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $3F, $0E, $00, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_185:
+; preview palette of record 185 (MOUSE SNARE): 2 x 16 colour indexes
+    .byte $30, $00, $3D, $3A, $2B, $2D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $3F, $2E, $00, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_186:
+; preview palette of record 186 (MOWING): 2 x 16 colour indexes
+    .byte $30, $00, $10, $30, $00, $1D, $2B, $3D, $09, $3D, $24, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $01, $0E, $04, $00, $0E, $00, $0E, $3E, $3F, $00, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_187:
+; preview palette of record 187 (NUT CRACKY): 2 x 16 colour indexes
+    .byte $30, $20, $00, $3D, $1D, $2D, $1D, $2B, $30, $37, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $02, $00, $3F, $0E, $2B, $2B, $00, $04, $01, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_188:
+; preview palette of record 188 (PINDABLE): 2 x 16 colour indexes
+    .byte $30, $1D, $00, $0A, $3D, $2D, $10, $3C, $30, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $0E, $00, $2C, $3F, $2B, $0E, $2B, $39, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_189:
+; preview palette of record 189 (PIZZA BOY): 2 x 16 colour indexes
+    .byte $30, $10, $00, $30, $25, $1B, $3D, $31, $20, $00, $1D, $2D, $FF, $FF, $FF, $FF
+    .byte $03, $0E, $00, $04, $19, $37, $3F, $14, $37, $22, $0E, $2B, $FF, $FF, $FF, $FF
+
+PreviewPal_190:
+; preview palette of record 190 (POLICE DOG): 2 x 16 colour indexes
+    .byte $30, $30, $00, $10, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $04, $01, $0E, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_191:
+; preview palette of record 191 (POLICE VS THIEF): 2 x 16 colour indexes
+    .byte $30, $10, $20, $00, $25, $2B, $33, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $0E, $02, $00, $19, $00, $3E, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_192:
+; preview palette of record 192 (POLK): 2 x 16 colour indexes
+    .byte $30, $00, $3D, $10, $2B, $00, $2D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $0E, $02, $00, $01, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_193:
+; preview palette of record 193 (PULVERATION): 2 x 16 colour indexes
+    .byte $30, $00, $0B, $1D, $20, $10, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $01, $0E, $02, $02, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_194:
+; preview palette of record 194 (RABBIT VILLAGE): 2 x 16 colour indexes
+    .byte $30, $00, $07, $3D, $1D, $10, $20, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $3C, $3F, $0E, $01, $02, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_195:
+; preview palette of record 195 (RIVER JUMP): 2 x 16 colour indexes
+    .byte $1A, $02, $25, $00, $2D, $3D, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $29, $2C, $3E, $00, $02, $3F, $3A, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_196:
+; preview palette of record 196 (ROAD WORKER): 2 x 16 colour indexes
+    .byte $30, $10, $00, $3D, $3D, $2B, $25, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $0E, $00, $3F, $2D, $00, $19, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_197:
+; preview palette of record 197 (SEAMAID): 2 x 16 colour indexes
+    .byte $30, $24, $00, $02, $0D, $3D, $2D, $3D, $36, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $3D, $00, $2C, $2F, $3F, $02, $27, $13, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_198:
+; preview palette of record 198 (SEAPORT GUARL): 2 x 16 colour indexes
+    .byte $30, $00, $39, $24, $2D, $06, $13, $15, $3D, $23, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $3F, $06, $02, $01, $21, $3B, $27, $01, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_199:
+; preview palette of record 199 (SEA WOLF): 2 x 16 colour indexes
+    .byte $30, $29, $31, $00, $25, $00, $2B, $2D, $1D, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $3F, $14, $01, $19, $28, $00, $2B, $0E, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_200:
+; preview palette of record 200 (SOLITAIRE): 2 x 16 colour indexes
+    .byte $30, $1D, $11, $3D, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $0E, $04, $3F, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_201:
+; preview palette of record 201 (DICE): 2 x 16 colour indexes
+    .byte $30, $30, $00, $0A, $14, $3D, $1B, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $39, $00, $2C, $13, $3F, $37, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_202:
+; preview palette of record 202 (SPRING WORLD): 2 x 16 colour indexes
+    .byte $30, $1D, $3D, $00, $2B, $09, $32, $29, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $0E, $3F, $00, $00, $00, $38, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_203:
+; preview palette of record 203 (SUBMARINE): 2 x 16 colour indexes
+    .byte $30, $07, $00, $3C, $10, $00, $3D, $30, $12, $25, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $1C, $00, $2B, $0E, $22, $3F, $39, $20, $19, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_204:
+; preview palette of record 204 (STRONG PJCC): 2 x 16 colour indexes
+    .byte $30, $30, $11, $3D, $29, $2B, $17, $3D, $1D, $14, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $04, $04, $0E, $3F, $00, $07, $3F, $0E, $13, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_205:
+; preview palette of record 205 (TOAD IN THE HOLE): 2 x 16 colour indexes
+    .byte $30, $14, $1D, $0B, $00, $3D, $07, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $13, $0E, $01, $00, $3F, $3C, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_206:
+; preview palette of record 206 (TOY FACTORY): 2 x 16 colour indexes
+    .byte $30, $0B, $00, $0C, $1D, $10, $3D, $30, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $3F, $00, $14, $0E, $0E, $3F, $39, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_207:
+; preview palette of record 207 (UTMOST WARFARE): 2 x 16 colour indexes
+    .byte $30, $00, $32, $2B, $3D, $24, $1D, $2D, $12, $14, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $38, $00, $3F, $00, $0E, $2B, $20, $3E, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_208:
+; preview palette of record 208 (VIGILANT): 2 x 16 colour indexes
+    .byte $30, $00, $12, $3D, $2B, $1D, $31, $00, $38, $1B, $29, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $20, $3F, $00, $0E, $14, $22, $3F, $37, $3F, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_209:
+; preview palette of record 209 (WAR ZONE): 2 x 16 colour indexes
+    .byte $30, $10, $10, $10, $00, $1B, $2D, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $0E, $01, $02, $00, $37, $2B, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_210:
+; preview palette of record 210 (WATER PIPE): 2 x 16 colour indexes
+    .byte $30, $30, $00, $30, $3D, $25, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $39, $00, $04, $3F, $19, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_211:
+; preview palette of record 211 (WILD WORM): 2 x 16 colour indexes
+    .byte $30, $10, $00, $3D, $09, $00, $20, $3D, $07, $2D, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $0E, $00, $0E, $00, $01, $02, $3F, $1C, $2B, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_212:
+; preview palette of record 212 (WONDER BALL): 2 x 16 colour indexes
+    .byte $30, $12, $00, $2D, $29, $1D, $09, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $20, $00, $2B, $3F, $0E, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_213:
+; preview palette of record 213 (ENCHANTER 2): 2 x 16 colour indexes
+    .byte $39, $00, $1C, $2D, $3B, $24, $1D, $23, $3D, $02, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $28, $00, $01, $02, $23, $1A, $2B, $11, $27, $2C, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_214:
+; preview palette of record 214 (AQUARIUM): 2 x 16 colour indexes
+    .byte $30, $12, $3D, $00, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $20, $3F, $00, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_215:
+; preview palette of record 215 (ARENA): 2 x 16 colour indexes
+    .byte $30, $00, $00, $1D, $31, $2B, $1D, $2D, $1B, $30, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $22, $2B, $14, $00, $0E, $2B, $37, $04, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_216:
+; preview palette of record 216 (ASSART): 2 x 16 colour indexes
+    .byte $30, $00, $20, $10, $1D, $38, $09, $30, $20, $2D, $06, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $02, $02, $0E, $3F, $00, $04, $37, $2B, $00, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_217:
+; preview palette of record 217 (BURBLES): 2 x 16 colour indexes
+    .byte $30, $00, $30, $00, $1D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $04, $01, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_218:
+; preview palette of record 218 (BURROW EXPLORER): 2 x 16 colour indexes
+    .byte $30, $00, $3D, $2B, $1D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $3F, $00, $0E, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_219:
+; preview palette of record 219 (CANNONADE): 2 x 16 colour indexes
+    .byte $30, $00, $0B, $3D, $12, $29, $38, $20, $33, $25, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $3F, $3D, $20, $3F, $3F, $37, $3E, $19, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_220:
+; preview palette of record 220 (CLOSE QUARTERS): 2 x 16 colour indexes
+    .byte $30, $30, $20, $1B, $12, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $39, $02, $3F, $20, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_221:
+; preview palette of record 221 (COAST GUARD): 2 x 16 colour indexes
+    .byte $30, $24, $3D, $1C, $00, $23, $02, $06, $2D, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $3D, $3F, $01, $00, $11, $2C, $01, $02, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_222:
+; preview palette of record 222 (CUB ADVENTURE): 2 x 16 colour indexes
+    .byte $30, $12, $1B, $3D, $20, $00, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $20, $3F, $3F, $37, $00, $22, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_223:
+; preview palette of record 223 (DARK CASTLE): 2 x 16 colour indexes
+    .byte $0D, $00, $24, $3B, $1C, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $3C, $00, $06, $23, $01, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_224:
+; preview palette of record 224 (TACTFUL): 2 x 16 colour indexes
+    .byte $30, $1D, $3C, $00, $10, $25, $1B, $2D, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $0E, $2B, $00, $01, $19, $37, $2B, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_225:
+; preview palette of record 225 (DEVILDOM DOOM): 2 x 16 colour indexes
+    .byte $30, $00, $12, $29, $38, $31, $2B, $2D, $1D, $30, $20, $3C, $FF, $FF, $FF, $FF
+    .byte $03, $00, $20, $3F, $3F, $14, $00, $2B, $0E, $04, $02, $2B, $FF, $FF, $FF, $FF
+
+PreviewPal_226:
+; preview palette of record 226 (DIAMOND): 2 x 16 colour indexes
+    .byte $30, $0C, $00, $1D, $12, $10, $3D, $00, $3C, $3D, $0B, $24, $FF, $FF, $FF, $FF
+    .byte $03, $14, $00, $0E, $20, $02, $3F, $28, $2B, $0E, $01, $00, $FF, $FF, $FF, $FF
+
+PreviewPal_227:
+; preview palette of record 227 (FIRST DEFENDER): 2 x 16 colour indexes
+    .byte $30, $00, $0B, $07, $3D, $2D, $2B, $1D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $01, $1C, $3F, $2B, $00, $0E, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_228:
+; preview palette of record 228 (FRANTIC MOUSE): 2 x 16 colour indexes
+    .byte $30, $20, $36, $1D, $00, $14, $10, $1B, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $37, $1D, $2B, $00, $13, $01, $37, $2E, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_229:
+; preview palette of record 229 (FREECELL): 2 x 16 colour indexes
+    .byte $30, $1D, $00, $3D, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $0E, $00, $3F, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_230:
+; preview palette of record 230 (FRUITDISH): 2 x 16 colour indexes
+    .byte $30, $20, $00, $1D, $2D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $37, $00, $0E, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_231:
+; preview palette of record 231 (GATE): 2 x 16 colour indexes
+    .byte $30, $00, $10, $2B, $2D, $3D, $3D, $09, $0A, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $0E, $00, $2B, $3F, $2D, $3E, $2C, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_232:
+; preview palette of record 232 (GOAL KEEPER): 2 x 16 colour indexes
+    .byte $30, $3D, $33, $00, $1D, $30, $20, $1B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $3F, $3E, $00, $2B, $04, $37, $37, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_233:
+; preview palette of record 233 (GOBLET TOWER): 2 x 16 colour indexes
+    .byte $30, $00, $3D, $2B, $30, $10, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $3F, $00, $04, $0E, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_234:
+; preview palette of record 234 (HALLIHOO): 2 x 16 colour indexes
+    .byte $30, $00, $1D, $3C, $10, $1D, $2B, $33, $0B, $06, $2D, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $2B, $2B, $0E, $0E, $00, $3E, $01, $00, $2B, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_235:
+; preview palette of record 235 (HEXAPOD WAR): 2 x 16 colour indexes
+    .byte $30, $00, $0B, $1D, $14, $00, $30, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $22, $01, $0E, $13, $00, $04, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_236:
+; preview palette of record 236 (IQ CHAMPION): 2 x 16 colour indexes
+    .byte $30, $30, $00, $3D, $3D, $20, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $39, $00, $3F, $0E, $02, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_237:
+; preview palette of record 237 (LABYRINTH): 2 x 16 colour indexes
+    .byte $30, $37, $30, $00, $09, $1D, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $01, $04, $00, $00, $0E, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_238:
+; preview palette of record 238 (LUNARIAN): 2 x 16 colour indexes
+    .byte $30, $00, $07, $09, $2D, $38, $1D, $3D, $0A, $0B, $2B, $3D, $FF, $FF, $FF, $FF
+    .byte $03, $00, $3C, $3E, $2B, $3F, $0E, $3D, $2C, $3F, $00, $0E, $FF, $FF, $FF, $FF
+
+PreviewPal_239:
+; preview palette of record 239 (MAGIC BUBBLE): 2 x 16 colour indexes
+    .byte $30, $02, $36, $0D, $2D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $2C, $13, $2F, $02, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_240:
+; preview palette of record 240 (PANZER ATTACK): 2 x 16 colour indexes
+    .byte $30, $1D, $2B, $1D, $2D, $00, $0C, $30, $00, $3A, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $2B, $00, $0E, $2B, $00, $14, $04, $22, $2E, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_241:
+; preview palette of record 241 (POBBLE): 2 x 16 colour indexes
+    .byte $30, $30, $06, $1D, $2D, $00, $3D, $1B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $39, $00, $0E, $2B, $00, $3F, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_242:
+; preview palette of record 242 (POLAR BAT): 2 x 16 colour indexes
+    .byte $30, $06, $00, $0B, $1B, $09, $1D, $3D, $20, $12, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $00, $01, $37, $00, $2B, $3F, $37, $20, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_243:
+; preview palette of record 243 (RURAL GOBLIN): 2 x 16 colour indexes
+    .byte $30, $14, $00, $1D, $3D, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $13, $00, $0E, $3F, $2D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_244:
+; preview palette of record 244 (SEASON GARDEN): 2 x 16 colour indexes
+    .byte $30, $00, $10, $33, $09, $0D, $3D, $07, $2D, $3D, $3C, $06, $1D, $FF, $FF, $FF
+    .byte $03, $00, $0E, $3E, $00, $3F, $2D, $3C, $2B, $3F, $2B, $00, $0E, $FF, $FF, $FF
+
+PreviewPal_245:
+; preview palette of record 245 (SHREW MOUSE): 2 x 16 colour indexes
+    .byte $30, $2B, $00, $10, $38, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $00, $0E, $3F, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_246:
+; preview palette of record 246 (THE ARCHER): 2 x 16 colour indexes
+    .byte $30, $00, $31, $20, $00, $30, $1D, $10, $06, $0B, $3D, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $00, $14, $37, $22, $04, $2B, $02, $00, $01, $3F, $FF, $FF, $FF, $FF, $FF
+
+PreviewPal_247:
+; preview palette of record 247 (UNDERSEA ARENA): 2 x 16 colour indexes
+    .byte $30, $12, $30, $00, $1D, $2D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .byte $03, $20, $39, $00, $0E, $2B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+    .res 256, $FF          ; $73F00-$73FFF erased (unused)
 
 ; ----------------------------------------------------------------------------
 ; bank $3A: ROM $74000-$75FFF, CPU $8000-$9FFF when $4107 = $3A
 ; ----------------------------------------------------------------------------
 .base $8000
-    .byte $BF, $00, $0B, $00, $26, $2B, $2D, $1D, $0B, $09, $10, $30, $25, $3B, $30, $05   ; $74000
-    .byte $00, $3D, $0B, $00, $30, $10, $30, $10, $00, $30, $00, $08, $0B, $0D, $2D, $3D   ; $74010
-    .byte $3D, $3D, $0B, $00, $2D, $28, $30, $20, $10, $00, $30, $20, $00, $30, $10, $00   ; $74020
-    .byte $30, $3D, $0B, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $74030
-    .byte $FF, $FF, $3C, $00, $00, $01, $1E, $23, $00, $01, $1E, $22, $29, $1D, $11, $1D   ; $74040
-    .byte $0B, $3F, $3C, $00, $18, $15, $21, $3E, $3C, $3F, $03, $00, $00, $00, $01, $02   ; $74050
-    .byte $03, $3F, $3C, $00, $3D, $3E, $03, $07, $0B, $0F, $12, $16, $1E, $21, $3E, $3F   ; $74060
-    .byte $3F, $3F, $3C, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $74070
-    .byte $FF, $FF, $45, $FF, $8B, $FC, $FB, $FA, $FF, $FC, $FB, $FA, $FF, $FC, $FB, $FA   ; $74080
-    .byte $02, $FF, $84, $F9, $F8, $F7, $F6, $02, $FF, $82, $F5, $F4, $0B, $FF, $8B, $F3   ; $74090
-    .byte $F2, $F1, $FF, $F3, $F2, $F1, $FF, $F0, $EF, $EE, $02, $FF, $84, $ED, $EC, $EB   ; $740A0
-    .byte $EA, $02, $FF, $82, $E9, $E8, $0B, $FF, $8B, $E7, $E6, $E5, $FF, $E7, $E6, $E5   ; $740B0
-    .byte $FF, $E4, $E3, $E2, $02, $FF, $84, $ED, $E1, $E0, $EA, $02, $FF, $82, $DF, $DE   ; $740C0
-    .byte $0B, $FF, $8B, $DD, $DC, $DB, $FF, $DD, $DC, $DB, $FF, $DA, $DC, $D9, $02, $FF   ; $740D0
-    .byte $84, $D8, $D7, $D6, $D5, $02, $FF, $82, $D4, $DB, $27, $FF, $81, $B1, $08, $B0   ; $740E0
-    .byte $81, $AF, $16, $FF, $81, $A5, $08, $FF, $81, $A5, $16, $FF, $81, $A5, $08, $FF   ; $740F0
-    .byte $81, $A5, $16, $FF, $81, $A5, $08, $FF, $81, $A5, $16, $FF, $81, $A5, $08, $FF   ; $74100
-    .byte $81, $A5, $16, $FF, $81, $A5, $08, $FF, $81, $A5, $16, $FF, $81, $A5, $08, $FF   ; $74110
-    .byte $81, $A5, $16, $FF, $81, $A5, $08, $FF, $81, $A5, $16, $FF, $81, $A5, $08, $FF   ; $74120
-    .byte $81, $A5, $16, $FF, $81, $86, $08, $B0, $81, $85, $79, $FF, $82, $84, $83, $1C   ; $74130
-    .byte $FF, $84, $80, $7F, $7E, $7D, $1A, $FF, $88, $7A, $79, $78, $77, $76, $75, $74   ; $74140
-    .byte $73, $02, $FF, $87, $72, $71, $70, $FF, $6F, $6E, $6D, $02, $FF, $84, $6C, $6B   ; $74150
-    .byte $6A, $69, $09, $FF, $97, $68, $67, $66, $65, $64, $63, $62, $61, $60, $5F, $5E   ; $74160
-    .byte $5D, $5C, $5B, $5A, $59, $58, $FF, $57, $56, $55, $54, $53, $09, $FF, $B9, $FE   ; $74170
-    .byte $FD, $FC, $FB, $FA, $F9, $F8, $F7, $F6, $F5, $F4, $F3, $F2, $F1, $F0, $EF, $EE   ; $74180
-    .byte $ED, $EC, $EB, $EA, $E9, $E8, $E7, $E6, $E5, $E4, $E3, $E2, $E1, $E0, $DF, $DE   ; $74190
-    .byte $DD, $DC, $DB, $DA, $D9, $D8, $D7, $D6, $D5, $D4, $D3, $D2, $D1, $D0, $CF, $CE   ; $741A0
-    .byte $CD, $CC, $CB, $CA, $C9, $C8, $C7, $C6, $03, $C5, $A0, $C4, $C5, $C3, $C2, $C1   ; $741B0
-    .byte $C0, $BF, $BE, $BD, $BC, $BB, $BA, $B9, $B8, $B7, $B6, $B5, $B4, $B3, $B2, $B1   ; $741C0
-    .byte $B0, $AF, $AE, $AD, $AC, $AB, $AA, $A9, $A8, $A7, $A6, $04, $C5, $E1, $A5, $A4   ; $741D0
-    .byte $A3, $A2, $A1, $A0, $9F, $9E, $9D, $9C, $9B, $9A, $99, $98, $97, $96, $95, $94   ; $741E0
-    .byte $93, $92, $91, $90, $8F, $8E, $8D, $8C, $8E, $8B, $8A, $89, $88, $87, $86, $85   ; $741F0
-    .byte $84, $83, $82, $81, $80, $7F, $7E, $7D, $7C, $7B, $7A, $79, $78, $77, $76, $75   ; $74200
-    .byte $74, $73, $8E, $72, $71, $70, $6F, $6E, $6D, $6C, $6B, $6A, $69, $68, $67, $66   ; $74210
-    .byte $8E, $65, $64, $63, $62, $61, $60, $5F, $5E, $5D, $5C, $5B, $5A, $59, $58, $57   ; $74220
-    .byte $56, $55, $8E, $54, $53, $52, $51, $50, $4F, $4E, $4D, $4C, $4B, $4A, $FF, $03   ; $74230
-    .byte $AF, $81, $BF, $02, $EF, $82, $FF, $AF, $02, $AA, $82, $FA, $FB, $02, $FE, $84   ; $74240
-    .byte $FF, $EE, $FF, $BB, $05, $FF, $83, $EE, $FF, $BB, $05, $FF, $03, $FA, $1D, $FF   ; $74250
-    .byte $00, $08, $08, $04, $00, $08, $00, $00, $71, $01, $00, $00, $72, $01, $08, $08   ; $74260
-    .byte $75, $01, $00, $08, $76, $01, $08, $08, $08, $04, $00, $08, $00, $00, $73, $01   ; $74270
-    .byte $00, $00, $74, $01, $08, $08, $77, $01, $00, $08, $78, $01, $08, $CF, $00, $10   ; $74280
-    .byte $10, $0B, $2D, $1D, $18, $0B, $09, $30, $00, $10, $20, $00, $08, $3A, $3D, $10   ; $74290
-    .byte $10, $10, $30, $10, $00, $30, $08, $0B, $0D, $2D, $3D, $3D, $18, $0B, $3D, $10   ; $742A0
-    .byte $10, $0B, $2D, $3D, $18, $0B, $30, $30, $38, $0B, $2D, $07, $18, $0B, $3D, $10   ; $742B0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $3D   ; $742C0
-    .byte $0C, $1E, $1E, $33, $00, $00, $3F, $3D, $03, $0D, $02, $02, $01, $2A, $3F, $3D   ; $742D0
-    .byte $0C, $15, $21, $3E, $3F, $3F, $00, $00, $00, $01, $02, $03, $26, $33, $3F, $3D   ; $742E0
-    .byte $0C, $1E, $1E, $01, $00, $00, $2C, $3D, $01, $03, $03, $3F, $26, $33, $3F, $3D   ; $742F0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $43   ; $74300
-    .byte $FF, $97, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC   ; $74310
-    .byte $FB, $FD, $FC, $FB, $FF, $FA, $F9, $F8, $F7, $02, $FF, $82, $F6, $F5, $05, $FF   ; $74320
-    .byte $97, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2   ; $74330
-    .byte $F4, $F3, $F2, $FF, $F1, $F0, $EF, $EE, $02, $FF, $82, $ED, $EC, $05, $FF, $93   ; $74340
-    .byte $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB   ; $74350
-    .byte $EA, $E9, $FF, $02, $F1, $82, $E8, $EE, $02, $FF, $82, $E7, $E6, $05, $FF, $93   ; $74360
-    .byte $E5, $E4, $E3, $E5, $E4, $E3, $E5, $E4, $E3, $E5, $E4, $E3, $E5, $E4, $E3, $E5   ; $74370
-    .byte $E4, $E3, $FF, $02, $E2, $82, $E1, $E0, $02, $FF, $82, $DF, $DE, $23, $FF, $81   ; $74380
-    .byte $BE, $08, $BD, $81, $BC, $16, $FF, $81, $B2, $08, $FF, $81, $B2, $16, $FF, $81   ; $74390
-    .byte $B2, $08, $FF, $81, $B2, $16, $FF, $81, $B2, $08, $FF, $81, $B2, $16, $FF, $81   ; $743A0
-    .byte $B2, $08, $FF, $81, $B2, $16, $FF, $81, $B2, $08, $FF, $81, $B2, $16, $FF, $81   ; $743B0
-    .byte $B2, $08, $FF, $81, $B2, $16, $FF, $81, $B2, $08, $FF, $81, $B2, $16, $FF, $81   ; $743C0
-    .byte $B2, $08, $FF, $81, $B2, $16, $FF, $81, $93, $08, $BD, $81, $92, $1B, $FF, $83   ; $743D0
-    .byte $91, $FF, $90, $1D, $FF, $83, $8F, $8E, $8D, $1C, $FF, $87, $8C, $8B, $8A, $89   ; $743E0
-    .byte $88, $87, $86, $16, $FF, $8A, $85, $84, $83, $82, $81, $80, $7F, $7E, $7D, $7C   ; $743F0
-    .byte $15, $FF, $8B, $7B, $7A, $79, $78, $77, $76, $75, $74, $73, $72, $71, $15, $FF   ; $74400
-    .byte $8B, $70, $6F, $6E, $6D, $6C, $6B, $6A, $69, $68, $67, $66, $14, $FF, $8B, $65   ; $74410
-    .byte $64, $63, $62, $61, $60, $5F, $5E, $5D, $5C, $5B, $15, $FF, $8B, $5A, $59, $58   ; $74420
-    .byte $57, $56, $55, $54, $53, $52, $51, $50, $15, $FF, $8B, $4F, $4E, $4D, $4C, $4B   ; $74430
-    .byte $4A, $49, $48, $47, $46, $45, $15, $FF, $8E, $FE, $FD, $FC, $FB, $FA, $F9, $F8   ; $74440
-    .byte $F7, $F6, $F5, $F4, $F3, $FF, $F2, $12, $FF, $8E, $F1, $F0, $EF, $EE, $ED, $EC   ; $74450
-    .byte $EB, $EA, $E9, $E8, $E7, $E6, $E5, $E4, $12, $FF, $8E, $E3, $E2, $E1, $E0, $DF   ; $74460
-    .byte $DE, $DD, $DC, $DB, $DA, $D9, $D8, $D7, $D6, $12, $FF, $8E, $D5, $D4, $D3, $D2   ; $74470
-    .byte $D1, $D0, $CF, $CE, $CD, $CC, $CB, $CA, $C9, $C8, $12, $FF, $81, $BF, $05, $AF   ; $74480
-    .byte $02, $EF, $81, $AB, $05, $AA, $02, $AE, $83, $22, $00, $88, $05, $AA, $83, $22   ; $74490
-    .byte $00, $88, $05, $AA, $03, $FA, $05, $AA, $83, $55, $5D, $5F, $05, $AA, $81, $57   ; $744A0
-    .byte $02, $55, $05, $FA, $03, $F5, $81, $FD, $04, $FF, $00, $08, $08, $04, $00, $08   ; $744B0
-    .byte $00, $00, $64, $01, $00, $00, $65, $01, $08, $08, $68, $01, $00, $08, $69, $01   ; $744C0
-    .byte $08, $08, $08, $04, $00, $08, $00, $00, $66, $01, $00, $00, $67, $01, $08, $08   ; $744D0
-    .byte $6A, $01, $00, $08, $6B, $01, $08, $CF, $00, $10, $10, $0B, $2D, $1D, $18, $0B   ; $744E0
-    .byte $09, $30, $00, $10, $20, $00, $08, $3A, $3D, $10, $10, $10, $30, $10, $00, $30   ; $744F0
-    .byte $08, $0B, $0D, $2D, $3D, $3D, $18, $0B, $3D, $10, $10, $0B, $2D, $3D, $18, $0B   ; $74500
-    .byte $30, $30, $38, $0B, $2D, $07, $18, $0B, $3D, $10, $FF, $FF, $FF, $FF, $FF, $FF   ; $74510
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $3D, $0C, $1E, $1E, $33, $00, $00   ; $74520
-    .byte $3F, $3D, $03, $0D, $02, $02, $01, $2A, $3F, $3D, $0C, $15, $21, $3E, $3F, $3F   ; $74530
-    .byte $00, $00, $00, $01, $02, $03, $26, $33, $3F, $3D, $0C, $1E, $1E, $01, $00, $00   ; $74540
-    .byte $2C, $3D, $01, $03, $03, $3F, $26, $33, $3F, $3D, $FF, $FF, $FF, $FF, $FF, $FF   ; $74550
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $42, $FF, $97, $FD, $FC, $FB, $FD   ; $74560
-    .byte $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FF, $FA   ; $74570
-    .byte $F9, $F8, $F7, $02, $FF, $82, $F6, $F5, $05, $FF, $97, $F4, $F3, $F2, $F4, $F3   ; $74580
-    .byte $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $FF, $F1, $F0   ; $74590
-    .byte $EF, $EE, $02, $FF, $82, $ED, $EC, $05, $FF, $97, $EB, $EA, $E9, $EB, $EA, $E9   ; $745A0
-    .byte $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $FF, $F1, $E8, $E7   ; $745B0
-    .byte $EE, $02, $FF, $82, $E6, $E5, $05, $FF, $97, $E4, $E3, $E2, $E4, $E3, $E2, $E4   ; $745C0
-    .byte $E3, $E2, $E4, $E3, $E2, $E4, $E3, $E2, $E4, $E3, $E2, $FF, $E1, $E0, $DF, $DE   ; $745D0
-    .byte $02, $FF, $82, $DD, $DC, $24, $FF, $81, $BC, $08, $BB, $81, $BA, $16, $FF, $81   ; $745E0
-    .byte $B0, $08, $FF, $81, $B0, $16, $FF, $81, $B0, $08, $FF, $81, $B0, $16, $FF, $81   ; $745F0
-    .byte $B0, $08, $FF, $81, $B0, $16, $FF, $81, $B0, $08, $FF, $81, $B0, $16, $FF, $81   ; $74600
-    .byte $B0, $08, $FF, $81, $B0, $16, $FF, $81, $B0, $08, $FF, $81, $B0, $16, $FF, $81   ; $74610
-    .byte $B0, $08, $FF, $81, $B0, $16, $FF, $81, $B0, $08, $FF, $81, $B0, $16, $FF, $81   ; $74620
-    .byte $91, $08, $BB, $81, $90, $37, $FF, $84, $8F, $8E, $8D, $8C, $04, $FF, $82, $8B   ; $74630
-    .byte $8A, $16, $FF, $89, $89, $88, $87, $86, $85, $FF, $84, $83, $82, $17, $FF, $88   ; $74640
-    .byte $81, $80, $7F, $7E, $7D, $7C, $7B, $7A, $18, $FF, $88, $79, $78, $77, $76, $75   ; $74650
-    .byte $74, $73, $72, $17, $FF, $88, $71, $70, $6F, $6E, $6D, $6C, $6B, $6A, $17, $FF   ; $74660
-    .byte $8B, $69, $68, $67, $66, $65, $64, $63, $62, $61, $60, $5F, $15, $FF, $8C, $5E   ; $74670
-    .byte $5D, $5C, $5B, $5A, $59, $58, $57, $56, $55, $54, $53, $14, $FF, $8C, $52, $51   ; $74680
-    .byte $50, $4F, $4E, $4D, $4C, $4B, $4A, $49, $48, $47, $14, $FF, $91, $FE, $FD, $FC   ; $74690
-    .byte $FB, $FA, $F9, $F8, $F7, $F6, $F5, $F4, $F3, $F2, $F1, $FF, $F0, $EF, $09, $FF   ; $746A0
-    .byte $9D, $EE, $ED, $EC, $EB, $EA, $FF, $E9, $E8, $E7, $E6, $E5, $E4, $E3, $E2, $E1   ; $746B0
-    .byte $E0, $DF, $DE, $DD, $DC, $DB, $DA, $D9, $D8, $D7, $FF, $D6, $D5, $D4, $02, $FF   ; $746C0
-    .byte $82, $D3, $D2, $03, $D1, $92, $D0, $CF, $CE, $CD, $CC, $CB, $CA, $C9, $C8, $C7   ; $746D0
-    .byte $C6, $C5, $C4, $C3, $C2, $C1, $C0, $BF, $02, $D1, $87, $BE, $BD, $BC, $D1, $BB   ; $746E0
-    .byte $BA, $B9, $07, $D1, $90, $B8, $B7, $B6, $B5, $D1, $B4, $B3, $B2, $D1, $B1, $B0   ; $746F0
-    .byte $D1, $AF, $AE, $AD, $AC, $10, $D1, $81, $BF, $06, $AF, $82, $EF, $AB, $06, $AA   ; $74700
-    .byte $84, $AE, $22, $00, $88, $05, $AA, $83, $22, $00, $88, $05, $AA, $03, $FA, $05   ; $74710
-    .byte $AA, $03, $FF, $05, $AA, $03, $FF, $05, $FA, $08, $FF, $00, $08, $08, $04, $00   ; $74720
-    .byte $08, $00, $00, $66, $01, $00, $00, $67, $01, $08, $08, $6A, $01, $00, $08, $6B   ; $74730
-    .byte $01, $08, $08, $08, $04, $00, $08, $00, $00, $68, $01, $00, $00, $69, $01, $08   ; $74740
-    .byte $08, $6C, $01, $00, $08, $6D, $01, $08, $CF, $00, $10, $10, $0B, $2D, $1D, $18   ; $74750
-    .byte $0B, $09, $30, $00, $10, $20, $00, $08, $3A, $3D, $10, $10, $10, $30, $10, $00   ; $74760
-    .byte $30, $08, $0B, $0D, $2D, $3D, $3D, $18, $0B, $3D, $10, $10, $25, $29, $25, $03   ; $74770
-    .byte $3D, $2D, $30, $0B, $2C, $3B, $20, $10, $1B, $3D, $10, $FF, $FF, $FF, $FF, $FF   ; $74780
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $3D, $0C, $1E, $1E, $33, $00   ; $74790
-    .byte $00, $3F, $3D, $03, $0D, $02, $02, $01, $2A, $3F, $3D, $0C, $15, $21, $3E, $3F   ; $747A0
-    .byte $3F, $00, $00, $00, $01, $02, $03, $26, $33, $3F, $3D, $0C, $00, $01, $3F, $37   ; $747B0
-    .byte $01, $03, $3D, $00, $3E, $3D, $0E, $03, $33, $3F, $3D, $FF, $FF, $FF, $FF, $FF   ; $747C0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $42, $FF, $97, $FD, $FC, $FB   ; $747D0
-    .byte $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FF   ; $747E0
-    .byte $FA, $F9, $F8, $F7, $02, $FF, $82, $F6, $F5, $05, $FF, $97, $F4, $F3, $F2, $F4   ; $747F0
-    .byte $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $FF, $F1   ; $74800
-    .byte $F0, $EF, $EE, $02, $FF, $82, $ED, $EC, $05, $FF, $97, $EB, $EA, $E9, $EB, $EA   ; $74810
-    .byte $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $FF, $F1, $E8   ; $74820
-    .byte $E7, $EE, $02, $FF, $82, $E6, $E5, $05, $FF, $97, $E4, $E3, $E2, $E4, $E3, $E2   ; $74830
-    .byte $E4, $E3, $E2, $E4, $E3, $E2, $E4, $E3, $E2, $E4, $E3, $E2, $FF, $E1, $E0, $DF   ; $74840
-    .byte $DE, $02, $FF, $82, $DD, $DC, $24, $FF, $81, $B9, $08, $B8, $81, $B7, $16, $FF   ; $74850
-    .byte $81, $AD, $08, $FF, $81, $AD, $16, $FF, $81, $AD, $08, $FF, $81, $AD, $16, $FF   ; $74860
-    .byte $81, $AD, $08, $FF, $81, $AD, $16, $FF, $81, $AD, $08, $FF, $81, $AD, $16, $FF   ; $74870
-    .byte $81, $AD, $08, $FF, $81, $AD, $16, $FF, $81, $AD, $08, $FF, $81, $AD, $16, $FF   ; $74880
-    .byte $81, $AD, $08, $FF, $81, $AD, $16, $FF, $81, $AD, $08, $FF, $81, $AD, $16, $FF   ; $74890
-    .byte $81, $8D, $08, $B8, $81, $8C, $37, $FF, $87, $8B, $8A, $89, $88, $87, $86, $85   ; $748A0
-    .byte $19, $FF, $88, $84, $83, $82, $81, $80, $7F, $7E, $7D, $17, $FF, $8A, $7C, $7B   ; $748B0
-    .byte $7A, $79, $78, $77, $76, $75, $74, $73, $15, $FF, $8B, $72, $71, $70, $6F, $6E   ; $748C0
-    .byte $6D, $6C, $6B, $6A, $69, $68, $16, $FF, $8A, $67, $66, $65, $64, $63, $62, $61   ; $748D0
-    .byte $60, $5F, $5E, $17, $FF, $89, $5D, $5C, $5B, $5A, $FF, $59, $58, $57, $56, $18   ; $748E0
-    .byte $FF, $89, $55, $54, $53, $52, $51, $50, $4F, $4E, $4D, $16, $FF, $85, $4C, $4B   ; $748F0
-    .byte $4A, $49, $48, $03, $FF, $82, $47, $46, $16, $FF, $8C, $FE, $FD, $FC, $FB, $FA   ; $74900
-    .byte $FF, $F9, $F8, $F7, $F6, $F5, $F4, $14, $FF, $8C, $F3, $F2, $F1, $F0, $EF, $FF   ; $74910
-    .byte $EE, $ED, $EC, $EB, $EA, $E9, $12, $FF, $89, $E8, $E7, $E6, $E5, $E4, $E3, $E2   ; $74920
-    .byte $E1, $E0, $02, $DF, $83, $DE, $DD, $DC, $12, $DB, $8D, $DA, $D9, $D8, $D7, $D6   ; $74930
-    .byte $D5, $D4, $D3, $D2, $D1, $D0, $CF, $CE, $13, $CD, $81, $BF, $06, $AF, $82, $EF   ; $74940
-    .byte $AB, $06, $AA, $84, $AE, $22, $00, $88, $05, $AA, $83, $22, $00, $88, $05, $AA   ; $74950
-    .byte $83, $FA, $7A, $FA, $05, $AA, $83, $77, $D7, $FF, $05, $AA, $84, $77, $55, $57   ; $74960
-    .byte $DA, $04, $FA, $08, $F5, $00, $08, $08, $04, $00, $08, $00, $00, $6A, $01, $00   ; $74970
-    .byte $00, $6B, $01, $08, $08, $6E, $01, $00, $08, $6F, $01, $08, $08, $08, $04, $00   ; $74980
-    .byte $08, $00, $00, $6C, $01, $00, $00, $6D, $01, $08, $08, $70, $01, $00, $08, $71   ; $74990
-    .byte $01, $08, $CF, $00, $10, $10, $0B, $2D, $1D, $18, $0B, $09, $30, $00, $10, $20   ; $749A0
-    .byte $00, $08, $3A, $3D, $10, $10, $10, $30, $10, $00, $30, $08, $0B, $0D, $2D, $3D   ; $749B0
-    .byte $3D, $18, $0B, $3D, $10, $10, $0B, $2D, $3D, $18, $0B, $30, $30, $38, $0B, $2D   ; $749C0
-    .byte $07, $18, $0B, $3D, $10, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $749D0
-    .byte $FF, $FF, $FF, $FF, $3D, $0C, $1E, $1E, $33, $00, $00, $3F, $3D, $03, $0D, $02   ; $749E0
-    .byte $02, $01, $2A, $3F, $3D, $0C, $15, $21, $3E, $3F, $3F, $00, $00, $00, $01, $02   ; $749F0
-    .byte $03, $26, $33, $3F, $3D, $0C, $1E, $1E, $01, $00, $00, $2C, $3D, $01, $03, $03   ; $74A00
-    .byte $3F, $26, $33, $3F, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $74A10
-    .byte $FF, $FF, $FF, $FF, $42, $FF, $97, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB   ; $74A20
-    .byte $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FF, $FA, $F9, $F8, $F7, $02, $FF   ; $74A30
-    .byte $82, $F6, $F5, $05, $FF, $97, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4   ; $74A40
-    .byte $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $FF, $F1, $F0, $EF, $EE, $02, $FF, $82   ; $74A50
-    .byte $ED, $EC, $05, $FF, $97, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA   ; $74A60
-    .byte $E9, $EB, $EA, $E9, $EB, $EA, $E9, $FF, $F1, $E8, $E7, $EE, $02, $FF, $82, $E6   ; $74A70
-    .byte $E5, $05, $FF, $97, $E4, $E3, $E2, $E4, $E3, $E2, $E4, $E3, $E2, $E4, $E3, $E2   ; $74A80
-    .byte $E4, $E3, $E2, $E4, $E3, $E2, $FF, $E1, $E0, $DF, $DE, $02, $FF, $82, $DD, $DC   ; $74A90
-    .byte $24, $FF, $81, $BA, $08, $B9, $81, $B8, $16, $FF, $81, $AE, $08, $FF, $81, $AE   ; $74AA0
-    .byte $16, $FF, $81, $AE, $08, $FF, $81, $AE, $16, $FF, $81, $AE, $08, $FF, $81, $AE   ; $74AB0
-    .byte $16, $FF, $81, $AE, $08, $FF, $81, $AE, $16, $FF, $81, $AE, $08, $FF, $81, $AE   ; $74AC0
-    .byte $16, $FF, $81, $AE, $08, $FF, $81, $AE, $16, $FF, $81, $AE, $08, $FF, $81, $AE   ; $74AD0
-    .byte $16, $FF, $81, $AE, $08, $FF, $81, $AE, $16, $FF, $81, $88, $08, $B9, $81, $87   ; $74AE0
-    .byte $1A, $FF, $83, $86, $85, $84, $1B, $FF, $85, $83, $82, $81, $80, $7F, $1B, $FF   ; $74AF0
-    .byte $81, $7E, $02, $7D, $82, $7C, $7B, $1B, $FF, $87, $7A, $79, $78, $77, $76, $75   ; $74B00
-    .byte $74, $1A, $FF, $87, $73, $72, $71, $70, $6F, $6E, $6D, $18, $FF, $88, $6C, $6B   ; $74B10
-    .byte $6A, $69, $68, $67, $66, $65, $16, $FF, $8A, $83, $64, $63, $62, $61, $60, $5F   ; $74B20
-    .byte $5E, $5D, $5C, $16, $FF, $8A, $5B, $5A, $59, $58, $57, $56, $55, $54, $53, $52   ; $74B30
-    .byte $15, $FF, $8B, $51, $50, $4F, $4E, $4D, $4C, $4B, $4A, $49, $48, $47, $15, $FF   ; $74B40
-    .byte $8B, $FE, $FD, $FC, $FB, $FA, $F9, $F8, $F7, $F6, $F5, $F4, $02, $FF, $83, $F3   ; $74B50
-    .byte $F2, $F1, $05, $FF, $88, $F0, $EF, $EE, $ED, $FF, $EC, $EF, $EB, $02, $FF, $81   ; $74B60
-    .byte $EA, $02, $FD, $9E, $E9, $E8, $E7, $E6, $E5, $E4, $E3, $E2, $FD, $E1, $E0, $DF   ; $74B70
-    .byte $FD, $DE, $DD, $DC, $DB, $DA, $D9, $D8, $D7, $FD, $D6, $D5, $D4, $D3, $FD, $D2   ; $74B80
-    .byte $D1, $D0, $02, $CF, $84, $CE, $CD, $CF, $CC, $12, $CF, $81, $CC, $07, $CF, $02   ; $74B90
-    .byte $CB, $85, $CA, $C9, $CB, $C8, $C7, $11, $CB, $82, $C8, $C7, $06, $CB, $81, $BF   ; $74BA0
-    .byte $06, $AF, $82, $EF, $AB, $06, $AA, $84, $AE, $22, $00, $88, $05, $AA, $83, $22   ; $74BB0
-    .byte $00, $88, $05, $AA, $03, $FA, $05, $AA, $03, $FF, $05, $AA, $03, $FF, $05, $FA   ; $74BC0
-    .byte $08, $FF, $00, $08, $08, $04, $00, $08, $00, $00, $69, $01, $00, $00, $6A, $01   ; $74BD0
-    .byte $08, $08, $6D, $01, $00, $08, $6E, $01, $08, $08, $08, $04, $00, $08, $00, $00   ; $74BE0
-    .byte $6B, $01, $00, $00, $6C, $01, $08, $08, $6F, $01, $00, $08, $70, $01, $08, $CF   ; $74BF0
-    .byte $00, $10, $10, $0B, $2D, $1D, $18, $0B, $09, $30, $00, $10, $20, $00, $08, $3A   ; $74C00
-    .byte $3D, $10, $10, $10, $30, $10, $00, $30, $08, $0B, $0D, $2D, $3D, $3D, $18, $0B   ; $74C10
-    .byte $3D, $10, $10, $0B, $2D, $3D, $18, $0B, $30, $30, $38, $0B, $2D, $07, $18, $0B   ; $74C20
-    .byte $3D, $10, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $74C30
-    .byte $FF, $3D, $0C, $1E, $1E, $33, $00, $00, $3F, $3D, $03, $0D, $02, $02, $01, $2A   ; $74C40
-    .byte $3F, $3D, $0C, $15, $21, $3E, $3F, $3F, $00, $00, $00, $01, $02, $03, $26, $33   ; $74C50
-    .byte $3F, $3D, $0C, $1E, $1E, $01, $00, $00, $2C, $3D, $01, $03, $03, $3F, $26, $33   ; $74C60
-    .byte $3F, $3D, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $74C70
-    .byte $FF, $43, $FF, $97, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB   ; $74C80
-    .byte $FD, $FC, $FB, $FD, $FC, $FB, $FF, $FA, $F9, $F8, $F7, $02, $FF, $82, $F6, $F5   ; $74C90
-    .byte $05, $FF, $97, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4   ; $74CA0
-    .byte $F3, $F2, $F4, $F3, $F2, $FF, $F1, $F0, $EF, $EE, $02, $FF, $82, $ED, $EC, $05   ; $74CB0
-    .byte $FF, $93, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA   ; $74CC0
-    .byte $E9, $EB, $EA, $E9, $FF, $02, $F1, $82, $E8, $EE, $02, $FF, $82, $E7, $E6, $05   ; $74CD0
-    .byte $FF, $93, $E5, $E4, $E3, $E5, $E4, $E3, $E5, $E4, $E3, $E5, $E4, $E3, $E5, $E4   ; $74CE0
-    .byte $E3, $E5, $E4, $E3, $FF, $02, $E2, $82, $E1, $E0, $02, $FF, $82, $DF, $DE, $23   ; $74CF0
-    .byte $FF, $81, $B5, $08, $B4, $81, $B3, $16, $FF, $81, $A2, $08, $FF, $81, $A2, $16   ; $74D00
-    .byte $FF, $81, $A2, $08, $FF, $81, $A2, $16, $FF, $81, $A2, $08, $FF, $81, $A2, $16   ; $74D10
-    .byte $FF, $81, $A2, $08, $FF, $81, $A2, $16, $FF, $81, $A2, $08, $FF, $81, $A2, $16   ; $74D20
-    .byte $FF, $81, $A2, $08, $FF, $81, $A2, $16, $FF, $81, $A2, $08, $FF, $81, $A2, $16   ; $74D30
-    .byte $FF, $81, $A2, $08, $FF, $81, $A2, $16, $FF, $81, $80, $08, $B4, $81, $7F, $7F   ; $74D40
-    .byte $FF, $1A, $FF, $87, $7E, $7D, $7C, $7B, $FF, $7A, $79, $17, $FF, $8A, $78, $77   ; $74D50
-    .byte $76, $75, $74, $73, $72, $71, $70, $6F, $16, $FF, $8A, $6E, $6D, $6C, $6B, $6A   ; $74D60
-    .byte $69, $68, $67, $66, $65, $16, $FF, $8A, $64, $63, $62, $61, $60, $5F, $5E, $5D   ; $74D70
-    .byte $5C, $5B, $14, $FF, $8C, $5A, $59, $58, $57, $56, $55, $54, $53, $52, $51, $50   ; $74D80
-    .byte $4F, $14, $FF, $88, $FE, $FD, $FC, $FB, $FA, $F9, $F8, $F7, $02, $F6, $86, $F5   ; $74D90
-    .byte $F4, $FF, $F3, $F2, $F1, $05, $FF, $88, $F0, $EF, $EE, $ED, $FF, $EC, $EF, $EB   ; $74DA0
-    .byte $02, $FF, $A7, $EA, $E9, $E8, $E7, $E6, $E5, $E4, $E3, $E2, $E1, $E0, $DF, $DE   ; $74DB0
-    .byte $DD, $DC, $DE, $DB, $DA, $D9, $D8, $D7, $D6, $D5, $D4, $DE, $D3, $D2, $D1, $D0   ; $74DC0
-    .byte $DE, $CF, $CE, $CD, $CC, $CB, $CA, $C9, $C8, $C7, $1A, $C6, $85, $C5, $C4, $C3   ; $74DD0
-    .byte $C2, $C1, $02, $C5, $83, $C0, $C2, $BF, $02, $C5, $82, $BE, $C2, $03, $C5, $82   ; $74DE0
-    .byte $C2, $BD, $02, $C5, $83, $BC, $C2, $BB, $02, $C5, $83, $BA, $C2, $B9, $03, $C5   ; $74DF0
-    .byte $81, $BF, $05, $AF, $02, $EF, $81, $AB, $05, $AA, $02, $AE, $83, $22, $00, $88   ; $74E00
-    .byte $05, $AA, $83, $22, $00, $88, $05, $AA, $03, $FA, $05, $AA, $03, $FF, $05, $AA   ; $74E10
-    .byte $03, $FF, $05, $FA, $08, $FF, $00, $08, $08, $04, $00, $08, $00, $00, $77, $01   ; $74E20
-    .byte $00, $00, $78, $01, $08, $08, $7B, $01, $00, $08, $7C, $01, $08, $08, $08, $04   ; $74E30
-    .byte $00, $08, $00, $00, $79, $01, $00, $00, $7A, $01, $08, $08, $7D, $01, $00, $08   ; $74E40
-    .byte $7E, $01, $08, $00, $00, $00, $00, $00, $00, $00, $2C, $00, $00, $00, $00, $00   ; $74E50
-    .byte $00, $00, $2D, $2E, $2F, $30, $31, $32, $33, $34, $35, $36, $37, $38, $00, $00   ; $74E60
-    .byte $00, $00, $00, $00, $3A, $3B, $3C, $3D, $3E, $3E, $3C, $3F, $40, $41, $42, $43   ; $74E70
-    .byte $44, $45, $37, $3B, $46, $3B, $47, $48, $49, $49, $4A, $4B, $4C, $4D, $00, $00   ; $74E80
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $74E90
-    .byte $00, $51, $00, $52, $53, $54, $55, $56, $55, $57, $58, $57, $59, $00, $00, $00   ; $74EA0
-    .byte $00, $00, $00, $00, $5B, $5C, $5D, $5E, $5F, $60, $61, $62, $63, $64, $65, $66   ; $74EB0
-    .byte $62, $67, $57, $68, $69, $6A, $6B, $63, $57, $6C, $6D, $6E, $6F, $70, $00, $00   ; $74EC0
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $74ED0
-    .byte $00, $00, $00, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $00, $00, $00   ; $74EE0
-    .byte $00, $00, $00, $00, $2D, $2E, $2F, $30, $31, $31, $2F, $32, $33, $34, $35, $36   ; $74EF0
-    .byte $37, $38, $2B, $2E, $39, $2E, $3A, $3B, $3C, $3C, $3D, $3E, $3F, $40, $00, $00   ; $74F00
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $74F10
-    .byte $00, $44, $00, $45, $46, $47, $48, $49, $48, $4A, $4B, $4A, $4C, $44, $00, $00   ; $74F20
-    .byte $00, $00, $00, $00, $4E, $4F, $50, $51, $52, $53, $54, $55, $56, $57, $58, $59   ; $74F30
-    .byte $55, $5A, $4A, $5B, $5C, $5D, $5E, $56, $4A, $5F, $60, $61, $62, $63, $00, $00   ; $74F40
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $74F50
-    .byte $00, $00, $00, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $00, $00, $00   ; $74F60
-    .byte $00, $00, $00, $00, $2F, $30, $31, $32, $33, $33, $31, $34, $35, $36, $37, $38   ; $74F70
-    .byte $39, $3A, $2D, $30, $3B, $30, $3C, $3D, $3E, $3E, $3F, $40, $41, $42, $00, $00   ; $74F80
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $74F90
-    .byte $00, $46, $00, $47, $48, $49, $4A, $4B, $4A, $4C, $4D, $4C, $4E, $46, $00, $00   ; $74FA0
-    .byte $00, $00, $00, $00, $50, $51, $52, $53, $54, $55, $56, $57, $58, $59, $5A, $5B   ; $74FB0
-    .byte $57, $5C, $4C, $5D, $5E, $5F, $60, $58, $4C, $61, $62, $63, $64, $65, $00, $00   ; $74FC0
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $74FD0
-    .byte $00, $00, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $2F, $00, $00   ; $74FE0
-    .byte $00, $00, $00, $31, $32, $33, $34, $35, $36, $36, $34, $37, $38, $39, $3A, $3B   ; $74FF0
-    .byte $3C, $3D, $2E, $33, $3E, $33, $3F, $40, $41, $41, $42, $43, $44, $45, $00, $00   ; $75000
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $75010
-    .byte $00, $49, $00, $4A, $4B, $4C, $4D, $4E, $4D, $4F, $50, $4F, $51, $49, $00, $00   ; $75020
-    .byte $00, $00, $00, $53, $54, $55, $56, $57, $58, $59, $5A, $5B, $5C, $5D, $5E, $5F   ; $75030
-    .byte $5B, $60, $4F, $61, $62, $63, $64, $5C, $4F, $65, $66, $67, $68, $69, $00, $00   ; $75040
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $75050
-    .byte $00, $00, $00, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $00, $00   ; $75060
-    .byte $00, $00, $00, $30, $31, $32, $33, $34, $35, $35, $33, $36, $37, $38, $39, $3A   ; $75070
-    .byte $3B, $3C, $2D, $32, $3D, $32, $3E, $3F, $40, $40, $41, $42, $43, $44, $00, $00   ; $75080
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $75090
-    .byte $00, $48, $00, $49, $4A, $4B, $4C, $4D, $4C, $4E, $4F, $4E, $50, $48, $00, $00   ; $750A0
-    .byte $00, $00, $00, $52, $53, $54, $55, $56, $57, $58, $59, $5A, $5B, $5C, $5D, $5E   ; $750B0
-    .byte $5A, $5F, $4E, $60, $61, $62, $63, $5B, $4E, $64, $65, $66, $67, $68, $00, $00   ; $750C0
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $22, $23, $24, $00   ; $750D0
-    .byte $25, $00, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $2F, $30, $31, $31, $00   ; $750E0
-    .byte $00, $00, $00, $33, $34, $35, $36, $37, $38, $38, $36, $39, $3A, $3B, $3C, $3D   ; $750F0
-    .byte $3E, $3F, $30, $35, $40, $35, $41, $42, $43, $43, $44, $45, $46, $47, $48, $49   ; $75100
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $4D, $4E, $4F, $50   ; $75110
-    .byte $51, $52, $53, $54, $55, $56, $57, $58, $57, $59, $5A, $59, $5B, $5C, $50, $00   ; $75120
-    .byte $00, $00, $00, $5E, $5F, $60, $61, $62, $63, $64, $65, $66, $67, $68, $69, $6A   ; $75130
-    .byte $66, $6B, $59, $6C, $6D, $6E, $6F, $67, $59, $70, $71, $72, $73, $74, $75, $76   ; $75140
-    .byte $00, $00, $00, $53, $8E, $D3, $8E, $53, $90, $53, $8F, $D3, $90, $D3, $8F, $47   ; $75150
-    .byte $0F, $07, $07, $07, $07, $07, $07, $07, $07, $07, $07, $0F, $17, $00, $00, $16   ; $75160
-    .byte $3D, $2D, $0D, $3C, $3D, $0C, $20, $24, $30, $30, $01, $12, $2C, $3D, $00, $FF   ; $75170
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $00, $FF   ; $75180
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $00, $FF   ; $75190
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $00, $3F   ; $751A0
-    .byte $01, $2D, $00, $18, $03, $00, $01, $2E, $11, $02, $03, $03, $3F, $3F, $00, $FF   ; $751B0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $00, $FF   ; $751C0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $00, $FF   ; $751D0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $03, $03   ; $751E0
-    .byte $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03   ; $751F0
-    .byte $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03   ; $75200
-    .byte $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03   ; $75210
-    .byte $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $04   ; $75220
-    .byte $05, $03, $03, $03, $03, $03, $03, $06, $07, $08, $09, $0A, $0B, $0C, $03, $03   ; $75230
-    .byte $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $0D, $0E   ; $75240
-    .byte $0F, $10, $03, $03, $03, $03, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A   ; $75250
-    .byte $03, $03, $1B, $1C, $1D, $1E, $1F, $03, $03, $03, $03, $03, $20, $21, $22, $23   ; $75260
-    .byte $24, $25, $26, $03, $03, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $2F, $30, $31   ; $75270
-    .byte $32, $33, $34, $35, $36, $37, $38, $39, $1A, $03, $3A, $3B, $3C, $3D, $0E, $0E   ; $75280
-    .byte $3E, $3F, $40, $03, $41, $42, $43, $44, $45, $46, $47, $48, $29, $49, $4A, $4B   ; $75290
-    .byte $4C, $4D, $4E, $4F, $50, $51, $52, $53, $54, $55, $56, $57, $58, $59, $0E, $0E   ; $752A0
-    .byte $5A, $5B, $5C, $5D, $5E, $5F, $60, $61, $62, $63, $64, $65, $66, $67, $68, $69   ; $752B0
-    .byte $6A, $6B, $6C, $6D, $6E, $6F, $70, $71, $72, $73, $74, $0E, $75, $76, $77, $78   ; $752C0
-    .byte $79, $7A, $7B, $7C, $7D, $7E, $7F, $80, $81, $82, $83, $84, $85, $86, $87, $88   ; $752D0
-    .byte $89, $8A, $8B, $8C, $8D, $8E, $8F, $7B, $7B, $90, $91, $92, $93, $94, $A0, $A1   ; $752E0
-    .byte $A2, $7B, $7B, $7B, $A3, $A4, $A5, $A6, $A7, $A8, $A9, $AA, $AB, $AC, $AD, $AE   ; $752F0
-    .byte $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $A1, $B8, $B9, $7B, $BA, $01, $01   ; $75300
-    .byte $02, $03, $04, $05, $06, $07, $01, $01, $01, $01, $08, $09, $0A, $0B, $0C, $0D   ; $75310
-    .byte $0E, $0F, $10, $11, $12, $13, $14, $15, $01, $01, $01, $16, $17, $01, $01, $01   ; $75320
-    .byte $01, $01, $70, $71, $01, $01, $01, $01, $72, $73, $74, $75, $76, $77, $78, $79   ; $75330
-    .byte $7A, $7B, $7C, $7D, $7E, $7F, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $75340
-    .byte $01, $01, $01, $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0B, $0C   ; $75350
-    .byte $0D, $0E, $0F, $10, $11, $12, $13, $01, $01, $01, $14, $15, $16, $01, $01, $02   ; $75360
-    .byte $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10, $10, $10   ; $75370
-    .byte $11, $12, $13, $14, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $01, $02   ; $75380
-    .byte $03, $04, $05, $06, $07, $08, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10, $11   ; $75390
-    .byte $12, $13, $14, $15, $15, $16, $17, $18, $19, $1A, $1B, $08, $1C, $1D, $01, $02   ; $753A0
-    .byte $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10, $11, $12   ; $753B0
-    .byte $13, $14, $15, $15, $15, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $01, $02   ; $753C0
-    .byte $03, $04, $05, $06, $02, $02, $02, $02, $02, $07, $08, $09, $0A, $0B, $0C, $0D   ; $753D0
-    .byte $0E, $02, $02, $02, $02, $02, $03, $0F, $10, $11, $12, $02, $02, $02, $01, $02   ; $753E0
-    .byte $03, $04, $05, $06, $01, $01, $01, $01, $01, $01, $01, $07, $08, $09, $0A, $0B   ; $753F0
-    .byte $0C, $01, $0D, $0E, $01, $02, $03, $0F, $10, $11, $12, $01, $01, $01, $01, $02   ; $75400
-    .byte $03, $04, $05, $06, $07, $08, $08, $08, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F   ; $75410
-    .byte $10, $11, $12, $13, $11, $11, $14, $15, $16, $17, $18, $11, $11, $11, $01, $01   ; $75420
-    .byte $01, $02, $03, $04, $05, $01, $06, $01, $07, $08, $09, $0A, $0B, $0C, $0D, $0E   ; $75430
-    .byte $0F, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $15, $01, $01   ; $75440
-    .byte $02, $03, $04, $05, $06, $07, $08, $01, $09, $0A, $01, $01, $0B, $0C, $0D, $0E   ; $75450
-    .byte $0F, $10, $01, $01, $01, $01, $11, $12, $13, $14, $15, $16, $17, $18, $01, $02   ; $75460
-    .byte $03, $04, $05, $06, $07, $08, $01, $09, $0A, $01, $01, $01, $0B, $0C, $0D, $0E   ; $75470
-    .byte $0F, $10, $01, $11, $01, $01, $01, $12, $13, $14, $07, $15, $16, $17, $01, $02   ; $75480
-    .byte $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $01, $01, $01, $0C, $0D, $0E, $0F   ; $75490
-    .byte $10, $11, $01, $01, $01, $01, $12, $13, $05, $06, $01, $14, $15, $01, $01, $01   ; $754A0
-    .byte $01, $01, $01, $8C, $8D, $8E, $8F, $90, $01, $01, $01, $01, $91, $32, $92, $93   ; $754B0
-    .byte $94, $95, $96, $97, $98, $99, $9A, $9B, $9C, $9C, $9C, $9A, $9A, $9D, $01, $02   ; $754C0
-    .byte $03, $01, $01, $04, $05, $06, $01, $01, $07, $08, $09, $0A, $0B, $0C, $0D, $0E   ; $754D0
-    .byte $0F, $10, $11, $12, $13, $14, $15, $15, $15, $15, $15, $15, $15, $15, $01, $01   ; $754E0
-    .byte $01, $01, $01, $67, $68, $69, $6A, $6B, $15, $15, $15, $15, $6C, $6D, $6E, $6F   ; $754F0
-    .byte $70, $71, $72, $73, $74, $75, $15, $15, $76, $77, $78, $15, $15, $15, $01, $01   ; $75500
-    .byte $B3, $B4, $6A, $B5, $15, $15, $15, $15, $15, $15, $15, $15, $B6, $B7, $B8, $B9   ; $75510
-    .byte $15, $BA, $BB, $BC, $BD, $15, $15, $15, $BE, $BF, $C0, $C1, $15, $15, $01, $02   ; $75520
-    .byte $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $04, $05, $06, $07, $08   ; $75530
-    .byte $03, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03, $03, $03, $03, $03   ; $75540
-    .byte $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $03, $4B, $4C, $4D, $4E, $4F   ; $75550
-    .byte $03, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03, $03, $03, $03, $03   ; $75560
-    .byte $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $03, $81, $82, $03, $3D, $83   ; $75570
-    .byte $03, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B, $03, $03, $03, $B3   ; $75580
-    .byte $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03, $03, $03, $03, $03   ; $75590
-    .byte $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5, $C6, $03, $00, $00   ; $755A0
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $755B0
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $755C0
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $755D0
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $A0, $A1   ; $755E0
-    .byte $A2, $7B, $7B, $7B, $A3, $A4, $A5, $A6, $A7, $A8, $A9, $AA, $AB, $AC, $AD, $AE   ; $755F0
-    .byte $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $A1, $B8, $B9, $7B, $BA, $01, $01   ; $75600
-    .byte $02, $03, $04, $05, $06, $07, $01, $01, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F   ; $75610
-    .byte $20, $21, $10, $11, $12, $13, $14, $15, $01, $01, $01, $16, $17, $01, $01, $01   ; $75620
-    .byte $01, $01, $70, $71, $01, $01, $01, $01, $01, $80, $81, $82, $3D, $3D, $83, $84   ; $75630
-    .byte $85, $86, $7C, $7D, $7E, $7F, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $75640
-    .byte $01, $01, $01, $01, $02, $03, $04, $05, $01, $17, $18, $19, $0B, $0B, $0B, $1A   ; $75650
-    .byte $1B, $1C, $0F, $10, $11, $12, $13, $01, $01, $01, $14, $15, $16, $01, $01, $1E   ; $75660
-    .byte $1F, $20, $21, $22, $23, $08, $09, $0A, $0B, $24, $25, $26, $27, $28, $29, $2A   ; $75670
-    .byte $2B, $2C, $13, $14, $14, $2D, $2E, $2F, $30, $31, $32, $1B, $1C, $1D, $01, $1E   ; $75680
-    .byte $1F, $20, $21, $22, $23, $08, $08, $09, $0A, $24, $25, $26, $27, $28, $29, $2A   ; $75690
-    .byte $2B, $2C, $14, $15, $15, $2D, $2E, $2F, $30, $31, $32, $08, $1C, $1D, $01, $02   ; $756A0
-    .byte $1E, $1F, $20, $21, $22, $08, $09, $0A, $0B, $23, $24, $25, $26, $27, $28, $29   ; $756B0
-    .byte $2A, $15, $15, $15, $15, $15, $2B, $2C, $2D, $2E, $2F, $1B, $1C, $1D, $01, $02   ; $756C0
-    .byte $13, $14, $15, $16, $02, $02, $02, $02, $02, $02, $17, $18, $19, $1A, $1B, $1C   ; $756D0
-    .byte $02, $02, $02, $02, $02, $02, $1D, $1E, $1F, $20, $12, $02, $02, $02, $01, $13   ; $756E0
-    .byte $14, $15, $16, $17, $01, $01, $01, $01, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F   ; $756F0
-    .byte $01, $01, $0D, $0E, $01, $13, $14, $20, $21, $22, $12, $01, $01, $01, $01, $02   ; $75700
-    .byte $19, $08, $1A, $1B, $1C, $08, $08, $1D, $1E, $1F, $20, $21, $22, $23, $24, $25   ; $75710
-    .byte $26, $11, $12, $13, $11, $11, $11, $11, $27, $28, $29, $11, $11, $11, $01, $01   ; $75720
-    .byte $01, $01, $1C, $1D, $1E, $1F, $01, $01, $20, $21, $01, $01, $22, $23, $23, $24   ; $75730
-    .byte $25, $26, $11, $12, $13, $14, $15, $15, $27, $28, $29, $2A, $2B, $15, $01, $01   ; $75740
-    .byte $02, $19, $1A, $1B, $1C, $1D, $01, $01, $01, $01, $01, $01, $09, $1E, $0D, $1F   ; $75750
-    .byte $20, $21, $01, $01, $01, $01, $11, $22, $23, $24, $25, $26, $27, $18, $01, $02   ; $75760
-    .byte $03, $18, $19, $1A, $1B, $01, $01, $09, $0A, $01, $01, $01, $1C, $1D, $1E, $1F   ; $75770
-    .byte $20, $21, $22, $11, $01, $01, $01, $23, $24, $25, $1B, $26, $16, $17, $01, $02   ; $75780
-    .byte $03, $16, $01, $17, $07, $08, $09, $0A, $0B, $01, $01, $01, $18, $19, $1A, $1B   ; $75790
-    .byte $1C, $1D, $1E, $1F, $01, $01, $12, $20, $01, $17, $01, $14, $15, $01, $01, $01   ; $757A0
-    .byte $01, $01, $01, $8C, $8D, $8E, $8F, $90, $01, $01, $01, $01, $01, $9E, $9F, $A0   ; $757B0
-    .byte $A1, $A2, $32, $A3, $98, $9A, $9A, $9B, $9C, $9C, $9C, $9A, $9A, $9D, $01, $02   ; $757C0
-    .byte $03, $01, $01, $04, $05, $06, $01, $01, $07, $08, $09, $0A, $16, $17, $18, $19   ; $757D0
-    .byte $1A, $1B, $1C, $1D, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $01, $01   ; $757E0
-    .byte $01, $01, $01, $67, $68, $69, $6A, $6B, $15, $15, $15, $15, $79, $7A, $7B, $7C   ; $757F0
-    .byte $7D, $7E, $7F, $15, $15, $15, $15, $15, $76, $77, $78, $15, $15, $15, $01, $01   ; $75800
-    .byte $B3, $B4, $6A, $B5, $15, $15, $15, $15, $15, $15, $15, $15, $C2, $C3, $15, $C4   ; $75810
-    .byte $C5, $C6, $BD, $15, $15, $15, $15, $15, $BE, $BF, $C0, $C1, $15, $15, $01, $02   ; $75820
-    .byte $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $0D, $0E, $0F, $03, $10   ; $75830
-    .byte $11, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03, $03, $03, $03, $03   ; $75840
-    .byte $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $03, $55, $56, $4D, $03, $10   ; $75850
-    .byte $11, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03, $03, $03, $03, $03   ; $75860
-    .byte $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $03, $8C, $8D, $03, $03, $8E   ; $75870
-    .byte $8F, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B, $03, $03, $03, $B3   ; $75880
-    .byte $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03, $03, $03, $03, $03   ; $75890
-    .byte $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5, $C6, $03, $00, $00   ; $758A0
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $758B0
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $758C0
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $758D0
-    .byte $00, $02, $03, $04, $05, $06, $00, $07, $08, $09, $0A, $00, $00, $0B, $0C, $0D   ; $758E0
-    .byte $0E, $00, $00, $00, $00, $0F, $10, $10, $10, $11, $12, $00, $00, $00, $00, $00   ; $758F0
-    .byte $00, $00, $00, $00, $00, $00, $00, $14, $15, $16, $17, $00, $00, $00, $00, $00   ; $75900
-    .byte $00, $00, $00, $00, $00, $18, $19, $1A, $1B, $1C, $00, $00, $00, $00, $1D, $1E   ; $75910
-    .byte $1F, $20, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $75920
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $21, $22, $23, $24, $25   ; $75930
-    .byte $26, $27, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $75940
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $28, $29, $2A, $00, $00   ; $75950
-    .byte $00, $2B, $2C, $2D, $2E, $2F, $30, $00, $00, $00, $31, $32, $33, $34, $35, $35   ; $75960
-    .byte $36, $37, $00, $00, $38, $39, $3A, $3B, $3C, $3D, $3E, $3F, $00, $00, $00, $00   ; $75970
-    .byte $40, $41, $42, $43, $44, $45, $46, $47, $00, $00, $48, $49, $4A, $4B, $4C, $4D   ; $75980
-    .byte $4E, $4F, $00, $00, $50, $51, $52, $53, $54, $55, $56, $57, $00, $00, $00, $00   ; $75990
-    .byte $58, $59, $5A, $5B, $5C, $5D, $5E, $5F, $00, $00, $60, $61, $62, $63, $64, $65   ; $759A0
-    .byte $66, $67, $00, $00, $68, $69, $6A, $6B, $6C, $6D, $6E, $6F, $00, $00, $00, $00   ; $759B0
-    .byte $70, $71, $72, $73, $74, $75, $76, $77, $00, $00, $78, $79, $7A, $7B, $7C, $7D   ; $759C0
-    .byte $7E, $7F, $00, $00, $80, $81, $82, $83, $84, $85, $86, $87, $00, $00, $00, $00   ; $759D0
-    .byte $88, $89, $8A, $8B, $8C, $8D, $8E, $8F, $00, $00, $90, $91, $92, $93, $94, $95   ; $759E0
-    .byte $96, $97, $00, $00, $80, $98, $99, $9A, $9B, $9C, $9D, $9E, $00, $00, $00, $00   ; $759F0
-    .byte $9F, $A0, $A1, $A2, $A3, $A4, $A5, $A6, $00, $00, $A7, $A8, $A9, $AA, $AB, $AC   ; $75A00
-    .byte $AD, $AE, $00, $00, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $00, $00, $00, $00   ; $75A10
-    .byte $B7, $B8, $B9, $BA, $BB, $BC, $BD, $BE, $00, $00, $BF, $C0, $C1, $C2, $C3, $C4   ; $75A20
-    .byte $C5, $C6, $00, $00, $C7, $C8, $C9, $CA, $CB, $CC, $CD, $CE, $00, $00, $00, $00   ; $75A30
-    .byte $CF, $D0, $D1, $D2, $D3, $D4, $D5, $D6, $00, $00, $D7, $D8, $D9, $DA, $DB, $DC   ; $75A40
-    .byte $DB, $DD, $00, $00, $DE, $DF, $E0, $E1, $E2, $E3, $E4, $E5, $00, $00, $01, $02   ; $75A50
-    .byte $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10, $11, $12   ; $75A60
-    .byte $13, $14, $15, $16, $17, $18, $17, $17, $19, $1A, $1B, $1C, $1D, $1E, $3C, $3D   ; $75A70
-    .byte $3E, $3F, $40, $41, $42, $43, $44, $45, $46, $47, $48, $49, $4A, $4B, $4C, $4D   ; $75A80
-    .byte $4E, $4F, $50, $51, $52, $53, $54, $52, $55, $56, $57, $58, $59, $5A, $00, $00   ; $75A90
-    .byte $00, $00, $79, $7A, $7B, $7C, $7D, $00, $00, $00, $00, $00, $79, $7A, $7B, $7C   ; $75AA0
-    .byte $7D, $00, $00, $00, $7E, $7F, $80, $81, $82, $83, $84, $00, $00, $00, $00, $00   ; $75AB0
-    .byte $85, $86, $87, $88, $89, $8A, $8B, $8C, $00, $00, $85, $8D, $8E, $8F, $90, $91   ; $75AC0
-    .byte $92, $8C, $00, $00, $93, $94, $95, $96, $97, $98, $99, $9A, $00, $00, $00, $00   ; $75AD0
-    .byte $9B, $9C, $9D, $9E, $9F, $A0, $A1, $A2, $00, $00, $9B, $A3, $A4, $A5, $A6, $A7   ; $75AE0
-    .byte $A8, $A9, $00, $00, $AA, $AB, $AC, $AD, $AE, $AF, $B0, $B1, $00, $00, $00, $00   ; $75AF0
-    .byte $B2, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $00, $00, $B2, $BA, $BB, $BC, $BD, $BE   ; $75B00
-    .byte $BF, $C0, $00, $00, $C1, $C2, $C3, $C4, $C5, $C6, $C7, $C8, $00, $00, $00, $00   ; $75B10
-    .byte $C9, $CA, $CB, $CC, $CD, $CE, $CF, $D0, $00, $00, $D1, $D2, $D3, $D4, $D5, $D6   ; $75B20
-    .byte $D7, $D0, $00, $00, $D8, $D9, $DA, $DB, $DC, $DD, $DE, $DF, $00, $00, $00, $00   ; $75B30
-    .byte $E0, $E1, $E2, $E3, $E4, $E5, $E6, $E7, $00, $00, $E8, $E9, $EA, $EB, $EC, $ED   ; $75B40
-    .byte $EE, $EF, $00, $00, $F0, $F1, $F2, $F3, $F4, $F5, $F6, $F7, $00, $00, $00, $00   ; $75B50
-    .byte $01, $02, $03, $04, $04, $05, $06, $07, $00, $00, $01, $08, $09, $0A, $0B, $0C   ; $75B60
-    .byte $0D, $0E, $00, $00, $0F, $10, $11, $12, $13, $14, $15, $16, $00, $00, $00, $00   ; $75B70
-    .byte $17, $18, $19, $1A, $1A, $1B, $1C, $1D, $00, $00, $17, $1E, $1F, $20, $21, $22   ; $75B80
-    .byte $23, $1D, $00, $00, $24, $25, $26, $27, $27, $28, $29, $2A, $00, $00, $00, $2B   ; $75B90
-    .byte $00, $2C, $2D, $2E, $2F, $30, $31, $00, $00, $00, $32, $33, $34, $35, $36, $37   ; $75BA0
-    .byte $38, $39, $3A, $00, $3B, $3C, $39, $3D, $3E, $3F, $40, $41, $00, $42, $56, $57   ; $75BB0
-    .byte $58, $59, $5A, $5B, $5C, $5D, $5E, $00, $00, $00, $5F, $60, $61, $62, $63, $64   ; $75BC0
-    .byte $65, $66, $67, $00, $68, $69, $6A, $6B, $6C, $6D, $6E, $6F, $70, $71, $87, $88   ; $75BD0
-    .byte $89, $8A, $8B, $00, $8C, $8D, $8E, $8F, $00, $00, $00, $00, $00, $00, $90, $91   ; $75BE0
-    .byte $92, $93, $94, $95, $96, $97, $98, $99, $9A, $9B, $9C, $9D, $9E, $9F, $A0, $A1   ; $75BF0
-    .byte $A2, $A3, $A4, $A5, $A6, $A7, $A8, $A9, $AA, $AB, $AC, $AD, $AE, $AF, $B0, $B1   ; $75C00
-    .byte $B2, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $9F, $BA, $BB, $BC, $9F, $9F, $BD, $BE   ; $75C10
-    .byte $BF, $C0, $C1, $C2, $C3, $C4, $C5, $C6, $C7, $C8, $C9, $CA, $CB, $CC, $CD, $CE   ; $75C20
-    .byte $CF, $D0, $D1, $D2, $D3, $D4, $D5, $D6, $D7, $D8, $D9, $DA, $DB, $DC, $DD, $DE   ; $75C30
-    .byte $DF, $E0, $E1, $E2, $E3, $E4, $E5, $E6, $E7, $E8, $E9, $EA, $EB, $EC, $ED, $EE   ; $75C40
-    .byte $EF, $F0, $F1, $F2, $F3, $F4, $F5, $F6, $F7, $F8, $F9, $FA, $FB, $FC, $01, $02   ; $75C50
-    .byte $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10, $11, $12   ; $75C60
-    .byte $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20, $21, $22   ; $75C70
-    .byte $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $2F, $30, $31, $32   ; $75C80
-    .byte $33, $34, $35, $36, $37, $38, $39, $3A, $3B, $3C, $3D, $3E, $3F, $40, $00, $00   ; $75C90
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $75CA0
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $75CB0
-    .byte $00, $00, $00, $00, $00, $00, $30, $00, $00, $00, $00, $00, $00, $00, $FF, $FF   ; $75CC0
-    .byte $FF, $FF, $FF, $FF, $FF, $F0, $0F, $0F, $0F, $0F, $0F, $0F, $0F, $0F, $00, $00   ; $75CD0
-    .byte $00, $2B, $2C, $2D, $2E, $2F, $30, $00, $00, $00, $00, $00, $40, $41, $42, $43   ; $75CE0
-    .byte $44, $45, $46, $47, $00, $00, $00, $00, $58, $59, $5A, $5B, $5C, $5D, $5E, $5F   ; $75CF0
-    .byte $00, $00, $00, $00, $70, $71, $72, $73, $74, $75, $76, $77, $00, $00, $00, $00   ; $75D00
-    .byte $88, $89, $8A, $8B, $8C, $8D, $8E, $8F, $00, $00, $00, $00, $9F, $A0, $A1, $A2   ; $75D10
-    .byte $A3, $A4, $A5, $A6, $00, $00, $00, $00, $B7, $B8, $B9, $BA, $BB, $BC, $BD, $BE   ; $75D20
-    .byte $00, $00, $00, $00, $CF, $D0, $D1, $D2, $D3, $D4, $D5, $D6, $00, $00, $1F, $20   ; $75D30
-    .byte $21, $22, $23, $24, $25, $26, $27, $28, $29, $0C, $5B, $5C, $5D, $5E, $5F, $60   ; $75D40
-    .byte $61, $62, $63, $64, $65, $47, $00, $00, $00, $00, $79, $7A, $7B, $7C, $7D, $00   ; $75D50
-    .byte $00, $00, $00, $00, $85, $86, $87, $88, $89, $8A, $8B, $8C, $00, $00, $00, $00   ; $75D60
-    .byte $00, $00, $00, $00, $00, $00, $00, $31, $32, $33, $34, $35, $35, $36, $37, $48   ; $75D70
-    .byte $49, $4A, $4B, $4C, $4D, $4E, $4F, $60, $61, $62, $63, $64, $65, $66, $67, $78   ; $75D80
-    .byte $79, $7A, $7B, $7C, $7D, $7E, $7F, $90, $91, $92, $93, $94, $95, $96, $97, $A7   ; $75D90
-    .byte $A8, $A9, $AA, $AB, $AC, $AD, $AE, $BF, $C0, $C1, $C2, $C3, $C4, $C5, $C6, $D7   ; $75DA0
-    .byte $D8, $D9, $DA, $DB, $DC, $DB, $DD, $2A, $2B, $2C, $2D, $2E, $2F, $30, $31, $66   ; $75DB0
-    .byte $67, $68, $69, $6A, $6B, $6C, $6D, $00, $00, $79, $7A, $7B, $7C, $7D, $00, $85   ; $75DC0
-    .byte $8D, $8E, $8F, $90, $91, $92, $8C, $00, $00, $00, $00, $00, $00, $00, $00, $38   ; $75DD0
-    .byte $39, $3A, $3B, $3C, $3D, $3E, $3F, $00, $00, $00, $00, $50, $51, $52, $53, $54   ; $75DE0
-    .byte $55, $56, $57, $00, $00, $00, $00, $68, $69, $6A, $6B, $6C, $6D, $6E, $6F, $00   ; $75DF0
-    .byte $00, $00, $00, $80, $81, $82, $83, $84, $85, $86, $87, $00, $00, $00, $00, $80   ; $75E00
-    .byte $98, $99, $9A, $9B, $9C, $9D, $9E, $00, $00, $00, $00, $AF, $B0, $B1, $B2, $B3   ; $75E10
-    .byte $B4, $B5, $B6, $00, $00, $00, $00, $C7, $C8, $C9, $CA, $CB, $CC, $CD, $CE, $00   ; $75E20
-    .byte $00, $00, $00, $DE, $DF, $E0, $E1, $E2, $E3, $E4, $E5, $00, $00, $32, $33, $34   ; $75E30
-    .byte $35, $34, $34, $36, $37, $38, $39, $3A, $3B, $6E, $6F, $70, $71, $72, $70, $73   ; $75E40
-    .byte $74, $75, $76, $77, $78, $00, $00, $7E, $7F, $80, $81, $82, $83, $84, $00, $00   ; $75E50
-    .byte $00, $00, $00, $93, $94, $95, $96, $97, $98, $99, $9A, $00, $00, $00, $00, $00   ; $75E60
-    .byte $00, $00, $00, $00, $00, $00, $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A   ; $75E70
-    .byte $0B, $0C, $3C, $3D, $3E, $3F, $40, $41, $42, $43, $44, $45, $46, $47, $00, $00   ; $75E80
-    .byte $00, $00, $79, $7A, $7B, $7C, $7D, $00, $00, $00, $00, $00, $85, $86, $87, $88   ; $75E90
-    .byte $89, $8A, $8B, $8C, $00, $00, $00, $00, $9B, $9C, $9D, $9E, $9F, $A0, $A1, $A2   ; $75EA0
-    .byte $00, $00, $00, $00, $B2, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $00, $00, $00, $00   ; $75EB0
-    .byte $C9, $CA, $CB, $CC, $CD, $CE, $CF, $D0, $00, $00, $00, $00, $E0, $E1, $E2, $E3   ; $75EC0
-    .byte $E4, $E5, $E6, $E7, $00, $00, $00, $00, $01, $02, $03, $04, $04, $05, $06, $07   ; $75ED0
-    .byte $00, $00, $00, $00, $17, $18, $19, $1A, $1A, $1B, $1C, $1D, $00, $00, $00, $2B   ; $75EE0
-    .byte $00, $2C, $43, $44, $45, $46, $31, $00, $00, $00, $56, $57, $58, $59, $73, $74   ; $75EF0
-    .byte $75, $76, $5E, $00, $00, $00, $00, $00, $00, $00, $00, $00, $30, $00, $00, $09   ; $75F00
-    .byte $0A, $0B, $0C, $0D, $0E, $0F, $10, $11, $12, $13, $14, $15, $16, $17, $18, $44   ; $75F10
-    .byte $45, $46, $47, $48, $49, $4A, $4B, $4C, $4D, $4E, $4F, $50, $51, $52, $53, $7D   ; $75F20
-    .byte $00, $00, $00, $00, $00, $79, $7A, $7B, $7C, $7D, $00, $00, $00, $7E, $7F, $8B   ; $75F30
-    .byte $8C, $00, $00, $85, $8D, $8E, $8F, $90, $91, $92, $8C, $00, $00, $93, $94, $A1   ; $75F40
-    .byte $A2, $00, $00, $9B, $A3, $A4, $A5, $A6, $A7, $A8, $A9, $00, $00, $AA, $AB, $B8   ; $75F50
-    .byte $B9, $00, $00, $B2, $BA, $BB, $BC, $BD, $BE, $BF, $C0, $00, $00, $C1, $C2, $CF   ; $75F60
-    .byte $D0, $00, $00, $D1, $D2, $D3, $D4, $D5, $D6, $D7, $D0, $00, $00, $D8, $D9, $E6   ; $75F70
-    .byte $E7, $00, $00, $E8, $E9, $EA, $EB, $EC, $ED, $EE, $EF, $00, $00, $F0, $F1, $06   ; $75F80
-    .byte $07, $00, $00, $01, $08, $09, $0A, $0B, $0C, $0D, $0E, $00, $00, $0F, $10, $1C   ; $75F90
-    .byte $1D, $00, $00, $17, $1E, $1F, $20, $21, $22, $23, $1D, $00, $00, $24, $25, $31   ; $75FA0
-    .byte $00, $00, $00, $4F, $50, $51, $52, $53, $54, $55, $49, $3A, $00, $3B, $3C, $5E   ; $75FB0
-    .byte $00, $00, $00, $7F, $80, $81, $82, $83, $84, $85, $86, $67, $00, $68, $69, $00   ; $75FC0
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $15, $16, $17, $18, $17   ; $75FD0
-    .byte $17, $19, $1A, $1B, $1C, $1D, $1E, $50, $51, $52, $53, $54, $52, $55, $56, $57   ; $75FE0
-    .byte $58, $59, $5A, $00, $00, $7E, $7F, $80, $81, $82, $83, $84, $00, $00, $00, $00   ; $75FF0
+
+Screen4_Splits:
+; scanline split table: 1 entries, 0-terminated (SetScanlineSplit)
+    .byte $BF, $00
+
+Screen4_Palettes:
+; palettes: 32 groups of 4 colour bytes. LoadBgPalettes and LoadSpritePalettes copy
+; groups 0-15 to $0400-$047F and groups 16-31 to $0480-$04FF.
+    .byte $0B, $00, $26, $2B   ; group 0
+    .byte $2D, $1D, $0B, $09   ; group 1
+    .byte $10, $30, $25, $3B   ; group 2
+    .byte $30, $05, $00, $3D   ; group 3
+    .byte $0B, $00, $30, $10   ; group 4
+    .byte $30, $10, $00, $30   ; group 5
+    .byte $00, $08, $0B, $0D   ; group 6
+    .byte $2D, $3D, $3D, $3D   ; group 7
+    .byte $0B, $00, $2D, $28   ; group 8
+    .byte $30, $20, $10, $00   ; group 9
+    .byte $30, $20, $00, $30   ; group 10
+    .byte $10, $00, $30, $3D   ; group 11
+    .byte $0B, $FF, $FF, $FF   ; group 12
+    .byte $FF, $FF, $FF, $FF   ; group 13
+    .byte $FF, $FF, $FF, $FF   ; group 14
+    .byte $FF, $FF, $FF, $FF   ; group 15
+    .byte $3C, $00, $00, $01   ; group 16
+    .byte $1E, $23, $00, $01   ; group 17
+    .byte $1E, $22, $29, $1D   ; group 18
+    .byte $11, $1D, $0B, $3F   ; group 19
+    .byte $3C, $00, $18, $15   ; group 20
+    .byte $21, $3E, $3C, $3F   ; group 21
+    .byte $03, $00, $00, $00   ; group 22
+    .byte $01, $02, $03, $3F   ; group 23
+    .byte $3C, $00, $3D, $3E   ; group 24
+    .byte $03, $07, $0B, $0F   ; group 25
+    .byte $12, $16, $1E, $21   ; group 26
+    .byte $3E, $3F, $3F, $3F   ; group 27
+    .byte $3C, $FF, $FF, $FF   ; group 28
+    .byte $FF, $FF, $FF, $FF   ; group 29
+    .byte $FF, $FF, $FF, $FF   ; group 30
+    .byte $FF, $FF, $FF, $FF   ; group 31
+
+Screen4_NameTable:
+; name table and attributes, RLE-packed (DrawScreenText / RunScreenScript):
+; n < $80: repeat the next byte n times; n >= $80: n & $7F literal bytes;
+; 0: end.  Every data byte is stored XORed with $FF.  Unpacks to 1024 bytes.
+    .byte $45, $FF   ; VRAM +$000: 69 x tile $00
+    .byte $8B, $FC, $FB, $FA, $FF, $FC, $FB, $FA, $FF, $FC, $FB, $FA   ; VRAM +$045: 03 04 05 00 03 04 05 00 03 04 05
+    .byte $02, $FF   ; VRAM +$050: 2 x tile $00
+    .byte $84, $F9, $F8, $F7, $F6   ; VRAM +$052: 06 07 08 09
+    .byte $02, $FF   ; VRAM +$056: 2 x tile $00
+    .byte $82, $F5, $F4   ; VRAM +$058: 0A 0B
+    .byte $0B, $FF   ; VRAM +$05A: 11 x tile $00
+    .byte $8B, $F3, $F2, $F1, $FF, $F3, $F2, $F1, $FF, $F0, $EF, $EE   ; VRAM +$065: 0C 0D 0E 00 0C 0D 0E 00 0F 10 11
+    .byte $02, $FF   ; VRAM +$070: 2 x tile $00
+    .byte $84, $ED, $EC, $EB, $EA   ; VRAM +$072: 12 13 14 15
+    .byte $02, $FF   ; VRAM +$076: 2 x tile $00
+    .byte $82, $E9, $E8   ; VRAM +$078: 16 17
+    .byte $0B, $FF   ; VRAM +$07A: 11 x tile $00
+    .byte $8B, $E7, $E6, $E5, $FF, $E7, $E6, $E5, $FF, $E4, $E3, $E2   ; VRAM +$085: 18 19 1A 00 18 19 1A 00 1B 1C 1D
+    .byte $02, $FF   ; VRAM +$090: 2 x tile $00
+    .byte $84, $ED, $E1, $E0, $EA   ; VRAM +$092: 12 1E 1F 15
+    .byte $02, $FF   ; VRAM +$096: 2 x tile $00
+    .byte $82, $DF, $DE   ; VRAM +$098: 20 21
+    .byte $0B, $FF   ; VRAM +$09A: 11 x tile $00
+    .byte $8B, $DD, $DC, $DB, $FF, $DD, $DC, $DB, $FF, $DA, $DC, $D9   ; VRAM +$0A5: 22 23 24 00 22 23 24 00 25 23 26
+    .byte $02, $FF   ; VRAM +$0B0: 2 x tile $00
+    .byte $84, $D8, $D7, $D6, $D5   ; VRAM +$0B2: 27 28 29 2A
+    .byte $02, $FF   ; VRAM +$0B6: 2 x tile $00
+    .byte $82, $D4, $DB   ; VRAM +$0B8: 2B 24
+    .byte $27, $FF   ; VRAM +$0BA: 39 x tile $00
+    .byte $81, $B1   ; VRAM +$0E1: 4E
+    .byte $08, $B0   ; VRAM +$0E2: 8 x tile $4F
+    .byte $81, $AF   ; VRAM +$0EA: 50
+    .byte $16, $FF   ; VRAM +$0EB: 22 x tile $00
+    .byte $81, $A5   ; VRAM +$101: 5A
+    .byte $08, $FF   ; VRAM +$102: 8 x tile $00
+    .byte $81, $A5   ; VRAM +$10A: 5A
+    .byte $16, $FF   ; VRAM +$10B: 22 x tile $00
+    .byte $81, $A5   ; VRAM +$121: 5A
+    .byte $08, $FF   ; VRAM +$122: 8 x tile $00
+    .byte $81, $A5   ; VRAM +$12A: 5A
+    .byte $16, $FF   ; VRAM +$12B: 22 x tile $00
+    .byte $81, $A5   ; VRAM +$141: 5A
+    .byte $08, $FF   ; VRAM +$142: 8 x tile $00
+    .byte $81, $A5   ; VRAM +$14A: 5A
+    .byte $16, $FF   ; VRAM +$14B: 22 x tile $00
+    .byte $81, $A5   ; VRAM +$161: 5A
+    .byte $08, $FF   ; VRAM +$162: 8 x tile $00
+    .byte $81, $A5   ; VRAM +$16A: 5A
+    .byte $16, $FF   ; VRAM +$16B: 22 x tile $00
+    .byte $81, $A5   ; VRAM +$181: 5A
+    .byte $08, $FF   ; VRAM +$182: 8 x tile $00
+    .byte $81, $A5   ; VRAM +$18A: 5A
+    .byte $16, $FF   ; VRAM +$18B: 22 x tile $00
+    .byte $81, $A5   ; VRAM +$1A1: 5A
+    .byte $08, $FF   ; VRAM +$1A2: 8 x tile $00
+    .byte $81, $A5   ; VRAM +$1AA: 5A
+    .byte $16, $FF   ; VRAM +$1AB: 22 x tile $00
+    .byte $81, $A5   ; VRAM +$1C1: 5A
+    .byte $08, $FF   ; VRAM +$1C2: 8 x tile $00
+    .byte $81, $A5   ; VRAM +$1CA: 5A
+    .byte $16, $FF   ; VRAM +$1CB: 22 x tile $00
+    .byte $81, $A5   ; VRAM +$1E1: 5A
+    .byte $08, $FF   ; VRAM +$1E2: 8 x tile $00
+    .byte $81, $A5   ; VRAM +$1EA: 5A
+    .byte $16, $FF   ; VRAM +$1EB: 22 x tile $00
+    .byte $81, $86   ; VRAM +$201: 79
+    .byte $08, $B0   ; VRAM +$202: 8 x tile $4F
+    .byte $81, $85   ; VRAM +$20A: 7A
+    .byte $79, $FF   ; VRAM +$20B: 121 x tile $00
+    .byte $82, $84, $83   ; VRAM +$284: 7B 7C
+    .byte $1C, $FF   ; VRAM +$286: 28 x tile $00
+    .byte $84, $80, $7F, $7E, $7D   ; VRAM +$2A2: 7F 80 81 82
+    .byte $1A, $FF   ; VRAM +$2A6: 26 x tile $00
+    .byte $88, $7A, $79, $78, $77, $76, $75, $74, $73   ; VRAM +$2C0: 85 86 87 88 89 8A 8B 8C
+    .byte $02, $FF   ; VRAM +$2C8: 2 x tile $00
+    .byte $87, $72, $71, $70, $FF, $6F, $6E, $6D   ; VRAM +$2CA: 8D 8E 8F 00 90 91 92
+    .byte $02, $FF   ; VRAM +$2D1: 2 x tile $00
+    .byte $84, $6C, $6B, $6A, $69   ; VRAM +$2D3: 93 94 95 96
+    .byte $09, $FF   ; VRAM +$2D7: 9 x tile $00
+    .byte $97, $68, $67, $66, $65, $64, $63, $62, $61, $60, $5F, $5E, $5D, $5C, $5B, $5A, $59, $58, $FF, $57, $56, $55, $54, $53   ; VRAM +$2E0: 97 98 99 9A 9B 9C 9D 9E 9F A0 A1 A2 A3 A4 A5 A6 A7 00 A8 A9 AA AB AC
+    .byte $09, $FF   ; VRAM +$2F7: 9 x tile $00
+    .byte $B9, $FE, $FD, $FC, $FB, $FA, $F9, $F8, $F7, $F6, $F5, $F4, $F3, $F2, $F1, $F0, $EF, $EE, $ED, $EC, $EB, $EA, $E9, $E8, $E7, $E6, $E5, $E4, $E3, $E2, $E1, $E0, $DF, $DE, $DD, $DC, $DB, $DA, $D9, $D8, $D7, $D6, $D5, $D4, $D3, $D2, $D1, $D0, $CF, $CE, $CD, $CC, $CB, $CA, $C9, $C8, $C7, $C6   ; VRAM +$300: 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F 20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39
+    .byte $03, $C5   ; VRAM +$339: 3 x tile $3A
+    .byte $A0, $C4, $C5, $C3, $C2, $C1, $C0, $BF, $BE, $BD, $BC, $BB, $BA, $B9, $B8, $B7, $B6, $B5, $B4, $B3, $B2, $B1, $B0, $AF, $AE, $AD, $AC, $AB, $AA, $A9, $A8, $A7, $A6   ; VRAM +$33C: 3B 3A 3C 3D 3E 3F 40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59
+    .byte $04, $C5   ; VRAM +$35C: 4 x tile $3A
+    .byte $E1, $A5, $A4, $A3, $A2, $A1, $A0, $9F, $9E, $9D, $9C, $9B, $9A, $99, $98, $97, $96, $95, $94, $93, $92, $91, $90, $8F, $8E, $8D, $8C, $8E, $8B, $8A, $89, $88, $87, $86, $85, $84, $83, $82, $81, $80, $7F, $7E, $7D, $7C, $7B, $7A, $79, $78, $77, $76, $75, $74, $73, $8E, $72, $71, $70, $6F, $6E, $6D, $6C, $6B, $6A, $69, $68, $67, $66, $8E, $65, $64, $63, $62, $61, $60, $5F, $5E, $5D, $5C, $5B, $5A, $59, $58, $57, $56, $55, $8E, $54, $53, $52, $51, $50, $4F, $4E, $4D, $4C, $4B, $4A, $FF   ; VRAM +$360: 5A 5B 5C 5D 5E 5F 60 61 62 63 64 65 66 67 68 69 6A 6B 6C 6D 6E 6F 70 71 72 73 71 74 75 76 77 78 79 7A 7B 7C 7D 7E 7F 80 81 82 83 84 85 86 87 88 89 8A 8B 8C 71 8D 8E 8F 90 91 92 93 94 95 96 97 98 99 71 9A 9B 9C 9D 9E 9F A0 A1 A2 A3 A4 A5 A6 A7 A8 A9 AA 71 AB AC AD AE AF B0 B1 B2 B3 B4 B5 00
+    .byte $03, $AF   ; VRAM +$3C1: 3 x tile $50
+    .byte $81, $BF   ; VRAM +$3C4: 40
+    .byte $02, $EF   ; VRAM +$3C5: 2 x tile $10
+    .byte $82, $FF, $AF   ; VRAM +$3C7: 00 50
+    .byte $02, $AA   ; VRAM +$3C9: 2 x tile $55
+    .byte $82, $FA, $FB   ; VRAM +$3CB: 05 04
+    .byte $02, $FE   ; VRAM +$3CD: 2 x tile $01
+    .byte $84, $FF, $EE, $FF, $BB   ; VRAM +$3CF: 00 11 00 44
+    .byte $05, $FF   ; VRAM +$3D3: 5 x tile $00
+    .byte $83, $EE, $FF, $BB   ; VRAM +$3D8: 11 00 44
+    .byte $05, $FF   ; VRAM +$3DB: 5 x tile $00
+    .byte $03, $FA   ; VRAM +$3E0: 3 x tile $05
+    .byte $1D, $FF   ; VRAM +$3E3: 29 x tile $00
+    .byte $00              ; end
+
+Frame_8261_3A:
+; metasprite: 6-byte header (byte 2 = sprite count), then dy, tile, attributes, dx
+    .byte $08, $08, $04, $00, $08, $00
+    .byte $00, $71, $01, $00   ; (0, 0) tile $71
+    .byte $00, $72, $01, $08   ; (8, 0) tile $72
+    .byte $08, $75, $01, $00   ; (0, 8) tile $75
+    .byte $08, $76, $01, $08   ; (8, 8) tile $76
+
+Frame_8277_3A:
+; metasprite: 6-byte header (byte 2 = sprite count), then dy, tile, attributes, dx
+    .byte $08, $08, $04, $00, $08, $00
+    .byte $00, $73, $01, $00   ; (0, 0) tile $73
+    .byte $00, $74, $01, $08   ; (8, 0) tile $74
+    .byte $08, $77, $01, $00   ; (0, 8) tile $77
+    .byte $08, $78, $01, $08   ; (8, 8) tile $78
+
+Screen5_Splits:
+; scanline split table: 1 entries, 0-terminated (SetScanlineSplit)
+    .byte $CF, $00
+
+Screen5_Palettes:
+; palettes: 32 groups of 4 colour bytes. LoadBgPalettes and LoadSpritePalettes copy
+; groups 0-15 to $0400-$047F and groups 16-31 to $0480-$04FF.
+    .byte $10, $10, $0B, $2D   ; group 0
+    .byte $1D, $18, $0B, $09   ; group 1
+    .byte $30, $00, $10, $20   ; group 2
+    .byte $00, $08, $3A, $3D   ; group 3
+    .byte $10, $10, $10, $30   ; group 4
+    .byte $10, $00, $30, $08   ; group 5
+    .byte $0B, $0D, $2D, $3D   ; group 6
+    .byte $3D, $18, $0B, $3D   ; group 7
+    .byte $10, $10, $0B, $2D   ; group 8
+    .byte $3D, $18, $0B, $30   ; group 9
+    .byte $30, $38, $0B, $2D   ; group 10
+    .byte $07, $18, $0B, $3D   ; group 11
+    .byte $10, $FF, $FF, $FF   ; group 12
+    .byte $FF, $FF, $FF, $FF   ; group 13
+    .byte $FF, $FF, $FF, $FF   ; group 14
+    .byte $FF, $FF, $FF, $FF   ; group 15
+    .byte $3D, $0C, $1E, $1E   ; group 16
+    .byte $33, $00, $00, $3F   ; group 17
+    .byte $3D, $03, $0D, $02   ; group 18
+    .byte $02, $01, $2A, $3F   ; group 19
+    .byte $3D, $0C, $15, $21   ; group 20
+    .byte $3E, $3F, $3F, $00   ; group 21
+    .byte $00, $00, $01, $02   ; group 22
+    .byte $03, $26, $33, $3F   ; group 23
+    .byte $3D, $0C, $1E, $1E   ; group 24
+    .byte $01, $00, $00, $2C   ; group 25
+    .byte $3D, $01, $03, $03   ; group 26
+    .byte $3F, $26, $33, $3F   ; group 27
+    .byte $3D, $FF, $FF, $FF   ; group 28
+    .byte $FF, $FF, $FF, $FF   ; group 29
+    .byte $FF, $FF, $FF, $FF   ; group 30
+    .byte $FF, $FF, $FF, $FF   ; group 31
+
+Screen5_NameTable:
+; name table and attributes, RLE-packed (DrawScreenText / RunScreenScript):
+; n < $80: repeat the next byte n times; n >= $80: n & $7F literal bytes;
+; 0: end.  Every data byte is stored XORed with $FF.  Unpacks to 1024 bytes.
+    .byte $43, $FF   ; VRAM +$000: 67 x tile $00
+    .byte $97, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FF, $FA, $F9, $F8, $F7   ; VRAM +$043: 02 03 04 02 03 04 02 03 04 02 03 04 02 03 04 02 03 04 00 05 06 07 08
+    .byte $02, $FF   ; VRAM +$05A: 2 x tile $00
+    .byte $82, $F6, $F5   ; VRAM +$05C: 09 0A
+    .byte $05, $FF   ; VRAM +$05E: 5 x tile $00
+    .byte $97, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $FF, $F1, $F0, $EF, $EE   ; VRAM +$063: 0B 0C 0D 0B 0C 0D 0B 0C 0D 0B 0C 0D 0B 0C 0D 0B 0C 0D 00 0E 0F 10 11
+    .byte $02, $FF   ; VRAM +$07A: 2 x tile $00
+    .byte $82, $ED, $EC   ; VRAM +$07C: 12 13
+    .byte $05, $FF   ; VRAM +$07E: 5 x tile $00
+    .byte $93, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $FF   ; VRAM +$083: 14 15 16 14 15 16 14 15 16 14 15 16 14 15 16 14 15 16 00
+    .byte $02, $F1   ; VRAM +$096: 2 x tile $0E
+    .byte $82, $E8, $EE   ; VRAM +$098: 17 11
+    .byte $02, $FF   ; VRAM +$09A: 2 x tile $00
+    .byte $82, $E7, $E6   ; VRAM +$09C: 18 19
+    .byte $05, $FF   ; VRAM +$09E: 5 x tile $00
+    .byte $93, $E5, $E4, $E3, $E5, $E4, $E3, $E5, $E4, $E3, $E5, $E4, $E3, $E5, $E4, $E3, $E5, $E4, $E3, $FF   ; VRAM +$0A3: 1A 1B 1C 1A 1B 1C 1A 1B 1C 1A 1B 1C 1A 1B 1C 1A 1B 1C 00
+    .byte $02, $E2   ; VRAM +$0B6: 2 x tile $1D
+    .byte $82, $E1, $E0   ; VRAM +$0B8: 1E 1F
+    .byte $02, $FF   ; VRAM +$0BA: 2 x tile $00
+    .byte $82, $DF, $DE   ; VRAM +$0BC: 20 21
+    .byte $23, $FF   ; VRAM +$0BE: 35 x tile $00
+    .byte $81, $BE   ; VRAM +$0E1: 41
+    .byte $08, $BD   ; VRAM +$0E2: 8 x tile $42
+    .byte $81, $BC   ; VRAM +$0EA: 43
+    .byte $16, $FF   ; VRAM +$0EB: 22 x tile $00
+    .byte $81, $B2   ; VRAM +$101: 4D
+    .byte $08, $FF   ; VRAM +$102: 8 x tile $00
+    .byte $81, $B2   ; VRAM +$10A: 4D
+    .byte $16, $FF   ; VRAM +$10B: 22 x tile $00
+    .byte $81, $B2   ; VRAM +$121: 4D
+    .byte $08, $FF   ; VRAM +$122: 8 x tile $00
+    .byte $81, $B2   ; VRAM +$12A: 4D
+    .byte $16, $FF   ; VRAM +$12B: 22 x tile $00
+    .byte $81, $B2   ; VRAM +$141: 4D
+    .byte $08, $FF   ; VRAM +$142: 8 x tile $00
+    .byte $81, $B2   ; VRAM +$14A: 4D
+    .byte $16, $FF   ; VRAM +$14B: 22 x tile $00
+    .byte $81, $B2   ; VRAM +$161: 4D
+    .byte $08, $FF   ; VRAM +$162: 8 x tile $00
+    .byte $81, $B2   ; VRAM +$16A: 4D
+    .byte $16, $FF   ; VRAM +$16B: 22 x tile $00
+    .byte $81, $B2   ; VRAM +$181: 4D
+    .byte $08, $FF   ; VRAM +$182: 8 x tile $00
+    .byte $81, $B2   ; VRAM +$18A: 4D
+    .byte $16, $FF   ; VRAM +$18B: 22 x tile $00
+    .byte $81, $B2   ; VRAM +$1A1: 4D
+    .byte $08, $FF   ; VRAM +$1A2: 8 x tile $00
+    .byte $81, $B2   ; VRAM +$1AA: 4D
+    .byte $16, $FF   ; VRAM +$1AB: 22 x tile $00
+    .byte $81, $B2   ; VRAM +$1C1: 4D
+    .byte $08, $FF   ; VRAM +$1C2: 8 x tile $00
+    .byte $81, $B2   ; VRAM +$1CA: 4D
+    .byte $16, $FF   ; VRAM +$1CB: 22 x tile $00
+    .byte $81, $B2   ; VRAM +$1E1: 4D
+    .byte $08, $FF   ; VRAM +$1E2: 8 x tile $00
+    .byte $81, $B2   ; VRAM +$1EA: 4D
+    .byte $16, $FF   ; VRAM +$1EB: 22 x tile $00
+    .byte $81, $93   ; VRAM +$201: 6C
+    .byte $08, $BD   ; VRAM +$202: 8 x tile $42
+    .byte $81, $92   ; VRAM +$20A: 6D
+    .byte $1B, $FF   ; VRAM +$20B: 27 x tile $00
+    .byte $83, $91, $FF, $90   ; VRAM +$226: 6E 00 6F
+    .byte $1D, $FF   ; VRAM +$229: 29 x tile $00
+    .byte $83, $8F, $8E, $8D   ; VRAM +$246: 70 71 72
+    .byte $1C, $FF   ; VRAM +$249: 28 x tile $00
+    .byte $87, $8C, $8B, $8A, $89, $88, $87, $86   ; VRAM +$265: 73 74 75 76 77 78 79
+    .byte $16, $FF   ; VRAM +$26C: 22 x tile $00
+    .byte $8A, $85, $84, $83, $82, $81, $80, $7F, $7E, $7D, $7C   ; VRAM +$282: 7A 7B 7C 7D 7E 7F 80 81 82 83
+    .byte $15, $FF   ; VRAM +$28C: 21 x tile $00
+    .byte $8B, $7B, $7A, $79, $78, $77, $76, $75, $74, $73, $72, $71   ; VRAM +$2A1: 84 85 86 87 88 89 8A 8B 8C 8D 8E
+    .byte $15, $FF   ; VRAM +$2AC: 21 x tile $00
+    .byte $8B, $70, $6F, $6E, $6D, $6C, $6B, $6A, $69, $68, $67, $66   ; VRAM +$2C1: 8F 90 91 92 93 94 95 96 97 98 99
+    .byte $14, $FF   ; VRAM +$2CC: 20 x tile $00
+    .byte $8B, $65, $64, $63, $62, $61, $60, $5F, $5E, $5D, $5C, $5B   ; VRAM +$2E0: 9A 9B 9C 9D 9E 9F A0 A1 A2 A3 A4
+    .byte $15, $FF   ; VRAM +$2EB: 21 x tile $00
+    .byte $8B, $5A, $59, $58, $57, $56, $55, $54, $53, $52, $51, $50   ; VRAM +$300: A5 A6 A7 A8 A9 AA AB AC AD AE AF
+    .byte $15, $FF   ; VRAM +$30B: 21 x tile $00
+    .byte $8B, $4F, $4E, $4D, $4C, $4B, $4A, $49, $48, $47, $46, $45   ; VRAM +$320: B0 B1 B2 B3 B4 B5 B6 B7 B8 B9 BA
+    .byte $15, $FF   ; VRAM +$32B: 21 x tile $00
+    .byte $8E, $FE, $FD, $FC, $FB, $FA, $F9, $F8, $F7, $F6, $F5, $F4, $F3, $FF, $F2   ; VRAM +$340: 01 02 03 04 05 06 07 08 09 0A 0B 0C 00 0D
+    .byte $12, $FF   ; VRAM +$34E: 18 x tile $00
+    .byte $8E, $F1, $F0, $EF, $EE, $ED, $EC, $EB, $EA, $E9, $E8, $E7, $E6, $E5, $E4   ; VRAM +$360: 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B
+    .byte $12, $FF   ; VRAM +$36E: 18 x tile $00
+    .byte $8E, $E3, $E2, $E1, $E0, $DF, $DE, $DD, $DC, $DB, $DA, $D9, $D8, $D7, $D6   ; VRAM +$380: 1C 1D 1E 1F 20 21 22 23 24 25 26 27 28 29
+    .byte $12, $FF   ; VRAM +$38E: 18 x tile $00
+    .byte $8E, $D5, $D4, $D3, $D2, $D1, $D0, $CF, $CE, $CD, $CC, $CB, $CA, $C9, $C8   ; VRAM +$3A0: 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37
+    .byte $12, $FF   ; VRAM +$3AE: 18 x tile $00
+    .byte $81, $BF   ; VRAM +$3C0: 40
+    .byte $05, $AF   ; VRAM +$3C1: 5 x tile $50
+    .byte $02, $EF   ; VRAM +$3C6: 2 x tile $10
+    .byte $81, $AB   ; VRAM +$3C8: 54
+    .byte $05, $AA   ; VRAM +$3C9: 5 x tile $55
+    .byte $02, $AE   ; VRAM +$3CE: 2 x tile $51
+    .byte $83, $22, $00, $88   ; VRAM +$3D0: DD FF 77
+    .byte $05, $AA   ; VRAM +$3D3: 5 x tile $55
+    .byte $83, $22, $00, $88   ; VRAM +$3D8: DD FF 77
+    .byte $05, $AA   ; VRAM +$3DB: 5 x tile $55
+    .byte $03, $FA   ; VRAM +$3E0: 3 x tile $05
+    .byte $05, $AA   ; VRAM +$3E3: 5 x tile $55
+    .byte $83, $55, $5D, $5F   ; VRAM +$3E8: AA A2 A0
+    .byte $05, $AA   ; VRAM +$3EB: 5 x tile $55
+    .byte $81, $57   ; VRAM +$3F0: A8
+    .byte $02, $55   ; VRAM +$3F1: 2 x tile $AA
+    .byte $05, $FA   ; VRAM +$3F3: 5 x tile $05
+    .byte $03, $F5   ; VRAM +$3F8: 3 x tile $0A
+    .byte $81, $FD   ; VRAM +$3FB: 02
+    .byte $04, $FF   ; VRAM +$3FC: 4 x tile $00
+    .byte $00              ; end
+
+Frame_84BB_3A:
+; metasprite: 6-byte header (byte 2 = sprite count), then dy, tile, attributes, dx
+    .byte $08, $08, $04, $00, $08, $00
+    .byte $00, $64, $01, $00   ; (0, 0) tile $64
+    .byte $00, $65, $01, $08   ; (8, 0) tile $65
+    .byte $08, $68, $01, $00   ; (0, 8) tile $68
+    .byte $08, $69, $01, $08   ; (8, 8) tile $69
+
+Frame_84D1_3A:
+; metasprite: 6-byte header (byte 2 = sprite count), then dy, tile, attributes, dx
+    .byte $08, $08, $04, $00, $08, $00
+    .byte $00, $66, $01, $00   ; (0, 0) tile $66
+    .byte $00, $67, $01, $08   ; (8, 0) tile $67
+    .byte $08, $6A, $01, $00   ; (0, 8) tile $6A
+    .byte $08, $6B, $01, $08   ; (8, 8) tile $6B
+
+Screen7_Splits:
+; scanline split table: 1 entries, 0-terminated (SetScanlineSplit)
+    .byte $CF, $00
+
+Screen7_Palettes:
+; palettes: 32 groups of 4 colour bytes. LoadBgPalettes and LoadSpritePalettes copy
+; groups 0-15 to $0400-$047F and groups 16-31 to $0480-$04FF.
+    .byte $10, $10, $0B, $2D   ; group 0
+    .byte $1D, $18, $0B, $09   ; group 1
+    .byte $30, $00, $10, $20   ; group 2
+    .byte $00, $08, $3A, $3D   ; group 3
+    .byte $10, $10, $10, $30   ; group 4
+    .byte $10, $00, $30, $08   ; group 5
+    .byte $0B, $0D, $2D, $3D   ; group 6
+    .byte $3D, $18, $0B, $3D   ; group 7
+    .byte $10, $10, $0B, $2D   ; group 8
+    .byte $3D, $18, $0B, $30   ; group 9
+    .byte $30, $38, $0B, $2D   ; group 10
+    .byte $07, $18, $0B, $3D   ; group 11
+    .byte $10, $FF, $FF, $FF   ; group 12
+    .byte $FF, $FF, $FF, $FF   ; group 13
+    .byte $FF, $FF, $FF, $FF   ; group 14
+    .byte $FF, $FF, $FF, $FF   ; group 15
+    .byte $3D, $0C, $1E, $1E   ; group 16
+    .byte $33, $00, $00, $3F   ; group 17
+    .byte $3D, $03, $0D, $02   ; group 18
+    .byte $02, $01, $2A, $3F   ; group 19
+    .byte $3D, $0C, $15, $21   ; group 20
+    .byte $3E, $3F, $3F, $00   ; group 21
+    .byte $00, $00, $01, $02   ; group 22
+    .byte $03, $26, $33, $3F   ; group 23
+    .byte $3D, $0C, $1E, $1E   ; group 24
+    .byte $01, $00, $00, $2C   ; group 25
+    .byte $3D, $01, $03, $03   ; group 26
+    .byte $3F, $26, $33, $3F   ; group 27
+    .byte $3D, $FF, $FF, $FF   ; group 28
+    .byte $FF, $FF, $FF, $FF   ; group 29
+    .byte $FF, $FF, $FF, $FF   ; group 30
+    .byte $FF, $FF, $FF, $FF   ; group 31
+
+Screen7_NameTable:
+; name table and attributes, RLE-packed (DrawScreenText / RunScreenScript):
+; n < $80: repeat the next byte n times; n >= $80: n & $7F literal bytes;
+; 0: end.  Every data byte is stored XORed with $FF.  Unpacks to 1024 bytes.
+    .byte $42, $FF   ; VRAM +$000: 66 x tile $00
+    .byte $97, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FF, $FA, $F9, $F8, $F7   ; VRAM +$042: 02 03 04 02 03 04 02 03 04 02 03 04 02 03 04 02 03 04 00 05 06 07 08
+    .byte $02, $FF   ; VRAM +$059: 2 x tile $00
+    .byte $82, $F6, $F5   ; VRAM +$05B: 09 0A
+    .byte $05, $FF   ; VRAM +$05D: 5 x tile $00
+    .byte $97, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $FF, $F1, $F0, $EF, $EE   ; VRAM +$062: 0B 0C 0D 0B 0C 0D 0B 0C 0D 0B 0C 0D 0B 0C 0D 0B 0C 0D 00 0E 0F 10 11
+    .byte $02, $FF   ; VRAM +$079: 2 x tile $00
+    .byte $82, $ED, $EC   ; VRAM +$07B: 12 13
+    .byte $05, $FF   ; VRAM +$07D: 5 x tile $00
+    .byte $97, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $FF, $F1, $E8, $E7, $EE   ; VRAM +$082: 14 15 16 14 15 16 14 15 16 14 15 16 14 15 16 14 15 16 00 0E 17 18 11
+    .byte $02, $FF   ; VRAM +$099: 2 x tile $00
+    .byte $82, $E6, $E5   ; VRAM +$09B: 19 1A
+    .byte $05, $FF   ; VRAM +$09D: 5 x tile $00
+    .byte $97, $E4, $E3, $E2, $E4, $E3, $E2, $E4, $E3, $E2, $E4, $E3, $E2, $E4, $E3, $E2, $E4, $E3, $E2, $FF, $E1, $E0, $DF, $DE   ; VRAM +$0A2: 1B 1C 1D 1B 1C 1D 1B 1C 1D 1B 1C 1D 1B 1C 1D 1B 1C 1D 00 1E 1F 20 21
+    .byte $02, $FF   ; VRAM +$0B9: 2 x tile $00
+    .byte $82, $DD, $DC   ; VRAM +$0BB: 22 23
+    .byte $24, $FF   ; VRAM +$0BD: 36 x tile $00
+    .byte $81, $BC   ; VRAM +$0E1: 43
+    .byte $08, $BB   ; VRAM +$0E2: 8 x tile $44
+    .byte $81, $BA   ; VRAM +$0EA: 45
+    .byte $16, $FF   ; VRAM +$0EB: 22 x tile $00
+    .byte $81, $B0   ; VRAM +$101: 4F
+    .byte $08, $FF   ; VRAM +$102: 8 x tile $00
+    .byte $81, $B0   ; VRAM +$10A: 4F
+    .byte $16, $FF   ; VRAM +$10B: 22 x tile $00
+    .byte $81, $B0   ; VRAM +$121: 4F
+    .byte $08, $FF   ; VRAM +$122: 8 x tile $00
+    .byte $81, $B0   ; VRAM +$12A: 4F
+    .byte $16, $FF   ; VRAM +$12B: 22 x tile $00
+    .byte $81, $B0   ; VRAM +$141: 4F
+    .byte $08, $FF   ; VRAM +$142: 8 x tile $00
+    .byte $81, $B0   ; VRAM +$14A: 4F
+    .byte $16, $FF   ; VRAM +$14B: 22 x tile $00
+    .byte $81, $B0   ; VRAM +$161: 4F
+    .byte $08, $FF   ; VRAM +$162: 8 x tile $00
+    .byte $81, $B0   ; VRAM +$16A: 4F
+    .byte $16, $FF   ; VRAM +$16B: 22 x tile $00
+    .byte $81, $B0   ; VRAM +$181: 4F
+    .byte $08, $FF   ; VRAM +$182: 8 x tile $00
+    .byte $81, $B0   ; VRAM +$18A: 4F
+    .byte $16, $FF   ; VRAM +$18B: 22 x tile $00
+    .byte $81, $B0   ; VRAM +$1A1: 4F
+    .byte $08, $FF   ; VRAM +$1A2: 8 x tile $00
+    .byte $81, $B0   ; VRAM +$1AA: 4F
+    .byte $16, $FF   ; VRAM +$1AB: 22 x tile $00
+    .byte $81, $B0   ; VRAM +$1C1: 4F
+    .byte $08, $FF   ; VRAM +$1C2: 8 x tile $00
+    .byte $81, $B0   ; VRAM +$1CA: 4F
+    .byte $16, $FF   ; VRAM +$1CB: 22 x tile $00
+    .byte $81, $B0   ; VRAM +$1E1: 4F
+    .byte $08, $FF   ; VRAM +$1E2: 8 x tile $00
+    .byte $81, $B0   ; VRAM +$1EA: 4F
+    .byte $16, $FF   ; VRAM +$1EB: 22 x tile $00
+    .byte $81, $91   ; VRAM +$201: 6E
+    .byte $08, $BB   ; VRAM +$202: 8 x tile $44
+    .byte $81, $90   ; VRAM +$20A: 6F
+    .byte $37, $FF   ; VRAM +$20B: 55 x tile $00
+    .byte $84, $8F, $8E, $8D, $8C   ; VRAM +$242: 70 71 72 73
+    .byte $04, $FF   ; VRAM +$246: 4 x tile $00
+    .byte $82, $8B, $8A   ; VRAM +$24A: 74 75
+    .byte $16, $FF   ; VRAM +$24C: 22 x tile $00
+    .byte $89, $89, $88, $87, $86, $85, $FF, $84, $83, $82   ; VRAM +$262: 76 77 78 79 7A 00 7B 7C 7D
+    .byte $17, $FF   ; VRAM +$26B: 23 x tile $00
+    .byte $88, $81, $80, $7F, $7E, $7D, $7C, $7B, $7A   ; VRAM +$282: 7E 7F 80 81 82 83 84 85
+    .byte $18, $FF   ; VRAM +$28A: 24 x tile $00
+    .byte $88, $79, $78, $77, $76, $75, $74, $73, $72   ; VRAM +$2A2: 86 87 88 89 8A 8B 8C 8D
+    .byte $17, $FF   ; VRAM +$2AA: 23 x tile $00
+    .byte $88, $71, $70, $6F, $6E, $6D, $6C, $6B, $6A   ; VRAM +$2C1: 8E 8F 90 91 92 93 94 95
+    .byte $17, $FF   ; VRAM +$2C9: 23 x tile $00
+    .byte $8B, $69, $68, $67, $66, $65, $64, $63, $62, $61, $60, $5F   ; VRAM +$2E0: 96 97 98 99 9A 9B 9C 9D 9E 9F A0
+    .byte $15, $FF   ; VRAM +$2EB: 21 x tile $00
+    .byte $8C, $5E, $5D, $5C, $5B, $5A, $59, $58, $57, $56, $55, $54, $53   ; VRAM +$300: A1 A2 A3 A4 A5 A6 A7 A8 A9 AA AB AC
+    .byte $14, $FF   ; VRAM +$30C: 20 x tile $00
+    .byte $8C, $52, $51, $50, $4F, $4E, $4D, $4C, $4B, $4A, $49, $48, $47   ; VRAM +$320: AD AE AF B0 B1 B2 B3 B4 B5 B6 B7 B8
+    .byte $14, $FF   ; VRAM +$32C: 20 x tile $00
+    .byte $91, $FE, $FD, $FC, $FB, $FA, $F9, $F8, $F7, $F6, $F5, $F4, $F3, $F2, $F1, $FF, $F0, $EF   ; VRAM +$340: 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 00 0F 10
+    .byte $09, $FF   ; VRAM +$351: 9 x tile $00
+    .byte $9D, $EE, $ED, $EC, $EB, $EA, $FF, $E9, $E8, $E7, $E6, $E5, $E4, $E3, $E2, $E1, $E0, $DF, $DE, $DD, $DC, $DB, $DA, $D9, $D8, $D7, $FF, $D6, $D5, $D4   ; VRAM +$35A: 11 12 13 14 15 00 16 17 18 19 1A 1B 1C 1D 1E 1F 20 21 22 23 24 25 26 27 28 00 29 2A 2B
+    .byte $02, $FF   ; VRAM +$377: 2 x tile $00
+    .byte $82, $D3, $D2   ; VRAM +$379: 2C 2D
+    .byte $03, $D1   ; VRAM +$37B: 3 x tile $2E
+    .byte $92, $D0, $CF, $CE, $CD, $CC, $CB, $CA, $C9, $C8, $C7, $C6, $C5, $C4, $C3, $C2, $C1, $C0, $BF   ; VRAM +$37E: 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F 40
+    .byte $02, $D1   ; VRAM +$390: 2 x tile $2E
+    .byte $87, $BE, $BD, $BC, $D1, $BB, $BA, $B9   ; VRAM +$392: 41 42 43 2E 44 45 46
+    .byte $07, $D1   ; VRAM +$399: 7 x tile $2E
+    .byte $90, $B8, $B7, $B6, $B5, $D1, $B4, $B3, $B2, $D1, $B1, $B0, $D1, $AF, $AE, $AD, $AC   ; VRAM +$3A0: 47 48 49 4A 2E 4B 4C 4D 2E 4E 4F 2E 50 51 52 53
+    .byte $10, $D1   ; VRAM +$3B0: 16 x tile $2E
+    .byte $81, $BF   ; VRAM +$3C0: 40
+    .byte $06, $AF   ; VRAM +$3C1: 6 x tile $50
+    .byte $82, $EF, $AB   ; VRAM +$3C7: 10 54
+    .byte $06, $AA   ; VRAM +$3C9: 6 x tile $55
+    .byte $84, $AE, $22, $00, $88   ; VRAM +$3CF: 51 DD FF 77
+    .byte $05, $AA   ; VRAM +$3D3: 5 x tile $55
+    .byte $83, $22, $00, $88   ; VRAM +$3D8: DD FF 77
+    .byte $05, $AA   ; VRAM +$3DB: 5 x tile $55
+    .byte $03, $FA   ; VRAM +$3E0: 3 x tile $05
+    .byte $05, $AA   ; VRAM +$3E3: 5 x tile $55
+    .byte $03, $FF   ; VRAM +$3E8: 3 x tile $00
+    .byte $05, $AA   ; VRAM +$3EB: 5 x tile $55
+    .byte $03, $FF   ; VRAM +$3F0: 3 x tile $00
+    .byte $05, $FA   ; VRAM +$3F3: 5 x tile $05
+    .byte $08, $FF   ; VRAM +$3F8: 8 x tile $00
+    .byte $00              ; end
+
+Frame_872C_3A:
+; metasprite: 6-byte header (byte 2 = sprite count), then dy, tile, attributes, dx
+    .byte $08, $08, $04, $00, $08, $00
+    .byte $00, $66, $01, $00   ; (0, 0) tile $66
+    .byte $00, $67, $01, $08   ; (8, 0) tile $67
+    .byte $08, $6A, $01, $00   ; (0, 8) tile $6A
+    .byte $08, $6B, $01, $08   ; (8, 8) tile $6B
+
+Frame_8742_3A:
+; metasprite: 6-byte header (byte 2 = sprite count), then dy, tile, attributes, dx
+    .byte $08, $08, $04, $00, $08, $00
+    .byte $00, $68, $01, $00   ; (0, 0) tile $68
+    .byte $00, $69, $01, $08   ; (8, 0) tile $69
+    .byte $08, $6C, $01, $00   ; (0, 8) tile $6C
+    .byte $08, $6D, $01, $08   ; (8, 8) tile $6D
+
+Screen9_Splits:
+; scanline split table: 1 entries, 0-terminated (SetScanlineSplit)
+    .byte $CF, $00
+
+Screen9_Palettes:
+; palettes: 32 groups of 4 colour bytes. LoadBgPalettes and LoadSpritePalettes copy
+; groups 0-15 to $0400-$047F and groups 16-31 to $0480-$04FF.
+    .byte $10, $10, $0B, $2D   ; group 0
+    .byte $1D, $18, $0B, $09   ; group 1
+    .byte $30, $00, $10, $20   ; group 2
+    .byte $00, $08, $3A, $3D   ; group 3
+    .byte $10, $10, $10, $30   ; group 4
+    .byte $10, $00, $30, $08   ; group 5
+    .byte $0B, $0D, $2D, $3D   ; group 6
+    .byte $3D, $18, $0B, $3D   ; group 7
+    .byte $10, $10, $25, $29   ; group 8
+    .byte $25, $03, $3D, $2D   ; group 9
+    .byte $30, $0B, $2C, $3B   ; group 10
+    .byte $20, $10, $1B, $3D   ; group 11
+    .byte $10, $FF, $FF, $FF   ; group 12
+    .byte $FF, $FF, $FF, $FF   ; group 13
+    .byte $FF, $FF, $FF, $FF   ; group 14
+    .byte $FF, $FF, $FF, $FF   ; group 15
+    .byte $3D, $0C, $1E, $1E   ; group 16
+    .byte $33, $00, $00, $3F   ; group 17
+    .byte $3D, $03, $0D, $02   ; group 18
+    .byte $02, $01, $2A, $3F   ; group 19
+    .byte $3D, $0C, $15, $21   ; group 20
+    .byte $3E, $3F, $3F, $00   ; group 21
+    .byte $00, $00, $01, $02   ; group 22
+    .byte $03, $26, $33, $3F   ; group 23
+    .byte $3D, $0C, $00, $01   ; group 24
+    .byte $3F, $37, $01, $03   ; group 25
+    .byte $3D, $00, $3E, $3D   ; group 26
+    .byte $0E, $03, $33, $3F   ; group 27
+    .byte $3D, $FF, $FF, $FF   ; group 28
+    .byte $FF, $FF, $FF, $FF   ; group 29
+    .byte $FF, $FF, $FF, $FF   ; group 30
+    .byte $FF, $FF, $FF, $FF   ; group 31
+
+Screen9_NameTable:
+; name table and attributes, RLE-packed (DrawScreenText / RunScreenScript):
+; n < $80: repeat the next byte n times; n >= $80: n & $7F literal bytes;
+; 0: end.  Every data byte is stored XORed with $FF.  Unpacks to 1024 bytes.
+    .byte $42, $FF   ; VRAM +$000: 66 x tile $00
+    .byte $97, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FF, $FA, $F9, $F8, $F7   ; VRAM +$042: 02 03 04 02 03 04 02 03 04 02 03 04 02 03 04 02 03 04 00 05 06 07 08
+    .byte $02, $FF   ; VRAM +$059: 2 x tile $00
+    .byte $82, $F6, $F5   ; VRAM +$05B: 09 0A
+    .byte $05, $FF   ; VRAM +$05D: 5 x tile $00
+    .byte $97, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $FF, $F1, $F0, $EF, $EE   ; VRAM +$062: 0B 0C 0D 0B 0C 0D 0B 0C 0D 0B 0C 0D 0B 0C 0D 0B 0C 0D 00 0E 0F 10 11
+    .byte $02, $FF   ; VRAM +$079: 2 x tile $00
+    .byte $82, $ED, $EC   ; VRAM +$07B: 12 13
+    .byte $05, $FF   ; VRAM +$07D: 5 x tile $00
+    .byte $97, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $FF, $F1, $E8, $E7, $EE   ; VRAM +$082: 14 15 16 14 15 16 14 15 16 14 15 16 14 15 16 14 15 16 00 0E 17 18 11
+    .byte $02, $FF   ; VRAM +$099: 2 x tile $00
+    .byte $82, $E6, $E5   ; VRAM +$09B: 19 1A
+    .byte $05, $FF   ; VRAM +$09D: 5 x tile $00
+    .byte $97, $E4, $E3, $E2, $E4, $E3, $E2, $E4, $E3, $E2, $E4, $E3, $E2, $E4, $E3, $E2, $E4, $E3, $E2, $FF, $E1, $E0, $DF, $DE   ; VRAM +$0A2: 1B 1C 1D 1B 1C 1D 1B 1C 1D 1B 1C 1D 1B 1C 1D 1B 1C 1D 00 1E 1F 20 21
+    .byte $02, $FF   ; VRAM +$0B9: 2 x tile $00
+    .byte $82, $DD, $DC   ; VRAM +$0BB: 22 23
+    .byte $24, $FF   ; VRAM +$0BD: 36 x tile $00
+    .byte $81, $B9   ; VRAM +$0E1: 46
+    .byte $08, $B8   ; VRAM +$0E2: 8 x tile $47
+    .byte $81, $B7   ; VRAM +$0EA: 48
+    .byte $16, $FF   ; VRAM +$0EB: 22 x tile $00
+    .byte $81, $AD   ; VRAM +$101: 52
+    .byte $08, $FF   ; VRAM +$102: 8 x tile $00
+    .byte $81, $AD   ; VRAM +$10A: 52
+    .byte $16, $FF   ; VRAM +$10B: 22 x tile $00
+    .byte $81, $AD   ; VRAM +$121: 52
+    .byte $08, $FF   ; VRAM +$122: 8 x tile $00
+    .byte $81, $AD   ; VRAM +$12A: 52
+    .byte $16, $FF   ; VRAM +$12B: 22 x tile $00
+    .byte $81, $AD   ; VRAM +$141: 52
+    .byte $08, $FF   ; VRAM +$142: 8 x tile $00
+    .byte $81, $AD   ; VRAM +$14A: 52
+    .byte $16, $FF   ; VRAM +$14B: 22 x tile $00
+    .byte $81, $AD   ; VRAM +$161: 52
+    .byte $08, $FF   ; VRAM +$162: 8 x tile $00
+    .byte $81, $AD   ; VRAM +$16A: 52
+    .byte $16, $FF   ; VRAM +$16B: 22 x tile $00
+    .byte $81, $AD   ; VRAM +$181: 52
+    .byte $08, $FF   ; VRAM +$182: 8 x tile $00
+    .byte $81, $AD   ; VRAM +$18A: 52
+    .byte $16, $FF   ; VRAM +$18B: 22 x tile $00
+    .byte $81, $AD   ; VRAM +$1A1: 52
+    .byte $08, $FF   ; VRAM +$1A2: 8 x tile $00
+    .byte $81, $AD   ; VRAM +$1AA: 52
+    .byte $16, $FF   ; VRAM +$1AB: 22 x tile $00
+    .byte $81, $AD   ; VRAM +$1C1: 52
+    .byte $08, $FF   ; VRAM +$1C2: 8 x tile $00
+    .byte $81, $AD   ; VRAM +$1CA: 52
+    .byte $16, $FF   ; VRAM +$1CB: 22 x tile $00
+    .byte $81, $AD   ; VRAM +$1E1: 52
+    .byte $08, $FF   ; VRAM +$1E2: 8 x tile $00
+    .byte $81, $AD   ; VRAM +$1EA: 52
+    .byte $16, $FF   ; VRAM +$1EB: 22 x tile $00
+    .byte $81, $8D   ; VRAM +$201: 72
+    .byte $08, $B8   ; VRAM +$202: 8 x tile $47
+    .byte $81, $8C   ; VRAM +$20A: 73
+    .byte $37, $FF   ; VRAM +$20B: 55 x tile $00
+    .byte $87, $8B, $8A, $89, $88, $87, $86, $85   ; VRAM +$242: 74 75 76 77 78 79 7A
+    .byte $19, $FF   ; VRAM +$249: 25 x tile $00
+    .byte $88, $84, $83, $82, $81, $80, $7F, $7E, $7D   ; VRAM +$262: 7B 7C 7D 7E 7F 80 81 82
+    .byte $17, $FF   ; VRAM +$26A: 23 x tile $00
+    .byte $8A, $7C, $7B, $7A, $79, $78, $77, $76, $75, $74, $73   ; VRAM +$281: 83 84 85 86 87 88 89 8A 8B 8C
+    .byte $15, $FF   ; VRAM +$28B: 21 x tile $00
+    .byte $8B, $72, $71, $70, $6F, $6E, $6D, $6C, $6B, $6A, $69, $68   ; VRAM +$2A0: 8D 8E 8F 90 91 92 93 94 95 96 97
+    .byte $16, $FF   ; VRAM +$2AB: 22 x tile $00
+    .byte $8A, $67, $66, $65, $64, $63, $62, $61, $60, $5F, $5E   ; VRAM +$2C1: 98 99 9A 9B 9C 9D 9E 9F A0 A1
+    .byte $17, $FF   ; VRAM +$2CB: 23 x tile $00
+    .byte $89, $5D, $5C, $5B, $5A, $FF, $59, $58, $57, $56   ; VRAM +$2E2: A2 A3 A4 A5 00 A6 A7 A8 A9
+    .byte $18, $FF   ; VRAM +$2EB: 24 x tile $00
+    .byte $89, $55, $54, $53, $52, $51, $50, $4F, $4E, $4D   ; VRAM +$303: AA AB AC AD AE AF B0 B1 B2
+    .byte $16, $FF   ; VRAM +$30C: 22 x tile $00
+    .byte $85, $4C, $4B, $4A, $49, $48   ; VRAM +$322: B3 B4 B5 B6 B7
+    .byte $03, $FF   ; VRAM +$327: 3 x tile $00
+    .byte $82, $47, $46   ; VRAM +$32A: B8 B9
+    .byte $16, $FF   ; VRAM +$32C: 22 x tile $00
+    .byte $8C, $FE, $FD, $FC, $FB, $FA, $FF, $F9, $F8, $F7, $F6, $F5, $F4   ; VRAM +$342: 01 02 03 04 05 00 06 07 08 09 0A 0B
+    .byte $14, $FF   ; VRAM +$34E: 20 x tile $00
+    .byte $8C, $F3, $F2, $F1, $F0, $EF, $FF, $EE, $ED, $EC, $EB, $EA, $E9   ; VRAM +$362: 0C 0D 0E 0F 10 00 11 12 13 14 15 16
+    .byte $12, $FF   ; VRAM +$36E: 18 x tile $00
+    .byte $89, $E8, $E7, $E6, $E5, $E4, $E3, $E2, $E1, $E0   ; VRAM +$380: 17 18 19 1A 1B 1C 1D 1E 1F
+    .byte $02, $DF   ; VRAM +$389: 2 x tile $20
+    .byte $83, $DE, $DD, $DC   ; VRAM +$38B: 21 22 23
+    .byte $12, $DB   ; VRAM +$38E: 18 x tile $24
+    .byte $8D, $DA, $D9, $D8, $D7, $D6, $D5, $D4, $D3, $D2, $D1, $D0, $CF, $CE   ; VRAM +$3A0: 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31
+    .byte $13, $CD   ; VRAM +$3AD: 19 x tile $32
+    .byte $81, $BF   ; VRAM +$3C0: 40
+    .byte $06, $AF   ; VRAM +$3C1: 6 x tile $50
+    .byte $82, $EF, $AB   ; VRAM +$3C7: 10 54
+    .byte $06, $AA   ; VRAM +$3C9: 6 x tile $55
+    .byte $84, $AE, $22, $00, $88   ; VRAM +$3CF: 51 DD FF 77
+    .byte $05, $AA   ; VRAM +$3D3: 5 x tile $55
+    .byte $83, $22, $00, $88   ; VRAM +$3D8: DD FF 77
+    .byte $05, $AA   ; VRAM +$3DB: 5 x tile $55
+    .byte $83, $FA, $7A, $FA   ; VRAM +$3E0: 05 85 05
+    .byte $05, $AA   ; VRAM +$3E3: 5 x tile $55
+    .byte $83, $77, $D7, $FF   ; VRAM +$3E8: 88 28 00
+    .byte $05, $AA   ; VRAM +$3EB: 5 x tile $55
+    .byte $84, $77, $55, $57, $DA   ; VRAM +$3F0: 88 AA A8 25
+    .byte $04, $FA   ; VRAM +$3F4: 4 x tile $05
+    .byte $08, $F5   ; VRAM +$3F8: 8 x tile $0A
+    .byte $00              ; end
+
+Frame_8976_3A:
+; metasprite: 6-byte header (byte 2 = sprite count), then dy, tile, attributes, dx
+    .byte $08, $08, $04, $00, $08, $00
+    .byte $00, $6A, $01, $00   ; (0, 0) tile $6A
+    .byte $00, $6B, $01, $08   ; (8, 0) tile $6B
+    .byte $08, $6E, $01, $00   ; (0, 8) tile $6E
+    .byte $08, $6F, $01, $08   ; (8, 8) tile $6F
+
+Frame_898C_3A:
+; metasprite: 6-byte header (byte 2 = sprite count), then dy, tile, attributes, dx
+    .byte $08, $08, $04, $00, $08, $00
+    .byte $00, $6C, $01, $00   ; (0, 0) tile $6C
+    .byte $00, $6D, $01, $08   ; (8, 0) tile $6D
+    .byte $08, $70, $01, $00   ; (0, 8) tile $70
+    .byte $08, $71, $01, $08   ; (8, 8) tile $71
+
+Screen6_Splits:
+; scanline split table: 1 entries, 0-terminated (SetScanlineSplit)
+    .byte $CF, $00
+
+Screen6_Palettes:
+; palettes: 32 groups of 4 colour bytes. LoadBgPalettes and LoadSpritePalettes copy
+; groups 0-15 to $0400-$047F and groups 16-31 to $0480-$04FF.
+    .byte $10, $10, $0B, $2D   ; group 0
+    .byte $1D, $18, $0B, $09   ; group 1
+    .byte $30, $00, $10, $20   ; group 2
+    .byte $00, $08, $3A, $3D   ; group 3
+    .byte $10, $10, $10, $30   ; group 4
+    .byte $10, $00, $30, $08   ; group 5
+    .byte $0B, $0D, $2D, $3D   ; group 6
+    .byte $3D, $18, $0B, $3D   ; group 7
+    .byte $10, $10, $0B, $2D   ; group 8
+    .byte $3D, $18, $0B, $30   ; group 9
+    .byte $30, $38, $0B, $2D   ; group 10
+    .byte $07, $18, $0B, $3D   ; group 11
+    .byte $10, $FF, $FF, $FF   ; group 12
+    .byte $FF, $FF, $FF, $FF   ; group 13
+    .byte $FF, $FF, $FF, $FF   ; group 14
+    .byte $FF, $FF, $FF, $FF   ; group 15
+    .byte $3D, $0C, $1E, $1E   ; group 16
+    .byte $33, $00, $00, $3F   ; group 17
+    .byte $3D, $03, $0D, $02   ; group 18
+    .byte $02, $01, $2A, $3F   ; group 19
+    .byte $3D, $0C, $15, $21   ; group 20
+    .byte $3E, $3F, $3F, $00   ; group 21
+    .byte $00, $00, $01, $02   ; group 22
+    .byte $03, $26, $33, $3F   ; group 23
+    .byte $3D, $0C, $1E, $1E   ; group 24
+    .byte $01, $00, $00, $2C   ; group 25
+    .byte $3D, $01, $03, $03   ; group 26
+    .byte $3F, $26, $33, $3F   ; group 27
+    .byte $3D, $FF, $FF, $FF   ; group 28
+    .byte $FF, $FF, $FF, $FF   ; group 29
+    .byte $FF, $FF, $FF, $FF   ; group 30
+    .byte $FF, $FF, $FF, $FF   ; group 31
+
+Screen6_NameTable:
+; name table and attributes, RLE-packed (DrawScreenText / RunScreenScript):
+; n < $80: repeat the next byte n times; n >= $80: n & $7F literal bytes;
+; 0: end.  Every data byte is stored XORed with $FF.  Unpacks to 1024 bytes.
+    .byte $42, $FF   ; VRAM +$000: 66 x tile $00
+    .byte $97, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FF, $FA, $F9, $F8, $F7   ; VRAM +$042: 02 03 04 02 03 04 02 03 04 02 03 04 02 03 04 02 03 04 00 05 06 07 08
+    .byte $02, $FF   ; VRAM +$059: 2 x tile $00
+    .byte $82, $F6, $F5   ; VRAM +$05B: 09 0A
+    .byte $05, $FF   ; VRAM +$05D: 5 x tile $00
+    .byte $97, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $FF, $F1, $F0, $EF, $EE   ; VRAM +$062: 0B 0C 0D 0B 0C 0D 0B 0C 0D 0B 0C 0D 0B 0C 0D 0B 0C 0D 00 0E 0F 10 11
+    .byte $02, $FF   ; VRAM +$079: 2 x tile $00
+    .byte $82, $ED, $EC   ; VRAM +$07B: 12 13
+    .byte $05, $FF   ; VRAM +$07D: 5 x tile $00
+    .byte $97, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $FF, $F1, $E8, $E7, $EE   ; VRAM +$082: 14 15 16 14 15 16 14 15 16 14 15 16 14 15 16 14 15 16 00 0E 17 18 11
+    .byte $02, $FF   ; VRAM +$099: 2 x tile $00
+    .byte $82, $E6, $E5   ; VRAM +$09B: 19 1A
+    .byte $05, $FF   ; VRAM +$09D: 5 x tile $00
+    .byte $97, $E4, $E3, $E2, $E4, $E3, $E2, $E4, $E3, $E2, $E4, $E3, $E2, $E4, $E3, $E2, $E4, $E3, $E2, $FF, $E1, $E0, $DF, $DE   ; VRAM +$0A2: 1B 1C 1D 1B 1C 1D 1B 1C 1D 1B 1C 1D 1B 1C 1D 1B 1C 1D 00 1E 1F 20 21
+    .byte $02, $FF   ; VRAM +$0B9: 2 x tile $00
+    .byte $82, $DD, $DC   ; VRAM +$0BB: 22 23
+    .byte $24, $FF   ; VRAM +$0BD: 36 x tile $00
+    .byte $81, $BA   ; VRAM +$0E1: 45
+    .byte $08, $B9   ; VRAM +$0E2: 8 x tile $46
+    .byte $81, $B8   ; VRAM +$0EA: 47
+    .byte $16, $FF   ; VRAM +$0EB: 22 x tile $00
+    .byte $81, $AE   ; VRAM +$101: 51
+    .byte $08, $FF   ; VRAM +$102: 8 x tile $00
+    .byte $81, $AE   ; VRAM +$10A: 51
+    .byte $16, $FF   ; VRAM +$10B: 22 x tile $00
+    .byte $81, $AE   ; VRAM +$121: 51
+    .byte $08, $FF   ; VRAM +$122: 8 x tile $00
+    .byte $81, $AE   ; VRAM +$12A: 51
+    .byte $16, $FF   ; VRAM +$12B: 22 x tile $00
+    .byte $81, $AE   ; VRAM +$141: 51
+    .byte $08, $FF   ; VRAM +$142: 8 x tile $00
+    .byte $81, $AE   ; VRAM +$14A: 51
+    .byte $16, $FF   ; VRAM +$14B: 22 x tile $00
+    .byte $81, $AE   ; VRAM +$161: 51
+    .byte $08, $FF   ; VRAM +$162: 8 x tile $00
+    .byte $81, $AE   ; VRAM +$16A: 51
+    .byte $16, $FF   ; VRAM +$16B: 22 x tile $00
+    .byte $81, $AE   ; VRAM +$181: 51
+    .byte $08, $FF   ; VRAM +$182: 8 x tile $00
+    .byte $81, $AE   ; VRAM +$18A: 51
+    .byte $16, $FF   ; VRAM +$18B: 22 x tile $00
+    .byte $81, $AE   ; VRAM +$1A1: 51
+    .byte $08, $FF   ; VRAM +$1A2: 8 x tile $00
+    .byte $81, $AE   ; VRAM +$1AA: 51
+    .byte $16, $FF   ; VRAM +$1AB: 22 x tile $00
+    .byte $81, $AE   ; VRAM +$1C1: 51
+    .byte $08, $FF   ; VRAM +$1C2: 8 x tile $00
+    .byte $81, $AE   ; VRAM +$1CA: 51
+    .byte $16, $FF   ; VRAM +$1CB: 22 x tile $00
+    .byte $81, $AE   ; VRAM +$1E1: 51
+    .byte $08, $FF   ; VRAM +$1E2: 8 x tile $00
+    .byte $81, $AE   ; VRAM +$1EA: 51
+    .byte $16, $FF   ; VRAM +$1EB: 22 x tile $00
+    .byte $81, $88   ; VRAM +$201: 77
+    .byte $08, $B9   ; VRAM +$202: 8 x tile $46
+    .byte $81, $87   ; VRAM +$20A: 78
+    .byte $1A, $FF   ; VRAM +$20B: 26 x tile $00
+    .byte $83, $86, $85, $84   ; VRAM +$225: 79 7A 7B
+    .byte $1B, $FF   ; VRAM +$228: 27 x tile $00
+    .byte $85, $83, $82, $81, $80, $7F   ; VRAM +$243: 7C 7D 7E 7F 80
+    .byte $1B, $FF   ; VRAM +$248: 27 x tile $00
+    .byte $81, $7E   ; VRAM +$263: 81
+    .byte $02, $7D   ; VRAM +$264: 2 x tile $82
+    .byte $82, $7C, $7B   ; VRAM +$266: 83 84
+    .byte $1B, $FF   ; VRAM +$268: 27 x tile $00
+    .byte $87, $7A, $79, $78, $77, $76, $75, $74   ; VRAM +$283: 85 86 87 88 89 8A 8B
+    .byte $1A, $FF   ; VRAM +$28A: 26 x tile $00
+    .byte $87, $73, $72, $71, $70, $6F, $6E, $6D   ; VRAM +$2A4: 8C 8D 8E 8F 90 91 92
+    .byte $18, $FF   ; VRAM +$2AB: 24 x tile $00
+    .byte $88, $6C, $6B, $6A, $69, $68, $67, $66, $65   ; VRAM +$2C3: 93 94 95 96 97 98 99 9A
+    .byte $16, $FF   ; VRAM +$2CB: 22 x tile $00
+    .byte $8A, $83, $64, $63, $62, $61, $60, $5F, $5E, $5D, $5C   ; VRAM +$2E1: 7C 9B 9C 9D 9E 9F A0 A1 A2 A3
+    .byte $16, $FF   ; VRAM +$2EB: 22 x tile $00
+    .byte $8A, $5B, $5A, $59, $58, $57, $56, $55, $54, $53, $52   ; VRAM +$301: A4 A5 A6 A7 A8 A9 AA AB AC AD
+    .byte $15, $FF   ; VRAM +$30B: 21 x tile $00
+    .byte $8B, $51, $50, $4F, $4E, $4D, $4C, $4B, $4A, $49, $48, $47   ; VRAM +$320: AE AF B0 B1 B2 B3 B4 B5 B6 B7 B8
+    .byte $15, $FF   ; VRAM +$32B: 21 x tile $00
+    .byte $8B, $FE, $FD, $FC, $FB, $FA, $F9, $F8, $F7, $F6, $F5, $F4   ; VRAM +$340: 01 02 03 04 05 06 07 08 09 0A 0B
+    .byte $02, $FF   ; VRAM +$34B: 2 x tile $00
+    .byte $83, $F3, $F2, $F1   ; VRAM +$34D: 0C 0D 0E
+    .byte $05, $FF   ; VRAM +$350: 5 x tile $00
+    .byte $88, $F0, $EF, $EE, $ED, $FF, $EC, $EF, $EB   ; VRAM +$355: 0F 10 11 12 00 13 10 14
+    .byte $02, $FF   ; VRAM +$35D: 2 x tile $00
+    .byte $81, $EA   ; VRAM +$35F: 15
+    .byte $02, $FD   ; VRAM +$360: 2 x tile $02
+    .byte $9E, $E9, $E8, $E7, $E6, $E5, $E4, $E3, $E2, $FD, $E1, $E0, $DF, $FD, $DE, $DD, $DC, $DB, $DA, $D9, $D8, $D7, $FD, $D6, $D5, $D4, $D3, $FD, $D2, $D1, $D0   ; VRAM +$362: 16 17 18 19 1A 1B 1C 1D 02 1E 1F 20 02 21 22 23 24 25 26 27 28 02 29 2A 2B 2C 02 2D 2E 2F
+    .byte $02, $CF   ; VRAM +$380: 2 x tile $30
+    .byte $84, $CE, $CD, $CF, $CC   ; VRAM +$382: 31 32 30 33
+    .byte $12, $CF   ; VRAM +$386: 18 x tile $30
+    .byte $81, $CC   ; VRAM +$398: 33
+    .byte $07, $CF   ; VRAM +$399: 7 x tile $30
+    .byte $02, $CB   ; VRAM +$3A0: 2 x tile $34
+    .byte $85, $CA, $C9, $CB, $C8, $C7   ; VRAM +$3A2: 35 36 34 37 38
+    .byte $11, $CB   ; VRAM +$3A7: 17 x tile $34
+    .byte $82, $C8, $C7   ; VRAM +$3B8: 37 38
+    .byte $06, $CB   ; VRAM +$3BA: 6 x tile $34
+    .byte $81, $BF   ; VRAM +$3C0: 40
+    .byte $06, $AF   ; VRAM +$3C1: 6 x tile $50
+    .byte $82, $EF, $AB   ; VRAM +$3C7: 10 54
+    .byte $06, $AA   ; VRAM +$3C9: 6 x tile $55
+    .byte $84, $AE, $22, $00, $88   ; VRAM +$3CF: 51 DD FF 77
+    .byte $05, $AA   ; VRAM +$3D3: 5 x tile $55
+    .byte $83, $22, $00, $88   ; VRAM +$3D8: DD FF 77
+    .byte $05, $AA   ; VRAM +$3DB: 5 x tile $55
+    .byte $03, $FA   ; VRAM +$3E0: 3 x tile $05
+    .byte $05, $AA   ; VRAM +$3E3: 5 x tile $55
+    .byte $03, $FF   ; VRAM +$3E8: 3 x tile $00
+    .byte $05, $AA   ; VRAM +$3EB: 5 x tile $55
+    .byte $03, $FF   ; VRAM +$3F0: 3 x tile $00
+    .byte $05, $FA   ; VRAM +$3F3: 5 x tile $05
+    .byte $08, $FF   ; VRAM +$3F8: 8 x tile $00
+    .byte $00              ; end
+
+Frame_8BD3_3A:
+; metasprite: 6-byte header (byte 2 = sprite count), then dy, tile, attributes, dx
+    .byte $08, $08, $04, $00, $08, $00
+    .byte $00, $69, $01, $00   ; (0, 0) tile $69
+    .byte $00, $6A, $01, $08   ; (8, 0) tile $6A
+    .byte $08, $6D, $01, $00   ; (0, 8) tile $6D
+    .byte $08, $6E, $01, $08   ; (8, 8) tile $6E
+
+Frame_8BE9_3A:
+; metasprite: 6-byte header (byte 2 = sprite count), then dy, tile, attributes, dx
+    .byte $08, $08, $04, $00, $08, $00
+    .byte $00, $6B, $01, $00   ; (0, 0) tile $6B
+    .byte $00, $6C, $01, $08   ; (8, 0) tile $6C
+    .byte $08, $6F, $01, $00   ; (0, 8) tile $6F
+    .byte $08, $70, $01, $08   ; (8, 8) tile $70
+
+Screen8_Splits:
+; scanline split table: 1 entries, 0-terminated (SetScanlineSplit)
+    .byte $CF, $00
+
+Screen8_Palettes:
+; palettes: 32 groups of 4 colour bytes. LoadBgPalettes and LoadSpritePalettes copy
+; groups 0-15 to $0400-$047F and groups 16-31 to $0480-$04FF.
+    .byte $10, $10, $0B, $2D   ; group 0
+    .byte $1D, $18, $0B, $09   ; group 1
+    .byte $30, $00, $10, $20   ; group 2
+    .byte $00, $08, $3A, $3D   ; group 3
+    .byte $10, $10, $10, $30   ; group 4
+    .byte $10, $00, $30, $08   ; group 5
+    .byte $0B, $0D, $2D, $3D   ; group 6
+    .byte $3D, $18, $0B, $3D   ; group 7
+    .byte $10, $10, $0B, $2D   ; group 8
+    .byte $3D, $18, $0B, $30   ; group 9
+    .byte $30, $38, $0B, $2D   ; group 10
+    .byte $07, $18, $0B, $3D   ; group 11
+    .byte $10, $FF, $FF, $FF   ; group 12
+    .byte $FF, $FF, $FF, $FF   ; group 13
+    .byte $FF, $FF, $FF, $FF   ; group 14
+    .byte $FF, $FF, $FF, $FF   ; group 15
+    .byte $3D, $0C, $1E, $1E   ; group 16
+    .byte $33, $00, $00, $3F   ; group 17
+    .byte $3D, $03, $0D, $02   ; group 18
+    .byte $02, $01, $2A, $3F   ; group 19
+    .byte $3D, $0C, $15, $21   ; group 20
+    .byte $3E, $3F, $3F, $00   ; group 21
+    .byte $00, $00, $01, $02   ; group 22
+    .byte $03, $26, $33, $3F   ; group 23
+    .byte $3D, $0C, $1E, $1E   ; group 24
+    .byte $01, $00, $00, $2C   ; group 25
+    .byte $3D, $01, $03, $03   ; group 26
+    .byte $3F, $26, $33, $3F   ; group 27
+    .byte $3D, $FF, $FF, $FF   ; group 28
+    .byte $FF, $FF, $FF, $FF   ; group 29
+    .byte $FF, $FF, $FF, $FF   ; group 30
+    .byte $FF, $FF, $FF, $FF   ; group 31
+
+Screen8_NameTable:
+; name table and attributes, RLE-packed (DrawScreenText / RunScreenScript):
+; n < $80: repeat the next byte n times; n >= $80: n & $7F literal bytes;
+; 0: end.  Every data byte is stored XORed with $FF.  Unpacks to 1024 bytes.
+    .byte $43, $FF   ; VRAM +$000: 67 x tile $00
+    .byte $97, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FD, $FC, $FB, $FF, $FA, $F9, $F8, $F7   ; VRAM +$043: 02 03 04 02 03 04 02 03 04 02 03 04 02 03 04 02 03 04 00 05 06 07 08
+    .byte $02, $FF   ; VRAM +$05A: 2 x tile $00
+    .byte $82, $F6, $F5   ; VRAM +$05C: 09 0A
+    .byte $05, $FF   ; VRAM +$05E: 5 x tile $00
+    .byte $97, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $F4, $F3, $F2, $FF, $F1, $F0, $EF, $EE   ; VRAM +$063: 0B 0C 0D 0B 0C 0D 0B 0C 0D 0B 0C 0D 0B 0C 0D 0B 0C 0D 00 0E 0F 10 11
+    .byte $02, $FF   ; VRAM +$07A: 2 x tile $00
+    .byte $82, $ED, $EC   ; VRAM +$07C: 12 13
+    .byte $05, $FF   ; VRAM +$07E: 5 x tile $00
+    .byte $93, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $EB, $EA, $E9, $FF   ; VRAM +$083: 14 15 16 14 15 16 14 15 16 14 15 16 14 15 16 14 15 16 00
+    .byte $02, $F1   ; VRAM +$096: 2 x tile $0E
+    .byte $82, $E8, $EE   ; VRAM +$098: 17 11
+    .byte $02, $FF   ; VRAM +$09A: 2 x tile $00
+    .byte $82, $E7, $E6   ; VRAM +$09C: 18 19
+    .byte $05, $FF   ; VRAM +$09E: 5 x tile $00
+    .byte $93, $E5, $E4, $E3, $E5, $E4, $E3, $E5, $E4, $E3, $E5, $E4, $E3, $E5, $E4, $E3, $E5, $E4, $E3, $FF   ; VRAM +$0A3: 1A 1B 1C 1A 1B 1C 1A 1B 1C 1A 1B 1C 1A 1B 1C 1A 1B 1C 00
+    .byte $02, $E2   ; VRAM +$0B6: 2 x tile $1D
+    .byte $82, $E1, $E0   ; VRAM +$0B8: 1E 1F
+    .byte $02, $FF   ; VRAM +$0BA: 2 x tile $00
+    .byte $82, $DF, $DE   ; VRAM +$0BC: 20 21
+    .byte $23, $FF   ; VRAM +$0BE: 35 x tile $00
+    .byte $81, $B5   ; VRAM +$0E1: 4A
+    .byte $08, $B4   ; VRAM +$0E2: 8 x tile $4B
+    .byte $81, $B3   ; VRAM +$0EA: 4C
+    .byte $16, $FF   ; VRAM +$0EB: 22 x tile $00
+    .byte $81, $A2   ; VRAM +$101: 5D
+    .byte $08, $FF   ; VRAM +$102: 8 x tile $00
+    .byte $81, $A2   ; VRAM +$10A: 5D
+    .byte $16, $FF   ; VRAM +$10B: 22 x tile $00
+    .byte $81, $A2   ; VRAM +$121: 5D
+    .byte $08, $FF   ; VRAM +$122: 8 x tile $00
+    .byte $81, $A2   ; VRAM +$12A: 5D
+    .byte $16, $FF   ; VRAM +$12B: 22 x tile $00
+    .byte $81, $A2   ; VRAM +$141: 5D
+    .byte $08, $FF   ; VRAM +$142: 8 x tile $00
+    .byte $81, $A2   ; VRAM +$14A: 5D
+    .byte $16, $FF   ; VRAM +$14B: 22 x tile $00
+    .byte $81, $A2   ; VRAM +$161: 5D
+    .byte $08, $FF   ; VRAM +$162: 8 x tile $00
+    .byte $81, $A2   ; VRAM +$16A: 5D
+    .byte $16, $FF   ; VRAM +$16B: 22 x tile $00
+    .byte $81, $A2   ; VRAM +$181: 5D
+    .byte $08, $FF   ; VRAM +$182: 8 x tile $00
+    .byte $81, $A2   ; VRAM +$18A: 5D
+    .byte $16, $FF   ; VRAM +$18B: 22 x tile $00
+    .byte $81, $A2   ; VRAM +$1A1: 5D
+    .byte $08, $FF   ; VRAM +$1A2: 8 x tile $00
+    .byte $81, $A2   ; VRAM +$1AA: 5D
+    .byte $16, $FF   ; VRAM +$1AB: 22 x tile $00
+    .byte $81, $A2   ; VRAM +$1C1: 5D
+    .byte $08, $FF   ; VRAM +$1C2: 8 x tile $00
+    .byte $81, $A2   ; VRAM +$1CA: 5D
+    .byte $16, $FF   ; VRAM +$1CB: 22 x tile $00
+    .byte $81, $A2   ; VRAM +$1E1: 5D
+    .byte $08, $FF   ; VRAM +$1E2: 8 x tile $00
+    .byte $81, $A2   ; VRAM +$1EA: 5D
+    .byte $16, $FF   ; VRAM +$1EB: 22 x tile $00
+    .byte $81, $80   ; VRAM +$201: 7F
+    .byte $08, $B4   ; VRAM +$202: 8 x tile $4B
+    .byte $81, $7F   ; VRAM +$20A: 80
+    .byte $7F, $FF   ; VRAM +$20B: 127 x tile $00
+    .byte $1A, $FF   ; VRAM +$28A: 26 x tile $00
+    .byte $87, $7E, $7D, $7C, $7B, $FF, $7A, $79   ; VRAM +$2A4: 81 82 83 84 00 85 86
+    .byte $17, $FF   ; VRAM +$2AB: 23 x tile $00
+    .byte $8A, $78, $77, $76, $75, $74, $73, $72, $71, $70, $6F   ; VRAM +$2C2: 87 88 89 8A 8B 8C 8D 8E 8F 90
+    .byte $16, $FF   ; VRAM +$2CC: 22 x tile $00
+    .byte $8A, $6E, $6D, $6C, $6B, $6A, $69, $68, $67, $66, $65   ; VRAM +$2E2: 91 92 93 94 95 96 97 98 99 9A
+    .byte $16, $FF   ; VRAM +$2EC: 22 x tile $00
+    .byte $8A, $64, $63, $62, $61, $60, $5F, $5E, $5D, $5C, $5B   ; VRAM +$302: 9B 9C 9D 9E 9F A0 A1 A2 A3 A4
+    .byte $14, $FF   ; VRAM +$30C: 20 x tile $00
+    .byte $8C, $5A, $59, $58, $57, $56, $55, $54, $53, $52, $51, $50, $4F   ; VRAM +$320: A5 A6 A7 A8 A9 AA AB AC AD AE AF B0
+    .byte $14, $FF   ; VRAM +$32C: 20 x tile $00
+    .byte $88, $FE, $FD, $FC, $FB, $FA, $F9, $F8, $F7   ; VRAM +$340: 01 02 03 04 05 06 07 08
+    .byte $02, $F6   ; VRAM +$348: 2 x tile $09
+    .byte $86, $F5, $F4, $FF, $F3, $F2, $F1   ; VRAM +$34A: 0A 0B 00 0C 0D 0E
+    .byte $05, $FF   ; VRAM +$350: 5 x tile $00
+    .byte $88, $F0, $EF, $EE, $ED, $FF, $EC, $EF, $EB   ; VRAM +$355: 0F 10 11 12 00 13 10 14
+    .byte $02, $FF   ; VRAM +$35D: 2 x tile $00
+    .byte $A7, $EA, $E9, $E8, $E7, $E6, $E5, $E4, $E3, $E2, $E1, $E0, $DF, $DE, $DD, $DC, $DE, $DB, $DA, $D9, $D8, $D7, $D6, $D5, $D4, $DE, $D3, $D2, $D1, $D0, $DE, $CF, $CE, $CD, $CC, $CB, $CA, $C9, $C8, $C7   ; VRAM +$35F: 15 16 17 18 19 1A 1B 1C 1D 1E 1F 20 21 22 23 21 24 25 26 27 28 29 2A 2B 21 2C 2D 2E 2F 21 30 31 32 33 34 35 36 37 38
+    .byte $1A, $C6   ; VRAM +$386: 26 x tile $39
+    .byte $85, $C5, $C4, $C3, $C2, $C1   ; VRAM +$3A0: 3A 3B 3C 3D 3E
+    .byte $02, $C5   ; VRAM +$3A5: 2 x tile $3A
+    .byte $83, $C0, $C2, $BF   ; VRAM +$3A7: 3F 3D 40
+    .byte $02, $C5   ; VRAM +$3AA: 2 x tile $3A
+    .byte $82, $BE, $C2   ; VRAM +$3AC: 41 3D
+    .byte $03, $C5   ; VRAM +$3AE: 3 x tile $3A
+    .byte $82, $C2, $BD   ; VRAM +$3B1: 3D 42
+    .byte $02, $C5   ; VRAM +$3B3: 2 x tile $3A
+    .byte $83, $BC, $C2, $BB   ; VRAM +$3B5: 43 3D 44
+    .byte $02, $C5   ; VRAM +$3B8: 2 x tile $3A
+    .byte $83, $BA, $C2, $B9   ; VRAM +$3BA: 45 3D 46
+    .byte $03, $C5   ; VRAM +$3BD: 3 x tile $3A
+    .byte $81, $BF   ; VRAM +$3C0: 40
+    .byte $05, $AF   ; VRAM +$3C1: 5 x tile $50
+    .byte $02, $EF   ; VRAM +$3C6: 2 x tile $10
+    .byte $81, $AB   ; VRAM +$3C8: 54
+    .byte $05, $AA   ; VRAM +$3C9: 5 x tile $55
+    .byte $02, $AE   ; VRAM +$3CE: 2 x tile $51
+    .byte $83, $22, $00, $88   ; VRAM +$3D0: DD FF 77
+    .byte $05, $AA   ; VRAM +$3D3: 5 x tile $55
+    .byte $83, $22, $00, $88   ; VRAM +$3D8: DD FF 77
+    .byte $05, $AA   ; VRAM +$3DB: 5 x tile $55
+    .byte $03, $FA   ; VRAM +$3E0: 3 x tile $05
+    .byte $05, $AA   ; VRAM +$3E3: 5 x tile $55
+    .byte $03, $FF   ; VRAM +$3E8: 3 x tile $00
+    .byte $05, $AA   ; VRAM +$3EB: 5 x tile $55
+    .byte $03, $FF   ; VRAM +$3F0: 3 x tile $00
+    .byte $05, $FA   ; VRAM +$3F3: 5 x tile $05
+    .byte $08, $FF   ; VRAM +$3F8: 8 x tile $00
+    .byte $00              ; end
+
+Frame_8E27_3A:
+; metasprite: 6-byte header (byte 2 = sprite count), then dy, tile, attributes, dx
+    .byte $08, $08, $04, $00, $08, $00
+    .byte $00, $77, $01, $00   ; (0, 0) tile $77
+    .byte $00, $78, $01, $08   ; (8, 0) tile $78
+    .byte $08, $7B, $01, $00   ; (0, 8) tile $7B
+    .byte $08, $7C, $01, $08   ; (8, 8) tile $7C
+
+Frame_8E3D_3A:
+; metasprite: 6-byte header (byte 2 = sprite count), then dy, tile, attributes, dx
+    .byte $08, $08, $04, $00, $08, $00
+    .byte $00, $79, $01, $00   ; (0, 0) tile $79
+    .byte $00, $7A, $01, $08   ; (8, 0) tile $7A
+    .byte $08, $7D, $01, $00   ; (0, 8) tile $7D
+    .byte $08, $7E, $01, $08   ; (8, 8) tile $7E
+
+Font_8E53:
+; font map for product 0: tile for each character $20-$5F, top half then bottom half
+    .byte $00, $00, $00, $00, $00, $00, $00, $2C, $00, $00, $00, $00, $00, $00, $00, $2D   ; top  !"#$%&'()*+,-./
+    .byte $2E, $2F, $30, $31, $32, $33, $34, $35, $36, $37, $38, $00, $00, $00, $00, $00   ; top 0123456789:;<=>?
+    .byte $00, $3A, $3B, $3C, $3D, $3E, $3E, $3C, $3F, $40, $41, $42, $43, $44, $45, $37   ; top @ABCDEFGHIJKLMNO
+    .byte $3B, $46, $3B, $47, $48, $49, $49, $4A, $4B, $4C, $4D, $00, $00, $00, $00, $00   ; top PQRSTUVWXYZ[\\]^_
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $51, $00   ; bottom  !"#$%&'()*+,-./
+    .byte $52, $53, $54, $55, $56, $55, $57, $58, $57, $59, $00, $00, $00, $00, $00, $00   ; bottom 0123456789:;<=>?
+    .byte $00, $5B, $5C, $5D, $5E, $5F, $60, $61, $62, $63, $64, $65, $66, $62, $67, $57   ; bottom @ABCDEFGHIJKLMNO
+    .byte $68, $69, $6A, $6B, $63, $57, $6C, $6D, $6E, $6F, $70, $00, $00, $00, $00, $00   ; bottom PQRSTUVWXYZ[\\]^_
+
+Font_8ED3:
+; font map for product 1: tile for each character $20-$5F, top half then bottom half
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; top  !"#$%&'()*+,-./
+    .byte $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $00, $00, $00, $00, $00, $00   ; top 0123456789:;<=>?
+    .byte $00, $2D, $2E, $2F, $30, $31, $31, $2F, $32, $33, $34, $35, $36, $37, $38, $2B   ; top @ABCDEFGHIJKLMNO
+    .byte $2E, $39, $2E, $3A, $3B, $3C, $3C, $3D, $3E, $3F, $40, $00, $00, $00, $00, $00   ; top PQRSTUVWXYZ[\\]^_
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $44, $00   ; bottom  !"#$%&'()*+,-./
+    .byte $45, $46, $47, $48, $49, $48, $4A, $4B, $4A, $4C, $44, $00, $00, $00, $00, $00   ; bottom 0123456789:;<=>?
+    .byte $00, $4E, $4F, $50, $51, $52, $53, $54, $55, $56, $57, $58, $59, $55, $5A, $4A   ; bottom @ABCDEFGHIJKLMNO
+    .byte $5B, $5C, $5D, $5E, $56, $4A, $5F, $60, $61, $62, $63, $00, $00, $00, $00, $00   ; bottom PQRSTUVWXYZ[\\]^_
+
+Font_8F53:
+; font map for product 3: tile for each character $20-$5F, top half then bottom half
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; top  !"#$%&'()*+,-./
+    .byte $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $00, $00, $00, $00, $00, $00   ; top 0123456789:;<=>?
+    .byte $00, $2F, $30, $31, $32, $33, $33, $31, $34, $35, $36, $37, $38, $39, $3A, $2D   ; top @ABCDEFGHIJKLMNO
+    .byte $30, $3B, $30, $3C, $3D, $3E, $3E, $3F, $40, $41, $42, $00, $00, $00, $00, $00   ; top PQRSTUVWXYZ[\\]^_
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $46, $00   ; bottom  !"#$%&'()*+,-./
+    .byte $47, $48, $49, $4A, $4B, $4A, $4C, $4D, $4C, $4E, $46, $00, $00, $00, $00, $00   ; bottom 0123456789:;<=>?
+    .byte $00, $50, $51, $52, $53, $54, $55, $56, $57, $58, $59, $5A, $5B, $57, $5C, $4C   ; bottom @ABCDEFGHIJKLMNO
+    .byte $5D, $5E, $5F, $60, $58, $4C, $61, $62, $63, $64, $65, $00, $00, $00, $00, $00   ; bottom PQRSTUVWXYZ[\\]^_
+
+Font_8FD3:
+; font map for product 5: tile for each character $20-$5F, top half then bottom half
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $24   ; top  !"#$%&'()*+,-./
+    .byte $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $2F, $00, $00, $00, $00, $00   ; top 0123456789:;<=>?
+    .byte $31, $32, $33, $34, $35, $36, $36, $34, $37, $38, $39, $3A, $3B, $3C, $3D, $2E   ; top @ABCDEFGHIJKLMNO
+    .byte $33, $3E, $33, $3F, $40, $41, $41, $42, $43, $44, $45, $00, $00, $00, $00, $00   ; top PQRSTUVWXYZ[\\]^_
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $49, $00   ; bottom  !"#$%&'()*+,-./
+    .byte $4A, $4B, $4C, $4D, $4E, $4D, $4F, $50, $4F, $51, $49, $00, $00, $00, $00, $00   ; bottom 0123456789:;<=>?
+    .byte $53, $54, $55, $56, $57, $58, $59, $5A, $5B, $5C, $5D, $5E, $5F, $5B, $60, $4F   ; bottom @ABCDEFGHIJKLMNO
+    .byte $61, $62, $63, $64, $5C, $4F, $65, $66, $67, $68, $69, $00, $00, $00, $00, $00   ; bottom PQRSTUVWXYZ[\\]^_
+
+Font_9053:
+; font map for product 2: tile for each character $20-$5F, top half then bottom half
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; top  !"#$%&'()*+,-./
+    .byte $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $00, $00, $00, $00, $00   ; top 0123456789:;<=>?
+    .byte $30, $31, $32, $33, $34, $35, $35, $33, $36, $37, $38, $39, $3A, $3B, $3C, $2D   ; top @ABCDEFGHIJKLMNO
+    .byte $32, $3D, $32, $3E, $3F, $40, $40, $41, $42, $43, $44, $00, $00, $00, $00, $00   ; top PQRSTUVWXYZ[\\]^_
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $48, $00   ; bottom  !"#$%&'()*+,-./
+    .byte $49, $4A, $4B, $4C, $4D, $4C, $4E, $4F, $4E, $50, $48, $00, $00, $00, $00, $00   ; bottom 0123456789:;<=>?
+    .byte $52, $53, $54, $55, $56, $57, $58, $59, $5A, $5B, $5C, $5D, $5E, $5A, $5F, $4E   ; bottom @ABCDEFGHIJKLMNO
+    .byte $60, $61, $62, $63, $5B, $4E, $64, $65, $66, $67, $68, $00, $00, $00, $00, $00   ; bottom PQRSTUVWXYZ[\\]^_
+
+Font_90D3:
+; font map for product 4: tile for each character $20-$5F, top half then bottom half
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $22, $23, $24, $00, $25, $00, $26   ; top  !"#$%&'()*+,-./
+    .byte $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $2F, $30, $31, $31, $00, $00, $00, $00   ; top 0123456789:;<=>?
+    .byte $33, $34, $35, $36, $37, $38, $38, $36, $39, $3A, $3B, $3C, $3D, $3E, $3F, $30   ; top @ABCDEFGHIJKLMNO
+    .byte $35, $40, $35, $41, $42, $43, $43, $44, $45, $46, $47, $48, $49, $00, $00, $00   ; top PQRSTUVWXYZ[\\]^_
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $4D, $4E, $4F, $50, $51, $52, $53   ; bottom  !"#$%&'()*+,-./
+    .byte $54, $55, $56, $57, $58, $57, $59, $5A, $59, $5B, $5C, $50, $00, $00, $00, $00   ; bottom 0123456789:;<=>?
+    .byte $5E, $5F, $60, $61, $62, $63, $64, $65, $66, $67, $68, $69, $6A, $66, $6B, $59   ; bottom @ABCDEFGHIJKLMNO
+    .byte $6C, $6D, $6E, $6F, $67, $59, $70, $71, $72, $73, $74, $75, $76, $00, $00, $00   ; bottom PQRSTUVWXYZ[\\]^_
+
+FontMapTable:
+; font map of each product (LoadProductConfig)
+    .word Font_8E53     ; product 0
+    .word Font_8ED3     ; product 1
+    .word Font_9053     ; product 2
+    .word Font_8F53     ; product 3
+    .word Font_90D3     ; product 4
+    .word Font_8FD3     ; product 5
+
+Screen3_Splits:
+; scanline split table: 14 entries, 0-terminated (SetScanlineSplit)
+    .byte $47, $0F, $07, $07, $07, $07, $07, $07, $07, $07, $07, $07, $0F, $17, $00
+
+Screen3_Palettes:
+; palettes: 32 groups of 4 colour bytes. LoadBgPalettes and LoadSpritePalettes copy
+; groups 0-15 to $0400-$047F and groups 16-31 to $0480-$04FF.
+    .byte $00, $16, $3D, $2D   ; group 0
+    .byte $0D, $3C, $3D, $0C   ; group 1
+    .byte $20, $24, $30, $30   ; group 2
+    .byte $01, $12, $2C, $3D   ; group 3
+    .byte $00, $FF, $FF, $FF   ; group 4
+    .byte $FF, $FF, $FF, $FF   ; group 5
+    .byte $FF, $FF, $FF, $FF   ; group 6
+    .byte $FF, $FF, $FF, $FF   ; group 7
+    .byte $00, $FF, $FF, $FF   ; group 8
+    .byte $FF, $FF, $FF, $FF   ; group 9
+    .byte $FF, $FF, $FF, $FF   ; group 10
+    .byte $FF, $FF, $FF, $FF   ; group 11
+    .byte $00, $FF, $FF, $FF   ; group 12
+    .byte $FF, $FF, $FF, $FF   ; group 13
+    .byte $FF, $FF, $FF, $FF   ; group 14
+    .byte $FF, $FF, $FF, $FF   ; group 15
+    .byte $00, $3F, $01, $2D   ; group 16
+    .byte $00, $18, $03, $00   ; group 17
+    .byte $01, $2E, $11, $02   ; group 18
+    .byte $03, $03, $3F, $3F   ; group 19
+    .byte $00, $FF, $FF, $FF   ; group 20
+    .byte $FF, $FF, $FF, $FF   ; group 21
+    .byte $FF, $FF, $FF, $FF   ; group 22
+    .byte $FF, $FF, $FF, $FF   ; group 23
+    .byte $00, $FF, $FF, $FF   ; group 24
+    .byte $FF, $FF, $FF, $FF   ; group 25
+    .byte $FF, $FF, $FF, $FF   ; group 26
+    .byte $FF, $FF, $FF, $FF   ; group 27
+    .byte $00, $FF, $FF, $FF   ; group 28
+    .byte $FF, $FF, $FF, $FF   ; group 29
+    .byte $FF, $FF, $FF, $FF   ; group 30
+    .byte $FF, $FF, $FF, $FF   ; group 31
+
+Screen3_NameTable:
+; name table: 30 rows of 32 tiles, then 64 attribute bytes
+    .byte $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03   ; row 0
+    .byte $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03   ; row 1
+    .byte $03, $04, $05, $03, $03, $03, $03, $03, $03, $06, $07, $08, $09, $0A, $0B, $0C, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03   ; row 2
+    .byte $0D, $0E, $0F, $10, $03, $03, $03, $03, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $03, $03, $1B, $1C, $1D, $1E, $1F, $03, $03, $03, $03, $03, $20, $21   ; row 3
+    .byte $22, $23, $24, $25, $26, $03, $03, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $2F, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $1A, $03, $3A, $3B, $3C, $3D   ; row 4
+    .byte $0E, $0E, $3E, $3F, $40, $03, $41, $42, $43, $44, $45, $46, $47, $48, $29, $49, $4A, $4B, $4C, $4D, $4E, $4F, $50, $51, $52, $53, $54, $55, $56, $57, $58, $59   ; row 5
+    .byte $0E, $0E, $5A, $5B, $5C, $5D, $5E, $5F, $60, $61, $62, $63, $64, $65, $66, $67, $68, $69, $6A, $6B, $6C, $6D, $6E, $6F, $70, $71, $72, $73, $74, $0E, $75, $76   ; row 6
+    .byte $77, $78, $79, $7A, $7B, $7C, $7D, $7E, $7F, $80, $81, $82, $83, $84, $85, $86, $87, $88, $89, $8A, $8B, $8C, $8D, $8E, $8F, $7B, $7B, $90, $91, $92, $93, $94   ; row 7
+    .byte $A0, $A1, $A2, $7B, $7B, $7B, $A3, $A4, $A5, $A6, $A7, $A8, $A9, $AA, $AB, $AC, $AD, $AE, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $A1, $B8, $B9, $7B, $BA   ; row 8
+    .byte $01, $01, $02, $03, $04, $05, $06, $07, $01, $01, $01, $01, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10, $11, $12, $13, $14, $15, $01, $01, $01, $16, $17, $01   ; row 9
+    .byte $01, $01, $01, $01, $70, $71, $01, $01, $01, $01, $72, $73, $74, $75, $76, $77, $78, $79, $7A, $7B, $7C, $7D, $7E, $7F, $01, $01, $01, $01, $01, $01, $01, $01   ; row 10
+    .byte $01, $01, $01, $01, $01, $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0B, $0C, $0D, $0E, $0F, $10, $11, $12, $13, $01, $01, $01, $14, $15, $16, $01   ; row 11
+    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10, $10, $10, $11, $12, $13, $14, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D   ; row 12
+    .byte $01, $02, $03, $04, $05, $06, $07, $08, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10, $11, $12, $13, $14, $15, $15, $16, $17, $18, $19, $1A, $1B, $08, $1C, $1D   ; row 13
+    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10, $11, $12, $13, $14, $15, $15, $15, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D   ; row 14
+    .byte $01, $02, $03, $04, $05, $06, $02, $02, $02, $02, $02, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $02, $02, $02, $02, $02, $03, $0F, $10, $11, $12, $02, $02, $02   ; row 15
+    .byte $01, $02, $03, $04, $05, $06, $01, $01, $01, $01, $01, $01, $01, $07, $08, $09, $0A, $0B, $0C, $01, $0D, $0E, $01, $02, $03, $0F, $10, $11, $12, $01, $01, $01   ; row 16
+    .byte $01, $02, $03, $04, $05, $06, $07, $08, $08, $08, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10, $11, $12, $13, $11, $11, $14, $15, $16, $17, $18, $11, $11, $11   ; row 17
+    .byte $01, $01, $01, $02, $03, $04, $05, $01, $06, $01, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $15   ; row 18
+    .byte $01, $01, $02, $03, $04, $05, $06, $07, $08, $01, $09, $0A, $01, $01, $0B, $0C, $0D, $0E, $0F, $10, $01, $01, $01, $01, $11, $12, $13, $14, $15, $16, $17, $18   ; row 19
+    .byte $01, $02, $03, $04, $05, $06, $07, $08, $01, $09, $0A, $01, $01, $01, $0B, $0C, $0D, $0E, $0F, $10, $01, $11, $01, $01, $01, $12, $13, $14, $07, $15, $16, $17   ; row 20
+    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $01, $01, $01, $0C, $0D, $0E, $0F, $10, $11, $01, $01, $01, $01, $12, $13, $05, $06, $01, $14, $15, $01   ; row 21
+    .byte $01, $01, $01, $01, $01, $8C, $8D, $8E, $8F, $90, $01, $01, $01, $01, $91, $32, $92, $93, $94, $95, $96, $97, $98, $99, $9A, $9B, $9C, $9C, $9C, $9A, $9A, $9D   ; row 22
+    .byte $01, $02, $03, $01, $01, $04, $05, $06, $01, $01, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10, $11, $12, $13, $14, $15, $15, $15, $15, $15, $15, $15, $15   ; row 23
+    .byte $01, $01, $01, $01, $01, $67, $68, $69, $6A, $6B, $15, $15, $15, $15, $6C, $6D, $6E, $6F, $70, $71, $72, $73, $74, $75, $15, $15, $76, $77, $78, $15, $15, $15   ; row 24
+    .byte $01, $01, $B3, $B4, $6A, $B5, $15, $15, $15, $15, $15, $15, $15, $15, $B6, $B7, $B8, $B9, $15, $BA, $BB, $BC, $BD, $15, $15, $15, $BE, $BF, $C0, $C1, $15, $15   ; row 25
+    .byte $01, $02, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $04, $05, $06, $07, $08, $03, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03, $03, $03   ; row 26
+    .byte $03, $03, $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $03, $4B, $4C, $4D, $4E, $4F, $03, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03, $03, $03   ; row 27
+    .byte $03, $03, $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $03, $81, $82, $03, $3D, $83, $03, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B, $03, $03   ; row 28
+    .byte $03, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03, $03, $03, $03, $03, $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5, $C6, $03   ; row 29
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; attributes
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; attributes
+    .byte $A0, $A1, $A2, $7B, $7B, $7B, $A3, $A4, $A5, $A6, $A7, $A8, $A9, $AA, $AB, $AC   ; $755EE
+    .byte $AD, $AE, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $A1, $B8, $B9, $7B, $BA   ; $755FE
+    .byte $01, $01, $02, $03, $04, $05, $06, $07, $01, $01, $18, $19, $1A, $1B, $1C, $1D   ; $7560E
+    .byte $1E, $1F, $20, $21, $10, $11, $12, $13, $14, $15, $01, $01, $01, $16, $17, $01   ; $7561E
+    .byte $01, $01, $01, $01, $70, $71, $01, $01, $01, $01, $01, $80, $81, $82, $3D, $3D   ; $7562E
+    .byte $83, $84, $85, $86, $7C, $7D, $7E, $7F, $01, $01, $01, $01, $01, $01, $01, $01   ; $7563E
+    .byte $01, $01, $01, $01, $01, $01, $02, $03, $04, $05, $01, $17, $18, $19, $0B, $0B   ; $7564E
+    .byte $0B, $1A, $1B, $1C, $0F, $10, $11, $12, $13, $01, $01, $01, $14, $15, $16, $01   ; $7565E
+    .byte $01, $1E, $1F, $20, $21, $22, $23, $08, $09, $0A, $0B, $24, $25, $26, $27, $28   ; $7566E
+    .byte $29, $2A, $2B, $2C, $13, $14, $14, $2D, $2E, $2F, $30, $31, $32, $1B, $1C, $1D   ; $7567E
+    .byte $01, $1E, $1F, $20, $21, $22, $23, $08, $08, $09, $0A, $24, $25, $26, $27, $28   ; $7568E
+    .byte $29, $2A, $2B, $2C, $14, $15, $15, $2D, $2E, $2F, $30, $31, $32, $08, $1C, $1D   ; $7569E
+    .byte $01, $02, $1E, $1F, $20, $21, $22, $08, $09, $0A, $0B, $23, $24, $25, $26, $27   ; $756AE
+    .byte $28, $29, $2A, $15, $15, $15, $15, $15, $2B, $2C, $2D, $2E, $2F, $1B, $1C, $1D   ; $756BE
+    .byte $01, $02, $13, $14, $15, $16, $02, $02, $02, $02, $02, $02, $17, $18, $19, $1A   ; $756CE
+    .byte $1B, $1C, $02, $02, $02, $02, $02, $02, $1D, $1E, $1F, $20, $12, $02, $02, $02   ; $756DE
+    .byte $01, $13, $14, $15, $16, $17, $01, $01, $01, $01, $18, $19, $1A, $1B, $1C, $1D   ; $756EE
+    .byte $1E, $1F, $01, $01, $0D, $0E, $01, $13, $14, $20, $21, $22, $12, $01, $01, $01   ; $756FE
+    .byte $01, $02, $19, $08, $1A, $1B, $1C, $08, $08, $1D, $1E, $1F, $20, $21, $22, $23   ; $7570E
+    .byte $24, $25, $26, $11, $12, $13, $11, $11, $11, $11, $27, $28, $29, $11, $11, $11   ; $7571E
+    .byte $01, $01, $01, $01, $1C, $1D, $1E, $1F, $01, $01, $20, $21, $01, $01, $22, $23   ; $7572E
+    .byte $23, $24, $25, $26, $11, $12, $13, $14, $15, $15, $27, $28, $29, $2A, $2B, $15   ; $7573E
+    .byte $01, $01, $02, $19, $1A, $1B, $1C, $1D, $01, $01, $01, $01, $01, $01, $09, $1E   ; $7574E
+    .byte $0D, $1F, $20, $21, $01, $01, $01, $01, $11, $22, $23, $24, $25, $26, $27, $18   ; $7575E
+    .byte $01, $02, $03, $18, $19, $1A, $1B, $01, $01, $09, $0A, $01, $01, $01, $1C, $1D   ; $7576E
+    .byte $1E, $1F, $20, $21, $22, $11, $01, $01, $01, $23, $24, $25, $1B, $26, $16, $17   ; $7577E
+    .byte $01, $02, $03, $16, $01, $17, $07, $08, $09, $0A, $0B, $01, $01, $01, $18, $19   ; $7578E
+    .byte $1A, $1B, $1C, $1D, $1E, $1F, $01, $01, $12, $20, $01, $17, $01, $14, $15, $01   ; $7579E
+    .byte $01, $01, $01, $01, $01, $8C, $8D, $8E, $8F, $90, $01, $01, $01, $01, $01, $9E   ; $757AE
+    .byte $9F, $A0, $A1, $A2, $32, $A3, $98, $9A, $9A, $9B, $9C, $9C, $9C, $9A, $9A, $9D   ; $757BE
+    .byte $01, $02, $03, $01, $01, $04, $05, $06, $01, $01, $07, $08, $09, $0A, $16, $17   ; $757CE
+    .byte $18, $19, $1A, $1B, $1C, $1D, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15   ; $757DE
+    .byte $01, $01, $01, $01, $01, $67, $68, $69, $6A, $6B, $15, $15, $15, $15, $79, $7A   ; $757EE
+    .byte $7B, $7C, $7D, $7E, $7F, $15, $15, $15, $15, $15, $76, $77, $78, $15, $15, $15   ; $757FE
+    .byte $01, $01, $B3, $B4, $6A, $B5, $15, $15, $15, $15, $15, $15, $15, $15, $C2, $C3   ; $7580E
+    .byte $15, $C4, $C5, $C6, $BD, $15, $15, $15, $15, $15, $BE, $BF, $C0, $C1, $15, $15   ; $7581E
+    .byte $01, $02, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $0D, $0E, $0F   ; $7582E
+    .byte $03, $10, $11, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03, $03, $03   ; $7583E
+    .byte $03, $03, $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $03, $55, $56, $4D   ; $7584E
+    .byte $03, $10, $11, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03, $03, $03   ; $7585E
+    .byte $03, $03, $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $03, $8C, $8D, $03   ; $7586E
+    .byte $03, $8E, $8F, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B, $03, $03   ; $7587E
+    .byte $03, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03, $03, $03   ; $7588E
+    .byte $03, $03, $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5, $C6, $03   ; $7589E
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $758AE
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $758BE
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $758CE
+    .byte $00, $00, $00, $02, $03, $04, $05, $06, $00, $07, $08, $09, $0A, $00, $00, $0B   ; $758DE
+    .byte $0C, $0D, $0E, $00, $00, $00, $00, $0F, $10, $10, $10, $11, $12, $00, $00, $00   ; $758EE
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $14, $15, $16, $17, $00, $00, $00   ; $758FE
+    .byte $00, $00, $00, $00, $00, $00, $00, $18, $19, $1A, $1B, $1C, $00, $00, $00, $00   ; $7590E
+    .byte $1D, $1E, $1F, $20, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $7591E
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $21, $22, $23   ; $7592E
+    .byte $24, $25, $26, $27, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $7593E
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $28, $29, $2A   ; $7594E
+    .byte $00, $00, $00, $2B, $2C, $2D, $2E, $2F, $30, $00, $00, $00, $31, $32, $33, $34   ; $7595E
+    .byte $35, $35, $36, $37, $00, $00, $38, $39, $3A, $3B, $3C, $3D, $3E, $3F, $00, $00   ; $7596E
+    .byte $00, $00, $40, $41, $42, $43, $44, $45, $46, $47, $00, $00, $48, $49, $4A, $4B   ; $7597E
+    .byte $4C, $4D, $4E, $4F, $00, $00, $50, $51, $52, $53, $54, $55, $56, $57, $00, $00   ; $7598E
+    .byte $00, $00, $58, $59, $5A, $5B, $5C, $5D, $5E, $5F, $00, $00, $60, $61, $62, $63   ; $7599E
+    .byte $64, $65, $66, $67, $00, $00, $68, $69, $6A, $6B, $6C, $6D, $6E, $6F, $00, $00   ; $759AE
+    .byte $00, $00, $70, $71, $72, $73, $74, $75, $76, $77, $00, $00, $78, $79, $7A, $7B   ; $759BE
+    .byte $7C, $7D, $7E, $7F, $00, $00, $80, $81, $82, $83, $84, $85, $86, $87, $00, $00   ; $759CE
+    .byte $00, $00, $88, $89, $8A, $8B, $8C, $8D, $8E, $8F, $00, $00, $90, $91, $92, $93   ; $759DE
+    .byte $94, $95, $96, $97, $00, $00, $80, $98, $99, $9A, $9B, $9C, $9D, $9E, $00, $00   ; $759EE
+    .byte $00, $00, $9F, $A0, $A1, $A2, $A3, $A4, $A5, $A6, $00, $00, $A7, $A8, $A9, $AA   ; $759FE
+    .byte $AB, $AC, $AD, $AE, $00, $00, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $00, $00   ; $75A0E
+    .byte $00, $00, $B7, $B8, $B9, $BA, $BB, $BC, $BD, $BE, $00, $00, $BF, $C0, $C1, $C2   ; $75A1E
+    .byte $C3, $C4, $C5, $C6, $00, $00, $C7, $C8, $C9, $CA, $CB, $CC, $CD, $CE, $00, $00   ; $75A2E
+    .byte $00, $00, $CF, $D0, $D1, $D2, $D3, $D4, $D5, $D6, $00, $00, $D7, $D8, $D9, $DA   ; $75A3E
+    .byte $DB, $DC, $DB, $DD, $00, $00, $DE, $DF, $E0, $E1, $E2, $E3, $E4, $E5, $00, $00   ; $75A4E
+    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $75A5E
+    .byte $11, $12, $13, $14, $15, $16, $17, $18, $17, $17, $19, $1A, $1B, $1C, $1D, $1E   ; $75A6E
+    .byte $3C, $3D, $3E, $3F, $40, $41, $42, $43, $44, $45, $46, $47, $48, $49, $4A, $4B   ; $75A7E
+    .byte $4C, $4D, $4E, $4F, $50, $51, $52, $53, $54, $52, $55, $56, $57, $58, $59, $5A   ; $75A8E
+    .byte $00, $00, $00, $00, $79, $7A, $7B, $7C, $7D, $00, $00, $00, $00, $00, $79, $7A   ; $75A9E
+    .byte $7B, $7C, $7D, $00, $00, $00, $7E, $7F, $80, $81, $82, $83, $84, $00, $00, $00   ; $75AAE
+    .byte $00, $00, $85, $86, $87, $88, $89, $8A, $8B, $8C, $00, $00, $85, $8D, $8E, $8F   ; $75ABE
+    .byte $90, $91, $92, $8C, $00, $00, $93, $94, $95, $96, $97, $98, $99, $9A, $00, $00   ; $75ACE
+    .byte $00, $00, $9B, $9C, $9D, $9E, $9F, $A0, $A1, $A2, $00, $00, $9B, $A3, $A4, $A5   ; $75ADE
+    .byte $A6, $A7, $A8, $A9, $00, $00, $AA, $AB, $AC, $AD, $AE, $AF, $B0, $B1, $00, $00   ; $75AEE
+    .byte $00, $00, $B2, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $00, $00, $B2, $BA, $BB, $BC   ; $75AFE
+    .byte $BD, $BE, $BF, $C0, $00, $00, $C1, $C2, $C3, $C4, $C5, $C6, $C7, $C8, $00, $00   ; $75B0E
+    .byte $00, $00, $C9, $CA, $CB, $CC, $CD, $CE, $CF, $D0, $00, $00, $D1, $D2, $D3, $D4   ; $75B1E
+    .byte $D5, $D6, $D7, $D0, $00, $00, $D8, $D9, $DA, $DB, $DC, $DD, $DE, $DF, $00, $00   ; $75B2E
+    .byte $00, $00, $E0, $E1, $E2, $E3, $E4, $E5, $E6, $E7, $00, $00, $E8, $E9, $EA, $EB   ; $75B3E
+    .byte $EC, $ED, $EE, $EF, $00, $00, $F0, $F1, $F2, $F3, $F4, $F5, $F6, $F7, $00, $00   ; $75B4E
+    .byte $00, $00, $01, $02, $03, $04, $04, $05, $06, $07, $00, $00, $01, $08, $09, $0A   ; $75B5E
+    .byte $0B, $0C, $0D, $0E, $00, $00, $0F, $10, $11, $12, $13, $14, $15, $16, $00, $00   ; $75B6E
+    .byte $00, $00, $17, $18, $19, $1A, $1A, $1B, $1C, $1D, $00, $00, $17, $1E, $1F, $20   ; $75B7E
+    .byte $21, $22, $23, $1D, $00, $00, $24, $25, $26, $27, $27, $28, $29, $2A, $00, $00   ; $75B8E
+    .byte $00, $2B, $00, $2C, $2D, $2E, $2F, $30, $31, $00, $00, $00, $32, $33, $34, $35   ; $75B9E
+    .byte $36, $37, $38, $39, $3A, $00, $3B, $3C, $39, $3D, $3E, $3F, $40, $41, $00, $42   ; $75BAE
+    .byte $56, $57, $58, $59, $5A, $5B, $5C, $5D, $5E, $00, $00, $00, $5F, $60, $61, $62   ; $75BBE
+    .byte $63, $64, $65, $66, $67, $00, $68, $69, $6A, $6B, $6C, $6D, $6E, $6F, $70, $71   ; $75BCE
+    .byte $87, $88, $89, $8A, $8B, $00, $8C, $8D, $8E, $8F, $00, $00, $00, $00, $00, $00   ; $75BDE
+    .byte $90, $91, $92, $93, $94, $95, $96, $97, $98, $99, $9A, $9B, $9C, $9D, $9E, $9F   ; $75BEE
+    .byte $A0, $A1, $A2, $A3, $A4, $A5, $A6, $A7, $A8, $A9, $AA, $AB, $AC, $AD, $AE, $AF   ; $75BFE
+    .byte $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $9F, $BA, $BB, $BC, $9F, $9F   ; $75C0E
+    .byte $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5, $C6, $C7, $C8, $C9, $CA, $CB, $CC   ; $75C1E
+    .byte $CD, $CE, $CF, $D0, $D1, $D2, $D3, $D4, $D5, $D6, $D7, $D8, $D9, $DA, $DB, $DC   ; $75C2E
+    .byte $DD, $DE, $DF, $E0, $E1, $E2, $E3, $E4, $E5, $E6, $E7, $E8, $E9, $EA, $EB, $EC   ; $75C3E
+    .byte $ED, $EE, $EF, $F0, $F1, $F2, $F3, $F4, $F5, $F6, $F7, $F8, $F9, $FA, $FB, $FC   ; $75C4E
+    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $75C5E
+    .byte $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20   ; $75C6E
+    .byte $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $2F, $30   ; $75C7E
+    .byte $31, $32, $33, $34, $35, $36, $37, $38, $39, $3A, $3B, $3C, $3D, $3E, $3F, $40   ; $75C8E
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $75C9E
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $75CAE
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $30, $00, $00, $00, $00, $00, $00, $00   ; $75CBE
+    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $F0, $0F, $0F, $0F, $0F, $0F, $0F, $0F, $0F   ; $75CCE
+    .byte $00, $00, $00, $2B, $2C, $2D, $2E, $2F, $30, $00, $00, $00, $00, $00, $40, $41   ; $75CDE
+    .byte $42, $43, $44, $45, $46, $47, $00, $00, $00, $00, $58, $59, $5A, $5B, $5C, $5D   ; $75CEE
+    .byte $5E, $5F, $00, $00, $00, $00, $70, $71, $72, $73, $74, $75, $76, $77, $00, $00   ; $75CFE
+    .byte $00, $00, $88, $89, $8A, $8B, $8C, $8D, $8E, $8F, $00, $00, $00, $00, $9F, $A0   ; $75D0E
+    .byte $A1, $A2, $A3, $A4, $A5, $A6, $00, $00, $00, $00, $B7, $B8, $B9, $BA, $BB, $BC   ; $75D1E
+    .byte $BD, $BE, $00, $00, $00, $00, $CF, $D0, $D1, $D2, $D3, $D4, $D5, $D6, $00, $00   ; $75D2E
+    .byte $1F, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $0C, $5B, $5C, $5D, $5E   ; $75D3E
+    .byte $5F, $60, $61, $62, $63, $64, $65, $47, $00, $00, $00, $00, $79, $7A, $7B, $7C   ; $75D4E
+    .byte $7D, $00, $00, $00, $00, $00, $85, $86, $87, $88, $89, $8A, $8B, $8C, $00, $00   ; $75D5E
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $31, $32, $33, $34, $35, $35, $36   ; $75D6E
+    .byte $37, $48, $49, $4A, $4B, $4C, $4D, $4E, $4F, $60, $61, $62, $63, $64, $65, $66   ; $75D7E
+    .byte $67, $78, $79, $7A, $7B, $7C, $7D, $7E, $7F, $90, $91, $92, $93, $94, $95, $96   ; $75D8E
+    .byte $97, $A7, $A8, $A9, $AA, $AB, $AC, $AD, $AE, $BF, $C0, $C1, $C2, $C3, $C4, $C5   ; $75D9E
+    .byte $C6, $D7, $D8, $D9, $DA, $DB, $DC, $DB, $DD, $2A, $2B, $2C, $2D, $2E, $2F, $30   ; $75DAE
+    .byte $31, $66, $67, $68, $69, $6A, $6B, $6C, $6D, $00, $00, $79, $7A, $7B, $7C, $7D   ; $75DBE
+    .byte $00, $85, $8D, $8E, $8F, $90, $91, $92, $8C, $00, $00, $00, $00, $00, $00, $00   ; $75DCE
+    .byte $00, $38, $39, $3A, $3B, $3C, $3D, $3E, $3F, $00, $00, $00, $00, $50, $51, $52   ; $75DDE
+    .byte $53, $54, $55, $56, $57, $00, $00, $00, $00, $68, $69, $6A, $6B, $6C, $6D, $6E   ; $75DEE
+    .byte $6F, $00, $00, $00, $00, $80, $81, $82, $83, $84, $85, $86, $87, $00, $00, $00   ; $75DFE
+    .byte $00, $80, $98, $99, $9A, $9B, $9C, $9D, $9E, $00, $00, $00, $00, $AF, $B0, $B1   ; $75E0E
+    .byte $B2, $B3, $B4, $B5, $B6, $00, $00, $00, $00, $C7, $C8, $C9, $CA, $CB, $CC, $CD   ; $75E1E
+    .byte $CE, $00, $00, $00, $00, $DE, $DF, $E0, $E1, $E2, $E3, $E4, $E5, $00, $00, $32   ; $75E2E
+    .byte $33, $34, $35, $34, $34, $36, $37, $38, $39, $3A, $3B, $6E, $6F, $70, $71, $72   ; $75E3E
+    .byte $70, $73, $74, $75, $76, $77, $78, $00, $00, $7E, $7F, $80, $81, $82, $83, $84   ; $75E4E
+    .byte $00, $00, $00, $00, $00, $93, $94, $95, $96, $97, $98, $99, $9A, $00, $00, $00   ; $75E5E
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $01, $02, $03, $04, $05, $06, $07, $08   ; $75E6E
+    .byte $09, $0A, $0B, $0C, $3C, $3D, $3E, $3F, $40, $41, $42, $43, $44, $45, $46, $47   ; $75E7E
+    .byte $00, $00, $00, $00, $79, $7A, $7B, $7C, $7D, $00, $00, $00, $00, $00, $85, $86   ; $75E8E
+    .byte $87, $88, $89, $8A, $8B, $8C, $00, $00, $00, $00, $9B, $9C, $9D, $9E, $9F, $A0   ; $75E9E
+    .byte $A1, $A2, $00, $00, $00, $00, $B2, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $00, $00   ; $75EAE
+    .byte $00, $00, $C9, $CA, $CB, $CC, $CD, $CE, $CF, $D0, $00, $00, $00, $00, $E0, $E1   ; $75EBE
+    .byte $E2, $E3, $E4, $E5, $E6, $E7, $00, $00, $00, $00, $01, $02, $03, $04, $04, $05   ; $75ECE
+    .byte $06, $07, $00, $00, $00, $00, $17, $18, $19, $1A, $1A, $1B, $1C, $1D, $00, $00   ; $75EDE
+    .byte $00, $2B, $00, $2C, $43, $44, $45, $46, $31, $00, $00, $00, $56, $57, $58, $59   ; $75EEE
+    .byte $73, $74, $75, $76, $5E, $00, $00, $00, $00, $00, $00, $00, $00, $00, $30, $00   ; $75EFE
+    .byte $00, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10, $11, $12, $13, $14, $15, $16, $17   ; $75F0E
+    .byte $18, $44, $45, $46, $47, $48, $49, $4A, $4B, $4C, $4D, $4E, $4F, $50, $51, $52   ; $75F1E
+    .byte $53, $7D, $00, $00, $00, $00, $00, $79, $7A, $7B, $7C, $7D, $00, $00, $00, $7E   ; $75F2E
+    .byte $7F, $8B, $8C, $00, $00, $85, $8D, $8E, $8F, $90, $91, $92, $8C, $00, $00, $93   ; $75F3E
+    .byte $94, $A1, $A2, $00, $00, $9B, $A3, $A4, $A5, $A6, $A7, $A8, $A9, $00, $00, $AA   ; $75F4E
+    .byte $AB, $B8, $B9, $00, $00, $B2, $BA, $BB, $BC, $BD, $BE, $BF, $C0, $00, $00, $C1   ; $75F5E
+    .byte $C2, $CF, $D0, $00, $00, $D1, $D2, $D3, $D4, $D5, $D6, $D7, $D0, $00, $00, $D8   ; $75F6E
+    .byte $D9, $E6, $E7, $00, $00, $E8, $E9, $EA, $EB, $EC, $ED, $EE, $EF, $00, $00, $F0   ; $75F7E
+    .byte $F1, $06, $07, $00, $00, $01, $08, $09, $0A, $0B, $0C, $0D, $0E, $00, $00, $0F   ; $75F8E
+    .byte $10, $1C, $1D, $00, $00, $17, $1E, $1F, $20, $21, $22, $23, $1D, $00, $00, $24   ; $75F9E
+    .byte $25, $31, $00, $00, $00, $4F, $50, $51, $52, $53, $54, $55, $49, $3A, $00, $3B   ; $75FAE
+    .byte $3C, $5E, $00, $00, $00, $7F, $80, $81, $82, $83, $84, $85, $86, $67, $00, $68   ; $75FBE
+    .byte $69, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $15, $16, $17   ; $75FCE
+    .byte $18, $17, $17, $19, $1A, $1B, $1C, $1D, $1E, $50, $51, $52, $53, $54, $52, $55   ; $75FDE
+    .byte $56, $57, $58, $59, $5A, $00, $00, $7E, $7F, $80, $81, $82, $83, $84, $00, $00   ; $75FEE
+    .byte $00, $00   ; $75FFE
 
 ; ----------------------------------------------------------------------------
 ; bank $3B: ROM $76000-$77FFF, CPU $8000-$9FFF when $4107 = $3B
@@ -4119,1542 +5872,3224 @@ Rec_247:
     .byte $01, $01, $01, $01, $70, $71, $01, $01, $01, $01, $87, $88, $89, $8A, $3D, $3D   ; $76040
     .byte $8B, $8C, $8D, $01, $7C, $7D, $7E, $7F, $01, $01, $01, $01, $01, $01, $01, $01   ; $76050
     .byte $01, $01, $01, $01, $01, $01, $02, $03, $04, $05, $01, $1D, $1E, $1F, $20, $21   ; $76060
-    .byte $0B, $22, $23, $1C, $0F, $10, $11, $12, $13, $01, $01, $01, $14, $15, $16, $01   ; $76070
-    .byte $01, $33, $34, $35, $36, $37, $38, $08, $09, $0A, $0B, $39, $3A, $3B, $3C, $3D   ; $76080
-    .byte $3E, $3F, $40, $2C, $13, $14, $14, $41, $42, $43, $44, $45, $46, $1B, $1C, $1D   ; $76090
-    .byte $01, $1E, $33, $34, $35, $36, $23, $08, $08, $09, $0A, $37, $38, $39, $3A, $3B   ; $760A0
-    .byte $3C, $3D, $3E, $2C, $14, $15, $15, $2D, $3F, $40, $41, $42, $32, $08, $1C, $1D   ; $760B0
-    .byte $01, $02, $30, $31, $32, $33, $22, $08, $09, $0A, $0B, $34, $35, $36, $37, $27   ; $760C0
-    .byte $38, $39, $15, $15, $15, $15, $15, $15, $3A, $3B, $3C, $3D, $2F, $1B, $1C, $1D   ; $760D0
-    .byte $21, $22, $23, $24, $25, $26, $02, $02, $02, $02, $02, $27, $28, $29, $2A, $2B   ; $760E0
-    .byte $2C, $2D, $02, $02, $02, $02, $2E, $22, $2F, $30, $31, $32, $12, $02, $02, $02   ; $760F0
-    .byte $23, $24, $25, $26, $27, $28, $29, $01, $2A, $2B, $2C, $2D, $2E, $2F, $30, $31   ; $76100
-    .byte $32, $33, $01, $01, $0D, $0E, $23, $24, $25, $26, $34, $35, $36, $01, $01, $01   ; $76110
-    .byte $01, $02, $19, $08, $2A, $2B, $2C, $2D, $2E, $2F, $30, $31, $32, $33, $34, $35   ; $76120
-    .byte $36, $37, $38, $11, $12, $13, $11, $11, $11, $11, $39, $3A, $3B, $3C, $11, $11   ; $76130
-    .byte $01, $01, $01, $01, $2C, $2D, $2E, $2F, $01, $01, $01, $01, $01, $01, $30, $31   ; $76140
-    .byte $32, $33, $34, $35, $11, $12, $13, $14, $15, $15, $36, $37, $38, $39, $2B, $15   ; $76150
-    .byte $01, $01, $02, $28, $29, $2A, $2B, $2C, $01, $01, $01, $01, $01, $01, $01, $2D   ; $76160
-    .byte $0D, $2E, $2F, $30, $31, $01, $01, $01, $11, $32, $33, $34, $35, $36, $27, $18   ; $76170
-    .byte $01, $02, $03, $27, $28, $29, $01, $01, $01, $09, $0A, $01, $01, $01, $1C, $2A   ; $76180
-    .byte $2B, $2C, $0F, $2D, $2E, $2F, $01, $01, $01, $30, $31, $32, $01, $26, $16, $17   ; $76190
-    .byte $01, $02, $03, $21, $22, $23, $07, $08, $09, $0A, $0B, $01, $01, $01, $18, $24   ; $761A0
-    .byte $25, $26, $27, $28, $29, $2A, $2B, $01, $12, $2C, $22, $23, $01, $14, $15, $01   ; $761B0
-    .byte $01, $01, $01, $01, $01, $8C, $8D, $8E, $8F, $90, $01, $01, $01, $01, $01, $A4   ; $761C0
-    .byte $A5, $A6, $A7, $A8, $A9, $AA, $AB, $9A, $9A, $9B, $9C, $9C, $9C, $9A, $9A, $9D   ; $761D0
-    .byte $01, $02, $03, $01, $01, $04, $05, $06, $01, $01, $07, $08, $09, $0A, $1E, $1F   ; $761E0
-    .byte $20, $21, $22, $15, $15, $23, $24, $15, $15, $15, $15, $15, $15, $15, $15, $15   ; $761F0
-    .byte $01, $01, $01, $01, $01, $67, $68, $69, $6A, $6B, $15, $15, $15, $15, $80, $81   ; $76200
-    .byte $82, $83, $84, $15, $15, $85, $15, $15, $15, $15, $76, $77, $78, $15, $15, $15   ; $76210
-    .byte $01, $01, $B3, $B4, $6A, $B5, $15, $15, $15, $15, $15, $15, $15, $15, $C7, $C8   ; $76220
-    .byte $15, $C9, $CA, $15, $15, $15, $15, $15, $15, $15, $BE, $BF, $C0, $C1, $15, $15   ; $76230
-    .byte $01, $02, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $12, $13, $14   ; $76240
-    .byte $03, $15, $16, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03, $03, $03   ; $76250
-    .byte $03, $03, $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $03, $57, $58, $59   ; $76260
-    .byte $03, $10, $11, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03, $03, $03   ; $76270
-    .byte $03, $03, $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $03, $90, $91, $03   ; $76280
-    .byte $03, $92, $93, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B, $03, $03   ; $76290
-    .byte $03, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03, $03, $03   ; $762A0
-    .byte $03, $03, $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5, $C6, $03   ; $762B0
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $762C0
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $762D0
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $762E0
-    .byte $A0, $A1, $A2, $7B, $7B, $7B, $A3, $A4, $A5, $A6, $BD, $BE, $BF, $C0, $C1, $AC   ; $762F0
-    .byte $AD, $AE, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $A1, $B8, $B9, $7B, $BA   ; $76300
-    .byte $01, $01, $02, $03, $04, $05, $06, $07, $01, $01, $2C, $2D, $2E, $2F, $30, $31   ; $76310
-    .byte $32, $33, $34, $2B, $10, $11, $12, $13, $14, $15, $01, $01, $01, $16, $17, $01   ; $76320
-    .byte $01, $01, $01, $01, $70, $71, $01, $01, $01, $01, $8E, $8F, $90, $91, $3D, $92   ; $76330
-    .byte $93, $94, $95, $01, $7C, $7D, $7E, $7F, $01, $01, $01, $01, $01, $01, $01, $01   ; $76340
-    .byte $01, $24, $01, $25, $01, $01, $02, $03, $04, $05, $01, $26, $27, $28, $29, $2A   ; $76350
-    .byte $2B, $2C, $2D, $1C, $0F, $10, $11, $2E, $13, $25, $01, $01, $14, $15, $16, $01   ; $76360
-    .byte $01, $47, $48, $49, $4A, $4B, $38, $08, $09, $0A, $4C, $4D, $4E, $4F, $50, $51   ; $76370
-    .byte $10, $52, $53, $2C, $13, $14, $14, $54, $55, $56, $57, $58, $46, $1B, $1C, $1D   ; $76380
-    .byte $01, $43, $44, $45, $46, $47, $23, $08, $08, $09, $48, $49, $4A, $4B, $4C, $4D   ; $76390
-    .byte $4E, $4F, $3E, $2C, $14, $15, $15, $50, $51, $52, $53, $54, $32, $08, $1C, $1D   ; $763A0
-    .byte $01, $3E, $3F, $40, $41, $42, $22, $08, $09, $0A, $0B, $43, $44, $45, $46, $47   ; $763B0
-    .byte $48, $49, $15, $15, $15, $15, $15, $4A, $4B, $40, $4C, $4D, $2F, $1B, $1C, $1D   ; $763C0
-    .byte $33, $34, $35, $36, $37, $38, $02, $02, $02, $02, $39, $3A, $3B, $3C, $3D, $3E   ; $763D0
-    .byte $3F, $2D, $02, $02, $02, $02, $40, $34, $41, $42, $43, $44, $12, $02, $02, $02   ; $763E0
-    .byte $23, $37, $38, $39, $3A, $3B, $3C, $01, $3D, $3E, $3F, $40, $41, $42, $43, $44   ; $763F0
-    .byte $45, $46, $01, $01, $0D, $0E, $23, $37, $38, $39, $47, $48, $49, $01, $01, $01   ; $76400
-    .byte $01, $02, $19, $3D, $3E, $3F, $40, $41, $42, $43, $44, $45, $46, $47, $48, $49   ; $76410
-    .byte $4A, $4B, $4C, $11, $12, $13, $11, $11, $11, $4D, $4E, $4F, $50, $51, $11, $11   ; $76420
-    .byte $01, $01, $01, $01, $3A, $3B, $3C, $3D, $3E, $01, $01, $01, $01, $01, $3F, $23   ; $76430
-    .byte $40, $41, $42, $43, $11, $12, $13, $14, $15, $15, $44, $45, $46, $47, $48, $15   ; $76440
-    .byte $01, $01, $02, $0B, $37, $38, $2B, $39, $3A, $01, $01, $01, $01, $01, $3B, $3C   ; $76450
-    .byte $0D, $3D, $2F, $3E, $3F, $40, $01, $01, $11, $41, $42, $43, $35, $44, $45, $18   ; $76460
-    .byte $01, $02, $03, $33, $34, $35, $01, $01, $01, $09, $0A, $01, $01, $01, $1C, $36   ; $76470
-    .byte $37, $38, $0F, $39, $3A, $3B, $3C, $01, $01, $3D, $3E, $3F, $01, $26, $16, $17   ; $76480
-    .byte $01, $02, $03, $2D, $01, $2E, $07, $08, $09, $0A, $0B, $01, $01, $01, $18, $2F   ; $76490
-    .byte $30, $31, $32, $33, $01, $34, $35, $36, $12, $37, $01, $2E, $01, $14, $15, $01   ; $764A0
-    .byte $01, $01, $01, $01, $01, $8C, $8D, $8E, $8F, $90, $01, $01, $01, $01, $01, $AC   ; $764B0
-    .byte $AD, $AE, $10, $AF, $96, $97, $B0, $B1, $9A, $9B, $9C, $9C, $9C, $9A, $9A, $9D   ; $764C0
-    .byte $01, $02, $03, $01, $01, $04, $05, $06, $01, $01, $07, $08, $09, $0A, $25, $26   ; $764D0
-    .byte $27, $28, $29, $15, $15, $15, $2A, $2B, $15, $15, $15, $15, $15, $15, $15, $15   ; $764E0
-    .byte $01, $01, $01, $01, $01, $67, $68, $69, $6A, $6B, $15, $15, $15, $15, $86, $87   ; $764F0
-    .byte $2B, $88, $89, $15, $15, $15, $15, $15, $15, $15, $76, $77, $78, $15, $15, $15   ; $76500
-    .byte $01, $01, $B3, $B4, $6A, $B5, $15, $15, $15, $15, $15, $15, $15, $15, $CB, $CC   ; $76510
-    .byte $15, $CD, $CE, $15, $15, $15, $15, $15, $15, $15, $BE, $BF, $C0, $C1, $15, $15   ; $76520
-    .byte $01, $02, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $17, $18, $19   ; $76530
-    .byte $03, $1A, $1B, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03, $03, $03   ; $76540
-    .byte $03, $03, $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $03, $5A, $5B, $4D   ; $76550
-    .byte $03, $5C, $16, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03, $03, $03   ; $76560
-    .byte $03, $03, $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $03, $94, $95, $03   ; $76570
-    .byte $03, $96, $97, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B, $03, $03   ; $76580
-    .byte $03, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03, $03, $03   ; $76590
-    .byte $03, $03, $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5, $C6, $03   ; $765A0
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $765B0
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $765C0
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $765D0
-    .byte $A0, $A1, $A2, $7B, $7B, $7B, $A3, $A4, $A5, $A6, $A7, $A8, $A9, $AA, $AB, $AC   ; $765E0
-    .byte $AD, $AE, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $A1, $B8, $B9, $7B, $BA   ; $765F0
-    .byte $01, $01, $02, $03, $04, $05, $06, $07, $01, $01, $01, $01, $08, $35, $36, $37   ; $76600
-    .byte $38, $0D, $39, $3A, $10, $11, $12, $13, $14, $15, $01, $01, $01, $16, $17, $01   ; $76610
-    .byte $01, $01, $01, $01, $70, $71, $01, $01, $01, $01, $01, $01, $96, $97, $98, $99   ; $76620
-    .byte $9A, $9B, $9C, $9D, $7C, $7D, $7E, $7F, $01, $01, $01, $01, $01, $01, $01, $01   ; $76630
-    .byte $01, $01, $01, $01, $01, $01, $02, $03, $04, $05, $01, $01, $2F, $30, $31, $32   ; $76640
-    .byte $0B, $33, $34, $35, $0F, $10, $11, $12, $13, $01, $01, $01, $14, $15, $16, $01   ; $76650
-    .byte $01, $59, $5A, $5B, $5C, $5D, $5E, $08, $09, $0A, $0B, $5F, $60, $61, $62, $63   ; $76660
-    .byte $64, $65, $66, $67, $13, $14, $14, $68, $69, $6A, $6B, $6C, $6D, $1B, $1C, $1D   ; $76670
-    .byte $01, $1E, $55, $56, $57, $58, $59, $08, $08, $09, $0A, $5A, $5B, $5C, $5D, $5E   ; $76680
-    .byte $5F, $60, $61, $62, $14, $15, $15, $2D, $63, $64, $65, $66, $67, $08, $1C, $1D   ; $76690
-    .byte $01, $02, $4E, $4F, $50, $51, $52, $08, $09, $0A, $0B, $15, $53, $54, $55, $56   ; $766A0
-    .byte $57, $58, $59, $14, $15, $15, $15, $15, $15, $5A, $5B, $5C, $5D, $1B, $1C, $1D   ; $766B0
-    .byte $01, $02, $45, $46, $47, $48, $49, $02, $02, $02, $02, $02, $02, $4A, $4B, $4C   ; $766C0
-    .byte $4D, $4E, $4F, $02, $02, $02, $02, $02, $45, $50, $51, $52, $53, $02, $02, $02   ; $766D0
-    .byte $01, $01, $4A, $4B, $4C, $4D, $01, $01, $01, $01, $01, $4E, $4F, $50, $51, $52   ; $766E0
-    .byte $53, $54, $01, $01, $0D, $0E, $01, $01, $4A, $55, $56, $57, $12, $01, $01, $01   ; $766F0
-    .byte $01, $02, $19, $08, $52, $53, $54, $08, $08, $08, $08, $55, $56, $57, $58, $59   ; $76700
-    .byte $5A, $5B, $11, $11, $12, $13, $11, $11, $11, $11, $5C, $5D, $5E, $11, $11, $11   ; $76710
-    .byte $01, $01, $01, $01, $49, $4A, $4B, $4C, $01, $01, $01, $01, $4D, $4E, $4F, $50   ; $76720
-    .byte $51, $52, $53, $10, $11, $12, $13, $14, $15, $15, $54, $55, $56, $57, $2B, $15   ; $76730
-    .byte $01, $01, $02, $01, $46, $47, $48, $49, $01, $01, $01, $01, $01, $4A, $4B, $0D   ; $76740
-    .byte $0D, $4C, $4D, $01, $01, $01, $01, $01, $11, $4E, $4F, $50, $51, $52, $27, $18   ; $76750
-    .byte $01, $02, $03, $40, $41, $42, $01, $01, $01, $09, $0A, $01, $01, $43, $44, $0D   ; $76760
-    .byte $0D, $0F, $45, $01, $01, $11, $01, $01, $01, $46, $47, $48, $01, $26, $16, $17   ; $76770
-    .byte $01, $02, $03, $38, $39, $3A, $07, $08, $09, $0A, $0B, $01, $01, $3B, $3C, $3D   ; $76780
-    .byte $3E, $3F, $40, $41, $01, $01, $01, $01, $12, $42, $39, $3A, $01, $14, $15, $01   ; $76790
-    .byte $01, $01, $01, $01, $01, $8C, $8D, $8E, $8F, $90, $01, $01, $01, $01, $B2, $B3   ; $767A0
-    .byte $B4, $B5, $B6, $B7, $B8, $B9, $98, $9A, $9A, $9B, $9C, $9C, $9C, $9A, $9A, $9D   ; $767B0
-    .byte $01, $02, $03, $01, $01, $04, $05, $06, $01, $01, $07, $08, $09, $0A, $2C, $2D   ; $767C0
-    .byte $2E, $2F, $30, $31, $32, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15   ; $767D0
-    .byte $01, $01, $01, $01, $01, $67, $68, $69, $6A, $6B, $15, $15, $15, $8A, $8B, $8C   ; $767E0
-    .byte $8D, $8E, $15, $8F, $15, $15, $15, $15, $15, $15, $76, $77, $78, $15, $15, $15   ; $767F0
-    .byte $01, $01, $B3, $B4, $6A, $B5, $15, $15, $15, $15, $15, $15, $15, $CF, $D0, $D1   ; $76800
-    .byte $D2, $D3, $15, $15, $15, $15, $15, $15, $15, $15, $BE, $BF, $C0, $C1, $15, $15   ; $76810
-    .byte $01, $02, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $1C, $1D, $1E   ; $76820
-    .byte $1F, $20, $03, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03, $03, $03   ; $76830
-    .byte $03, $03, $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $03, $5D, $5E, $4D   ; $76840
-    .byte $5F, $60, $03, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03, $03, $03   ; $76850
-    .byte $03, $03, $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $03, $98, $99, $03   ; $76860
-    .byte $03, $9A, $03, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B, $03, $03   ; $76870
-    .byte $03, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03, $03, $03   ; $76880
-    .byte $03, $03, $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5, $C6, $03   ; $76890
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $768A0
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $768B0
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $768C0
-    .byte $A0, $A1, $A2, $7B, $7B, $7B, $A3, $A4, $A5, $C2, $C3, $C4, $C5, $C6, $C7, $C8   ; $768D0
-    .byte $C9, $CA, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $A1, $B8, $B9, $7B, $BA   ; $768E0
-    .byte $01, $01, $02, $03, $04, $05, $06, $07, $01, $01, $3B, $3C, $3D, $3D, $3E, $3F   ; $768F0
-    .byte $40, $41, $39, $2B, $10, $11, $12, $13, $14, $15, $01, $01, $01, $16, $17, $01   ; $76900
-    .byte $01, $01, $01, $01, $70, $71, $01, $01, $01, $01, $9E, $9F, $A0, $A1, $A2, $A3   ; $76910
-    .byte $A4, $A5, $01, $01, $7C, $7D, $7E, $7F, $01, $01, $01, $01, $01, $01, $01, $01   ; $76920
-    .byte $01, $01, $36, $37, $38, $39, $02, $03, $04, $05, $3A, $3B, $3C, $3D, $3E, $3F   ; $76930
-    .byte $40, $41, $42, $1C, $0F, $10, $11, $12, $43, $44, $45, $46, $14, $15, $16, $01   ; $76940
-    .byte $01, $59, $6E, $6F, $70, $71, $38, $08, $09, $0A, $0B, $72, $73, $74, $75, $76   ; $76950
-    .byte $77, $78, $79, $2C, $13, $14, $14, $68, $7A, $7B, $7C, $7D, $46, $1B, $1C, $1D   ; $76960
-    .byte $01, $1E, $68, $69, $6A, $6B, $6C, $08, $08, $09, $0A, $6D, $6E, $6F, $70, $71   ; $76970
-    .byte $72, $73, $74, $2C, $14, $15, $15, $2D, $75, $76, $77, $78, $79, $08, $1C, $1D   ; $76980
-    .byte $01, $02, $5E, $5F, $60, $61, $62, $08, $09, $0A, $0B, $63, $64, $65, $27, $66   ; $76990
-    .byte $67, $68, $69, $15, $15, $15, $15, $15, $6A, $6B, $6C, $6D, $6E, $1B, $1C, $1D   ; $769A0
-    .byte $01, $02, $54, $55, $56, $57, $58, $02, $02, $02, $02, $59, $5A, $5B, $56, $5C   ; $769B0
-    .byte $5D, $5E, $5F, $02, $02, $02, $02, $02, $60, $61, $56, $62, $63, $02, $02, $02   ; $769C0
-    .byte $01, $01, $01, $58, $59, $5A, $01, $01, $01, $01, $01, $01, $5B, $5C, $59, $59   ; $769D0
-    .byte $5D, $01, $01, $01, $0D, $0E, $01, $01, $01, $5E, $59, $5F, $12, $01, $01, $01   ; $769E0
-    .byte $01, $02, $19, $5F, $60, $61, $08, $08, $08, $08, $08, $08, $62, $63, $35, $35   ; $769F0
-    .byte $64, $65, $11, $11, $12, $13, $11, $11, $11, $66, $67, $68, $11, $11, $11, $11   ; $76A00
-    .byte $01, $01, $01, $58, $59, $5A, $5B, $01, $01, $01, $01, $01, $5C, $5D, $23, $23   ; $76A10
-    .byte $5E, $5F, $53, $10, $11, $12, $13, $14, $15, $60, $61, $62, $63, $1A, $2B, $15   ; $76A20
-    .byte $01, $01, $02, $53, $54, $55, $56, $57, $01, $01, $01, $01, $58, $59, $5A, $5B   ; $76A30
-    .byte $5C, $5D, $01, $01, $01, $01, $01, $01, $11, $5E, $5F, $60, $61, $62, $27, $18   ; $76A40
-    .byte $01, $02, $03, $49, $4A, $4B, $01, $01, $01, $09, $0A, $01, $4C, $4D, $4E, $4F   ; $76A50
-    .byte $0F, $50, $01, $01, $01, $11, $01, $01, $01, $51, $52, $53, $01, $26, $16, $17   ; $76A60
-    .byte $01, $02, $03, $43, $44, $45, $07, $08, $09, $0A, $0B, $01, $46, $47, $48, $49   ; $76A70
-    .byte $4A, $4B, $4C, $41, $01, $01, $01, $01, $12, $4D, $44, $45, $01, $14, $15, $01   ; $76A80
-    .byte $01, $01, $01, $01, $01, $8C, $8D, $8E, $8F, $90, $01, $01, $01, $BA, $BB, $BC   ; $76A90
-    .byte $5F, $BD, $BE, $BF, $96, $97, $98, $9A, $9A, $9B, $9C, $9C, $9C, $9A, $9A, $9D   ; $76AA0
-    .byte $01, $02, $03, $01, $01, $04, $05, $06, $01, $01, $07, $08, $09, $33, $34, $35   ; $76AB0
-    .byte $36, $37, $38, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15   ; $76AC0
-    .byte $01, $01, $01, $01, $01, $67, $68, $69, $6A, $6B, $15, $15, $15, $90, $91, $92   ; $76AD0
-    .byte $93, $94, $15, $15, $15, $15, $15, $15, $15, $15, $76, $77, $78, $15, $15, $15   ; $76AE0
-    .byte $01, $01, $B3, $B4, $6A, $B5, $15, $15, $15, $15, $15, $15, $15, $D4, $D5, $15   ; $76AF0
-    .byte $D6, $D7, $15, $15, $15, $15, $15, $15, $15, $15, $BE, $BF, $C0, $C1, $15, $15   ; $76B00
-    .byte $01, $02, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $21, $22, $1E   ; $76B10
-    .byte $23, $24, $03, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03, $03, $03   ; $76B20
-    .byte $03, $03, $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $03, $61, $62, $4D   ; $76B30
-    .byte $63, $64, $03, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03, $03, $03   ; $76B40
-    .byte $03, $03, $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $03, $9B, $9C, $03   ; $76B50
-    .byte $9D, $9E, $03, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B, $03, $03   ; $76B60
-    .byte $03, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03, $03, $03   ; $76B70
-    .byte $03, $03, $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5, $C6, $03   ; $76B80
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $76B90
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $76BA0
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $76BB0
-    .byte $A0, $A1, $A2, $7B, $7B, $7B, $A3, $A4, $A5, $A6, $A7, $A8, $A9, $AA, $AB, $AC   ; $76BC0
-    .byte $AD, $AE, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $A1, $B8, $B9, $7B, $BA   ; $76BD0
-    .byte $01, $01, $02, $03, $04, $05, $06, $07, $01, $01, $01, $42, $43, $35, $44, $45   ; $76BE0
-    .byte $46, $47, $39, $2B, $48, $49, $12, $13, $14, $15, $01, $01, $01, $16, $17, $01   ; $76BF0
-    .byte $01, $01, $01, $01, $70, $71, $01, $01, $01, $01, $01, $A6, $A7, $A8, $A9, $3D   ; $76C00
-    .byte $AA, $AB, $AC, $AD, $AE, $7D, $7E, $7F, $01, $01, $01, $01, $01, $01, $01, $01   ; $76C10
-    .byte $01, $01, $01, $01, $01, $01, $02, $03, $04, $05, $01, $47, $48, $49, $0B, $0B   ; $76C20
-    .byte $4A, $4B, $4C, $4D, $4E, $10, $11, $12, $13, $01, $01, $01, $14, $15, $16, $01   ; $76C30
-    .byte $01, $59, $5A, $7E, $7F, $80, $81, $82, $09, $0A, $0B, $83, $84, $10, $85, $10   ; $76C40
-    .byte $10, $86, $87, $88, $13, $14, $14, $68, $69, $89, $8A, $8B, $8C, $8D, $1C, $1D   ; $76C50
-    .byte $01, $1E, $55, $7A, $05, $7B, $7C, $7D, $08, $09, $0A, $5A, $7E, $7F, $80, $81   ; $76C60
-    .byte $82, $83, $84, $85, $14, $15, $15, $2D, $63, $86, $19, $87, $88, $89, $1C, $1D   ; $76C70
-    .byte $01, $02, $4E, $6F, $70, $71, $72, $08, $09, $0A, $0B, $15, $73, $74, $75, $76   ; $76C80
-    .byte $77, $78, $79, $7A, $15, $15, $15, $15, $15, $7B, $7C, $7D, $7E, $1B, $1C, $1D   ; $76C90
-    .byte $01, $02, $02, $64, $65, $66, $67, $02, $02, $02, $02, $02, $68, $69, $6A, $6B   ; $76CA0
-    .byte $6C, $6D, $6E, $6F, $02, $02, $02, $02, $02, $70, $71, $72, $73, $02, $02, $02   ; $76CB0
-    .byte $01, $01, $01, $60, $61, $62, $63, $64, $01, $01, $01, $01, $65, $66, $67, $68   ; $76CC0
-    .byte $69, $6A, $01, $01, $0D, $0E, $01, $01, $01, $6B, $6C, $6D, $6E, $64, $01, $01   ; $76CD0
-    .byte $01, $02, $19, $69, $6A, $6B, $6C, $6D, $08, $08, $08, $08, $6E, $6F, $70, $71   ; $76CE0
-    .byte $72, $73, $74, $75, $76, $13, $11, $11, $11, $77, $78, $79, $7A, $7B, $11, $11   ; $76CF0
-    .byte $01, $64, $65, $66, $67, $68, $01, $01, $01, $01, $01, $01, $69, $6A, $6B, $6C   ; $76D00
-    .byte $6D, $6E, $6F, $70, $71, $12, $13, $72, $73, $74, $75, $76, $15, $1A, $2B, $15   ; $76D10
-    .byte $01, $63, $64, $65, $66, $67, $2B, $57, $01, $01, $01, $01, $68, $69, $0D, $6A   ; $76D20
-    .byte $6B, $01, $01, $6C, $6D, $01, $01, $6E, $6F, $70, $71, $72, $35, $62, $27, $18   ; $76D30
-    .byte $01, $54, $55, $56, $57, $58, $01, $01, $01, $09, $0A, $59, $5A, $5B, $0D, $5C   ; $76D40
-    .byte $5D, $5E, $01, $01, $01, $11, $01, $5F, $60, $61, $62, $63, $01, $26, $16, $17   ; $76D50
-    .byte $01, $02, $03, $4E, $4F, $50, $07, $08, $09, $0A, $0B, $46, $51, $52, $53, $54   ; $76D60
-    .byte $55, $01, $4C, $41, $01, $01, $01, $01, $12, $56, $4F, $50, $01, $14, $15, $01   ; $76D70
-    .byte $01, $01, $01, $01, $01, $8C, $8D, $C0, $8F, $90, $01, $C1, $C2, $C3, $C4, $32   ; $76D80
-    .byte $C5, $C6, $C7, $A8, $96, $97, $98, $9A, $9A, $9B, $9C, $9C, $9C, $9A, $9A, $9D   ; $76D90
-    .byte $01, $02, $03, $01, $01, $04, $05, $39, $3A, $3B, $3C, $3D, $3E, $3F, $40, $41   ; $76DA0
-    .byte $42, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15   ; $76DB0
-    .byte $01, $01, $01, $01, $01, $67, $68, $69, $95, $96, $97, $98, $99, $9A, $9B, $9C   ; $76DC0
-    .byte $9D, $15, $15, $15, $15, $15, $15, $15, $15, $15, $76, $77, $78, $15, $15, $15   ; $76DD0
-    .byte $01, $01, $B3, $B4, $6A, $B5, $15, $15, $15, $D8, $D9, $DA, $15, $DB, $DC, $DD   ; $76DE0
-    .byte $DE, $15, $15, $15, $15, $15, $15, $15, $15, $15, $BE, $BF, $C0, $C1, $15, $15   ; $76DF0
-    .byte $01, $02, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $25, $26, $27   ; $76E00
-    .byte $28, $29, $03, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03, $03, $03   ; $76E10
-    .byte $03, $03, $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $03, $65, $66, $4D   ; $76E20
-    .byte $67, $68, $03, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03, $03, $03   ; $76E30
-    .byte $03, $03, $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $03, $9F, $A0, $03   ; $76E40
-    .byte $A1, $8D, $03, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B, $03, $03   ; $76E50
-    .byte $03, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03, $03, $03   ; $76E60
-    .byte $03, $03, $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5, $C6, $03   ; $76E70
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $76E80
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $76E90
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $76EA0
-    .byte $A0, $A1, $A2, $7B, $7B, $7B, $A3, $A4, $A5, $A6, $A7, $A8, $A9, $AA, $AB, $AC   ; $76EB0
-    .byte $AD, $AE, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $A1, $B8, $B9, $7B, $BA   ; $76EC0
-    .byte $01, $01, $02, $03, $04, $05, $06, $07, $01, $01, $01, $01, $4A, $4B, $05, $4C   ; $76ED0
-    .byte $4D, $4E, $4F, $50, $51, $11, $12, $13, $14, $15, $01, $01, $01, $16, $17, $01   ; $76EE0
-    .byte $01, $01, $01, $01, $70, $71, $01, $01, $01, $01, $01, $01, $AF, $B0, $B1, $B2   ; $76EF0
-    .byte $3D, $B3, $B4, $B5, $B6, $7D, $7E, $7F, $01, $01, $01, $01, $01, $01, $01, $01   ; $76F00
-    .byte $01, $01, $01, $01, $01, $01, $02, $03, $04, $05, $01, $01, $4F, $50, $18, $0B   ; $76F10
-    .byte $0B, $51, $52, $53, $0F, $10, $11, $12, $13, $01, $01, $01, $14, $15, $16, $01   ; $76F20
-    .byte $01, $59, $5A, $8E, $8F, $90, $91, $92, $09, $0A, $0B, $5F, $93, $94, $95, $96   ; $76F30
-    .byte $97, $98, $99, $9A, $13, $14, $14, $68, $69, $9B, $9C, $9D, $9E, $9F, $1C, $1D   ; $76F40
-    .byte $01, $1E, $55, $8A, $8B, $8C, $8D, $08, $08, $09, $0A, $5A, $5B, $8E, $8F, $90   ; $76F50
-    .byte $91, $92, $93, $94, $95, $15, $15, $2D, $63, $96, $97, $98, $99, $08, $1C, $1D   ; $76F60
-    .byte $01, $02, $4E, $7F, $80, $81, $82, $83, $09, $0A, $0B, $15, $84, $85, $86, $27   ; $76F70
-    .byte $87, $88, $89, $8A, $15, $15, $15, $15, $15, $8B, $8C, $8D, $8E, $8F, $1C, $1D   ; $76F80
-    .byte $01, $02, $02, $74, $75, $76, $77, $78, $02, $02, $02, $02, $02, $02, $79, $7A   ; $76F90
-    .byte $7B, $7C, $7D, $02, $02, $02, $02, $02, $02, $39, $7E, $7F, $80, $78, $02, $02   ; $76FA0
-    .byte $01, $01, $01, $6F, $70, $71, $72, $73, $74, $01, $01, $01, $01, $75, $76, $77   ; $76FB0
-    .byte $78, $79, $7A, $7B, $7C, $0E, $01, $01, $01, $7D, $7E, $7F, $80, $73, $74, $01   ; $76FC0
-    .byte $01, $02, $7C, $7D, $7E, $7F, $08, $08, $08, $08, $08, $08, $80, $81, $82, $83   ; $76FD0
-    .byte $84, $85, $86, $87, $88, $89, $11, $11, $8A, $8B, $8C, $8D, $11, $11, $11, $11   ; $76FE0
-    .byte $01, $01, $77, $78, $79, $7A, $01, $01, $01, $01, $01, $01, $7B, $7C, $7D, $23   ; $76FF0
-    .byte $7E, $01, $53, $7F, $80, $81, $13, $14, $82, $83, $84, $85, $15, $1A, $2B, $15   ; $77000
-    .byte $01, $01, $73, $74, $75, $76, $2B, $57, $01, $01, $01, $4A, $77, $78, $0D, $79   ; $77010
-    .byte $7A, $01, $01, $01, $01, $01, $01, $01, $7B, $7C, $7D, $7E, $35, $62, $27, $18   ; $77020
-    .byte $01, $02, $64, $65, $66, $67, $01, $01, $01, $09, $68, $69, $6A, $6B, $6C, $6D   ; $77030
-    .byte $6E, $5E, $01, $01, $01, $11, $01, $01, $5F, $6F, $70, $71, $01, $26, $16, $17   ; $77040
-    .byte $01, $02, $03, $57, $58, $59, $07, $08, $09, $0A, $5A, $5B, $5C, $5D, $5E, $5F   ; $77050
-    .byte $60, $01, $4C, $41, $01, $01, $01, $01, $12, $61, $58, $59, $01, $14, $15, $01   ; $77060
-    .byte $01, $01, $01, $01, $01, $8C, $8D, $8E, $8F, $C8, $C9, $CA, $CB, $CC, $CD, $5F   ; $77070
-    .byte $CE, $C6, $C7, $A8, $96, $97, $98, $9A, $9A, $9B, $9C, $9C, $9C, $9A, $9A, $9D   ; $77080
-    .byte $01, $02, $03, $01, $01, $04, $05, $06, $01, $43, $44, $45, $46, $47, $48, $49   ; $77090
-    .byte $4A, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15   ; $770A0
-    .byte $01, $01, $01, $01, $01, $67, $68, $69, $6A, $6B, $9E, $9F, $A0, $A1, $A2, $A3   ; $770B0
-    .byte $A4, $15, $15, $15, $15, $15, $15, $15, $15, $15, $76, $77, $78, $15, $15, $15   ; $770C0
-    .byte $01, $01, $B3, $B4, $6A, $B5, $15, $15, $15, $15, $15, $DF, $E0, $E1, $E2, $E3   ; $770D0
-    .byte $E4, $E5, $15, $15, $15, $15, $15, $15, $15, $15, $BE, $BF, $C0, $C1, $15, $15   ; $770E0
-    .byte $01, $02, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $2A, $2B, $2C   ; $770F0
-    .byte $2D, $2E, $03, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03, $03, $03   ; $77100
-    .byte $03, $03, $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $03, $2A, $69, $4D   ; $77110
-    .byte $6A, $6B, $03, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03, $03, $03   ; $77120
-    .byte $03, $03, $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $03, $A2, $A3, $03   ; $77130
-    .byte $A4, $A5, $03, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B, $03, $03   ; $77140
-    .byte $03, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03, $03, $03   ; $77150
-    .byte $03, $03, $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5, $C6, $03   ; $77160
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $77170
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $77180
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $77190
-    .byte $A0, $A1, $A2, $7B, $7B, $7B, $A3, $A4, $A5, $A6, $A7, $A8, $A9, $AA, $AB, $AC   ; $771A0
-    .byte $AD, $CB, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $A1, $B8, $B9, $7B, $BA   ; $771B0
-    .byte $01, $01, $02, $03, $04, $05, $06, $07, $01, $01, $01, $01, $52, $53, $54, $55   ; $771C0
-    .byte $56, $57, $58, $59, $5A, $11, $12, $13, $14, $15, $01, $01, $01, $16, $17, $01   ; $771D0
-    .byte $01, $01, $01, $01, $70, $71, $01, $01, $01, $01, $01, $01, $B7, $B8, $B9, $3D   ; $771E0
-    .byte $3D, $BA, $BB, $BC, $BD, $7D, $7E, $7F, $01, $01, $01, $01, $01, $01, $01, $01   ; $771F0
-    .byte $01, $01, $01, $54, $01, $55, $56, $03, $04, $05, $01, $01, $57, $58, $59, $5A   ; $77200
-    .byte $5B, $5C, $5D, $5E, $5F, $10, $11, $12, $13, $54, $01, $55, $60, $15, $16, $01   ; $77210
-    .byte $01, $59, $5A, $A0, $A1, $A2, $A3, $A4, $09, $0A, $0B, $5F, $A5, $A6, $A7, $A8   ; $77220
-    .byte $A9, $AA, $AB, $AC, $13, $14, $14, $68, $69, $AD, $AE, $AF, $B0, $B1, $1C, $1D   ; $77230
-    .byte $01, $1E, $55, $9A, $9B, $9C, $9D, $9E, $08, $09, $0A, $5A, $5B, $9F, $A0, $A1   ; $77240
-    .byte $A2, $A3, $A4, $A5, $A6, $15, $15, $2D, $63, $A7, $A8, $A9, $AA, $AB, $1C, $1D   ; $77250
-    .byte $01, $02, $4E, $90, $91, $92, $93, $94, $09, $0A, $0B, $15, $15, $95, $96, $97   ; $77260
-    .byte $98, $99, $9A, $9B, $15, $15, $15, $15, $15, $9C, $9D, $92, $9E, $9F, $1C, $1D   ; $77270
-    .byte $01, $02, $02, $74, $81, $82, $83, $84, $85, $02, $02, $02, $02, $02, $86, $87   ; $77280
-    .byte $88, $89, $8A, $8B, $02, $02, $02, $02, $02, $39, $8C, $8D, $8E, $84, $85, $02   ; $77290
-    .byte $01, $01, $01, $81, $82, $83, $84, $85, $86, $01, $01, $01, $01, $87, $88, $89   ; $772A0
-    .byte $8A, $8B, $8C, $8D, $8E, $8F, $90, $01, $01, $91, $92, $93, $94, $85, $86, $01   ; $772B0
-    .byte $01, $8E, $8F, $90, $91, $92, $08, $08, $08, $08, $08, $08, $93, $94, $95, $96   ; $772C0
-    .byte $97, $98, $99, $9A, $9B, $9C, $9D, $9E, $9F, $A0, $A1, $A2, $11, $11, $11, $11   ; $772D0
-    .byte $01, $86, $87, $88, $89, $8A, $01, $01, $01, $01, $01, $01, $8B, $8C, $8D, $23   ; $772E0
-    .byte $8E, $01, $53, $10, $11, $12, $13, $8F, $90, $91, $92, $93, $15, $1A, $2B, $15   ; $772F0
-    .byte $01, $7F, $80, $81, $82, $83, $2B, $57, $01, $01, $4A, $84, $85, $86, $0D, $87   ; $77300
-    .byte $88, $01, $01, $01, $01, $01, $01, $7F, $89, $8A, $8B, $8C, $35, $62, $27, $18   ; $77310
-    .byte $01, $02, $03, $72, $73, $74, $01, $01, $01, $75, $76, $77, $0F, $78, $79, $7A   ; $77320
-    .byte $7B, $5E, $01, $01, $01, $11, $01, $01, $01, $7C, $7D, $7E, $01, $26, $16, $17   ; $77330
-    .byte $01, $02, $03, $62, $63, $64, $07, $08, $65, $66, $67, $68, $69, $6A, $6B, $6C   ; $77340
-    .byte $6D, $01, $4C, $41, $01, $01, $01, $01, $12, $6E, $63, $64, $01, $14, $15, $01   ; $77350
-    .byte $01, $01, $01, $01, $01, $8C, $8D, $8E, $CF, $D0, $D1, $01, $D2, $D3, $D4, $D5   ; $77360
-    .byte $D6, $C6, $C7, $A8, $96, $97, $98, $9A, $9A, $9B, $9C, $9C, $9C, $9A, $9A, $9D   ; $77370
-    .byte $01, $02, $03, $01, $01, $04, $05, $06, $01, $4B, $4C, $08, $4D, $4E, $4F, $50   ; $77380
-    .byte $51, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15   ; $77390
-    .byte $01, $01, $01, $01, $01, $67, $68, $69, $6A, $A5, $A6, $15, $A7, $A8, $15, $A9   ; $773A0
-    .byte $AA, $15, $15, $15, $15, $15, $15, $15, $15, $15, $76, $77, $78, $15, $15, $15   ; $773B0
-    .byte $01, $01, $B3, $B4, $6A, $B5, $15, $15, $15, $15, $15, $15, $E6, $E7, $E8, $E9   ; $773C0
-    .byte $EA, $15, $15, $15, $15, $15, $15, $15, $15, $15, $BE, $BF, $C0, $C1, $15, $15   ; $773D0
-    .byte $01, $02, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $2F, $30, $31, $32   ; $773E0
-    .byte $33, $34, $03, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03, $03, $03   ; $773F0
-    .byte $03, $03, $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $03, $2A, $69, $4D   ; $77400
-    .byte $6C, $6D, $03, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03, $03, $03   ; $77410
-    .byte $03, $03, $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $03, $A6, $A0, $03   ; $77420
-    .byte $A7, $A8, $03, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B, $03, $03   ; $77430
-    .byte $03, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03, $03, $03   ; $77440
-    .byte $03, $03, $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5, $C6, $03   ; $77450
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $77460
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $77470
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $77480
-    .byte $A0, $A1, $A2, $7B, $7B, $7B, $A3, $A4, $A5, $A6, $A7, $A8, $A9, $AA, $AB, $AC   ; $77490
-    .byte $AD, $CC, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $A1, $B8, $B9, $7B, $BA   ; $774A0
-    .byte $01, $01, $02, $03, $04, $05, $06, $07, $01, $01, $01, $01, $5B, $5C, $5D, $5E   ; $774B0
-    .byte $5F, $60, $61, $62, $63, $11, $12, $13, $14, $15, $01, $01, $01, $16, $17, $01   ; $774C0
-    .byte $01, $01, $01, $01, $70, $71, $01, $01, $01, $01, $01, $01, $BE, $BF, $C0, $C1   ; $774D0
-    .byte $3D, $C2, $C3, $C4, $C5, $7D, $7E, $7F, $01, $01, $01, $01, $01, $01, $01, $01   ; $774E0
-    .byte $01, $01, $01, $61, $01, $62, $63, $64, $04, $05, $01, $01, $65, $66, $67, $68   ; $774F0
-    .byte $69, $6A, $6B, $6C, $0F, $10, $11, $12, $13, $61, $01, $6D, $6E, $6F, $16, $01   ; $77500
-    .byte $01, $59, $5A, $B2, $B3, $B4, $B5, $B6, $09, $0A, $0B, $5F, $B7, $B8, $10, $B9   ; $77510
-    .byte $BA, $BB, $BC, $BD, $BE, $14, $14, $68, $69, $BF, $C0, $C1, $C2, $C3, $1C, $1D   ; $77520
-    .byte $01, $1E, $55, $AC, $AD, $AE, $AF, $B0, $08, $09, $0A, $5A, $5B, $B1, $B2, $B3   ; $77530
-    .byte $B4, $B5, $B6, $B7, $B8, $15, $15, $2D, $63, $B9, $BA, $BB, $BC, $BD, $1C, $1D   ; $77540
-    .byte $01, $02, $4E, $A0, $A1, $A2, $A3, $A4, $09, $0A, $0B, $15, $15, $A5, $A6, $A7   ; $77550
-    .byte $A8, $A9, $AA, $AB, $15, $15, $15, $15, $15, $AC, $AD, $AE, $A3, $AF, $1C, $1D   ; $77560
-    .byte $01, $02, $02, $8F, $90, $91, $92, $93, $94, $02, $02, $02, $02, $39, $95, $3E   ; $77570
-    .byte $96, $97, $98, $99, $2D, $02, $02, $02, $02, $9A, $9B, $9C, $9D, $93, $94, $02   ; $77580
-    .byte $01, $01, $95, $96, $97, $98, $01, $99, $9A, $01, $01, $01, $01, $9B, $9C, $9D   ; $77590
-    .byte $9E, $9F, $A0, $A1, $A2, $A3, $A4, $01, $95, $A5, $A6, $A7, $12, $99, $9A, $01   ; $775A0
-    .byte $01, $A3, $A4, $A5, $A6, $A7, $08, $08, $08, $08, $08, $08, $A8, $A9, $AA, $96   ; $775B0
-    .byte $97, $AB, $AC, $AD, $AE, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $11, $11, $11, $11   ; $775C0
-    .byte $01, $94, $01, $95, $96, $97, $01, $01, $01, $01, $01, $98, $99, $8C, $9A, $23   ; $775D0
-    .byte $9B, $01, $53, $10, $11, $12, $13, $9C, $15, $9D, $9E, $9F, $15, $1A, $2B, $15   ; $775E0
-    .byte $01, $8D, $02, $8E, $8F, $90, $2B, $57, $01, $91, $92, $93, $2F, $94, $0D, $95   ; $775F0
-    .byte $96, $01, $01, $01, $01, $01, $01, $8D, $11, $97, $98, $99, $35, $62, $27, $18   ; $77600
-    .byte $01, $02, $03, $7F, $80, $81, $01, $01, $82, $83, $84, $85, $0F, $86, $87, $88   ; $77610
-    .byte $7B, $5E, $01, $01, $01, $11, $01, $01, $01, $89, $80, $8A, $01, $26, $16, $17   ; $77620
-    .byte $01, $02, $03, $6F, $70, $71, $07, $72, $73, $74, $0B, $75, $32, $76, $77, $78   ; $77630
-    .byte $79, $01, $4C, $41, $01, $01, $01, $01, $12, $7A, $70, $71, $01, $14, $15, $01   ; $77640
-    .byte $01, $01, $01, $01, $01, $8C, $8D, $D7, $D8, $90, $01, $D9, $DA, $DB, $DC, $DD   ; $77650
-    .byte $DE, $C6, $C7, $A8, $96, $97, $98, $9A, $9A, $9B, $9C, $9C, $9C, $9A, $9A, $9D   ; $77660
-    .byte $01, $02, $03, $01, $01, $04, $05, $52, $53, $01, $07, $08, $54, $55, $56, $57   ; $77670
-    .byte $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15   ; $77680
-    .byte $01, $01, $01, $01, $01, $67, $68, $69, $6A, $6B, $15, $15, $AB, $91, $AC, $AD   ; $77690
-    .byte $AE, $15, $15, $15, $15, $15, $15, $15, $15, $15, $76, $77, $78, $15, $15, $15   ; $776A0
-    .byte $01, $01, $B3, $B4, $6A, $B5, $15, $15, $15, $15, $15, $15, $EB, $EC, $E8, $ED   ; $776B0
-    .byte $EE, $15, $15, $15, $15, $15, $15, $15, $15, $15, $BE, $BF, $C0, $C1, $15, $15   ; $776C0
-    .byte $01, $02, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $35, $36, $37, $38   ; $776D0
-    .byte $39, $3A, $03, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03, $03, $03   ; $776E0
-    .byte $03, $03, $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $6E, $6F, $70, $4D   ; $776F0
-    .byte $71, $72, $03, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03, $03, $03   ; $77700
-    .byte $03, $03, $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $A9, $AA, $03, $03   ; $77710
-    .byte $AB, $AC, $03, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B, $03, $03   ; $77720
-    .byte $03, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03, $03, $03   ; $77730
-    .byte $03, $03, $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5, $C6, $03   ; $77740
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $77750
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $77760
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $77770
-    .byte $A0, $A1, $A2, $7B, $7B, $7B, $A3, $A4, $A5, $A6, $A7, $A8, $A9, $AA, $AB, $AC   ; $77780
-    .byte $AD, $AE, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $A1, $B8, $B9, $7B, $BA   ; $77790
-    .byte $01, $01, $02, $03, $04, $05, $06, $07, $01, $01, $01, $64, $65, $35, $05, $66   ; $777A0
-    .byte $67, $68, $39, $2B, $10, $11, $12, $13, $14, $15, $01, $01, $01, $16, $17, $01   ; $777B0
-    .byte $01, $01, $01, $01, $70, $71, $01, $01, $01, $01, $01, $C6, $C7, $C8, $C9, $CA   ; $777C0
-    .byte $CB, $CC, $CD, $CE, $7C, $7D, $7E, $7F, $01, $01, $01, $01, $01, $01, $01, $01   ; $777D0
-    .byte $01, $01, $01, $01, $01, $01, $02, $03, $04, $05, $01, $70, $71, $72, $73, $0B   ; $777E0
-    .byte $74, $75, $76, $77, $0F, $10, $11, $12, $13, $01, $01, $01, $14, $15, $16, $01   ; $777F0
-    .byte $01, $59, $C4, $C5, $C6, $C7, $C8, $08, $09, $0A, $0B, $5F, $C9, $CA, $CB, $CC   ; $77800
-    .byte $10, $CD, $CE, $2C, $13, $14, $14, $68, $CF, $D0, $D1, $D2, $D3, $1B, $1C, $1D   ; $77810
-    .byte $01, $1E, $BE, $BF, $C0, $C1, $C2, $08, $08, $09, $0A, $5A, $C3, $C4, $C5, $C6   ; $77820
-    .byte $C7, $C8, $C9, $2C, $14, $15, $15, $2D, $CA, $CB, $CC, $CD, $CE, $08, $1C, $1D   ; $77830
-    .byte $01, $02, $4E, $B0, $B1, $B2, $B3, $08, $09, $0A, $0B, $15, $B4, $B5, $B6, $B7   ; $77840
-    .byte $B8, $B9, $BA, $BB, $15, $15, $15, $15, $15, $BC, $BD, $BE, $BF, $1B, $1C, $1D   ; $77850
-    .byte $01, $02, $02, $9E, $9F, $A0, $A1, $02, $02, $02, $02, $02, $02, $A2, $A3, $A4   ; $77860
-    .byte $A5, $A6, $A7, $02, $02, $02, $02, $02, $02, $A8, $A9, $AA, $AB, $02, $02, $02   ; $77870
-    .byte $01, $01, $01, $A8, $A9, $AA, $AB, $01, $01, $01, $01, $01, $01, $AC, $AD, $AE   ; $77880
-    .byte $AF, $B0, $B1, $B2, $B3, $0E, $01, $01, $01, $B4, $B5, $B6, $B7, $01, $01, $01   ; $77890
-    .byte $01, $02, $19, $B6, $B7, $B8, $08, $08, $08, $08, $08, $08, $08, $B9, $BA, $BB   ; $778A0
-    .byte $BC, $BD, $BE, $BF, $C0, $13, $11, $11, $11, $C1, $C2, $C3, $11, $11, $11, $11   ; $778B0
-    .byte $01, $01, $A0, $A1, $A2, $A3, $01, $01, $01, $01, $01, $01, $01, $A4, $A5, $A6   ; $778C0
-    .byte $A7, $A8, $A9, $AA, $11, $12, $13, $14, $AB, $AC, $AD, $AE, $15, $1A, $2B, $15   ; $778D0
-    .byte $01, $01, $9A, $9B, $9C, $9D, $2B, $57, $01, $01, $01, $01, $01, $9E, $9F, $0D   ; $778E0
-    .byte $0D, $A0, $01, $01, $01, $01, $01, $01, $A1, $A2, $A3, $A4, $35, $62, $27, $18   ; $778F0
-    .byte $01, $02, $03, $8B, $8C, $8D, $01, $01, $01, $09, $0A, $01, $01, $8E, $8F, $0D   ; $77900
-    .byte $90, $91, $01, $01, $01, $11, $01, $01, $01, $92, $93, $94, $01, $26, $16, $17   ; $77910
-    .byte $01, $02, $03, $7B, $7C, $7D, $07, $08, $09, $0A, $0B, $01, $01, $7E, $7F, $80   ; $77920
-    .byte $81, $82, $4C, $41, $01, $01, $01, $01, $12, $83, $7C, $7D, $01, $14, $15, $01   ; $77930
-    .byte $01, $01, $01, $01, $01, $8C, $8D, $8E, $8F, $90, $DF, $E0, $E1, $E2, $E3, $E4   ; $77940
-    .byte $E5, $E6, $C7, $A8, $96, $97, $98, $9A, $9A, $9B, $9C, $9C, $9C, $9A, $9A, $9D   ; $77950
-    .byte $01, $02, $03, $01, $01, $04, $05, $06, $01, $01, $58, $59, $5A, $5B, $5C, $5D   ; $77960
-    .byte $5E, $5F, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15   ; $77970
-    .byte $01, $01, $01, $01, $01, $67, $68, $69, $6A, $6B, $15, $15, $8F, $15, $86, $AF   ; $77980
-    .byte $B0, $B1, $15, $15, $15, $15, $15, $15, $15, $15, $76, $77, $78, $15, $15, $15   ; $77990
-    .byte $01, $01, $B3, $B4, $6A, $B5, $15, $15, $15, $15, $15, $15, $15, $15, $EF, $F0   ; $779A0
-    .byte $F1, $F2, $F3, $15, $15, $15, $15, $15, $15, $15, $BE, $BF, $C0, $C1, $15, $15   ; $779B0
-    .byte $01, $02, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $12, $3B, $3C   ; $779C0
-    .byte $3D, $3E, $3F, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03, $03, $03   ; $779D0
-    .byte $03, $03, $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $03, $73, $74, $4D   ; $779E0
-    .byte $03, $75, $76, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03, $03, $03   ; $779F0
-    .byte $03, $03, $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $03, $AD, $AE, $03   ; $77A00
-    .byte $03, $AF, $93, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B, $03, $03   ; $77A10
-    .byte $03, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03, $03, $03   ; $77A20
-    .byte $03, $03, $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5, $C6, $03   ; $77A30
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $77A40
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $77A50
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $77A60
-    .byte $A0, $A1, $A2, $7B, $7B, $7B, $A3, $A4, $A5, $A6, $A7, $A8, $A9, $AA, $CD, $CE   ; $77A70
-    .byte $CF, $D0, $D1, $D2, $D3, $D4, $B3, $B4, $B5, $B6, $B7, $A1, $B8, $B9, $7B, $BA   ; $77A80
-    .byte $01, $01, $02, $03, $04, $05, $06, $07, $01, $01, $01, $01, $08, $35, $69, $6A   ; $77A90
-    .byte $40, $6B, $6C, $6D, $6E, $6F, $12, $13, $14, $15, $01, $01, $01, $16, $17, $01   ; $77AA0
-    .byte $01, $01, $01, $01, $70, $CF, $01, $01, $01, $01, $01, $01, $01, $D0, $D1, $D2   ; $77AB0
-    .byte $D3, $D4, $D5, $D6, $D7, $D8, $7E, $7F, $01, $01, $01, $D9, $01, $01, $01, $01   ; $77AC0
-    .byte $01, $01, $01, $78, $79, $7A, $7B, $7C, $04, $05, $01, $01, $01, $7D, $7E, $7F   ; $77AD0
-    .byte $80, $81, $82, $83, $84, $10, $11, $12, $13, $85, $86, $87, $88, $89, $16, $01   ; $77AE0
-    .byte $01, $59, $5A, $D4, $D5, $D6, $D7, $D8, $09, $0A, $0B, $5F, $A5, $D9, $DA, $DB   ; $77AF0
-    .byte $DC, $DD, $DE, $DF, $E0, $14, $14, $68, $69, $E1, $E2, $E3, $E4, $E5, $1C, $1D   ; $77B00
-    .byte $01, $1E, $55, $CF, $D0, $D1, $D2, $08, $08, $09, $0A, $5A, $5B, $D3, $D4, $D5   ; $77B10
-    .byte $D6, $D7, $D8, $D9, $DA, $15, $15, $2D, $63, $DB, $DC, $DD, $DE, $08, $1C, $1D   ; $77B20
-    .byte $01, $02, $4E, $C0, $C1, $C2, $C3, $08, $09, $0A, $0B, $15, $15, $C4, $C5, $C6   ; $77B30
-    .byte $C7, $27, $C8, $C9, $CA, $15, $15, $15, $15, $CB, $CC, $CD, $CE, $1B, $1C, $1D   ; $77B40
-    .byte $01, $02, $02, $AC, $AD, $AE, $AF, $02, $02, $02, $02, $02, $02, $B0, $B1, $B2   ; $77B50
-    .byte $56, $56, $B3, $B4, $B5, $02, $02, $02, $02, $B6, $B7, $B8, $B9, $02, $02, $02   ; $77B60
-    .byte $01, $01, $01, $B8, $B9, $BA, $01, $01, $01, $01, $01, $01, $01, $01, $BB, $BC   ; $77B70
-    .byte $59, $59, $BD, $BE, $0D, $0E, $01, $01, $01, $BF, $C0, $C1, $12, $01, $01, $01   ; $77B80
-    .byte $01, $02, $19, $C4, $C5, $C6, $08, $08, $08, $08, $08, $08, $08, $02, $C7, $C8   ; $77B90
-    .byte $35, $35, $C9, $11, $12, $13, $11, $11, $11, $CA, $CB, $CC, $11, $11, $11, $11   ; $77BA0
-    .byte $01, $01, $AF, $B0, $B1, $B2, $01, $01, $01, $01, $01, $01, $01, $01, $B3, $B4   ; $77BB0
-    .byte $23, $23, $B5, $10, $11, $12, $13, $14, $B6, $B7, $B8, $B9, $15, $1A, $2B, $15   ; $77BC0
-    .byte $01, $01, $02, $A5, $A6, $A7, $2B, $57, $01, $01, $01, $01, $01, $01, $A8, $A9   ; $77BD0
-    .byte $AA, $AB, $AC, $01, $01, $01, $01, $01, $11, $AD, $AE, $AF, $35, $62, $27, $18   ; $77BE0
-    .byte $01, $02, $03, $95, $96, $97, $01, $01, $01, $09, $0A, $01, $01, $01, $98, $0F   ; $77BF0
-    .byte $99, $9A, $9B, $01, $01, $11, $01, $01, $01, $9C, $9D, $9E, $01, $26, $16, $17   ; $77C00
-    .byte $01, $02, $03, $84, $85, $86, $07, $08, $09, $0A, $0B, $01, $01, $01, $87, $27   ; $77C10
-    .byte $88, $89, $8A, $41, $01, $01, $01, $01, $12, $8B, $85, $86, $01, $14, $15, $01   ; $77C20
-    .byte $01, $01, $01, $01, $01, $8C, $8D, $8E, $8F, $90, $01, $01, $E7, $E8, $E9, $EA   ; $77C30
-    .byte $EB, $EC, $ED, $A8, $96, $97, $98, $9A, $9A, $9B, $9C, $9C, $9C, $9A, $9A, $9D   ; $77C40
-    .byte $01, $02, $03, $01, $01, $04, $05, $06, $01, $01, $07, $08, $60, $61, $62, $63   ; $77C50
-    .byte $64, $65, $66, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15   ; $77C60
-    .byte $01, $01, $01, $01, $01, $67, $68, $69, $6A, $6B, $15, $15, $15, $15, $B2, $22   ; $77C70
-    .byte $15, $90, $91, $15, $15, $15, $15, $15, $15, $15, $76, $77, $78, $15, $15, $15   ; $77C80
-    .byte $01, $01, $B3, $B4, $6A, $B5, $15, $15, $15, $15, $15, $15, $15, $15, $F4, $F5   ; $77C90
-    .byte $15, $F6, $F7, $15, $15, $15, $15, $15, $15, $15, $BE, $BF, $C0, $C1, $15, $15   ; $77CA0
-    .byte $01, $02, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $40, $41, $42   ; $77CB0
-    .byte $03, $43, $44, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03, $03, $03   ; $77CC0
-    .byte $03, $03, $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $03, $73, $77, $78   ; $77CD0
-    .byte $03, $79, $1B, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03, $03, $03   ; $77CE0
-    .byte $03, $03, $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $03, $AD, $B0, $03   ; $77CF0
-    .byte $03, $B1, $B2, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B, $03, $03   ; $77D00
-    .byte $03, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03, $03, $03   ; $77D10
-    .byte $03, $03, $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5, $C6, $03   ; $77D20
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $77D30
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $77D40
-    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $77D50
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77D60
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77D70
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77D80
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77D90
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77DA0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77DB0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77DC0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77DD0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77DE0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77DF0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77E00
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77E10
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77E20
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77E30
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77E40
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77E50
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77E60
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77E70
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77E80
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77E90
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77EA0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77EB0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77EC0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77ED0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77EE0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77EF0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77F00
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77F10
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77F20
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77F30
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77F40
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77F50
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77F60
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77F70
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77F80
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77F90
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77FA0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77FB0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77FC0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77FD0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77FE0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77FF0
+    .byte $0B, $22, $23, $1C   ; $76070
+
+Frame_A074_3A:
+; metasprite: 6-byte header (byte 2 = sprite count), then dy, tile, attributes, dx
+    .byte $0F, $10, $11, $12, $13, $01
+    .byte $01, $01, $14, $15   ; (21, 1) tile $01
+    .byte $16, $01, $01, $33   ; (51, 22) tile $01
+    .byte $34, $35, $36, $37   ; (55, 52) tile $35
+    .byte $38, $08, $09, $0A   ; (10, 56) tile $08
+    .byte $0B, $39, $3A, $3B   ; (59, 11) tile $39
+    .byte $3C, $3D, $3E, $3F   ; (63, 60) tile $3D
+    .byte $40, $2C, $13, $14   ; (20, 64) tile $2C
+    .byte $14, $41, $42, $43   ; (67, 20) tile $41
+    .byte $44, $45, $46, $1B   ; (27, 68) tile $45
+    .byte $1C, $1D, $01, $1E   ; (30, 28) tile $1D
+    .byte $33, $34, $35, $36   ; (54, 51) tile $34
+    .byte $23, $08, $08, $09   ; (9, 35) tile $08
+    .byte $0A, $37, $38, $39   ; (57, 10) tile $37
+    .byte $3A, $3B, $3C, $3D   ; (61, 58) tile $3B
+    .byte $3E, $2C, $14, $15   ; (21, 62) tile $2C
+    .byte $15, $2D, $3F, $40   ; (64, 21) tile $2D
+    .byte $41, $42, $32, $08   ; (8, 65) tile $42
+    .byte $1C, $1D, $01, $02, $30, $31, $32, $33, $22, $08, $09, $0A, $0B, $34, $35, $36   ; $760BE
+    .byte $37, $27, $38, $39, $15, $15, $15, $15, $15, $15, $3A, $3B, $3C, $3D, $2F, $1B   ; $760CE
+    .byte $1C, $1D, $21, $22, $23, $24, $25, $26, $02, $02, $02, $02, $02, $27, $28, $29   ; $760DE
+    .byte $2A, $2B, $2C, $2D, $02, $02, $02, $02, $2E, $22, $2F, $30, $31, $32, $12, $02   ; $760EE
+    .byte $02, $02, $23, $24, $25, $26, $27, $28, $29, $01, $2A, $2B, $2C, $2D, $2E, $2F   ; $760FE
+    .byte $30, $31, $32, $33, $01, $01, $0D, $0E, $23, $24, $25, $26, $34, $35, $36, $01   ; $7610E
+    .byte $01, $01, $01, $02, $19, $08, $2A, $2B, $2C, $2D, $2E, $2F, $30, $31, $32, $33   ; $7611E
+    .byte $34, $35, $36, $37, $38, $11, $12, $13, $11, $11, $11, $11, $39, $3A, $3B, $3C   ; $7612E
+    .byte $11, $11, $01, $01, $01, $01, $2C, $2D, $2E, $2F, $01, $01, $01, $01, $01, $01   ; $7613E
+    .byte $30, $31, $32, $33, $34, $35, $11, $12, $13, $14, $15, $15, $36, $37, $38, $39   ; $7614E
+    .byte $2B, $15, $01, $01, $02, $28, $29, $2A, $2B, $2C, $01, $01, $01, $01, $01, $01   ; $7615E
+    .byte $01, $2D, $0D, $2E, $2F, $30, $31, $01, $01, $01, $11, $32, $33, $34, $35, $36   ; $7616E
+    .byte $27, $18, $01, $02, $03, $27, $28, $29, $01, $01, $01, $09, $0A, $01, $01, $01   ; $7617E
+    .byte $1C, $2A, $2B, $2C, $0F, $2D, $2E, $2F, $01, $01, $01, $30, $31, $32, $01, $26   ; $7618E
+    .byte $16, $17, $01, $02, $03, $21, $22, $23, $07, $08, $09, $0A, $0B, $01, $01, $01   ; $7619E
+    .byte $18, $24, $25, $26, $27, $28, $29, $2A, $2B, $01, $12, $2C, $22, $23, $01, $14   ; $761AE
+    .byte $15, $01, $01, $01, $01, $01, $01, $8C, $8D, $8E, $8F, $90, $01, $01, $01, $01   ; $761BE
+    .byte $01, $A4, $A5, $A6, $A7, $A8, $A9, $AA, $AB, $9A, $9A, $9B, $9C, $9C, $9C, $9A   ; $761CE
+    .byte $9A, $9D, $01, $02, $03, $01, $01, $04, $05, $06, $01, $01, $07, $08, $09, $0A   ; $761DE
+    .byte $1E, $1F, $20, $21, $22, $15, $15, $23, $24, $15, $15, $15, $15, $15, $15, $15   ; $761EE
+    .byte $15, $15, $01, $01, $01, $01, $01, $67, $68, $69, $6A, $6B, $15, $15, $15, $15   ; $761FE
+    .byte $80, $81, $82, $83, $84, $15, $15, $85, $15, $15, $15, $15, $76, $77, $78, $15   ; $7620E
+    .byte $15, $15, $01, $01, $B3, $B4, $6A, $B5, $15, $15, $15, $15, $15, $15, $15, $15   ; $7621E
+    .byte $C7, $C8, $15, $C9, $CA, $15, $15, $15, $15, $15, $15, $15, $BE, $BF, $C0, $C1   ; $7622E
+    .byte $15, $15, $01, $02, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $12   ; $7623E
+    .byte $13, $14, $03, $15, $16, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03   ; $7624E
+    .byte $03, $03, $03, $03, $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $03, $57   ; $7625E
+    .byte $58, $59, $03, $10, $11, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03   ; $7626E
+    .byte $03, $03, $03, $03, $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $03, $90   ; $7627E
+    .byte $91, $03, $03, $92, $93, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B   ; $7628E
+    .byte $03, $03, $03, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03   ; $7629E
+    .byte $03, $03, $03, $03, $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5   ; $762AE
+    .byte $C6, $03, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $762BE
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $762CE
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $762DE
+    .byte $00, $00, $A0, $A1, $A2, $7B, $7B, $7B, $A3, $A4, $A5, $A6, $BD, $BE, $BF, $C0   ; $762EE
+    .byte $C1, $AC, $AD, $AE, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $A1, $B8, $B9   ; $762FE
+    .byte $7B, $BA, $01, $01, $02, $03, $04, $05, $06, $07, $01, $01, $2C, $2D, $2E, $2F   ; $7630E
+    .byte $30, $31, $32, $33, $34, $2B, $10, $11, $12, $13, $14, $15, $01, $01, $01, $16   ; $7631E
+    .byte $17, $01, $01, $01, $01, $01, $70, $71, $01, $01, $01, $01, $8E, $8F, $90, $91   ; $7632E
+    .byte $3D, $92, $93, $94, $95, $01, $7C, $7D, $7E, $7F, $01, $01, $01, $01, $01, $01   ; $7633E
+    .byte $01, $01, $01, $24, $01, $25, $01, $01, $02, $03, $04, $05, $01, $26, $27, $28   ; $7634E
+    .byte $29, $2A, $2B, $2C, $2D, $1C, $0F, $10, $11, $2E, $13, $25, $01, $01, $14, $15   ; $7635E
+    .byte $16, $01, $01, $47, $48, $49, $4A, $4B, $38, $08, $09, $0A, $4C, $4D, $4E, $4F   ; $7636E
+    .byte $50, $51, $10, $52, $53, $2C, $13, $14, $14, $54, $55, $56, $57, $58, $46, $1B   ; $7637E
+    .byte $1C, $1D, $01, $43, $44, $45, $46, $47, $23, $08, $08, $09, $48, $49, $4A, $4B   ; $7638E
+    .byte $4C, $4D, $4E, $4F, $3E, $2C, $14, $15, $15, $50, $51, $52, $53, $54, $32, $08   ; $7639E
+    .byte $1C, $1D, $01, $3E, $3F, $40, $41, $42, $22, $08, $09, $0A, $0B, $43, $44, $45   ; $763AE
+    .byte $46, $47, $48, $49, $15, $15, $15, $15, $15, $4A, $4B, $40, $4C, $4D, $2F, $1B   ; $763BE
+    .byte $1C, $1D, $33, $34, $35, $36, $37, $38, $02, $02, $02, $02, $39, $3A, $3B, $3C   ; $763CE
+    .byte $3D, $3E, $3F, $2D, $02, $02, $02, $02, $40, $34, $41, $42, $43, $44, $12, $02   ; $763DE
+    .byte $02, $02, $23, $37, $38, $39, $3A, $3B, $3C, $01, $3D, $3E, $3F, $40, $41, $42   ; $763EE
+    .byte $43, $44, $45, $46, $01, $01, $0D, $0E, $23, $37, $38, $39, $47, $48, $49, $01   ; $763FE
+    .byte $01, $01, $01, $02, $19, $3D, $3E, $3F, $40, $41, $42, $43, $44, $45, $46, $47   ; $7640E
+    .byte $48, $49, $4A, $4B, $4C, $11, $12, $13, $11, $11, $11, $4D, $4E, $4F, $50, $51   ; $7641E
+    .byte $11, $11, $01, $01, $01, $01, $3A, $3B, $3C, $3D, $3E, $01, $01, $01, $01, $01   ; $7642E
+    .byte $3F, $23, $40, $41, $42, $43, $11, $12, $13, $14, $15, $15, $44, $45, $46, $47   ; $7643E
+    .byte $48, $15, $01, $01, $02, $0B, $37, $38, $2B, $39, $3A, $01, $01, $01, $01, $01   ; $7644E
+    .byte $3B, $3C, $0D, $3D, $2F, $3E, $3F, $40, $01, $01, $11, $41, $42, $43, $35, $44   ; $7645E
+    .byte $45, $18, $01, $02, $03, $33, $34, $35, $01, $01, $01, $09, $0A, $01, $01, $01   ; $7646E
+    .byte $1C, $36, $37, $38, $0F, $39, $3A, $3B, $3C, $01, $01, $3D, $3E, $3F, $01, $26   ; $7647E
+    .byte $16, $17, $01, $02, $03, $2D, $01, $2E, $07, $08, $09, $0A, $0B, $01, $01, $01   ; $7648E
+    .byte $18, $2F, $30, $31, $32, $33, $01, $34, $35, $36, $12, $37, $01, $2E, $01, $14   ; $7649E
+    .byte $15, $01, $01, $01, $01, $01, $01, $8C, $8D, $8E, $8F, $90, $01, $01, $01, $01   ; $764AE
+    .byte $01, $AC, $AD, $AE, $10, $AF, $96, $97, $B0, $B1, $9A, $9B, $9C, $9C, $9C, $9A   ; $764BE
+    .byte $9A, $9D, $01, $02, $03, $01, $01, $04, $05, $06, $01, $01, $07, $08, $09, $0A   ; $764CE
+    .byte $25, $26, $27, $28, $29, $15, $15, $15, $2A, $2B, $15, $15, $15, $15, $15, $15   ; $764DE
+    .byte $15, $15, $01, $01, $01, $01, $01, $67, $68, $69, $6A, $6B, $15, $15, $15, $15   ; $764EE
+    .byte $86, $87, $2B, $88, $89, $15, $15, $15, $15, $15, $15, $15, $76, $77, $78, $15   ; $764FE
+    .byte $15, $15, $01, $01, $B3, $B4, $6A, $B5, $15, $15, $15, $15, $15, $15, $15, $15   ; $7650E
+    .byte $CB, $CC, $15, $CD, $CE, $15, $15, $15, $15, $15, $15, $15, $BE, $BF, $C0, $C1   ; $7651E
+    .byte $15, $15, $01, $02, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $17   ; $7652E
+    .byte $18, $19, $03, $1A, $1B, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03   ; $7653E
+    .byte $03, $03, $03, $03, $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $03, $5A   ; $7654E
+    .byte $5B, $4D, $03, $5C, $16, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03   ; $7655E
+    .byte $03, $03, $03, $03, $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $03, $94   ; $7656E
+    .byte $95, $03, $03, $96, $97, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B   ; $7657E
+    .byte $03, $03, $03, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03   ; $7658E
+    .byte $03, $03, $03, $03, $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5   ; $7659E
+    .byte $C6, $03, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $765AE
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $765BE
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $765CE
+    .byte $00, $00, $A0, $A1, $A2, $7B, $7B, $7B, $A3, $A4, $A5, $A6, $A7, $A8, $A9, $AA   ; $765DE
+    .byte $AB, $AC, $AD, $AE, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $A1, $B8, $B9   ; $765EE
+    .byte $7B, $BA, $01, $01, $02, $03, $04, $05, $06, $07, $01, $01, $01, $01, $08, $35   ; $765FE
+    .byte $36, $37, $38, $0D, $39, $3A, $10, $11, $12, $13, $14, $15, $01, $01, $01, $16   ; $7660E
+    .byte $17, $01, $01, $01, $01, $01, $70, $71, $01, $01, $01, $01, $01, $01, $96, $97   ; $7661E
+    .byte $98, $99, $9A, $9B, $9C, $9D, $7C, $7D, $7E, $7F, $01, $01, $01, $01, $01, $01   ; $7662E
+    .byte $01, $01, $01, $01, $01, $01, $01, $01, $02, $03, $04, $05, $01, $01, $2F, $30   ; $7663E
+    .byte $31, $32, $0B, $33, $34, $35, $0F, $10, $11, $12, $13, $01, $01, $01, $14, $15   ; $7664E
+    .byte $16, $01, $01, $59, $5A, $5B, $5C, $5D, $5E, $08, $09, $0A, $0B, $5F, $60, $61   ; $7665E
+    .byte $62, $63, $64, $65, $66, $67, $13, $14, $14, $68, $69, $6A, $6B, $6C, $6D, $1B   ; $7666E
+    .byte $1C, $1D, $01, $1E, $55, $56, $57, $58, $59, $08, $08, $09, $0A, $5A, $5B, $5C   ; $7667E
+    .byte $5D, $5E, $5F, $60, $61, $62, $14, $15, $15, $2D, $63, $64, $65, $66, $67, $08   ; $7668E
+    .byte $1C, $1D, $01, $02, $4E, $4F, $50, $51, $52, $08, $09, $0A, $0B, $15, $53, $54   ; $7669E
+    .byte $55, $56, $57, $58, $59, $14, $15, $15, $15, $15, $15, $5A, $5B, $5C, $5D, $1B   ; $766AE
+    .byte $1C, $1D, $01, $02, $45, $46, $47, $48, $49, $02, $02, $02, $02, $02, $02, $4A   ; $766BE
+    .byte $4B, $4C, $4D, $4E, $4F, $02, $02, $02, $02, $02, $45, $50, $51, $52, $53, $02   ; $766CE
+    .byte $02, $02, $01, $01, $4A, $4B, $4C, $4D, $01, $01, $01, $01, $01, $4E, $4F, $50   ; $766DE
+    .byte $51, $52, $53, $54, $01, $01, $0D, $0E, $01, $01, $4A, $55, $56, $57, $12, $01   ; $766EE
+    .byte $01, $01, $01, $02, $19, $08, $52, $53, $54, $08, $08, $08, $08, $55, $56, $57   ; $766FE
+    .byte $58, $59, $5A, $5B, $11, $11, $12, $13, $11, $11, $11, $11, $5C, $5D, $5E, $11   ; $7670E
+    .byte $11, $11, $01, $01, $01, $01, $49, $4A, $4B, $4C, $01, $01, $01, $01, $4D, $4E   ; $7671E
+    .byte $4F, $50, $51, $52, $53, $10, $11, $12, $13, $14, $15, $15, $54, $55, $56, $57   ; $7672E
+    .byte $2B, $15, $01, $01, $02, $01, $46, $47, $48, $49, $01, $01, $01, $01, $01, $4A   ; $7673E
+    .byte $4B, $0D, $0D, $4C, $4D, $01, $01, $01, $01, $01, $11, $4E, $4F, $50, $51, $52   ; $7674E
+    .byte $27, $18, $01, $02, $03, $40, $41, $42, $01, $01, $01, $09, $0A, $01, $01, $43   ; $7675E
+    .byte $44, $0D, $0D, $0F, $45, $01, $01, $11, $01, $01, $01, $46, $47, $48, $01, $26   ; $7676E
+    .byte $16, $17, $01, $02, $03, $38, $39, $3A, $07, $08, $09, $0A, $0B, $01, $01, $3B   ; $7677E
+    .byte $3C, $3D, $3E, $3F, $40, $41, $01, $01, $01, $01, $12, $42, $39, $3A, $01, $14   ; $7678E
+    .byte $15, $01, $01, $01, $01, $01, $01, $8C, $8D, $8E, $8F, $90, $01, $01, $01, $01   ; $7679E
+    .byte $B2, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $98, $9A, $9A, $9B, $9C, $9C, $9C, $9A   ; $767AE
+    .byte $9A, $9D, $01, $02, $03, $01, $01, $04, $05, $06, $01, $01, $07, $08, $09, $0A   ; $767BE
+    .byte $2C, $2D, $2E, $2F, $30, $31, $32, $15, $15, $15, $15, $15, $15, $15, $15, $15   ; $767CE
+    .byte $15, $15, $01, $01, $01, $01, $01, $67, $68, $69, $6A, $6B, $15, $15, $15, $8A   ; $767DE
+    .byte $8B, $8C, $8D, $8E, $15, $8F, $15, $15, $15, $15, $15, $15, $76, $77, $78, $15   ; $767EE
+    .byte $15, $15, $01, $01, $B3, $B4, $6A, $B5, $15, $15, $15, $15, $15, $15, $15, $CF   ; $767FE
+    .byte $D0, $D1, $D2, $D3, $15, $15, $15, $15, $15, $15, $15, $15, $BE, $BF, $C0, $C1   ; $7680E
+    .byte $15, $15, $01, $02, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $1C   ; $7681E
+    .byte $1D, $1E, $1F, $20, $03, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03   ; $7682E
+    .byte $03, $03, $03, $03, $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $03, $5D   ; $7683E
+    .byte $5E, $4D, $5F, $60, $03, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03   ; $7684E
+    .byte $03, $03, $03, $03, $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $03, $98   ; $7685E
+    .byte $99, $03, $03, $9A, $03, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B   ; $7686E
+    .byte $03, $03, $03, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03   ; $7687E
+    .byte $03, $03, $03, $03, $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5   ; $7688E
+    .byte $C6, $03, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $7689E
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $768AE
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $768BE
+    .byte $00, $00, $A0, $A1, $A2, $7B, $7B, $7B, $A3, $A4, $A5, $C2, $C3, $C4, $C5, $C6   ; $768CE
+    .byte $C7, $C8, $C9, $CA, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $A1, $B8, $B9   ; $768DE
+    .byte $7B, $BA, $01, $01, $02, $03, $04, $05, $06, $07, $01, $01, $3B, $3C, $3D, $3D   ; $768EE
+    .byte $3E, $3F, $40, $41, $39, $2B, $10, $11, $12, $13, $14, $15, $01, $01, $01, $16   ; $768FE
+    .byte $17, $01, $01, $01, $01, $01, $70, $71, $01, $01, $01, $01, $9E, $9F, $A0, $A1   ; $7690E
+    .byte $A2, $A3, $A4, $A5, $01, $01, $7C, $7D, $7E, $7F, $01, $01, $01, $01, $01, $01   ; $7691E
+    .byte $01, $01, $01, $01, $36, $37, $38, $39, $02, $03, $04, $05, $3A, $3B, $3C, $3D   ; $7692E
+    .byte $3E, $3F, $40, $41, $42, $1C, $0F, $10, $11, $12, $43, $44, $45, $46, $14, $15   ; $7693E
+    .byte $16, $01, $01, $59, $6E, $6F, $70, $71, $38, $08, $09, $0A, $0B, $72, $73, $74   ; $7694E
+    .byte $75, $76, $77, $78, $79, $2C, $13, $14, $14, $68, $7A, $7B, $7C, $7D, $46, $1B   ; $7695E
+    .byte $1C, $1D, $01, $1E, $68, $69, $6A, $6B, $6C, $08, $08, $09, $0A, $6D, $6E, $6F   ; $7696E
+    .byte $70, $71, $72, $73, $74, $2C, $14, $15, $15, $2D, $75, $76, $77, $78, $79, $08   ; $7697E
+    .byte $1C, $1D, $01, $02, $5E, $5F, $60, $61, $62, $08, $09, $0A, $0B, $63, $64, $65   ; $7698E
+    .byte $27, $66, $67, $68, $69, $15, $15, $15, $15, $15, $6A, $6B, $6C, $6D, $6E, $1B   ; $7699E
+    .byte $1C, $1D, $01, $02, $54, $55, $56, $57, $58, $02, $02, $02, $02, $59, $5A, $5B   ; $769AE
+    .byte $56, $5C, $5D, $5E, $5F, $02, $02, $02, $02, $02, $60, $61, $56, $62, $63, $02   ; $769BE
+    .byte $02, $02, $01, $01, $01, $58, $59, $5A, $01, $01, $01, $01, $01, $01, $5B, $5C   ; $769CE
+    .byte $59, $59, $5D, $01, $01, $01, $0D, $0E, $01, $01, $01, $5E, $59, $5F, $12, $01   ; $769DE
+    .byte $01, $01, $01, $02, $19, $5F, $60, $61, $08, $08, $08, $08, $08, $08, $62, $63   ; $769EE
+    .byte $35, $35, $64, $65, $11, $11, $12, $13, $11, $11, $11, $66, $67, $68, $11, $11   ; $769FE
+    .byte $11, $11, $01, $01, $01, $58, $59, $5A, $5B, $01, $01, $01, $01, $01, $5C, $5D   ; $76A0E
+    .byte $23, $23, $5E, $5F, $53, $10, $11, $12, $13, $14, $15, $60, $61, $62, $63, $1A   ; $76A1E
+    .byte $2B, $15, $01, $01, $02, $53, $54, $55, $56, $57, $01, $01, $01, $01, $58, $59   ; $76A2E
+    .byte $5A, $5B, $5C, $5D, $01, $01, $01, $01, $01, $01, $11, $5E, $5F, $60, $61, $62   ; $76A3E
+    .byte $27, $18, $01, $02, $03, $49, $4A, $4B, $01, $01, $01, $09, $0A, $01, $4C, $4D   ; $76A4E
+    .byte $4E, $4F, $0F, $50, $01, $01, $01, $11, $01, $01, $01, $51, $52, $53, $01, $26   ; $76A5E
+    .byte $16, $17, $01, $02, $03, $43, $44, $45, $07, $08, $09, $0A, $0B, $01, $46, $47   ; $76A6E
+    .byte $48, $49, $4A, $4B, $4C, $41, $01, $01, $01, $01, $12, $4D, $44, $45, $01, $14   ; $76A7E
+    .byte $15, $01, $01, $01, $01, $01, $01, $8C, $8D, $8E, $8F, $90, $01, $01, $01, $BA   ; $76A8E
+    .byte $BB, $BC, $5F, $BD, $BE, $BF, $96, $97, $98, $9A, $9A, $9B, $9C, $9C, $9C, $9A   ; $76A9E
+    .byte $9A, $9D, $01, $02, $03, $01, $01, $04, $05, $06, $01, $01, $07, $08, $09, $33   ; $76AAE
+    .byte $34, $35, $36, $37, $38, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15   ; $76ABE
+    .byte $15, $15, $01, $01, $01, $01, $01, $67, $68, $69, $6A, $6B, $15, $15, $15, $90   ; $76ACE
+    .byte $91, $92, $93, $94, $15, $15, $15, $15, $15, $15, $15, $15, $76, $77, $78, $15   ; $76ADE
+    .byte $15, $15, $01, $01, $B3, $B4, $6A, $B5, $15, $15, $15, $15, $15, $15, $15, $D4   ; $76AEE
+    .byte $D5, $15, $D6, $D7, $15, $15, $15, $15, $15, $15, $15, $15, $BE, $BF, $C0, $C1   ; $76AFE
+    .byte $15, $15, $01, $02, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $21   ; $76B0E
+    .byte $22, $1E, $23, $24, $03, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03   ; $76B1E
+    .byte $03, $03, $03, $03, $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $03, $61   ; $76B2E
+    .byte $62, $4D, $63, $64, $03, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03   ; $76B3E
+    .byte $03, $03, $03, $03, $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $03, $9B   ; $76B4E
+    .byte $9C, $03, $9D, $9E, $03, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B   ; $76B5E
+    .byte $03, $03, $03, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03   ; $76B6E
+    .byte $03, $03, $03, $03, $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5   ; $76B7E
+    .byte $C6, $03, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $76B8E
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $76B9E
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $76BAE
+    .byte $00, $00, $A0, $A1, $A2, $7B, $7B, $7B, $A3, $A4, $A5, $A6, $A7, $A8, $A9, $AA   ; $76BBE
+    .byte $AB, $AC, $AD, $AE, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $A1, $B8, $B9   ; $76BCE
+    .byte $7B, $BA, $01, $01, $02, $03, $04, $05, $06, $07, $01, $01, $01, $42, $43, $35   ; $76BDE
+    .byte $44, $45, $46, $47, $39, $2B, $48, $49, $12, $13, $14, $15, $01, $01, $01, $16   ; $76BEE
+    .byte $17, $01, $01, $01, $01, $01, $70, $71, $01, $01, $01, $01, $01, $A6, $A7, $A8   ; $76BFE
+    .byte $A9, $3D, $AA, $AB, $AC, $AD, $AE, $7D, $7E, $7F, $01, $01, $01, $01, $01, $01   ; $76C0E
+    .byte $01, $01, $01, $01, $01, $01, $01, $01, $02, $03, $04, $05, $01, $47, $48, $49   ; $76C1E
+    .byte $0B, $0B, $4A, $4B, $4C, $4D, $4E, $10, $11, $12, $13, $01, $01, $01, $14, $15   ; $76C2E
+    .byte $16, $01, $01, $59, $5A, $7E, $7F, $80, $81, $82, $09, $0A, $0B, $83, $84, $10   ; $76C3E
+    .byte $85, $10, $10, $86, $87, $88, $13, $14, $14, $68, $69, $89, $8A, $8B, $8C, $8D   ; $76C4E
+    .byte $1C, $1D, $01, $1E, $55, $7A, $05, $7B, $7C, $7D, $08, $09, $0A, $5A, $7E, $7F   ; $76C5E
+    .byte $80, $81, $82, $83, $84, $85, $14, $15, $15, $2D, $63, $86, $19, $87, $88, $89   ; $76C6E
+    .byte $1C, $1D, $01, $02, $4E, $6F, $70, $71, $72, $08, $09, $0A, $0B, $15, $73, $74   ; $76C7E
+    .byte $75, $76, $77, $78, $79, $7A, $15, $15, $15, $15, $15, $7B, $7C, $7D, $7E, $1B   ; $76C8E
+    .byte $1C, $1D, $01, $02, $02, $64, $65, $66, $67, $02, $02, $02, $02, $02, $68, $69   ; $76C9E
+    .byte $6A, $6B, $6C, $6D, $6E, $6F, $02, $02, $02, $02, $02, $70, $71, $72, $73, $02   ; $76CAE
+    .byte $02, $02, $01, $01, $01, $60, $61, $62, $63, $64, $01, $01, $01, $01, $65, $66   ; $76CBE
+    .byte $67, $68, $69, $6A, $01, $01, $0D, $0E, $01, $01, $01, $6B, $6C, $6D, $6E, $64   ; $76CCE
+    .byte $01, $01, $01, $02, $19, $69, $6A, $6B, $6C, $6D, $08, $08, $08, $08, $6E, $6F   ; $76CDE
+    .byte $70, $71, $72, $73, $74, $75, $76, $13, $11, $11, $11, $77, $78, $79, $7A, $7B   ; $76CEE
+    .byte $11, $11, $01, $64, $65, $66, $67, $68, $01, $01, $01, $01, $01, $01, $69, $6A   ; $76CFE
+    .byte $6B, $6C, $6D, $6E, $6F, $70, $71, $12, $13, $72, $73, $74, $75, $76, $15, $1A   ; $76D0E
+    .byte $2B, $15, $01, $63, $64, $65, $66, $67, $2B, $57, $01, $01, $01, $01, $68, $69   ; $76D1E
+    .byte $0D, $6A, $6B, $01, $01, $6C, $6D, $01, $01, $6E, $6F, $70, $71, $72, $35, $62   ; $76D2E
+    .byte $27, $18, $01, $54, $55, $56, $57, $58, $01, $01, $01, $09, $0A, $59, $5A, $5B   ; $76D3E
+    .byte $0D, $5C, $5D, $5E, $01, $01, $01, $11, $01, $5F, $60, $61, $62, $63, $01, $26   ; $76D4E
+    .byte $16, $17, $01, $02, $03, $4E, $4F, $50, $07, $08, $09, $0A, $0B, $46, $51, $52   ; $76D5E
+    .byte $53, $54, $55, $01, $4C, $41, $01, $01, $01, $01, $12, $56, $4F, $50, $01, $14   ; $76D6E
+    .byte $15, $01, $01, $01, $01, $01, $01, $8C, $8D, $C0, $8F, $90, $01, $C1, $C2, $C3   ; $76D7E
+    .byte $C4, $32, $C5, $C6, $C7, $A8, $96, $97, $98, $9A, $9A, $9B, $9C, $9C, $9C, $9A   ; $76D8E
+    .byte $9A, $9D, $01, $02, $03, $01, $01, $04, $05, $39, $3A, $3B, $3C, $3D, $3E, $3F   ; $76D9E
+    .byte $40, $41, $42, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15   ; $76DAE
+    .byte $15, $15, $01, $01, $01, $01, $01, $67, $68, $69, $95, $96, $97, $98, $99, $9A   ; $76DBE
+    .byte $9B, $9C, $9D, $15, $15, $15, $15, $15, $15, $15, $15, $15, $76, $77, $78, $15   ; $76DCE
+    .byte $15, $15, $01, $01, $B3, $B4, $6A, $B5, $15, $15, $15, $D8, $D9, $DA, $15, $DB   ; $76DDE
+    .byte $DC, $DD, $DE, $15, $15, $15, $15, $15, $15, $15, $15, $15, $BE, $BF, $C0, $C1   ; $76DEE
+    .byte $15, $15, $01, $02, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $25   ; $76DFE
+    .byte $26, $27, $28, $29, $03, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03   ; $76E0E
+    .byte $03, $03, $03, $03, $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $03, $65   ; $76E1E
+    .byte $66, $4D, $67, $68, $03, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03   ; $76E2E
+    .byte $03, $03, $03, $03, $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $03, $9F   ; $76E3E
+    .byte $A0, $03, $A1, $8D, $03, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B   ; $76E4E
+    .byte $03, $03, $03, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03   ; $76E5E
+    .byte $03, $03, $03, $03, $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5   ; $76E6E
+    .byte $C6, $03, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $76E7E
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $76E8E
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $76E9E
+    .byte $00, $00, $A0, $A1, $A2, $7B, $7B, $7B, $A3, $A4, $A5, $A6, $A7, $A8, $A9, $AA   ; $76EAE
+    .byte $AB, $AC, $AD, $AE, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $A1, $B8, $B9   ; $76EBE
+    .byte $7B, $BA, $01, $01, $02, $03, $04, $05, $06, $07, $01, $01, $01, $01, $4A, $4B   ; $76ECE
+    .byte $05, $4C, $4D, $4E, $4F, $50, $51, $11, $12, $13, $14, $15, $01, $01, $01, $16   ; $76EDE
+    .byte $17, $01, $01, $01, $01, $01, $70, $71, $01, $01, $01, $01, $01, $01, $AF, $B0   ; $76EEE
+    .byte $B1, $B2, $3D, $B3, $B4, $B5, $B6, $7D, $7E, $7F, $01, $01, $01, $01, $01, $01   ; $76EFE
+    .byte $01, $01, $01, $01, $01, $01, $01, $01, $02, $03, $04, $05, $01, $01, $4F, $50   ; $76F0E
+    .byte $18, $0B, $0B, $51, $52, $53, $0F, $10, $11, $12, $13, $01, $01, $01, $14, $15   ; $76F1E
+    .byte $16, $01, $01, $59, $5A, $8E, $8F, $90, $91, $92, $09, $0A, $0B, $5F, $93, $94   ; $76F2E
+    .byte $95, $96, $97, $98, $99, $9A, $13, $14, $14, $68, $69, $9B, $9C, $9D, $9E, $9F   ; $76F3E
+    .byte $1C, $1D, $01, $1E, $55, $8A, $8B, $8C, $8D, $08, $08, $09, $0A, $5A, $5B, $8E   ; $76F4E
+    .byte $8F, $90, $91, $92, $93, $94, $95, $15, $15, $2D, $63, $96, $97, $98, $99, $08   ; $76F5E
+    .byte $1C, $1D, $01, $02, $4E, $7F, $80, $81, $82, $83, $09, $0A, $0B, $15, $84, $85   ; $76F6E
+    .byte $86, $27, $87, $88, $89, $8A, $15, $15, $15, $15, $15, $8B, $8C, $8D, $8E, $8F   ; $76F7E
+    .byte $1C, $1D, $01, $02, $02, $74, $75, $76, $77, $78, $02, $02, $02, $02, $02, $02   ; $76F8E
+    .byte $79, $7A, $7B, $7C, $7D, $02, $02, $02, $02, $02, $02, $39, $7E, $7F, $80, $78   ; $76F9E
+    .byte $02, $02, $01, $01, $01, $6F, $70, $71, $72, $73, $74, $01, $01, $01, $01, $75   ; $76FAE
+    .byte $76, $77, $78, $79, $7A, $7B, $7C, $0E, $01, $01, $01, $7D, $7E, $7F, $80, $73   ; $76FBE
+    .byte $74, $01, $01, $02, $7C, $7D, $7E, $7F, $08, $08, $08, $08, $08, $08, $80, $81   ; $76FCE
+    .byte $82, $83, $84, $85, $86, $87, $88, $89, $11, $11, $8A, $8B, $8C, $8D, $11, $11   ; $76FDE
+    .byte $11, $11, $01, $01, $77, $78, $79, $7A, $01, $01, $01, $01, $01, $01, $7B, $7C   ; $76FEE
+    .byte $7D, $23, $7E, $01, $53, $7F, $80, $81, $13, $14, $82, $83, $84, $85, $15, $1A   ; $76FFE
+    .byte $2B, $15, $01, $01, $73, $74, $75, $76, $2B, $57, $01, $01, $01, $4A, $77, $78   ; $7700E
+    .byte $0D, $79, $7A, $01, $01, $01, $01, $01, $01, $01, $7B, $7C, $7D, $7E, $35, $62   ; $7701E
+    .byte $27, $18, $01, $02, $64, $65, $66, $67, $01, $01, $01, $09, $68, $69, $6A, $6B   ; $7702E
+    .byte $6C, $6D, $6E, $5E, $01, $01, $01, $11, $01, $01, $5F, $6F, $70, $71, $01, $26   ; $7703E
+    .byte $16, $17, $01, $02, $03, $57, $58, $59, $07, $08, $09, $0A, $5A, $5B, $5C, $5D   ; $7704E
+    .byte $5E, $5F, $60, $01, $4C, $41, $01, $01, $01, $01, $12, $61, $58, $59, $01, $14   ; $7705E
+    .byte $15, $01, $01, $01, $01, $01, $01, $8C, $8D, $8E, $8F, $C8, $C9, $CA, $CB, $CC   ; $7706E
+    .byte $CD, $5F, $CE, $C6, $C7, $A8, $96, $97, $98, $9A, $9A, $9B, $9C, $9C, $9C, $9A   ; $7707E
+    .byte $9A, $9D, $01, $02, $03, $01, $01, $04, $05, $06, $01, $43, $44, $45, $46, $47   ; $7708E
+    .byte $48, $49, $4A, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15   ; $7709E
+    .byte $15, $15, $01, $01, $01, $01, $01, $67, $68, $69, $6A, $6B, $9E, $9F, $A0, $A1   ; $770AE
+    .byte $A2, $A3, $A4, $15, $15, $15, $15, $15, $15, $15, $15, $15, $76, $77, $78, $15   ; $770BE
+    .byte $15, $15, $01, $01, $B3, $B4, $6A, $B5, $15, $15, $15, $15, $15, $DF, $E0, $E1   ; $770CE
+    .byte $E2, $E3, $E4, $E5, $15, $15, $15, $15, $15, $15, $15, $15, $BE, $BF, $C0, $C1   ; $770DE
+    .byte $15, $15, $01, $02, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $2A   ; $770EE
+    .byte $2B, $2C, $2D, $2E, $03, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03   ; $770FE
+    .byte $03, $03, $03, $03, $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $03, $2A   ; $7710E
+    .byte $69, $4D, $6A, $6B, $03, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03   ; $7711E
+    .byte $03, $03, $03, $03, $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $03, $A2   ; $7712E
+    .byte $A3, $03, $A4, $A5, $03, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B   ; $7713E
+    .byte $03, $03, $03, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03   ; $7714E
+    .byte $03, $03, $03, $03, $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5   ; $7715E
+    .byte $C6, $03, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $7716E
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $7717E
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $7718E
+    .byte $00, $00, $A0, $A1, $A2, $7B, $7B, $7B, $A3, $A4, $A5, $A6, $A7, $A8, $A9, $AA   ; $7719E
+    .byte $AB, $AC, $AD, $CB, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $A1, $B8, $B9   ; $771AE
+    .byte $7B, $BA, $01, $01, $02, $03, $04, $05, $06, $07, $01, $01, $01, $01, $52, $53   ; $771BE
+    .byte $54, $55, $56, $57, $58, $59, $5A, $11, $12, $13, $14, $15, $01, $01, $01, $16   ; $771CE
+    .byte $17, $01, $01, $01, $01, $01, $70, $71, $01, $01, $01, $01, $01, $01, $B7, $B8   ; $771DE
+    .byte $B9, $3D, $3D, $BA, $BB, $BC, $BD, $7D, $7E, $7F, $01, $01, $01, $01, $01, $01   ; $771EE
+    .byte $01, $01, $01, $01, $01, $54, $01, $55, $56, $03, $04, $05, $01, $01, $57, $58   ; $771FE
+    .byte $59, $5A, $5B, $5C, $5D, $5E, $5F, $10, $11, $12, $13, $54, $01, $55, $60, $15   ; $7720E
+    .byte $16, $01, $01, $59, $5A, $A0, $A1, $A2, $A3, $A4, $09, $0A, $0B, $5F, $A5, $A6   ; $7721E
+    .byte $A7, $A8, $A9, $AA, $AB, $AC, $13, $14, $14, $68, $69, $AD, $AE, $AF, $B0, $B1   ; $7722E
+    .byte $1C, $1D, $01, $1E, $55, $9A, $9B, $9C, $9D, $9E, $08, $09, $0A, $5A, $5B, $9F   ; $7723E
+    .byte $A0, $A1, $A2, $A3, $A4, $A5, $A6, $15, $15, $2D, $63, $A7, $A8, $A9, $AA, $AB   ; $7724E
+    .byte $1C, $1D, $01, $02, $4E, $90, $91, $92, $93, $94, $09, $0A, $0B, $15, $15, $95   ; $7725E
+    .byte $96, $97, $98, $99, $9A, $9B, $15, $15, $15, $15, $15, $9C, $9D, $92, $9E, $9F   ; $7726E
+    .byte $1C, $1D, $01, $02, $02, $74, $81, $82, $83, $84, $85, $02, $02, $02, $02, $02   ; $7727E
+    .byte $86, $87, $88, $89, $8A, $8B, $02, $02, $02, $02, $02, $39, $8C, $8D, $8E, $84   ; $7728E
+    .byte $85, $02, $01, $01, $01, $81, $82, $83, $84, $85, $86, $01, $01, $01, $01, $87   ; $7729E
+    .byte $88, $89, $8A, $8B, $8C, $8D, $8E, $8F, $90, $01, $01, $91, $92, $93, $94, $85   ; $772AE
+    .byte $86, $01, $01, $8E, $8F, $90, $91, $92, $08, $08, $08, $08, $08, $08, $93, $94   ; $772BE
+    .byte $95, $96, $97, $98, $99, $9A, $9B, $9C, $9D, $9E, $9F, $A0, $A1, $A2, $11, $11   ; $772CE
+    .byte $11, $11, $01, $86, $87, $88, $89, $8A, $01, $01, $01, $01, $01, $01, $8B, $8C   ; $772DE
+    .byte $8D, $23, $8E, $01, $53, $10, $11, $12, $13, $8F, $90, $91, $92, $93, $15, $1A   ; $772EE
+    .byte $2B, $15, $01, $7F, $80, $81, $82, $83, $2B, $57, $01, $01, $4A, $84, $85, $86   ; $772FE
+    .byte $0D, $87, $88, $01, $01, $01, $01, $01, $01, $7F, $89, $8A, $8B, $8C, $35, $62   ; $7730E
+    .byte $27, $18, $01, $02, $03, $72, $73, $74, $01, $01, $01, $75, $76, $77, $0F, $78   ; $7731E
+    .byte $79, $7A, $7B, $5E, $01, $01, $01, $11, $01, $01, $01, $7C, $7D, $7E, $01, $26   ; $7732E
+    .byte $16, $17, $01, $02, $03, $62, $63, $64, $07, $08, $65, $66, $67, $68, $69, $6A   ; $7733E
+    .byte $6B, $6C, $6D, $01, $4C, $41, $01, $01, $01, $01, $12, $6E, $63, $64, $01, $14   ; $7734E
+    .byte $15, $01, $01, $01, $01, $01, $01, $8C, $8D, $8E, $CF, $D0, $D1, $01, $D2, $D3   ; $7735E
+    .byte $D4, $D5, $D6, $C6, $C7, $A8, $96, $97, $98, $9A, $9A, $9B, $9C, $9C, $9C, $9A   ; $7736E
+    .byte $9A, $9D, $01, $02, $03, $01, $01, $04, $05, $06, $01, $4B, $4C, $08, $4D, $4E   ; $7737E
+    .byte $4F, $50, $51, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15   ; $7738E
+    .byte $15, $15, $01, $01, $01, $01, $01, $67, $68, $69, $6A, $A5, $A6, $15, $A7, $A8   ; $7739E
+    .byte $15, $A9, $AA, $15, $15, $15, $15, $15, $15, $15, $15, $15, $76, $77, $78, $15   ; $773AE
+    .byte $15, $15, $01, $01, $B3, $B4, $6A, $B5, $15, $15, $15, $15, $15, $15, $E6, $E7   ; $773BE
+    .byte $E8, $E9, $EA, $15, $15, $15, $15, $15, $15, $15, $15, $15, $BE, $BF, $C0, $C1   ; $773CE
+    .byte $15, $15, $01, $02, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $2F, $30   ; $773DE
+    .byte $31, $32, $33, $34, $03, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03   ; $773EE
+    .byte $03, $03, $03, $03, $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $03, $2A   ; $773FE
+    .byte $69, $4D, $6C, $6D, $03, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03   ; $7740E
+    .byte $03, $03, $03, $03, $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $03, $A6   ; $7741E
+    .byte $A0, $03, $A7, $A8, $03, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B   ; $7742E
+    .byte $03, $03, $03, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03   ; $7743E
+    .byte $03, $03, $03, $03, $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5   ; $7744E
+    .byte $C6, $03, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $7745E
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $7746E
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $7747E
+    .byte $00, $00, $A0, $A1, $A2, $7B, $7B, $7B, $A3, $A4, $A5, $A6, $A7, $A8, $A9, $AA   ; $7748E
+    .byte $AB, $AC, $AD, $CC, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $A1, $B8, $B9   ; $7749E
+    .byte $7B, $BA, $01, $01, $02, $03, $04, $05, $06, $07, $01, $01, $01, $01, $5B, $5C   ; $774AE
+    .byte $5D, $5E, $5F, $60, $61, $62, $63, $11, $12, $13, $14, $15, $01, $01, $01, $16   ; $774BE
+    .byte $17, $01, $01, $01, $01, $01, $70, $71, $01, $01, $01, $01, $01, $01, $BE, $BF   ; $774CE
+    .byte $C0, $C1, $3D, $C2, $C3, $C4, $C5, $7D, $7E, $7F, $01, $01, $01, $01, $01, $01   ; $774DE
+    .byte $01, $01, $01, $01, $01, $61, $01, $62, $63, $64, $04, $05, $01, $01, $65, $66   ; $774EE
+    .byte $67, $68, $69, $6A, $6B, $6C, $0F, $10, $11, $12, $13, $61, $01, $6D, $6E, $6F   ; $774FE
+    .byte $16, $01, $01, $59, $5A, $B2, $B3, $B4, $B5, $B6, $09, $0A, $0B, $5F, $B7, $B8   ; $7750E
+    .byte $10, $B9, $BA, $BB, $BC, $BD, $BE, $14, $14, $68, $69, $BF, $C0, $C1, $C2, $C3   ; $7751E
+    .byte $1C, $1D, $01, $1E, $55, $AC, $AD, $AE, $AF, $B0, $08, $09, $0A, $5A, $5B, $B1   ; $7752E
+    .byte $B2, $B3, $B4, $B5, $B6, $B7, $B8, $15, $15, $2D, $63, $B9, $BA, $BB, $BC, $BD   ; $7753E
+    .byte $1C, $1D, $01, $02, $4E, $A0, $A1, $A2, $A3, $A4, $09, $0A, $0B, $15, $15, $A5   ; $7754E
+    .byte $A6, $A7, $A8, $A9, $AA, $AB, $15, $15, $15, $15, $15, $AC, $AD, $AE, $A3, $AF   ; $7755E
+    .byte $1C, $1D, $01, $02, $02, $8F, $90, $91, $92, $93, $94, $02, $02, $02, $02, $39   ; $7756E
+    .byte $95, $3E, $96, $97, $98, $99, $2D, $02, $02, $02, $02, $9A, $9B, $9C, $9D, $93   ; $7757E
+    .byte $94, $02, $01, $01, $95, $96, $97, $98, $01, $99, $9A, $01, $01, $01, $01, $9B   ; $7758E
+    .byte $9C, $9D, $9E, $9F, $A0, $A1, $A2, $A3, $A4, $01, $95, $A5, $A6, $A7, $12, $99   ; $7759E
+    .byte $9A, $01, $01, $A3, $A4, $A5, $A6, $A7, $08, $08, $08, $08, $08, $08, $A8, $A9   ; $775AE
+    .byte $AA, $96, $97, $AB, $AC, $AD, $AE, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $11, $11   ; $775BE
+    .byte $11, $11, $01, $94, $01, $95, $96, $97, $01, $01, $01, $01, $01, $98, $99, $8C   ; $775CE
+    .byte $9A, $23, $9B, $01, $53, $10, $11, $12, $13, $9C, $15, $9D, $9E, $9F, $15, $1A   ; $775DE
+    .byte $2B, $15, $01, $8D, $02, $8E, $8F, $90, $2B, $57, $01, $91, $92, $93, $2F, $94   ; $775EE
+    .byte $0D, $95, $96, $01, $01, $01, $01, $01, $01, $8D, $11, $97, $98, $99, $35, $62   ; $775FE
+    .byte $27, $18, $01, $02, $03, $7F, $80, $81, $01, $01, $82, $83, $84, $85, $0F, $86   ; $7760E
+    .byte $87, $88, $7B, $5E, $01, $01, $01, $11, $01, $01, $01, $89, $80, $8A, $01, $26   ; $7761E
+    .byte $16, $17, $01, $02, $03, $6F, $70, $71, $07, $72, $73, $74, $0B, $75, $32, $76   ; $7762E
+    .byte $77, $78, $79, $01, $4C, $41, $01, $01, $01, $01, $12, $7A, $70, $71, $01, $14   ; $7763E
+    .byte $15, $01, $01, $01, $01, $01, $01, $8C, $8D, $D7, $D8, $90, $01, $D9, $DA, $DB   ; $7764E
+    .byte $DC, $DD, $DE, $C6, $C7, $A8, $96, $97, $98, $9A, $9A, $9B, $9C, $9C, $9C, $9A   ; $7765E
+    .byte $9A, $9D, $01, $02, $03, $01, $01, $04, $05, $52, $53, $01, $07, $08, $54, $55   ; $7766E
+    .byte $56, $57, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15   ; $7767E
+    .byte $15, $15, $01, $01, $01, $01, $01, $67, $68, $69, $6A, $6B, $15, $15, $AB, $91   ; $7768E
+    .byte $AC, $AD, $AE, $15, $15, $15, $15, $15, $15, $15, $15, $15, $76, $77, $78, $15   ; $7769E
+    .byte $15, $15, $01, $01, $B3, $B4, $6A, $B5, $15, $15, $15, $15, $15, $15, $EB, $EC   ; $776AE
+    .byte $E8, $ED, $EE, $15, $15, $15, $15, $15, $15, $15, $15, $15, $BE, $BF, $C0, $C1   ; $776BE
+    .byte $15, $15, $01, $02, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $35, $36   ; $776CE
+    .byte $37, $38, $39, $3A, $03, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03   ; $776DE
+    .byte $03, $03, $03, $03, $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $6E, $6F   ; $776EE
+    .byte $70, $4D, $71, $72, $03, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03   ; $776FE
+    .byte $03, $03, $03, $03, $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $A9, $AA   ; $7770E
+    .byte $03, $03, $AB, $AC, $03, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B   ; $7771E
+    .byte $03, $03, $03, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03   ; $7772E
+    .byte $03, $03, $03, $03, $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5   ; $7773E
+    .byte $C6, $03, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $7774E
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $7775E
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $7776E
+    .byte $00, $00, $A0, $A1, $A2, $7B, $7B, $7B, $A3, $A4, $A5, $A6, $A7, $A8, $A9, $AA   ; $7777E
+    .byte $AB, $AC, $AD, $AE, $AF, $B0, $B1, $B2, $B3, $B4, $B5, $B6, $B7, $A1, $B8, $B9   ; $7778E
+    .byte $7B, $BA, $01, $01, $02, $03, $04, $05, $06, $07, $01, $01, $01, $64, $65, $35   ; $7779E
+    .byte $05, $66, $67, $68, $39, $2B, $10, $11, $12, $13, $14, $15, $01, $01, $01, $16   ; $777AE
+    .byte $17, $01, $01, $01, $01, $01, $70, $71, $01, $01, $01, $01, $01, $C6, $C7, $C8   ; $777BE
+    .byte $C9, $CA, $CB, $CC, $CD, $CE, $7C, $7D, $7E, $7F, $01, $01, $01, $01, $01, $01   ; $777CE
+    .byte $01, $01, $01, $01, $01, $01, $01, $01, $02, $03, $04, $05, $01, $70, $71, $72   ; $777DE
+    .byte $73, $0B, $74, $75, $76, $77, $0F, $10, $11, $12, $13, $01, $01, $01, $14, $15   ; $777EE
+    .byte $16, $01, $01, $59, $C4, $C5, $C6, $C7, $C8, $08, $09, $0A, $0B, $5F, $C9, $CA   ; $777FE
+    .byte $CB, $CC, $10, $CD, $CE, $2C, $13, $14, $14, $68, $CF, $D0, $D1, $D2, $D3, $1B   ; $7780E
+    .byte $1C, $1D, $01, $1E, $BE, $BF, $C0, $C1, $C2, $08, $08, $09, $0A, $5A, $C3, $C4   ; $7781E
+    .byte $C5, $C6, $C7, $C8, $C9, $2C, $14, $15, $15, $2D, $CA, $CB, $CC, $CD, $CE, $08   ; $7782E
+    .byte $1C, $1D, $01, $02, $4E, $B0, $B1, $B2, $B3, $08, $09, $0A, $0B, $15, $B4, $B5   ; $7783E
+    .byte $B6, $B7, $B8, $B9, $BA, $BB, $15, $15, $15, $15, $15, $BC, $BD, $BE, $BF, $1B   ; $7784E
+    .byte $1C, $1D, $01, $02, $02, $9E, $9F, $A0, $A1, $02, $02, $02, $02, $02, $02, $A2   ; $7785E
+    .byte $A3, $A4, $A5, $A6, $A7, $02, $02, $02, $02, $02, $02, $A8, $A9, $AA, $AB, $02   ; $7786E
+    .byte $02, $02, $01, $01, $01, $A8, $A9, $AA, $AB, $01, $01, $01, $01, $01, $01, $AC   ; $7787E
+    .byte $AD, $AE, $AF, $B0, $B1, $B2, $B3, $0E, $01, $01, $01, $B4, $B5, $B6, $B7, $01   ; $7788E
+    .byte $01, $01, $01, $02, $19, $B6, $B7, $B8, $08, $08, $08, $08, $08, $08, $08, $B9   ; $7789E
+    .byte $BA, $BB, $BC, $BD, $BE, $BF, $C0, $13, $11, $11, $11, $C1, $C2, $C3, $11, $11   ; $778AE
+    .byte $11, $11, $01, $01, $A0, $A1, $A2, $A3, $01, $01, $01, $01, $01, $01, $01, $A4   ; $778BE
+    .byte $A5, $A6, $A7, $A8, $A9, $AA, $11, $12, $13, $14, $AB, $AC, $AD, $AE, $15, $1A   ; $778CE
+    .byte $2B, $15, $01, $01, $9A, $9B, $9C, $9D, $2B, $57, $01, $01, $01, $01, $01, $9E   ; $778DE
+    .byte $9F, $0D, $0D, $A0, $01, $01, $01, $01, $01, $01, $A1, $A2, $A3, $A4, $35, $62   ; $778EE
+    .byte $27, $18, $01, $02, $03, $8B, $8C, $8D, $01, $01, $01, $09, $0A, $01, $01, $8E   ; $778FE
+    .byte $8F, $0D, $90, $91, $01, $01, $01, $11, $01, $01, $01, $92, $93, $94, $01, $26   ; $7790E
+    .byte $16, $17, $01, $02, $03, $7B, $7C, $7D, $07, $08, $09, $0A, $0B, $01, $01, $7E   ; $7791E
+    .byte $7F, $80, $81, $82, $4C, $41, $01, $01, $01, $01, $12, $83, $7C, $7D, $01, $14   ; $7792E
+    .byte $15, $01, $01, $01, $01, $01, $01, $8C, $8D, $8E, $8F, $90, $DF, $E0, $E1, $E2   ; $7793E
+    .byte $E3, $E4, $E5, $E6, $C7, $A8, $96, $97, $98, $9A, $9A, $9B, $9C, $9C, $9C, $9A   ; $7794E
+    .byte $9A, $9D, $01, $02, $03, $01, $01, $04, $05, $06, $01, $01, $58, $59, $5A, $5B   ; $7795E
+    .byte $5C, $5D, $5E, $5F, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15   ; $7796E
+    .byte $15, $15, $01, $01, $01, $01, $01, $67, $68, $69, $6A, $6B, $15, $15, $8F, $15   ; $7797E
+    .byte $86, $AF, $B0, $B1, $15, $15, $15, $15, $15, $15, $15, $15, $76, $77, $78, $15   ; $7798E
+    .byte $15, $15, $01, $01, $B3, $B4, $6A, $B5, $15, $15, $15, $15, $15, $15, $15, $15   ; $7799E
+    .byte $EF, $F0, $F1, $F2, $F3, $15, $15, $15, $15, $15, $15, $15, $BE, $BF, $C0, $C1   ; $779AE
+    .byte $15, $15, $01, $02, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $12   ; $779BE
+    .byte $3B, $3C, $3D, $3E, $3F, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03   ; $779CE
+    .byte $03, $03, $03, $03, $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $03, $73   ; $779DE
+    .byte $74, $4D, $03, $75, $76, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03   ; $779EE
+    .byte $03, $03, $03, $03, $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $03, $AD   ; $779FE
+    .byte $AE, $03, $03, $AF, $93, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B   ; $77A0E
+    .byte $03, $03, $03, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03   ; $77A1E
+    .byte $03, $03, $03, $03, $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5   ; $77A2E
+    .byte $C6, $03, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $77A3E
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $77A4E
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $77A5E
+    .byte $00, $00, $A0, $A1, $A2, $7B, $7B, $7B, $A3, $A4, $A5, $A6, $A7, $A8, $A9, $AA   ; $77A6E
+    .byte $CD, $CE, $CF, $D0, $D1, $D2, $D3, $D4, $B3, $B4, $B5, $B6, $B7, $A1, $B8, $B9   ; $77A7E
+    .byte $7B, $BA, $01, $01, $02, $03, $04, $05, $06, $07, $01, $01, $01, $01, $08, $35   ; $77A8E
+    .byte $69, $6A, $40, $6B, $6C, $6D, $6E, $6F, $12, $13, $14, $15, $01, $01, $01, $16   ; $77A9E
+    .byte $17, $01, $01, $01, $01, $01, $70, $CF, $01, $01, $01, $01, $01, $01, $01, $D0   ; $77AAE
+    .byte $D1, $D2, $D3, $D4, $D5, $D6, $D7, $D8, $7E, $7F, $01, $01, $01, $D9, $01, $01   ; $77ABE
+    .byte $01, $01, $01, $01, $01, $78, $79, $7A, $7B, $7C, $04, $05, $01, $01, $01, $7D   ; $77ACE
+    .byte $7E, $7F, $80, $81, $82, $83, $84, $10, $11, $12, $13, $85, $86, $87, $88, $89   ; $77ADE
+    .byte $16, $01, $01, $59, $5A, $D4, $D5, $D6, $D7, $D8, $09, $0A, $0B, $5F, $A5, $D9   ; $77AEE
+    .byte $DA, $DB, $DC, $DD, $DE, $DF, $E0, $14, $14, $68, $69, $E1, $E2, $E3, $E4, $E5   ; $77AFE
+    .byte $1C, $1D, $01, $1E, $55, $CF, $D0, $D1, $D2, $08, $08, $09, $0A, $5A, $5B, $D3   ; $77B0E
+    .byte $D4, $D5, $D6, $D7, $D8, $D9, $DA, $15, $15, $2D, $63, $DB, $DC, $DD, $DE, $08   ; $77B1E
+    .byte $1C, $1D, $01, $02, $4E, $C0, $C1, $C2, $C3, $08, $09, $0A, $0B, $15, $15, $C4   ; $77B2E
+    .byte $C5, $C6, $C7, $27, $C8, $C9, $CA, $15, $15, $15, $15, $CB, $CC, $CD, $CE, $1B   ; $77B3E
+    .byte $1C, $1D, $01, $02, $02, $AC, $AD, $AE, $AF, $02, $02, $02, $02, $02, $02, $B0   ; $77B4E
+    .byte $B1, $B2, $56, $56, $B3, $B4, $B5, $02, $02, $02, $02, $B6, $B7, $B8, $B9, $02   ; $77B5E
+    .byte $02, $02, $01, $01, $01, $B8, $B9, $BA, $01, $01, $01, $01, $01, $01, $01, $01   ; $77B6E
+    .byte $BB, $BC, $59, $59, $BD, $BE, $0D, $0E, $01, $01, $01, $BF, $C0, $C1, $12, $01   ; $77B7E
+    .byte $01, $01, $01, $02, $19, $C4, $C5, $C6, $08, $08, $08, $08, $08, $08, $08, $02   ; $77B8E
+    .byte $C7, $C8, $35, $35, $C9, $11, $12, $13, $11, $11, $11, $CA, $CB, $CC, $11, $11   ; $77B9E
+    .byte $11, $11, $01, $01, $AF, $B0, $B1, $B2, $01, $01, $01, $01, $01, $01, $01, $01   ; $77BAE
+    .byte $B3, $B4, $23, $23, $B5, $10, $11, $12, $13, $14, $B6, $B7, $B8, $B9, $15, $1A   ; $77BBE
+    .byte $2B, $15, $01, $01, $02, $A5, $A6, $A7, $2B, $57, $01, $01, $01, $01, $01, $01   ; $77BCE
+    .byte $A8, $A9, $AA, $AB, $AC, $01, $01, $01, $01, $01, $11, $AD, $AE, $AF, $35, $62   ; $77BDE
+    .byte $27, $18, $01, $02, $03, $95, $96, $97, $01, $01, $01, $09, $0A, $01, $01, $01   ; $77BEE
+    .byte $98, $0F, $99, $9A, $9B, $01, $01, $11, $01, $01, $01, $9C, $9D, $9E, $01, $26   ; $77BFE
+    .byte $16, $17, $01, $02, $03, $84, $85, $86, $07, $08, $09, $0A, $0B, $01, $01, $01   ; $77C0E
+    .byte $87, $27, $88, $89, $8A, $41, $01, $01, $01, $01, $12, $8B, $85, $86, $01, $14   ; $77C1E
+    .byte $15, $01, $01, $01, $01, $01, $01, $8C, $8D, $8E, $8F, $90, $01, $01, $E7, $E8   ; $77C2E
+    .byte $E9, $EA, $EB, $EC, $ED, $A8, $96, $97, $98, $9A, $9A, $9B, $9C, $9C, $9C, $9A   ; $77C3E
+    .byte $9A, $9D, $01, $02, $03, $01, $01, $04, $05, $06, $01, $01, $07, $08, $60, $61   ; $77C4E
+    .byte $62, $63, $64, $65, $66, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15   ; $77C5E
+    .byte $15, $15, $01, $01, $01, $01, $01, $67, $68, $69, $6A, $6B, $15, $15, $15, $15   ; $77C6E
+    .byte $B2, $22, $15, $90, $91, $15, $15, $15, $15, $15, $15, $15, $76, $77, $78, $15   ; $77C7E
+    .byte $15, $15, $01, $01, $B3, $B4, $6A, $B5, $15, $15, $15, $15, $15, $15, $15, $15   ; $77C8E
+    .byte $F4, $F5, $15, $F6, $F7, $15, $15, $15, $15, $15, $15, $15, $BE, $BF, $C0, $C1   ; $77C9E
+    .byte $15, $15, $01, $02, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $40   ; $77CAE
+    .byte $41, $42, $03, $43, $44, $03, $03, $03, $03, $03, $09, $03, $0A, $0B, $0C, $03   ; $77CBE
+    .byte $03, $03, $03, $03, $03, $45, $46, $47, $48, $49, $4A, $03, $03, $03, $03, $73   ; $77CCE
+    .byte $77, $78, $03, $79, $1B, $03, $03, $50, $51, $52, $53, $54, $03, $03, $03, $03   ; $77CDE
+    .byte $03, $03, $03, $03, $03, $7A, $7B, $7C, $7D, $7E, $7F, $80, $03, $03, $03, $AD   ; $77CEE
+    .byte $B0, $03, $03, $B1, $B2, $03, $03, $84, $85, $86, $87, $88, $03, $89, $8A, $8B   ; $77CFE
+    .byte $03, $03, $03, $B3, $B4, $B5, $B6, $B7, $B8, $B9, $BA, $BB, $03, $03, $03, $03   ; $77D0E
+    .byte $03, $03, $03, $03, $03, $BC, $03, $BD, $BE, $BF, $C0, $C1, $C2, $C3, $C4, $C5   ; $77D1E
+    .byte $C6, $03, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $77D2E
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $77D3E
+    .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00   ; $77D4E
+    .byte $00, $00, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $77D5E
+    .res 658, $FF          ; $77D6E-$77FFF erased (unused)
 
 ; ----------------------------------------------------------------------------
 ; bank $3C: ROM $78000-$79FFF, CPU $8000-$9FFF when $4107 = $3C
 ; ----------------------------------------------------------------------------
 .base $8000
-    .byte $01, $01, $01, $01, $01, $02, $03, $04, $01, $05, $06, $07, $08, $09, $0A, $0B   ; $78000
-    .byte $01, $0C, $0D, $0E, $0F, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A   ; $78010
-    .byte $1B, $1C, $1D, $1E, $1F, $20, $21, $22, $23, $24, $25, $26, $27, $28, $28, $28   ; $78020
-    .byte $29, $2A, $2B, $28, $28, $28, $28, $28, $28, $2C, $2D, $28, $28, $28, $28, $28   ; $78030
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $02, $03, $04, $05, $03, $06, $07, $08   ; $78040
-    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10, $11, $12, $13, $14, $15, $16, $17, $18   ; $78050
-    .byte $19, $1A, $1B, $1C, $1D, $1E, $1F, $20, $21, $22, $23, $23, $23, $24, $25, $26   ; $78060
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $27, $03, $03, $03, $03, $06, $28, $29   ; $78070
-    .byte $01, $02, $03, $01, $02, $03, $01, $04, $05, $06, $07, $05, $06, $07, $07, $07   ; $78080
-    .byte $08, $09, $08, $09, $08, $09, $08, $09, $0A, $0B, $0C, $0D, $0C, $0D, $0E, $0F   ; $78090
-    .byte $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F   ; $780A0
-    .byte $20, $20, $20, $20, $20, $20, $20, $20, $21, $21, $21, $21, $21, $21, $21, $21   ; $780B0
-    .byte $01, $02, $02, $03, $04, $05, $06, $07, $08, $09, $02, $0A, $0B, $0C, $0D, $0E   ; $780C0
-    .byte $0F, $10, $02, $11, $12, $13, $14, $15, $0F, $16, $17, $18, $19, $1A, $1B, $1C   ; $780D0
-    .byte $1D, $1E, $1F, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C   ; $780E0
-    .byte $2D, $2E, $2F, $30, $31, $2E, $2F, $32, $33, $34, $35, $36, $33, $34, $35, $36   ; $780F0
-    .byte $01, $02, $03, $04, $05, $06, $07, $01, $01, $08, $09, $0A, $0B, $0C, $0D, $01   ; $78100
-    .byte $01, $0E, $0F, $10, $11, $12, $13, $01, $01, $14, $15, $16, $17, $18, $19, $01   ; $78110
-    .byte $1A, $1A, $1B, $1C, $1D, $1A, $1A, $1A, $1E, $1F, $20, $21, $22, $23, $1E, $1E   ; $78120
-    .byte $24, $25, $26, $27, $28, $29, $24, $24, $2A, $2B, $2C, $2D, $2E, $2F, $24, $24   ; $78130
-    .byte $01, $02, $02, $02, $02, $02, $02, $02, $03, $02, $02, $02, $02, $02, $02, $02   ; $78140
-    .byte $04, $02, $05, $06, $07, $08, $02, $02, $09, $02, $0A, $0B, $0C, $0D, $02, $02   ; $78150
-    .byte $0E, $0F, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D   ; $78160
-    .byte $1E, $1F, $20, $21, $22, $23, $24, $1E, $25, $26, $27, $28, $29, $2A, $2B, $2C   ; $78170
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $78180
-    .byte $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20   ; $78190
-    .byte $09, $21, $22, $23, $24, $25, $26, $27, $11, $28, $29, $2A, $2B, $2C, $2D, $2E   ; $781A0
-    .byte $2F, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $3A, $3B, $3C, $3D, $3E   ; $781B0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $781C0
-    .byte $02, $03, $04, $01, $01, $01, $01, $01, $05, $06, $07, $01, $01, $01, $01, $01   ; $781D0
-    .byte $01, $08, $09, $0A, $0B, $0C, $0D, $0E, $01, $01, $01, $0F, $10, $11, $12, $0E   ; $781E0
-    .byte $01, $01, $01, $13, $14, $15, $12, $0E, $01, $01, $01, $01, $01, $01, $16, $17   ; $781F0
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $78200
-    .byte $01, $02, $11, $12, $13, $14, $15, $16, $09, $0A, $17, $18, $19, $1A, $1B, $1C   ; $78210
-    .byte $1D, $1E, $1F, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C   ; $78220
-    .byte $2D, $2E, $2F, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $3A, $3B, $3C   ; $78230
-    .byte $01, $02, $03, $04, $05, $06, $04, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F   ; $78240
-    .byte $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F   ; $78250
-    .byte $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $2F   ; $78260
-    .byte $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $3A, $3B, $3C, $3D, $3A, $3E   ; $78270
-    .byte $01, $02, $01, $02, $01, $03, $04, $05, $06, $07, $06, $07, $06, $08, $06, $09   ; $78280
-    .byte $0A, $0B, $0A, $0B, $0A, $0C, $0D, $0E, $0F, $10, $0F, $10, $0F, $11, $12, $13   ; $78290
-    .byte $14, $15, $14, $15, $16, $17, $18, $15, $19, $19, $19, $19, $1A, $1B, $1C, $19   ; $782A0
-    .byte $01, $1D, $01, $1E, $1F, $20, $21, $22, $23, $24, $23, $24, $25, $26, $27, $28   ; $782B0
-    .byte $01, $01, $01, $01, $01, $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B   ; $782C0
-    .byte $0C, $0D, $0E, $0F, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B   ; $782D0
-    .byte $1C, $1D, $1E, $1F, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B   ; $782E0
-    .byte $2C, $2D, $2E, $2F, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $3A, $3B   ; $782F0
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $78300
-    .byte $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20   ; $78310
-    .byte $21, $22, $23, $24, $25, $26, $27, $28, $29, $29, $2A, $2B, $2C, $2D, $2E, $2F   ; $78320
-    .byte $29, $29, $29, $29, $29, $29, $30, $31, $29, $29, $32, $29, $33, $32, $34, $35   ; $78330
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $02, $02, $03, $04, $05, $06, $02, $02   ; $78340
-    .byte $07, $08, $09, $0A, $0B, $0C, $07, $0D, $0E, $0F, $10, $11, $12, $13, $0E, $0E   ; $78350
-    .byte $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20, $21, $22, $23   ; $78360
-    .byte $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $2F, $30, $31, $32, $33   ; $78370
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $07, $08   ; $78380
-    .byte $0F, $10, $11, $12, $13, $14, $15, $08, $16, $17, $18, $16, $19, $1A, $07, $08   ; $78390
-    .byte $1B, $1C, $1D, $1E, $1F, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A   ; $783A0
-    .byte $2B, $2C, $2D, $2E, $2F, $30, $31, $32, $16, $33, $34, $16, $16, $35, $36, $37   ; $783B0
-    .byte $01, $02, $03, $03, $03, $04, $05, $03, $06, $07, $03, $03, $08, $09, $0A, $0B   ; $783C0
-    .byte $0C, $03, $0D, $0E, $0F, $10, $11, $12, $13, $03, $14, $15, $16, $17, $18, $03   ; $783D0
-    .byte $19, $03, $1A, $1B, $1C, $1D, $1E, $03, $1F, $1F, $1F, $1F, $1F, $1F, $1F, $20   ; $783E0
-    .byte $21, $21, $21, $21, $21, $21, $21, $22, $21, $21, $21, $21, $21, $21, $21, $23   ; $783F0
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0D, $0F   ; $78400
-    .byte $10, $11, $12, $03, $13, $14, $15, $14, $16, $17, $18, $19, $1A, $1B, $1C, $1D   ; $78410
-    .byte $1E, $1F, $20, $21, $06, $22, $23, $24, $25, $26, $27, $1A, $0E, $28, $29, $2A   ; $78420
-    .byte $2B, $06, $2C, $2D, $2E, $2F, $2E, $30, $0D, $0E, $31, $32, $06, $0D, $0E, $33   ; $78430
-    .byte $01, $02, $03, $04, $05, $06, $01, $07, $08, $09, $08, $0A, $08, $0B, $0C, $0D   ; $78440
-    .byte $0E, $0F, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D   ; $78450
-    .byte $1E, $1F, $20, $21, $22, $23, $1E, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C   ; $78460
-    .byte $2D, $2E, $2F, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $3A, $3B, $3C   ; $78470
-    .byte $01, $01, $01, $01, $02, $03, $01, $01, $01, $01, $01, $01, $04, $05, $01, $01   ; $78480
-    .byte $02, $03, $01, $01, $06, $07, $01, $01, $02, $03, $08, $09, $0A, $0B, $0C, $01   ; $78490
-    .byte $02, $03, $0D, $0E, $01, $0F, $10, $11, $02, $03, $01, $01, $01, $01, $12, $13   ; $784A0
-    .byte $02, $03, $01, $01, $02, $03, $01, $01, $02, $03, $01, $01, $02, $03, $01, $01   ; $784B0
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0D, $0F   ; $784C0
-    .byte $10, $11, $10, $12, $10, $13, $14, $15, $16, $17, $18, $19, $16, $1A, $1B, $19   ; $784D0
-    .byte $1C, $15, $14, $15, $1D, $1E, $1F, $20, $16, $1A, $1B, $21, $22, $23, $24, $23   ; $784E0
-    .byte $25, $26, $27, $15, $1D, $28, $1F, $29, $2A, $2B, $16, $21, $2C, $2D, $24, $2E   ; $784F0
-    .byte $01, $01, $01, $02, $03, $01, $01, $01, $04, $01, $01, $01, $01, $01, $01, $05   ; $78500
-    .byte $06, $07, $08, $09, $0A, $0B, $0C, $0D, $01, $0E, $0F, $10, $11, $12, $13, $14   ; $78510
-    .byte $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20, $21, $22, $23, $24   ; $78520
-    .byte $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $2F, $30, $31, $32, $33, $34   ; $78530
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $78540
-    .byte $11, $12, $13, $14, $02, $02, $15, $16, $17, $18, $19, $1A, $1B, $1C, $02, $02   ; $78550
-    .byte $1D, $1E, $1F, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C   ; $78560
-    .byte $2D, $2E, $2F, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $3A, $3B, $3C   ; $78570
-    .byte $01, $01, $01, $02, $03, $04, $01, $01, $01, $01, $05, $06, $07, $08, $01, $01   ; $78580
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $09, $0A, $0B, $0C, $01, $01, $01   ; $78590
-    .byte $0D, $0E, $0F, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C   ; $785A0
-    .byte $1C, $1C, $1C, $1D, $1E, $1F, $20, $21, $1C, $1C, $22, $23, $24, $24, $25, $26   ; $785B0
-    .byte $01, $02, $03, $04, $05, $06, $03, $04, $07, $08, $03, $04, $05, $09, $03, $04   ; $785C0
-    .byte $0A, $0B, $03, $04, $05, $09, $03, $0C, $0D, $0E, $03, $04, $05, $09, $03, $0F   ; $785D0
-    .byte $10, $11, $03, $04, $05, $09, $03, $0C, $0D, $0E, $03, $04, $05, $09, $03, $12   ; $785E0
-    .byte $10, $13, $03, $04, $05, $09, $03, $0C, $14, $15, $03, $04, $16, $17, $03, $0F   ; $785F0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $02, $03, $04, $02, $03, $04, $02, $03   ; $78600
-    .byte $05, $06, $06, $07, $08, $06, $06, $06, $09, $0A, $0B, $0C, $0D, $0E, $0F, $0A   ; $78610
-    .byte $09, $10, $11, $12, $13, $14, $15, $0A, $16, $17, $18, $19, $1A, $1B, $1C, $1D   ; $78620
-    .byte $1E, $1F, $20, $1E, $1E, $1E, $1E, $1E, $21, $21, $21, $21, $21, $21, $21, $21   ; $78630
-    .byte $01, $01, $02, $03, $04, $05, $06, $03, $01, $01, $01, $01, $07, $08, $09, $01   ; $78640
-    .byte $01, $0A, $0B, $0C, $0D, $0E, $0F, $10, $01, $11, $12, $13, $14, $15, $16, $17   ; $78650
-    .byte $01, $01, $18, $19, $1A, $1B, $01, $01, $01, $01, $1C, $1D, $1E, $1F, $20, $10   ; $78660
-    .byte $21, $22, $23, $24, $03, $03, $03, $25, $26, $27, $28, $10, $01, $01, $01, $01   ; $78670
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $09, $0E, $0F   ; $78680
-    .byte $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F   ; $78690
-    .byte $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $27, $27   ; $786A0
-    .byte $09, $2E, $2F, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $3A, $3B, $3C   ; $786B0
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $09, $0A   ; $786C0
-    .byte $0F, $0F, $10, $11, $12, $13, $0F, $0F, $14, $15, $16, $17, $18, $19, $1A, $1B   ; $786D0
-    .byte $1C, $1D, $1E, $1F, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B   ; $786E0
-    .byte $2C, $2D, $2E, $2F, $30, $31, $32, $33, $34, $35, $34, $35, $34, $35, $34, $35   ; $786F0
-    .byte $01, $02, $02, $02, $03, $03, $03, $02, $02, $04, $05, $06, $02, $02, $02, $03   ; $78700
-    .byte $02, $07, $08, $09, $02, $02, $02, $03, $02, $0A, $0B, $01, $02, $02, $02, $03   ; $78710
-    .byte $03, $02, $02, $02, $0C, $0D, $0E, $02, $03, $02, $0F, $02, $10, $11, $12, $02   ; $78720
-    .byte $03, $13, $14, $02, $15, $16, $17, $02, $02, $03, $03, $03, $02, $02, $02, $0C   ; $78730
-    .byte $01, $02, $01, $02, $01, $03, $04, $03, $05, $06, $05, $06, $05, $07, $08, $07   ; $78740
-    .byte $09, $0A, $09, $0A, $0B, $0C, $0D, $0D, $0E, $0F, $0E, $0F, $10, $11, $12, $13   ; $78750
-    .byte $0A, $09, $0A, $14, $15, $16, $17, $03, $0F, $0E, $0F, $18, $15, $15, $19, $1A   ; $78760
-    .byte $09, $0A, $14, $15, $15, $1B, $1C, $1D, $0E, $0F, $18, $15, $1E, $1F, $20, $21   ; $78770
-    .byte $01, $02, $03, $04, $04, $05, $06, $07, $08, $08, $09, $08, $08, $0A, $0B, $0C   ; $78780
-    .byte $0D, $0D, $0D, $0D, $0D, $0E, $0F, $10, $11, $12, $13, $14, $15, $16, $13, $17   ; $78790
-    .byte $13, $13, $13, $18, $19, $1A, $13, $1B, $1C, $1D, $1E, $1F, $1F, $20, $21, $22   ; $787A0
-    .byte $23, $24, $25, $26, $08, $08, $08, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $2F   ; $787B0
-    .byte $01, $01, $02, $03, $04, $05, $06, $07, $01, $01, $02, $08, $09, $0A, $0B, $0C   ; $787C0
-    .byte $01, $01, $02, $0D, $0E, $0F, $10, $11, $12, $12, $12, $13, $14, $15, $16, $17   ; $787D0
-    .byte $18, $19, $1A, $1B, $1C, $1D, $1E, $0B, $1F, $20, $21, $22, $23, $24, $25, $0B   ; $787E0
-    .byte $26, $27, $28, $27, $29, $2A, $25, $0B, $2B, $2C, $2C, $2C, $2C, $2D, $2E, $0B   ; $787F0
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $78800
-    .byte $11, $12, $11, $12, $13, $12, $11, $12, $14, $15, $16, $17, $18, $19, $1A, $1B   ; $78810
-    .byte $1C, $1D, $1E, $1F, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B   ; $78820
-    .byte $13, $12, $13, $12, $13, $12, $13, $12, $2C, $2D, $2E, $2F, $30, $31, $32, $33   ; $78830
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $78840
-    .byte $02, $03, $01, $04, $05, $06, $01, $01, $07, $08, $01, $09, $0A, $0B, $01, $01   ; $78850
-    .byte $0C, $0D, $01, $0E, $0F, $10, $01, $01, $01, $01, $01, $11, $12, $01, $01, $01   ; $78860
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $78870
-    .byte $01, $02, $03, $04, $05, $06, $07, $01, $03, $03, $08, $03, $03, $09, $0A, $03   ; $78880
-    .byte $03, $0B, $0C, $0D, $0E, $0F, $10, $03, $11, $12, $13, $14, $15, $16, $17, $11   ; $78890
-    .byte $18, $19, $1A, $1A, $1B, $1C, $1D, $18, $1E, $1F, $20, $20, $20, $20, $21, $1E   ; $788A0
-    .byte $22, $23, $24, $25, $26, $27, $28, $22, $29, $29, $29, $29, $29, $29, $29, $29   ; $788B0
-    .byte $01, $02, $03, $04, $05, $01, $02, $03, $01, $06, $07, $08, $09, $01, $06, $07   ; $788C0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $02, $0A, $04, $05, $01, $01, $01   ; $788D0
-    .byte $01, $06, $0B, $0C, $09, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $788E0
-    .byte $01, $02, $03, $04, $05, $01, $01, $01, $01, $06, $07, $08, $09, $01, $01, $01   ; $788F0
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $09, $0B, $0C, $0D, $0E, $0F   ; $78900
-    .byte $10, $11, $12, $13, $14, $15, $16, $17, $09, $18, $19, $0D, $1A, $1B, $09, $1C   ; $78910
-    .byte $1D, $1E, $1F, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $1B   ; $78920
-    .byte $2C, $2D, $2E, $2F, $30, $31, $32, $2D, $33, $34, $35, $36, $37, $38, $39, $3A   ; $78930
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $02, $03, $04, $02, $03, $04, $02, $03   ; $78940
-    .byte $05, $06, $07, $08, $09, $0A, $0B, $05, $0C, $0D, $0E, $0F, $10, $11, $12, $13   ; $78950
-    .byte $14, $15, $16, $17, $18, $19, $12, $13, $1A, $1B, $1C, $1C, $1D, $1E, $1F, $1C   ; $78960
-    .byte $20, $20, $20, $20, $20, $20, $20, $20, $21, $21, $21, $21, $21, $21, $21, $21   ; $78970
-    .byte $01, $01, $01, $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $01, $01, $0B   ; $78980
-    .byte $0C, $0D, $0E, $0F, $10, $11, $12, $13, $14, $15, $16, $14, $14, $17, $16, $14   ; $78990
-    .byte $14, $14, $18, $19, $1A, $14, $14, $14, $14, $14, $1B, $1C, $1D, $14, $14, $14   ; $789A0
-    .byte $1E, $1F, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D   ; $789B0
-    .byte $01, $02, $03, $04, $05, $06, $01, $05, $07, $08, $09, $0A, $0B, $0C, $0D, $0E   ; $789C0
-    .byte $0F, $10, $11, $12, $05, $13, $14, $05, $15, $16, $17, $18, $19, $05, $1A, $05   ; $789D0
-    .byte $1B, $1C, $1D, $1E, $1F, $20, $21, $22, $23, $24, $25, $26, $05, $27, $28, $29   ; $789E0
-    .byte $01, $2A, $05, $01, $05, $05, $01, $2B, $2C, $2D, $2E, $2F, $30, $0C, $31, $0E   ; $789F0
-    .byte $01, $01, $01, $02, $03, $04, $05, $06, $01, $01, $01, $07, $08, $01, $01, $01   ; $78A00
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $09, $09, $09, $09, $09   ; $78A10
-    .byte $09, $09, $09, $0A, $0B, $0C, $01, $01, $01, $01, $0D, $0E, $0F, $10, $11, $01   ; $78A20
-    .byte $12, $13, $14, $15, $16, $17, $18, $13, $19, $19, $1A, $1B, $1C, $1D, $1E, $19   ; $78A30
-    .byte $01, $02, $03, $04, $01, $05, $06, $04, $07, $08, $07, $09, $0A, $0B, $0C, $0D   ; $78A40
-    .byte $0E, $04, $0E, $02, $0F, $0A, $10, $11, $0C, $0B, $12, $08, $13, $14, $13, $15   ; $78A50
-    .byte $16, $17, $01, $04, $0E, $02, $03, $11, $18, $19, $07, $1A, $12, $1B, $07, $1C   ; $78A60
-    .byte $0E, $02, $1D, $1E, $1F, $20, $21, $1F, $22, $23, $24, $25, $26, $27, $28, $28   ; $78A70
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $02, $03, $04, $01, $01   ; $78A80
-    .byte $01, $01, $01, $05, $06, $01, $01, $01, $07, $07, $07, $08, $09, $07, $07, $07   ; $78A90
-    .byte $0A, $0B, $0C, $0D, $0E, $0F, $10, $11, $12, $13, $14, $12, $12, $12, $12, $12   ; $78AA0
-    .byte $01, $01, $01, $15, $16, $17, $01, $01, $01, $01, $01, $15, $16, $17, $01, $01   ; $78AB0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $78AC0
-    .byte $01, $02, $01, $01, $01, $02, $01, $01, $01, $01, $03, $04, $05, $06, $07, $08   ; $78AD0
-    .byte $09, $0A, $0B, $0C, $0D, $0E, $09, $09, $09, $09, $0F, $10, $11, $12, $09, $09   ; $78AE0
-    .byte $09, $13, $14, $15, $16, $17, $09, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20   ; $78AF0
-    .byte $01, $01, $01, $01, $01, $02, $03, $01, $01, $01, $01, $01, $01, $04, $05, $06   ; $78B00
-    .byte $01, $01, $01, $01, $01, $02, $07, $08, $01, $01, $01, $01, $01, $09, $0A, $0B   ; $78B10
-    .byte $0C, $0D, $0E, $0F, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B   ; $78B20
-    .byte $1C, $1D, $1E, $1F, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B   ; $78B30
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0B, $0D, $0E, $0F   ; $78B40
-    .byte $10, $11, $12, $13, $14, $15, $16, $08, $17, $0A, $18, $19, $1A, $1B, $1C, $1D   ; $78B50
-    .byte $07, $02, $1E, $1F, $20, $21, $22, $08, $0E, $23, $24, $25, $26, $27, $09, $1D   ; $78B60
-    .byte $28, $29, $2A, $2B, $2C, $2D, $2E, $2F, $30, $23, $31, $32, $33, $34, $35, $36   ; $78B70
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $78B80
-    .byte $11, $11, $11, $11, $11, $11, $11, $11, $12, $13, $11, $11, $11, $11, $11, $11   ; $78B90
-    .byte $15, $16, $17, $18, $19, $1A, $1B, $1C, $1E, $1F, $20, $21, $22, $23, $24, $25   ; $78BA0
-    .byte $26, $27, $28, $29, $2A, $2B, $2C, $27, $2D, $2E, $2F, $30, $31, $2E, $32, $2E   ; $78BB0
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $78BC0
-    .byte $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20   ; $78BD0
-    .byte $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $2F, $30   ; $78BE0
-    .byte $31, $32, $33, $34, $35, $36, $37, $38, $01, $39, $3A, $3B, $3C, $3D, $3E, $3D   ; $78BF0
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $78C00
-    .byte $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20   ; $78C10
-    .byte $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $2F, $30   ; $78C20
-    .byte $31, $32, $33, $34, $05, $35, $36, $37, $38, $39, $3A, $3B, $3C, $3D, $0F, $3E   ; $78C30
-    .byte $01, $02, $03, $04, $05, $06, $01, $07, $08, $09, $0A, $0B, $01, $01, $01, $0C   ; $78C40
-    .byte $04, $0D, $06, $0B, $01, $01, $01, $0E, $0B, $0B, $01, $0B, $01, $0F, $10, $0E   ; $78C50
-    .byte $11, $11, $11, $11, $11, $11, $11, $11, $12, $13, $14, $15, $16, $15, $15, $15   ; $78C60
-    .byte $01, $17, $01, $01, $18, $19, $01, $01, $1A, $1B, $1C, $1D, $1E, $1F, $1C, $1D   ; $78C70
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $02, $02, $02, $03, $04, $05, $06, $02   ; $78C80
-    .byte $02, $02, $02, $07, $08, $09, $0A, $02, $02, $02, $02, $0B, $0C, $0D, $0E, $0F   ; $78C90
-    .byte $0F, $10, $02, $02, $11, $02, $0F, $12, $13, $14, $15, $16, $17, $18, $19, $1A   ; $78CA0
-    .byte $1B, $1C, $1D, $1E, $1F, $20, $21, $1B, $1B, $22, $23, $24, $25, $26, $27, $1B   ; $78CB0
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $01, $09, $0A, $0B, $0C, $0D, $0E, $0F   ; $78CC0
-    .byte $01, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E   ; $78CD0
-    .byte $1F, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E   ; $78CE0
-    .byte $01, $2F, $30, $31, $32, $33, $07, $34, $01, $09, $35, $36, $37, $38, $0E, $0F   ; $78CF0
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $78D00
-    .byte $11, $12, $13, $14, $15, $16, $17, $17, $18, $19, $1A, $1B, $1C, $1D, $17, $1E   ; $78D10
-    .byte $1F, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $17, $17   ; $78D20
-    .byte $2D, $2E, $2F, $30, $31, $32, $17, $17, $33, $34, $35, $36, $37, $38, $17, $17   ; $78D30
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $78D40
-    .byte $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20   ; $78D50
-    .byte $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $2F, $2F   ; $78D60
-    .byte $30, $31, $32, $33, $34, $30, $30, $30, $35, $35, $36, $37, $38, $35, $35, $35   ; $78D70
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $78D80
-    .byte $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0A, $0A, $0B, $0C, $0D, $0E, $0F   ; $78D90
-    .byte $0A, $0A, $0A, $10, $11, $12, $0A, $0A, $0A, $0A, $0A, $13, $14, $0A, $0A, $0A   ; $78DA0
-    .byte $0A, $0A, $0A, $15, $16, $0A, $0A, $0A, $17, $18, $19, $1A, $1B, $1C, $19, $1D   ; $78DB0
-    .byte $01, $02, $03, $04, $05, $06, $07, $07, $08, $09, $0A, $0B, $0C, $0D, $07, $07   ; $78DC0
-    .byte $0E, $0F, $10, $11, $12, $13, $07, $07, $14, $15, $16, $17, $18, $19, $07, $07   ; $78DD0
-    .byte $07, $1A, $1B, $1C, $07, $07, $07, $07, $07, $07, $1D, $1E, $07, $07, $07, $07   ; $78DE0
-    .byte $1F, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $27, $2B, $27, $2C   ; $78DF0
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $07, $0F   ; $78E00
-    .byte $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $15, $1A, $1B, $1C, $1D, $1E   ; $78E10
-    .byte $1F, $20, $08, $08, $08, $08, $21, $22, $08, $08, $08, $08, $08, $08, $08, $23   ; $78E20
-    .byte $24, $25, $24, $25, $26, $27, $28, $29, $08, $08, $08, $08, $08, $2A, $2B, $2B   ; $78E30
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $78E40
-    .byte $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20   ; $78E50
-    .byte $21, $22, $23, $24, $25, $26, $27, $28, $29, $29, $2A, $2B, $2C, $29, $29, $29   ; $78E60
-    .byte $2D, $2E, $2F, $30, $31, $32, $33, $32, $34, $35, $36, $37, $38, $35, $34, $35   ; $78E70
-    .byte $01, $01, $02, $03, $04, $05, $01, $01, $06, $01, $07, $08, $09, $0A, $01, $0B   ; $78E80
-    .byte $0C, $01, $0D, $0E, $0F, $10, $01, $11, $12, $01, $13, $14, $15, $16, $01, $17   ; $78E90
-    .byte $01, $01, $18, $19, $1A, $1B, $01, $01, $06, $01, $1C, $1D, $1E, $1F, $01, $01   ; $78EA0
-    .byte $0C, $01, $20, $21, $22, $23, $01, $24, $12, $01, $25, $26, $27, $28, $01, $17   ; $78EB0
-    .byte $01, $02, $02, $03, $04, $05, $06, $07, $08, $02, $02, $09, $0A, $0B, $0C, $0D   ; $78EC0
-    .byte $02, $02, $02, $0E, $0F, $10, $11, $12, $02, $13, $14, $15, $16, $17, $18, $19   ; $78ED0
-    .byte $1A, $1B, $1C, $1D, $1E, $1F, $20, $21, $22, $23, $23, $24, $25, $26, $27, $28   ; $78EE0
-    .byte $29, $2A, $2A, $2B, $2C, $2D, $2E, $12, $2F, $2F, $2F, $2F, $2F, $2D, $1A, $02   ; $78EF0
-    .byte $01, $02, $03, $04, $05, $06, $01, $01, $01, $07, $08, $09, $0A, $0B, $01, $01   ; $78F00
-    .byte $0C, $0D, $0E, $0F, $10, $01, $01, $01, $11, $12, $13, $14, $15, $01, $01, $01   ; $78F10
-    .byte $01, $01, $16, $17, $18, $19, $01, $01, $01, $01, $1A, $1B, $1C, $1D, $01, $01   ; $78F20
-    .byte $01, $1E, $01, $1F, $01, $20, $01, $21, $22, $23, $24, $25, $26, $23, $27, $28   ; $78F30
-    .byte $01, $01, $02, $03, $04, $05, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $78F40
-    .byte $06, $07, $01, $01, $01, $01, $08, $09, $0A, $0B, $0A, $0A, $0A, $0A, $0A, $0C   ; $78F50
-    .byte $0D, $0E, $0F, $10, $11, $0D, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B   ; $78F60
-    .byte $1C, $1D, $1E, $1F, $1F, $1E, $20, $21, $22, $23, $24, $24, $24, $24, $25, $26   ; $78F70
-    .byte $01, $02, $03, $04, $05, $06, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F   ; $78F80
-    .byte $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F   ; $78F90
-    .byte $20, $21, $20, $20, $20, $22, $23, $24, $25, $26, $27, $28, $20, $29, $2A, $2B   ; $78FA0
-    .byte $2C, $2D, $2E, $2F, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $3A, $3B   ; $78FB0
-    .byte $01, $02, $03, $04, $01, $01, $05, $05, $01, $06, $07, $08, $01, $01, $05, $05   ; $78FC0
-    .byte $05, $09, $0A, $0B, $0C, $0D, $0E, $0F, $05, $05, $01, $01, $05, $10, $11, $01   ; $78FD0
-    .byte $01, $01, $05, $05, $01, $12, $13, $05, $01, $01, $05, $05, $01, $01, $05, $05   ; $78FE0
-    .byte $05, $05, $01, $01, $05, $05, $01, $01, $05, $05, $01, $01, $05, $05, $01, $01   ; $78FF0
-    .byte $01, $01, $01, $01, $01, $01, $02, $01, $03, $03, $03, $03, $03, $03, $03, $03   ; $79000
-    .byte $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10, $11, $12, $13   ; $79010
-    .byte $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20, $21, $22, $23   ; $79020
-    .byte $24, $25, $26, $27, $28, $28, $29, $28, $2A, $2B, $2C, $2D, $28, $28, $28, $28   ; $79030
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $79040
-    .byte $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20   ; $79050
-    .byte $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $2F, $30   ; $79060
-    .byte $31, $32, $33, $34, $35, $36, $37, $38, $39, $39, $3A, $3B, $3C, $3D, $3E, $39   ; $79070
-    .byte $01, $02, $03, $04, $05, $05, $06, $07, $08, $09, $09, $0A, $0B, $05, $0C, $09   ; $79080
-    .byte $0D, $09, $0E, $0F, $10, $11, $05, $12, $13, $09, $14, $15, $16, $17, $18, $05   ; $79090
-    .byte $05, $19, $1A, $1B, $1C, $1D, $05, $05, $05, $05, $1E, $1F, $20, $21, $05, $05   ; $790A0
-    .byte $22, $23, $24, $25, $05, $05, $05, $05, $26, $27, $28, $29, $05, $05, $05, $05   ; $790B0
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $790C0
-    .byte $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1D, $1E   ; $790D0
-    .byte $1F, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E   ; $790E0
-    .byte $2F, $30, $31, $32, $33, $34, $35, $34, $36, $37, $38, $39, $3A, $3B, $3C, $3D   ; $790F0
-    .byte $01, $02, $03, $04, $05, $06, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0B, $0C   ; $79100
-    .byte $03, $04, $01, $02, $05, $06, $05, $06, $09, $0A, $07, $08, $0B, $0D, $0B, $0C   ; $79110
-    .byte $05, $06, $05, $06, $0E, $0F, $05, $06, $0B, $0C, $0B, $0C, $0B, $0C, $0B, $0C   ; $79120
-    .byte $05, $06, $05, $06, $05, $06, $05, $06, $0B, $0C, $0B, $0C, $0B, $0C, $0B, $0C   ; $79130
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $09, $0F   ; $79140
-    .byte $10, $11, $12, $13, $14, $15, $16, $11, $17, $18, $19, $1A, $1B, $1C, $1D, $1E   ; $79150
-    .byte $1F, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E   ; $79160
-    .byte $2F, $30, $31, $32, $33, $34, $01, $02, $35, $36, $37, $38, $39, $3A, $09, $3B   ; $79170
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $79180
-    .byte $11, $12, $13, $14, $15, $16, $17, $14, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F   ; $79190
-    .byte $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $0D, $0E, $0F, $2C   ; $791A0
-    .byte $2D, $2E, $2F, $30, $31, $16, $17, $14, $32, $32, $33, $34, $32, $35, $1E, $36   ; $791B0
-    .byte $01, $02, $03, $04, $05, $06, $02, $02, $07, $08, $09, $0A, $0B, $0C, $0D, $02   ; $791C0
-    .byte $0E, $0F, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D   ; $791D0
-    .byte $02, $02, $03, $1E, $1F, $06, $01, $02, $02, $20, $21, $22, $23, $24, $25, $02   ; $791E0
-    .byte $26, $27, $28, $29, $0B, $2A, $2B, $2C, $2D, $2E, $03, $2F, $30, $31, $32, $1D   ; $791F0
-    .byte $01, $02, $01, $02, $03, $03, $01, $02, $04, $05, $04, $05, $03, $03, $04, $05   ; $79200
-    .byte $03, $03, $06, $07, $08, $09, $01, $02, $03, $03, $0A, $0B, $0C, $0D, $04, $05   ; $79210
-    .byte $01, $02, $06, $07, $0E, $0F, $03, $03, $04, $05, $0A, $0B, $03, $03, $03, $03   ; $79220
-    .byte $01, $02, $03, $03, $01, $02, $01, $02, $04, $05, $03, $03, $04, $05, $04, $05   ; $79230
-    .byte $01, $02, $03, $03, $03, $04, $01, $01, $01, $05, $06, $07, $07, $08, $01, $01   ; $79240
-    .byte $01, $05, $09, $07, $07, $0A, $01, $01, $0B, $0C, $0D, $0D, $0D, $0E, $0B, $0B   ; $79250
-    .byte $0F, $10, $11, $12, $13, $14, $15, $16, $17, $17, $17, $17, $17, $18, $18, $18   ; $79260
-    .byte $19, $19, $19, $19, $19, $19, $19, $19, $1A, $1A, $1A, $1A, $1A, $1A, $1A, $1A   ; $79270
-    .byte $01, $02, $03, $03, $03, $03, $04, $05, $06, $07, $08, $03, $03, $03, $03, $09   ; $79280
-    .byte $0A, $0B, $0C, $0D, $03, $03, $03, $0E, $0F, $10, $11, $12, $13, $14, $15, $16   ; $79290
-    .byte $03, $03, $17, $18, $19, $1A, $03, $1B, $03, $03, $1C, $1D, $1E, $1F, $03, $03   ; $792A0
-    .byte $03, $03, $20, $21, $22, $23, $03, $24, $03, $03, $03, $03, $03, $03, $25, $26   ; $792B0
-    .byte $02, $03, $03, $04, $05, $06, $07, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F   ; $792C0
-    .byte $10, $11, $12, $13, $14, $15, $16, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E   ; $792D0
-    .byte $1F, $20, $21, $22, $23, $24, $25, $26, $03, $03, $03, $27, $28, $29, $03, $03   ; $792E0
-    .byte $2A, $2B, $2C, $2D, $2E, $2F, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39   ; $792F0
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $79300
-    .byte $11, $12, $13, $14, $15, $16, $07, $08, $17, $18, $19, $1A, $1B, $1C, $0F, $10   ; $79310
-    .byte $07, $08, $15, $1D, $1E, $12, $03, $04, $0F, $10, $1B, $1C, $1F, $18, $0B, $0C   ; $79320
-    .byte $07, $08, $07, $08, $03, $04, $03, $04, $0F, $10, $0F, $10, $0B, $0C, $0B, $0C   ; $79330
-    .byte $01, $01, $01, $01, $02, $03, $04, $05, $01, $01, $01, $01, $06, $07, $08, $09   ; $79340
-    .byte $0A, $0B, $0C, $01, $0D, $0E, $0F, $10, $11, $12, $13, $01, $14, $15, $16, $17   ; $79350
-    .byte $01, $18, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $79360
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $19, $1A, $19, $1B, $19, $1A, $19, $1B   ; $79370
-    .byte $01, $02, $03, $04, $05, $06, $01, $01, $01, $07, $08, $09, $0A, $0B, $0C, $01   ; $79380
-    .byte $01, $0D, $0E, $0F, $10, $11, $12, $01, $01, $13, $14, $15, $16, $17, $18, $01   ; $79390
-    .byte $19, $1A, $1B, $1C, $1D, $1E, $1F, $01, $20, $21, $22, $01, $01, $01, $01, $01   ; $793A0
-    .byte $23, $24, $25, $01, $01, $01, $01, $01, $26, $17, $27, $01, $01, $01, $01, $01   ; $793B0
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $793C0
-    .byte $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20   ; $793D0
-    .byte $21, $22, $23, $24, $25, $26, $27, $28, $29, $29, $2A, $2B, $2C, $2D, $2E, $2F   ; $793E0
-    .byte $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $3A, $3B, $3C, $3D, $3C, $3E   ; $793F0
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $0A, $0B, $0C, $0D, $0E, $0F, $10, $11   ; $79400
-    .byte $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20, $21   ; $79410
-    .byte $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $2F, $30, $31   ; $79420
-    .byte $32, $33, $34, $35, $36, $37, $38, $39, $3A, $3B, $3C, $3D, $3E, $3F, $40, $41   ; $79430
-    .byte $01, $02, $03, $02, $02, $02, $02, $02, $04, $05, $06, $02, $02, $02, $02, $02   ; $79440
-    .byte $07, $08, $02, $02, $09, $02, $02, $02, $02, $02, $02, $0A, $0B, $02, $02, $02   ; $79450
-    .byte $0C, $0D, $0E, $02, $0F, $02, $02, $02, $10, $11, $12, $13, $02, $02, $02, $02   ; $79460
-    .byte $02, $14, $15, $16, $02, $02, $02, $02, $02, $17, $18, $19, $1A, $02, $02, $02   ; $79470
-    .byte $01, $02, $01, $03, $01, $04, $01, $05, $06, $07, $08, $09, $08, $0A, $0B, $0C   ; $79480
-    .byte $01, $0D, $01, $0E, $01, $0F, $10, $01, $01, $11, $12, $13, $01, $14, $15, $01   ; $79490
-    .byte $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20, $21, $22, $23, $24, $25   ; $794A0
-    .byte $01, $26, $01, $27, $28, $29, $2A, $01, $01, $2B, $01, $2C, $2D, $2E, $2F, $30   ; $794B0
-    .byte $01, $01, $02, $03, $04, $05, $06, $06, $01, $01, $07, $08, $09, $0A, $06, $06   ; $794C0
-    .byte $04, $05, $0B, $0C, $04, $05, $0D, $0E, $09, $0A, $0F, $10, $09, $0A, $11, $12   ; $794D0
-    .byte $04, $05, $13, $14, $04, $05, $15, $16, $09, $0A, $06, $06, $09, $0A, $06, $06   ; $794E0
-    .byte $04, $05, $06, $06, $04, $05, $06, $06, $09, $0A, $06, $06, $09, $0A, $06, $06   ; $794F0
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $79500
-    .byte $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20   ; $79510
-    .byte $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $2F, $30   ; $79520
-    .byte $31, $32, $33, $34, $35, $36, $37, $38, $01, $39, $3A, $3B, $3C, $3D, $37, $3E   ; $79530
-    .byte $01, $01, $01, $02, $03, $03, $03, $03, $01, $01, $01, $02, $03, $03, $03, $03   ; $79540
-    .byte $01, $04, $05, $02, $03, $03, $03, $03, $06, $07, $08, $09, $03, $03, $03, $03   ; $79550
-    .byte $0A, $0B, $0C, $0D, $0E, $03, $03, $03, $0F, $10, $11, $02, $03, $03, $03, $03   ; $79560
-    .byte $01, $01, $01, $02, $03, $03, $03, $03, $01, $01, $01, $02, $03, $03, $03, $03   ; $79570
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $02, $03, $01, $01   ; $79580
-    .byte $01, $01, $01, $01, $04, $05, $01, $01, $01, $01, $01, $01, $06, $07, $01, $01   ; $79590
-    .byte $01, $08, $09, $01, $01, $01, $01, $0A, $01, $0B, $0C, $01, $01, $0D, $0E, $0F   ; $795A0
-    .byte $10, $11, $12, $11, $13, $14, $15, $16, $17, $18, $19, $1A, $1A, $1B, $1A, $1C   ; $795B0
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $795C0
-    .byte $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20   ; $795D0
-    .byte $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $2F, $30   ; $795E0
-    .byte $31, $32, $33, $34, $35, $36, $37, $38, $39, $3A, $3B, $3C, $3D, $3E, $3F, $39   ; $795F0
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $79600
-    .byte $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20   ; $79610
-    .byte $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $2F, $30   ; $79620
-    .byte $31, $32, $33, $34, $35, $36, $37, $38, $19, $39, $3A, $3B, $19, $3C, $3D, $3E   ; $79630
-    .byte $01, $01, $01, $01, $01, $01, $02, $03, $04, $04, $04, $04, $04, $04, $05, $06   ; $79640
-    .byte $07, $08, $09, $0A, $0A, $0B, $0C, $07, $07, $07, $0D, $0E, $0F, $10, $0B, $0C   ; $79650
-    .byte $0C, $07, $11, $12, $13, $14, $0A, $0B, $15, $16, $17, $18, $19, $1A, $1B, $1C   ; $79660
-    .byte $1D, $1D, $1E, $1F, $20, $21, $1D, $22, $23, $24, $25, $26, $26, $27, $28, $29   ; $79670
-    .byte $01, $02, $03, $04, $01, $02, $05, $04, $06, $07, $08, $09, $06, $07, $08, $09   ; $79680
-    .byte $0A, $0B, $0C, $0D, $0E, $0F, $10, $11, $12, $13, $14, $15, $13, $16, $17, $13   ; $79690
-    .byte $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20, $21, $22, $23, $24, $25, $26, $27   ; $796A0
-    .byte $28, $29, $2A, $2B, $2C, $2D, $2E, $2F, $30, $31, $32, $33, $34, $35, $36, $37   ; $796B0
-    .byte $01, $02, $03, $04, $01, $05, $06, $07, $08, $09, $0A, $0B, $08, $0C, $0D, $0E   ; $796C0
-    .byte $0F, $10, $11, $12, $0F, $13, $14, $15, $15, $15, $16, $17, $18, $19, $15, $15   ; $796D0
-    .byte $15, $15, $15, $1A, $1B, $1C, $15, $15, $15, $1D, $1E, $1F, $20, $21, $15, $15   ; $796E0
-    .byte $15, $22, $23, $24, $25, $26, $15, $15, $15, $15, $15, $15, $15, $15, $15, $15   ; $796F0
-    .byte $01, $02, $03, $04, $05, $06, $04, $04, $04, $04, $07, $04, $08, $09, $0A, $0B   ; $79700
-    .byte $04, $04, $04, $04, $0C, $0D, $0E, $0F, $10, $11, $12, $04, $13, $01, $02, $03   ; $79710
-    .byte $14, $15, $16, $04, $04, $04, $04, $07, $17, $18, $19, $04, $04, $04, $04, $04   ; $79720
-    .byte $1A, $1B, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04   ; $79730
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $07, $0F   ; $79740
-    .byte $10, $11, $12, $13, $14, $15, $16, $17, $18, $18, $19, $1A, $1B, $1C, $1D, $1E   ; $79750
-    .byte $1F, $1F, $1F, $20, $21, $22, $23, $24, $1F, $1F, $1F, $25, $26, $27, $1F, $1F   ; $79760
-    .byte $1F, $1F, $1F, $28, $29, $2A, $1F, $1F, $2B, $2C, $2D, $2E, $2F, $30, $31, $32   ; $79770
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $0A   ; $79780
-    .byte $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F   ; $79790
-    .byte $20, $21, $22, $23, $24, $25, $26, $0D, $27, $28, $29, $2A, $2B, $2C, $2D, $2E   ; $797A0
-    .byte $2F, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $3A, $3B, $3C, $3D, $38   ; $797B0
-    .byte $01, $02, $03, $04, $05, $05, $05, $05, $06, $07, $08, $09, $0A, $05, $05, $05   ; $797C0
-    .byte $0B, $0C, $0D, $0E, $05, $0F, $10, $05, $11, $12, $13, $05, $14, $15, $16, $17   ; $797D0
-    .byte $18, $19, $1A, $1B, $05, $05, $1C, $1D, $1E, $1F, $20, $21, $05, $05, $22, $23   ; $797E0
-    .byte $24, $25, $24, $26, $27, $27, $28, $27, $29, $2A, $2B, $2C, $2D, $2E, $2F, $30   ; $797F0
-    .byte $01, $01, $01, $01, $02, $03, $04, $01, $05, $06, $06, $07, $08, $09, $0A, $0B   ; $79800
-    .byte $0C, $05, $06, $06, $0D, $0E, $09, $0A, $0E, $0C, $0F, $10, $11, $12, $0E, $13   ; $79810
-    .byte $0E, $0E, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $1A, $20   ; $79820
-    .byte $21, $22, $23, $24, $25, $26, $27, $28, $28, $28, $28, $28, $28, $29, $26, $27   ; $79830
-    .byte $01, $02, $01, $02, $03, $04, $05, $06, $07, $08, $07, $08, $07, $08, $05, $05   ; $79840
-    .byte $09, $0A, $0B, $0C, $0D, $0E, $05, $0F, $10, $11, $12, $13, $14, $15, $16, $17   ; $79850
-    .byte $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20, $21, $22, $23, $24, $25, $26, $27   ; $79860
-    .byte $28, $29, $2A, $2B, $2C, $2D, $2E, $2F, $05, $05, $30, $31, $32, $33, $05, $05   ; $79870
-    .byte $01, $01, $02, $03, $04, $05, $01, $01, $01, $01, $06, $07, $08, $09, $01, $01   ; $79880
-    .byte $01, $01, $0A, $01, $0B, $0C, $01, $01, $0D, $01, $01, $01, $01, $01, $0E, $0F   ; $79890
-    .byte $10, $01, $01, $01, $01, $01, $11, $12, $13, $01, $01, $01, $01, $01, $14, $15   ; $798A0
-    .byte $01, $01, $16, $17, $01, $01, $01, $01, $01, $01, $18, $19, $1A, $01, $01, $01   ; $798B0
-    .byte $01, $02, $03, $04, $04, $05, $06, $01, $01, $01, $02, $03, $07, $08, $05, $06   ; $798C0
-    .byte $06, $01, $01, $09, $0A, $0B, $04, $05, $05, $0C, $0D, $0E, $0F, $10, $11, $04   ; $798D0
-    .byte $12, $13, $12, $14, $15, $16, $17, $12, $18, $18, $18, $18, $19, $1A, $18, $18   ; $798E0
-    .byte $18, $18, $18, $1B, $1C, $1D, $18, $18, $1E, $1F, $20, $21, $21, $21, $21, $21   ; $798F0
-    .byte $01, $02, $02, $03, $04, $05, $06, $07, $07, $01, $02, $02, $03, $04, $05, $06   ; $79900
-    .byte $06, $08, $09, $0A, $02, $03, $04, $05, $05, $0B, $0C, $0D, $02, $02, $03, $04   ; $79910
-    .byte $0E, $0F, $10, $0E, $0E, $0E, $0E, $0E, $11, $12, $13, $14, $14, $14, $14, $14   ; $79920
-    .byte $14, $14, $14, $14, $14, $14, $14, $14, $15, $15, $16, $17, $18, $19, $15, $15   ; $79930
-    .byte $01, $02, $03, $01, $01, $01, $01, $01, $01, $04, $05, $01, $01, $06, $07, $01   ; $79940
-    .byte $01, $08, $09, $01, $01, $0A, $0B, $01, $01, $0C, $0D, $01, $01, $0E, $0F, $01   ; $79950
-    .byte $01, $01, $01, $10, $11, $12, $01, $01, $01, $01, $01, $13, $14, $15, $01, $01   ; $79960
-    .byte $01, $01, $01, $16, $17, $18, $01, $01, $01, $01, $01, $01, $01, $19, $01, $01   ; $79970
-    .byte $01, $02, $03, $03, $03, $03, $03, $03, $04, $05, $06, $03, $07, $08, $09, $03   ; $79980
-    .byte $03, $0A, $0B, $03, $0C, $0D, $0E, $03, $03, $0F, $03, $03, $10, $11, $12, $03   ; $79990
-    .byte $03, $13, $03, $03, $03, $14, $03, $03, $03, $03, $03, $03, $15, $16, $17, $03   ; $799A0
-    .byte $03, $03, $03, $03, $18, $19, $1A, $03, $03, $03, $03, $03, $03, $1B, $1C, $03   ; $799B0
-    .byte $01, $02, $01, $03, $04, $05, $06, $07, $08, $09, $08, $0A, $0B, $0C, $0D, $0E   ; $799C0
-    .byte $0F, $10, $0F, $11, $12, $13, $14, $15, $16, $17, $16, $18, $19, $1A, $1B, $1C   ; $799D0
-    .byte $1D, $1D, $1D, $1D, $1D, $1D, $1D, $1D, $1D, $1D, $1D, $1D, $1D, $1D, $1D, $1D   ; $799E0
-    .byte $1E, $1F, $20, $21, $22, $1D, $1D, $1D, $23, $24, $25, $26, $27, $1D, $1D, $1D   ; $799F0
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $0A, $0B, $0C, $0D, $0E, $0F, $10, $11   ; $79A00
-    .byte $12, $13, $14, $15, $16, $17, $18, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $1F   ; $79A10
-    .byte $20, $21, $22, $22, $23, $24, $25, $26, $27, $28, $29, $29, $29, $29, $29, $29   ; $79A20
-    .byte $2A, $08, $2B, $2C, $2D, $2E, $2F, $2C, $30, $31, $32, $33, $30, $31, $32, $33   ; $79A30
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $79A40
-    .byte $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20   ; $79A50
-    .byte $19, $19, $19, $19, $21, $22, $23, $24, $25, $25, $26, $27, $28, $29, $2A, $2B   ; $79A60
-    .byte $2C, $08, $2D, $2E, $2F, $30, $31, $32, $33, $34, $35, $36, $37, $38, $35, $39   ; $79A70
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $79A80
-    .byte $01, $01, $01, $01, $01, $02, $03, $04, $01, $01, $01, $01, $05, $06, $07, $08   ; $79A90
-    .byte $01, $09, $0A, $0B, $01, $01, $01, $0C, $01, $01, $0D, $01, $01, $0E, $0F, $10   ; $79AA0
-    .byte $11, $01, $01, $12, $13, $14, $15, $16, $17, $18, $11, $19, $1A, $1B, $1C, $1D   ; $79AB0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $79AC0
-    .byte $02, $01, $01, $03, $04, $01, $01, $01, $05, $05, $06, $07, $08, $09, $05, $05   ; $79AD0
-    .byte $01, $01, $0A, $0B, $0C, $0D, $01, $01, $0E, $0E, $0F, $10, $11, $12, $13, $0E   ; $79AE0
-    .byte $14, $14, $15, $16, $17, $18, $19, $14, $1A, $1A, $1A, $1B, $1C, $1A, $1A, $1A   ; $79AF0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $02, $02, $02, $02, $02, $02, $02, $02   ; $79B00
-    .byte $03, $04, $04, $05, $06, $07, $07, $08, $08, $09, $0A, $0B, $0C, $0D, $07, $07   ; $79B10
-    .byte $07, $0E, $0F, $10, $04, $05, $0D, $07, $07, $11, $12, $13, $14, $15, $16, $17   ; $79B20
-    .byte $0D, $18, $19, $1A, $1B, $1C, $1C, $1C, $05, $1D, $1E, $1F, $20, $21, $21, $22   ; $79B30
-    .byte $01, $02, $03, $04, $05, $06, $07, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F   ; $79B40
-    .byte $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F   ; $79B50
-    .byte $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $2F   ; $79B60
-    .byte $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $3A, $3B, $3C, $3D, $3E, $3F   ; $79B70
-    .byte $01, $02, $03, $03, $03, $04, $05, $06, $03, $07, $03, $03, $03, $08, $09, $0A   ; $79B80
-    .byte $0B, $0C, $0D, $03, $0E, $03, $0F, $03, $10, $11, $03, $12, $13, $14, $03, $03   ; $79B90
-    .byte $15, $16, $17, $18, $19, $03, $1A, $1B, $03, $1C, $03, $1D, $03, $1E, $1F, $20   ; $79BA0
-    .byte $21, $22, $23, $03, $03, $24, $25, $26, $27, $28, $29, $03, $03, $2A, $2B, $2C   ; $79BB0
-    .byte $01, $01, $01, $01, $02, $03, $04, $04, $04, $04, $04, $04, $05, $06, $04, $04   ; $79BC0
-    .byte $04, $07, $08, $09, $04, $0A, $04, $04, $04, $04, $0B, $0C, $04, $0A, $04, $04   ; $79BD0
-    .byte $04, $04, $0D, $0E, $0F, $10, $04, $04, $04, $04, $04, $04, $11, $12, $04, $04   ; $79BE0
-    .byte $04, $04, $04, $04, $13, $14, $04, $04, $04, $04, $04, $04, $15, $16, $04, $04   ; $79BF0
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $08, $01, $02, $03, $04, $05, $06, $07   ; $79C00
-    .byte $07, $08, $01, $09, $0A, $04, $05, $06, $06, $07, $0B, $0C, $0D, $0E, $04, $05   ; $79C10
-    .byte $0F, $0F, $10, $11, $12, $13, $0F, $0F, $14, $14, $15, $16, $17, $18, $14, $14   ; $79C20
-    .byte $14, $14, $14, $14, $19, $1A, $1B, $14, $1C, $1C, $1C, $1C, $1D, $1E, $1F, $20   ; $79C30
-    .byte $01, $02, $03, $04, $01, $02, $03, $04, $05, $06, $07, $08, $05, $06, $07, $08   ; $79C40
-    .byte $09, $0A, $0B, $0C, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10, $0D, $0E, $0F, $10   ; $79C50
-    .byte $11, $12, $13, $04, $14, $15, $16, $04, $17, $18, $19, $08, $1A, $1B, $1C, $08   ; $79C60
-    .byte $1D, $1E, $1F, $0C, $20, $21, $22, $0C, $23, $24, $25, $10, $0D, $0E, $0F, $10   ; $79C70
-    .byte $01, $02, $03, $04, $03, $04, $05, $01, $06, $07, $08, $09, $0A, $0B, $0C, $0D   ; $79C80
-    .byte $0E, $0F, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D   ; $79C90
-    .byte $0E, $0F, $1E, $1F, $20, $21, $22, $23, $16, $17, $24, $25, $26, $13, $27, $28   ; $79CA0
-    .byte $29, $2A, $2B, $2C, $2D, $2E, $2F, $30, $01, $31, $32, $33, $32, $33, $34, $01   ; $79CB0
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $79CC0
-    .byte $11, $12, $13, $14, $15, $16, $11, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $11   ; $79CD0
-    .byte $1F, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E   ; $79CE0
-    .byte $2F, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $3A, $3B, $3C, $3D, $3E   ; $79CF0
-    .byte $01, $02, $03, $04, $05, $06, $01, $02, $07, $08, $09, $0A, $0B, $0C, $07, $08   ; $79D00
-    .byte $0D, $0E, $0F, $10, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B   ; $79D10
-    .byte $1C, $1D, $1E, $1F, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B   ; $79D20
-    .byte $2C, $2D, $2E, $2F, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $3A, $3B   ; $79D30
-    .byte $01, $02, $03, $04, $05, $06, $07, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F   ; $79D40
-    .byte $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F   ; $79D50
-    .byte $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $28   ; $79D60
-    .byte $2F, $2F, $2F, $30, $31, $32, $2F, $2F, $2F, $2F, $2F, $33, $34, $2F, $2F, $2F   ; $79D70
-    .byte $01, $02, $03, $04, $04, $04, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D   ; $79D80
-    .byte $0E, $0F, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D   ; $79D90
-    .byte $1E, $1F, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $2A, $2B, $2C, $2D   ; $79DA0
-    .byte $2E, $2F, $30, $30, $31, $32, $33, $34, $35, $36, $37, $37, $38, $39, $3A, $3B   ; $79DB0
-    .byte $01, $02, $03, $04, $05, $04, $05, $06, $06, $07, $08, $09, $0A, $0B, $0C, $06   ; $79DC0
-    .byte $0D, $0E, $0F, $10, $11, $12, $13, $06, $14, $15, $16, $17, $18, $19, $06, $06   ; $79DD0
-    .byte $06, $06, $1A, $1B, $06, $06, $06, $06, $04, $05, $1C, $1D, $1E, $06, $06, $1F   ; $79DE0
-    .byte $06, $20, $21, $22, $23, $24, $25, $26, $06, $06, $06, $27, $06, $28, $29, $2A   ; $79DF0
-    .byte $01, $02, $02, $03, $04, $02, $02, $02, $02, $02, $02, $05, $06, $02, $02, $02   ; $79E00
-    .byte $02, $02, $02, $07, $08, $02, $02, $02, $02, $02, $02, $09, $0A, $02, $02, $02   ; $79E10
-    .byte $02, $02, $02, $0B, $0C, $02, $02, $02, $02, $02, $0D, $0E, $0F, $10, $02, $02   ; $79E20
-    .byte $02, $02, $11, $12, $13, $14, $02, $02, $02, $02, $02, $02, $15, $02, $02, $02   ; $79E30
-    .byte $01, $02, $03, $01, $01, $01, $01, $01, $04, $05, $06, $07, $08, $09, $09, $09   ; $79E40
-    .byte $0A, $0B, $0C, $0D, $0D, $0E, $0E, $0F, $10, $11, $12, $0D, $0D, $13, $14, $15   ; $79E50
-    .byte $16, $17, $18, $0D, $0D, $19, $1A, $1B, $1C, $1D, $1E, $1F, $0D, $0D, $20, $21   ; $79E60
-    .byte $0D, $0D, $0D, $0D, $0D, $0D, $0D, $0D, $22, $23, $24, $24, $24, $25, $25, $24   ; $79E70
-    .byte $01, $02, $01, $02, $01, $01, $01, $03, $04, $05, $06, $07, $08, $05, $09, $0A   ; $79E80
-    .byte $0B, $0B, $0C, $0D, $0E, $05, $09, $01, $09, $04, $0F, $10, $11, $05, $05, $09   ; $79E90
-    .byte $09, $12, $13, $14, $15, $12, $16, $17, $18, $18, $19, $1A, $1B, $18, $1C, $1D   ; $79EA0
-    .byte $1E, $1E, $1F, $20, $21, $1E, $22, $1E, $23, $23, $24, $25, $23, $23, $23, $23   ; $79EB0
-    .byte $01, $01, $02, $03, $01, $01, $01, $04, $01, $05, $06, $07, $01, $01, $01, $04   ; $79EC0
-    .byte $01, $08, $09, $0A, $01, $01, $01, $04, $0B, $0B, $0C, $0D, $0B, $0B, $0B, $0E   ; $79ED0
-    .byte $0F, $0F, $10, $11, $12, $0F, $0F, $0F, $0F, $0F, $13, $14, $15, $0F, $0F, $0F   ; $79EE0
-    .byte $0F, $0F, $16, $17, $18, $0F, $0F, $0F, $19, $19, $19, $19, $19, $19, $19, $19   ; $79EF0
-    .byte $01, $01, $01, $01, $01, $02, $03, $03, $01, $01, $01, $01, $01, $04, $05, $05   ; $79F00
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $06, $07, $01, $01, $01, $01, $01   ; $79F10
-    .byte $01, $08, $09, $0A, $0B, $0C, $0D, $0E, $01, $0F, $10, $11, $01, $12, $13, $14   ; $79F20
-    .byte $15, $16, $17, $18, $03, $03, $03, $03, $05, $05, $05, $05, $05, $05, $05, $05   ; $79F30
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $79F40
-    .byte $01, $01, $01, $02, $03, $04, $01, $01, $01, $01, $01, $05, $06, $07, $01, $01   ; $79F50
-    .byte $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10, $11, $12, $13, $14, $15, $16, $17   ; $79F60
-    .byte $18, $18, $18, $19, $1A, $1B, $1C, $1D, $1E, $1E, $1E, $1E, $1E, $1F, $20, $1D   ; $79F70
-    .byte $01, $02, $01, $02, $01, $02, $01, $02, $03, $03, $04, $05, $06, $07, $03, $03   ; $79F80
-    .byte $03, $03, $08, $09, $0A, $0B, $03, $03, $03, $03, $0C, $0D, $0E, $0F, $03, $03   ; $79F90
-    .byte $03, $03, $10, $11, $12, $13, $14, $03, $03, $03, $15, $16, $17, $18, $03, $03   ; $79FA0
-    .byte $03, $03, $19, $1A, $1B, $1C, $03, $03, $01, $02, $01, $02, $01, $02, $01, $02   ; $79FB0
-    .byte $01, $02, $03, $04, $05, $06, $07, $04, $08, $02, $02, $09, $0A, $0B, $0C, $0C   ; $79FC0
-    .byte $0D, $02, $02, $02, $02, $02, $0B, $0C, $0E, $0F, $10, $11, $02, $02, $03, $12   ; $79FD0
-    .byte $13, $14, $15, $16, $02, $17, $18, $19, $1A, $1B, $1C, $1D, $03, $0C, $1E, $1F   ; $79FE0
-    .byte $07, $20, $02, $21, $22, $0C, $0C, $23, $0C, $0C, $01, $03, $0C, $24, $25, $26   ; $79FF0
+
+PreviewMap_000:
+; preview of record 0 (PICK APPLES): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $02, $03, $04
+    .byte $01, $05, $06, $07, $08, $09, $0A, $0B
+    .byte $01, $0C, $0D, $0E, $0F, $10, $11, $12
+    .byte $13, $14, $15, $16, $17, $18, $19, $1A
+    .byte $1B, $1C, $1D, $1E, $1F, $20, $21, $22
+    .byte $23, $24, $25, $26, $27, $28, $28, $28
+    .byte $29, $2A, $2B, $28, $28, $28, $28, $28
+    .byte $28, $2C, $2D, $28, $28, $28, $28, $28
+
+PreviewMap_001:
+; preview of record 1 (SKETCHPAD): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $02, $03, $04, $05, $03, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $14, $15, $16, $17, $18
+    .byte $19, $1A, $1B, $1C, $1D, $1E, $1F, $20
+    .byte $21, $22, $23, $23, $23, $24, $25, $26
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $27, $03, $03, $03, $03, $06, $28, $29
+
+PreviewMap_002:
+; preview of record 2 (GOT ON): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $01, $02, $03, $01, $04
+    .byte $05, $06, $07, $05, $06, $07, $07, $07
+    .byte $08, $09, $08, $09, $08, $09, $08, $09
+    .byte $0A, $0B, $0C, $0D, $0C, $0D, $0E, $0F
+    .byte $10, $11, $12, $13, $14, $15, $16, $17
+    .byte $18, $19, $1A, $1B, $1C, $1D, $1E, $1F
+    .byte $20, $20, $20, $20, $20, $20, $20, $20
+    .byte $21, $21, $21, $21, $21, $21, $21, $21
+
+PreviewMap_003:
+; preview of record 3 (MERRY CHRISTMAS): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $02, $03, $04, $05, $06, $07
+    .byte $08, $09, $02, $0A, $0B, $0C, $0D, $0E
+    .byte $0F, $10, $02, $11, $12, $13, $14, $15
+    .byte $0F, $16, $17, $18, $19, $1A, $1B, $1C
+    .byte $1D, $1E, $1F, $20, $21, $22, $23, $24
+    .byte $25, $26, $27, $28, $29, $2A, $2B, $2C
+    .byte $2D, $2E, $2F, $30, $31, $2E, $2F, $32
+    .byte $33, $34, $35, $36, $33, $34, $35, $36
+
+PreviewMap_004:
+; preview of record 4 (FROG HOME): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $01
+    .byte $01, $08, $09, $0A, $0B, $0C, $0D, $01
+    .byte $01, $0E, $0F, $10, $11, $12, $13, $01
+    .byte $01, $14, $15, $16, $17, $18, $19, $01
+    .byte $1A, $1A, $1B, $1C, $1D, $1A, $1A, $1A
+    .byte $1E, $1F, $20, $21, $22, $23, $1E, $1E
+    .byte $24, $25, $26, $27, $28, $29, $24, $24
+    .byte $2A, $2B, $2C, $2D, $2E, $2F, $24, $24
+
+PreviewMap_005:
+; preview of record 5 (CURLY MONKEY2): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $02, $02, $02, $02, $02, $02
+    .byte $03, $02, $02, $02, $02, $02, $02, $02
+    .byte $04, $02, $05, $06, $07, $08, $02, $02
+    .byte $09, $02, $0A, $0B, $0C, $0D, $02, $02
+    .byte $0E, $0F, $10, $11, $12, $13, $14, $15
+    .byte $16, $17, $18, $19, $1A, $1B, $1C, $1D
+    .byte $1E, $1F, $20, $21, $22, $23, $24, $1E
+    .byte $25, $26, $27, $28, $29, $2A, $2B, $2C
+
+PreviewMap_006:
+; preview of record 6 (THUNDER MAN): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $14, $15, $16, $17, $18
+    .byte $19, $1A, $1B, $1C, $1D, $1E, $1F, $20
+    .byte $09, $21, $22, $23, $24, $25, $26, $27
+    .byte $11, $28, $29, $2A, $2B, $2C, $2D, $2E
+    .byte $2F, $30, $31, $32, $33, $34, $35, $36
+    .byte $37, $38, $39, $3A, $3B, $3C, $3D, $3E
+
+PreviewMap_007:
+; preview of record 7 (VANGUARD): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $02, $03, $04, $01, $01, $01, $01, $01
+    .byte $05, $06, $07, $01, $01, $01, $01, $01
+    .byte $01, $08, $09, $0A, $0B, $0C, $0D, $0E
+    .byte $01, $01, $01, $0F, $10, $11, $12, $0E
+    .byte $01, $01, $01, $13, $14, $15, $12, $0E
+    .byte $01, $01, $01, $01, $01, $01, $16, $17
+
+PreviewMap_008:
+; preview of record 8 (BATTLE PLAN): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $01, $02, $11, $12, $13, $14, $15, $16
+    .byte $09, $0A, $17, $18, $19, $1A, $1B, $1C
+    .byte $1D, $1E, $1F, $20, $21, $22, $23, $24
+    .byte $25, $26, $27, $28, $29, $2A, $2B, $2C
+    .byte $2D, $2E, $2F, $30, $31, $32, $33, $34
+    .byte $35, $36, $37, $38, $39, $3A, $3B, $3C
+
+PreviewMap_009:
+; preview of record 9 (CHAMPION BOAT): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $04, $07
+    .byte $08, $09, $0A, $0B, $0C, $0D, $0E, $0F
+    .byte $10, $11, $12, $13, $14, $15, $16, $17
+    .byte $18, $19, $1A, $1B, $1C, $1D, $1E, $1F
+    .byte $20, $21, $22, $23, $24, $25, $26, $27
+    .byte $28, $29, $2A, $2B, $2C, $2D, $2E, $2F
+    .byte $30, $31, $32, $33, $34, $35, $36, $37
+    .byte $38, $39, $3A, $3B, $3C, $3D, $3A, $3E
+
+PreviewMap_010:
+; preview of record 10 (CURLY MONKEY): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $01, $02, $01, $03, $04, $05
+    .byte $06, $07, $06, $07, $06, $08, $06, $09
+    .byte $0A, $0B, $0A, $0B, $0A, $0C, $0D, $0E
+    .byte $0F, $10, $0F, $10, $0F, $11, $12, $13
+    .byte $14, $15, $14, $15, $16, $17, $18, $15
+    .byte $19, $19, $19, $19, $1A, $1B, $1C, $19
+    .byte $01, $1D, $01, $1E, $1F, $20, $21, $22
+    .byte $23, $24, $23, $24, $25, $26, $27, $28
+
+PreviewMap_011:
+; preview of record 11 (ENCHANTER): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $02, $03
+    .byte $04, $05, $06, $07, $08, $09, $0A, $0B
+    .byte $0C, $0D, $0E, $0F, $10, $11, $12, $13
+    .byte $14, $15, $16, $17, $18, $19, $1A, $1B
+    .byte $1C, $1D, $1E, $1F, $20, $21, $22, $23
+    .byte $24, $25, $26, $27, $28, $29, $2A, $2B
+    .byte $2C, $2D, $2E, $2F, $30, $31, $32, $33
+    .byte $34, $35, $36, $37, $38, $39, $3A, $3B
+
+PreviewMap_012:
+; preview of record 12 (FISHING): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $14, $15, $16, $17, $18
+    .byte $19, $1A, $1B, $1C, $1D, $1E, $1F, $20
+    .byte $21, $22, $23, $24, $25, $26, $27, $28
+    .byte $29, $29, $2A, $2B, $2C, $2D, $2E, $2F
+    .byte $29, $29, $29, $29, $29, $29, $30, $31
+    .byte $29, $29, $32, $29, $33, $32, $34, $35
+
+PreviewMap_013:
+; preview of record 13 (KING): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $02, $02, $03, $04, $05, $06, $02, $02
+    .byte $07, $08, $09, $0A, $0B, $0C, $07, $0D
+    .byte $0E, $0F, $10, $11, $12, $13, $0E, $0E
+    .byte $14, $15, $16, $17, $18, $19, $1A, $1B
+    .byte $1C, $1D, $1E, $1F, $20, $21, $22, $23
+    .byte $24, $25, $26, $27, $28, $29, $2A, $2B
+    .byte $2C, $2D, $2E, $2F, $30, $31, $32, $33
+
+PreviewMap_014:
+; preview of record 14 (HARD MISSION): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $07, $08
+    .byte $0F, $10, $11, $12, $13, $14, $15, $08
+    .byte $16, $17, $18, $16, $19, $1A, $07, $08
+    .byte $1B, $1C, $1D, $1E, $1F, $20, $21, $22
+    .byte $23, $24, $25, $26, $27, $28, $29, $2A
+    .byte $2B, $2C, $2D, $2E, $2F, $30, $31, $32
+    .byte $16, $33, $34, $16, $16, $35, $36, $37
+
+PreviewMap_015:
+; preview of record 15 (SKY DREAMER): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $03, $03, $04, $05, $03
+    .byte $06, $07, $03, $03, $08, $09, $0A, $0B
+    .byte $0C, $03, $0D, $0E, $0F, $10, $11, $12
+    .byte $13, $03, $14, $15, $16, $17, $18, $03
+    .byte $19, $03, $1A, $1B, $1C, $1D, $1E, $03
+    .byte $1F, $1F, $1F, $1F, $1F, $1F, $1F, $20
+    .byte $21, $21, $21, $21, $21, $21, $21, $22
+    .byte $21, $21, $21, $21, $21, $21, $21, $23
+
+PreviewMap_016:
+; preview of record 16 (SKYWING): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0D, $0F
+    .byte $10, $11, $12, $03, $13, $14, $15, $14
+    .byte $16, $17, $18, $19, $1A, $1B, $1C, $1D
+    .byte $1E, $1F, $20, $21, $06, $22, $23, $24
+    .byte $25, $26, $27, $1A, $0E, $28, $29, $2A
+    .byte $2B, $06, $2C, $2D, $2E, $2F, $2E, $30
+    .byte $0D, $0E, $31, $32, $06, $0D, $0E, $33
+
+PreviewMap_017:
+; preview of record 17 (ZOOMING): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $01, $07
+    .byte $08, $09, $08, $0A, $08, $0B, $0C, $0D
+    .byte $0E, $0F, $10, $11, $12, $13, $14, $15
+    .byte $16, $17, $18, $19, $1A, $1B, $1C, $1D
+    .byte $1E, $1F, $20, $21, $22, $23, $1E, $24
+    .byte $25, $26, $27, $28, $29, $2A, $2B, $2C
+    .byte $2D, $2E, $2F, $30, $31, $32, $33, $34
+    .byte $35, $36, $37, $38, $39, $3A, $3B, $3C
+
+PreviewMap_018:
+; preview of record 18 (ABSCONDEE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $02, $03, $01, $01
+    .byte $01, $01, $01, $01, $04, $05, $01, $01
+    .byte $02, $03, $01, $01, $06, $07, $01, $01
+    .byte $02, $03, $08, $09, $0A, $0B, $0C, $01
+    .byte $02, $03, $0D, $0E, $01, $0F, $10, $11
+    .byte $02, $03, $01, $01, $01, $01, $12, $13
+    .byte $02, $03, $01, $01, $02, $03, $01, $01
+    .byte $02, $03, $01, $01, $02, $03, $01, $01
+
+PreviewMap_019:
+; preview of record 19 (AGILE MICE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0D, $0F
+    .byte $10, $11, $10, $12, $10, $13, $14, $15
+    .byte $16, $17, $18, $19, $16, $1A, $1B, $19
+    .byte $1C, $15, $14, $15, $1D, $1E, $1F, $20
+    .byte $16, $1A, $1B, $21, $22, $23, $24, $23
+    .byte $25, $26, $27, $15, $1D, $28, $1F, $29
+    .byte $2A, $2B, $16, $21, $2C, $2D, $24, $2E
+
+PreviewMap_020:
+; preview of record 20 (ALONE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $02, $03, $01, $01, $01
+    .byte $04, $01, $01, $01, $01, $01, $01, $05
+    .byte $06, $07, $08, $09, $0A, $0B, $0C, $0D
+    .byte $01, $0E, $0F, $10, $11, $12, $13, $14
+    .byte $15, $16, $17, $18, $19, $1A, $1B, $1C
+    .byte $1D, $1E, $1F, $20, $21, $22, $23, $24
+    .byte $25, $26, $27, $28, $29, $2A, $2B, $2C
+    .byte $2D, $2E, $2F, $30, $31, $32, $33, $34
+
+PreviewMap_021:
+; preview of record 21 (AMUSEMENT PARK2): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $14, $02, $02, $15, $16
+    .byte $17, $18, $19, $1A, $1B, $1C, $02, $02
+    .byte $1D, $1E, $1F, $20, $21, $22, $23, $24
+    .byte $25, $26, $27, $28, $29, $2A, $2B, $2C
+    .byte $2D, $2E, $2F, $30, $31, $32, $33, $34
+    .byte $35, $36, $37, $38, $39, $3A, $3B, $3C
+
+PreviewMap_022:
+; preview of record 22 (AVIATOR): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $02, $03, $04, $01, $01
+    .byte $01, $01, $05, $06, $07, $08, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $09, $0A, $0B, $0C, $01, $01, $01
+    .byte $0D, $0E, $0F, $10, $11, $12, $13, $14
+    .byte $15, $16, $17, $18, $19, $1A, $1B, $1C
+    .byte $1C, $1C, $1C, $1D, $1E, $1F, $20, $21
+    .byte $1C, $1C, $22, $23, $24, $24, $25, $26
+
+PreviewMap_023:
+; preview of record 23 (BACK GAMMON): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $03, $04
+    .byte $07, $08, $03, $04, $05, $09, $03, $04
+    .byte $0A, $0B, $03, $04, $05, $09, $03, $0C
+    .byte $0D, $0E, $03, $04, $05, $09, $03, $0F
+    .byte $10, $11, $03, $04, $05, $09, $03, $0C
+    .byte $0D, $0E, $03, $04, $05, $09, $03, $12
+    .byte $10, $13, $03, $04, $05, $09, $03, $0C
+    .byte $14, $15, $03, $04, $16, $17, $03, $0F
+
+PreviewMap_024:
+; preview of record 24 (BACK STROKE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $02, $03, $04, $02, $03, $04, $02, $03
+    .byte $05, $06, $06, $07, $08, $06, $06, $06
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $0A
+    .byte $09, $10, $11, $12, $13, $14, $15, $0A
+    .byte $16, $17, $18, $19, $1A, $1B, $1C, $1D
+    .byte $1E, $1F, $20, $1E, $1E, $1E, $1E, $1E
+    .byte $21, $21, $21, $21, $21, $21, $21, $21
+
+PreviewMap_025:
+; preview of record 25 (BALLOON LABYRINTH): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $02, $03, $04, $05, $06, $03
+    .byte $01, $01, $01, $01, $07, $08, $09, $01
+    .byte $01, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $01, $11, $12, $13, $14, $15, $16, $17
+    .byte $01, $01, $18, $19, $1A, $1B, $01, $01
+    .byte $01, $01, $1C, $1D, $1E, $1F, $20, $10
+    .byte $21, $22, $23, $24, $03, $03, $03, $25
+    .byte $26, $27, $28, $10, $01, $01, $01, $01
+
+PreviewMap_026:
+; preview of record 26 (BREAST STROKE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $09, $0E, $0F
+    .byte $10, $11, $12, $13, $14, $15, $16, $17
+    .byte $18, $19, $1A, $1B, $1C, $1D, $1E, $1F
+    .byte $20, $21, $22, $23, $24, $25, $26, $27
+    .byte $28, $29, $2A, $2B, $2C, $2D, $27, $27
+    .byte $09, $2E, $2F, $30, $31, $32, $33, $34
+    .byte $35, $36, $37, $38, $39, $3A, $3B, $3C
+
+PreviewMap_027:
+; preview of record 27 (BUTTERFLY STROKE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $09, $0A
+    .byte $0F, $0F, $10, $11, $12, $13, $0F, $0F
+    .byte $14, $15, $16, $17, $18, $19, $1A, $1B
+    .byte $1C, $1D, $1E, $1F, $20, $21, $22, $23
+    .byte $24, $25, $26, $27, $28, $29, $2A, $2B
+    .byte $2C, $2D, $2E, $2F, $30, $31, $32, $33
+    .byte $34, $35, $34, $35, $34, $35, $34, $35
+
+PreviewMap_028:
+; preview of record 28 (CHECKERS): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $02, $02, $03, $03, $03, $02
+    .byte $02, $04, $05, $06, $02, $02, $02, $03
+    .byte $02, $07, $08, $09, $02, $02, $02, $03
+    .byte $02, $0A, $0B, $01, $02, $02, $02, $03
+    .byte $03, $02, $02, $02, $0C, $0D, $0E, $02
+    .byte $03, $02, $0F, $02, $10, $11, $12, $02
+    .byte $03, $13, $14, $02, $15, $16, $17, $02
+    .byte $02, $03, $03, $03, $02, $02, $02, $0C
+
+PreviewMap_029:
+; preview of record 29 (CHINESE CHECKERS): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $01, $02, $01, $03, $04, $03
+    .byte $05, $06, $05, $06, $05, $07, $08, $07
+    .byte $09, $0A, $09, $0A, $0B, $0C, $0D, $0D
+    .byte $0E, $0F, $0E, $0F, $10, $11, $12, $13
+    .byte $0A, $09, $0A, $14, $15, $16, $17, $03
+    .byte $0F, $0E, $0F, $18, $15, $15, $19, $1A
+    .byte $09, $0A, $14, $15, $15, $1B, $1C, $1D
+    .byte $0E, $0F, $18, $15, $1E, $1F, $20, $21
+
+PreviewMap_030:
+; preview of record 30 (CRAPS): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $04, $05, $06, $07
+    .byte $08, $08, $09, $08, $08, $0A, $0B, $0C
+    .byte $0D, $0D, $0D, $0D, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $14, $15, $16, $13, $17
+    .byte $13, $13, $13, $18, $19, $1A, $13, $1B
+    .byte $1C, $1D, $1E, $1F, $1F, $20, $21, $22
+    .byte $23, $24, $25, $26, $08, $08, $08, $27
+    .byte $28, $29, $2A, $2B, $2C, $2D, $2E, $2F
+
+PreviewMap_031:
+; preview of record 31 (CRAZY EIGHTS): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $02, $03, $04, $05, $06, $07
+    .byte $01, $01, $02, $08, $09, $0A, $0B, $0C
+    .byte $01, $01, $02, $0D, $0E, $0F, $10, $11
+    .byte $12, $12, $12, $13, $14, $15, $16, $17
+    .byte $18, $19, $1A, $1B, $1C, $1D, $1E, $0B
+    .byte $1F, $20, $21, $22, $23, $24, $25, $0B
+    .byte $26, $27, $28, $27, $29, $2A, $25, $0B
+    .byte $2B, $2C, $2C, $2C, $2C, $2D, $2E, $0B
+
+PreviewMap_032:
+; preview of record 32 (DEFIER): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $12, $11, $12, $13, $12, $11, $12
+    .byte $14, $15, $16, $17, $18, $19, $1A, $1B
+    .byte $1C, $1D, $1E, $1F, $20, $21, $22, $23
+    .byte $24, $25, $26, $27, $28, $29, $2A, $2B
+    .byte $13, $12, $13, $12, $13, $12, $13, $12
+    .byte $2C, $2D, $2E, $2F, $30, $31, $32, $33
+
+PreviewMap_033:
+; preview of record 33 (DEFORMABLE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $02, $03, $01, $04, $05, $06, $01, $01
+    .byte $07, $08, $01, $09, $0A, $0B, $01, $01
+    .byte $0C, $0D, $01, $0E, $0F, $10, $01, $01
+    .byte $01, $01, $01, $11, $12, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+
+PreviewMap_034:
+; preview of record 34 (DISTINCTION): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $01
+    .byte $03, $03, $08, $03, $03, $09, $0A, $03
+    .byte $03, $0B, $0C, $0D, $0E, $0F, $10, $03
+    .byte $11, $12, $13, $14, $15, $16, $17, $11
+    .byte $18, $19, $1A, $1A, $1B, $1C, $1D, $18
+    .byte $1E, $1F, $20, $20, $20, $20, $21, $1E
+    .byte $22, $23, $24, $25, $26, $27, $28, $22
+    .byte $29, $29, $29, $29, $29, $29, $29, $29
+
+PreviewMap_035:
+; preview of record 35 (DOMINOES): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $01, $02, $03
+    .byte $01, $06, $07, $08, $09, $01, $06, $07
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $02, $0A, $04, $05, $01, $01, $01
+    .byte $01, $06, $0B, $0C, $09, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $02, $03, $04, $05, $01, $01, $01
+    .byte $01, $06, $07, $08, $09, $01, $01, $01
+
+PreviewMap_036:
+; preview of record 36 (FATEFUL BATTLE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $09, $0B, $0C, $0D, $0E, $0F
+    .byte $10, $11, $12, $13, $14, $15, $16, $17
+    .byte $09, $18, $19, $0D, $1A, $1B, $09, $1C
+    .byte $1D, $1E, $1F, $20, $21, $22, $23, $24
+    .byte $25, $26, $27, $28, $29, $2A, $2B, $1B
+    .byte $2C, $2D, $2E, $2F, $30, $31, $32, $2D
+    .byte $33, $34, $35, $36, $37, $38, $39, $3A
+
+PreviewMap_037:
+; preview of record 37 (FREESTYLE STROKE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $02, $03, $04, $02, $03, $04, $02, $03
+    .byte $05, $06, $07, $08, $09, $0A, $0B, $05
+    .byte $0C, $0D, $0E, $0F, $10, $11, $12, $13
+    .byte $14, $15, $16, $17, $18, $19, $12, $13
+    .byte $1A, $1B, $1C, $1C, $1D, $1E, $1F, $1C
+    .byte $20, $20, $20, $20, $20, $20, $20, $20
+    .byte $21, $21, $21, $21, $21, $21, $21, $21
+
+PreviewMap_038:
+; preview of record 38 (FRONTAL FIRE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $02, $03, $04, $05
+    .byte $06, $07, $08, $09, $0A, $01, $01, $0B
+    .byte $0C, $0D, $0E, $0F, $10, $11, $12, $13
+    .byte $14, $15, $16, $14, $14, $17, $16, $14
+    .byte $14, $14, $18, $19, $1A, $14, $14, $14
+    .byte $14, $14, $1B, $1C, $1D, $14, $14, $14
+    .byte $1E, $1F, $20, $21, $22, $23, $24, $25
+    .byte $26, $27, $28, $29, $2A, $2B, $2C, $2D
+
+PreviewMap_039:
+; preview of record 39 (FRUIT BOXES): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $01, $05
+    .byte $07, $08, $09, $0A, $0B, $0C, $0D, $0E
+    .byte $0F, $10, $11, $12, $05, $13, $14, $05
+    .byte $15, $16, $17, $18, $19, $05, $1A, $05
+    .byte $1B, $1C, $1D, $1E, $1F, $20, $21, $22
+    .byte $23, $24, $25, $26, $05, $27, $28, $29
+    .byte $01, $2A, $05, $01, $05, $05, $01, $2B
+    .byte $2C, $2D, $2E, $2F, $30, $0C, $31, $0E
+
+PreviewMap_040:
+; preview of record 40 (GALLAGANT): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $02, $03, $04, $05, $06
+    .byte $01, $01, $01, $07, $08, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $09, $09, $09, $09, $09
+    .byte $09, $09, $09, $0A, $0B, $0C, $01, $01
+    .byte $01, $01, $0D, $0E, $0F, $10, $11, $01
+    .byte $12, $13, $14, $15, $16, $17, $18, $13
+    .byte $19, $19, $1A, $1B, $1C, $1D, $1E, $19
+
+PreviewMap_041:
+; preview of record 41 (GREEDY): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $01, $05, $06, $04
+    .byte $07, $08, $07, $09, $0A, $0B, $0C, $0D
+    .byte $0E, $04, $0E, $02, $0F, $0A, $10, $11
+    .byte $0C, $0B, $12, $08, $13, $14, $13, $15
+    .byte $16, $17, $01, $04, $0E, $02, $03, $11
+    .byte $18, $19, $07, $1A, $12, $1B, $07, $1C
+    .byte $0E, $02, $1D, $1E, $1F, $20, $21, $1F
+    .byte $22, $23, $24, $25, $26, $27, $28, $28
+
+PreviewMap_042:
+; preview of record 42 (STAR): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $02, $03, $04, $01, $01
+    .byte $01, $01, $01, $05, $06, $01, $01, $01
+    .byte $07, $07, $07, $08, $09, $07, $07, $07
+    .byte $0A, $0B, $0C, $0D, $0E, $0F, $10, $11
+    .byte $12, $13, $14, $12, $12, $12, $12, $12
+    .byte $01, $01, $01, $15, $16, $17, $01, $01
+    .byte $01, $01, $01, $15, $16, $17, $01, $01
+
+PreviewMap_043:
+; preview of record 43 (HEROES MICE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $02, $01, $01, $01, $02, $01, $01
+    .byte $01, $01, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $09, $09
+    .byte $09, $09, $0F, $10, $11, $12, $09, $09
+    .byte $09, $13, $14, $15, $16, $17, $09, $18
+    .byte $19, $1A, $1B, $1C, $1D, $1E, $1F, $20
+
+PreviewMap_044:
+; preview of record 44 (HEROES MICE2): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $02, $03, $01
+    .byte $01, $01, $01, $01, $01, $04, $05, $06
+    .byte $01, $01, $01, $01, $01, $02, $07, $08
+    .byte $01, $01, $01, $01, $01, $09, $0A, $0B
+    .byte $0C, $0D, $0E, $0F, $10, $11, $12, $13
+    .byte $14, $15, $16, $17, $18, $19, $1A, $1B
+    .byte $1C, $1D, $1E, $1F, $20, $21, $22, $23
+    .byte $24, $25, $26, $27, $28, $29, $2A, $2B
+
+PreviewMap_045:
+; preview of record 45 (HOMING CHICKEN): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0B, $0D, $0E, $0F
+    .byte $10, $11, $12, $13, $14, $15, $16, $08
+    .byte $17, $0A, $18, $19, $1A, $1B, $1C, $1D
+    .byte $07, $02, $1E, $1F, $20, $21, $22, $08
+    .byte $0E, $23, $24, $25, $26, $27, $09, $1D
+    .byte $28, $29, $2A, $2B, $2C, $2D, $2E, $2F
+    .byte $30, $23, $31, $32, $33, $34, $35, $36
+
+PreviewMap_046:
+; preview of record 46 (INVINCIBLE GIRL): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $11, $11, $11, $11, $11, $11, $11
+    .byte $12, $13, $11, $11, $11, $11, $11, $11
+    .byte $15, $16, $17, $18, $19, $1A, $1B, $1C
+    .byte $1E, $1F, $20, $21, $22, $23, $24, $25
+    .byte $26, $27, $28, $29, $2A, $2B, $2C, $27
+    .byte $2D, $2E, $2F, $30, $31, $2E, $32, $2E
+
+PreviewMap_047:
+; preview of record 47 (IRRIGATE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $14, $15, $16, $17, $18
+    .byte $19, $1A, $1B, $1C, $1D, $1E, $1F, $20
+    .byte $21, $22, $23, $24, $25, $26, $27, $28
+    .byte $29, $2A, $2B, $2C, $2D, $2E, $2F, $30
+    .byte $31, $32, $33, $34, $35, $36, $37, $38
+    .byte $01, $39, $3A, $3B, $3C, $3D, $3E, $3D
+
+PreviewMap_048:
+; preview of record 48 (JIG CHICK): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $14, $15, $16, $17, $18
+    .byte $19, $1A, $1B, $1C, $1D, $1E, $1F, $20
+    .byte $21, $22, $23, $24, $25, $26, $27, $28
+    .byte $29, $2A, $2B, $2C, $2D, $2E, $2F, $30
+    .byte $31, $32, $33, $34, $05, $35, $36, $37
+    .byte $38, $39, $3A, $3B, $3C, $3D, $0F, $3E
+
+PreviewMap_049:
+; preview of record 49 (JUMPING KID): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $01, $07
+    .byte $08, $09, $0A, $0B, $01, $01, $01, $0C
+    .byte $04, $0D, $06, $0B, $01, $01, $01, $0E
+    .byte $0B, $0B, $01, $0B, $01, $0F, $10, $0E
+    .byte $11, $11, $11, $11, $11, $11, $11, $11
+    .byte $12, $13, $14, $15, $16, $15, $15, $15
+    .byte $01, $17, $01, $01, $18, $19, $01, $01
+    .byte $1A, $1B, $1C, $1D, $1E, $1F, $1C, $1D
+
+PreviewMap_050:
+; preview of record 50 (JUMPING WEALD): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $02, $02, $02, $03, $04, $05, $06, $02
+    .byte $02, $02, $02, $07, $08, $09, $0A, $02
+    .byte $02, $02, $02, $0B, $0C, $0D, $0E, $0F
+    .byte $0F, $10, $02, $02, $11, $02, $0F, $12
+    .byte $13, $14, $15, $16, $17, $18, $19, $1A
+    .byte $1B, $1C, $1D, $1E, $1F, $20, $21, $1B
+    .byte $1B, $22, $23, $24, $25, $26, $27, $1B
+
+PreviewMap_051:
+; preview of record 51 (KNOCKING): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $01, $09, $0A, $0B, $0C, $0D, $0E, $0F
+    .byte $01, $10, $11, $12, $13, $14, $15, $16
+    .byte $17, $18, $19, $1A, $1B, $1C, $1D, $1E
+    .byte $1F, $20, $21, $22, $23, $24, $25, $26
+    .byte $27, $28, $29, $2A, $2B, $2C, $2D, $2E
+    .byte $01, $2F, $30, $31, $32, $33, $07, $34
+    .byte $01, $09, $35, $36, $37, $38, $0E, $0F
+
+PreviewMap_052:
+; preview of record 52 (KNOCK IT): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $14, $15, $16, $17, $17
+    .byte $18, $19, $1A, $1B, $1C, $1D, $17, $1E
+    .byte $1F, $20, $21, $22, $23, $24, $25, $26
+    .byte $27, $28, $29, $2A, $2B, $2C, $17, $17
+    .byte $2D, $2E, $2F, $30, $31, $32, $17, $17
+    .byte $33, $34, $35, $36, $37, $38, $17, $17
+
+PreviewMap_053:
+; preview of record 53 (MAD XMAS): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $14, $15, $16, $17, $18
+    .byte $19, $1A, $1B, $1C, $1D, $1E, $1F, $20
+    .byte $21, $22, $23, $24, $25, $26, $27, $28
+    .byte $29, $2A, $2B, $2C, $2D, $2E, $2F, $2F
+    .byte $30, $31, $32, $33, $34, $30, $30, $30
+    .byte $35, $35, $36, $37, $38, $35, $35, $35
+
+PreviewMap_054:
+; preview of record 54 (MAN IN RED): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $02, $03, $04, $05, $06, $07, $08, $09
+    .byte $0A, $0A, $0A, $0B, $0C, $0D, $0E, $0F
+    .byte $0A, $0A, $0A, $10, $11, $12, $0A, $0A
+    .byte $0A, $0A, $0A, $13, $14, $0A, $0A, $0A
+    .byte $0A, $0A, $0A, $15, $16, $0A, $0A, $0A
+    .byte $17, $18, $19, $1A, $1B, $1C, $19, $1D
+
+PreviewMap_055:
+; preview of record 55 (MERRY CHRISTMAS): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $07
+    .byte $08, $09, $0A, $0B, $0C, $0D, $07, $07
+    .byte $0E, $0F, $10, $11, $12, $13, $07, $07
+    .byte $14, $15, $16, $17, $18, $19, $07, $07
+    .byte $07, $1A, $1B, $1C, $07, $07, $07, $07
+    .byte $07, $07, $1D, $1E, $07, $07, $07, $07
+    .byte $1F, $20, $21, $22, $23, $24, $25, $26
+    .byte $27, $28, $29, $2A, $27, $2B, $27, $2C
+
+PreviewMap_056:
+; preview of record 56 (MIKE PIG): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $07, $0F
+    .byte $10, $11, $12, $13, $14, $15, $16, $17
+    .byte $18, $19, $15, $1A, $1B, $1C, $1D, $1E
+    .byte $1F, $20, $08, $08, $08, $08, $21, $22
+    .byte $08, $08, $08, $08, $08, $08, $08, $23
+    .byte $24, $25, $24, $25, $26, $27, $28, $29
+    .byte $08, $08, $08, $08, $08, $2A, $2B, $2B
+
+PreviewMap_057:
+; preview of record 57 (MONSTER CHASER): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $14, $15, $16, $17, $18
+    .byte $19, $1A, $1B, $1C, $1D, $1E, $1F, $20
+    .byte $21, $22, $23, $24, $25, $26, $27, $28
+    .byte $29, $29, $2A, $2B, $2C, $29, $29, $29
+    .byte $2D, $2E, $2F, $30, $31, $32, $33, $32
+    .byte $34, $35, $36, $37, $38, $35, $34, $35
+
+PreviewMap_058:
+; preview of record 58 (MOTORBOAT): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $02, $03, $04, $05, $01, $01
+    .byte $06, $01, $07, $08, $09, $0A, $01, $0B
+    .byte $0C, $01, $0D, $0E, $0F, $10, $01, $11
+    .byte $12, $01, $13, $14, $15, $16, $01, $17
+    .byte $01, $01, $18, $19, $1A, $1B, $01, $01
+    .byte $06, $01, $1C, $1D, $1E, $1F, $01, $01
+    .byte $0C, $01, $20, $21, $22, $23, $01, $24
+    .byte $12, $01, $25, $26, $27, $28, $01, $17
+
+PreviewMap_059:
+; preview of record 59 (OCTOPUS): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $02, $03, $04, $05, $06, $07
+    .byte $08, $02, $02, $09, $0A, $0B, $0C, $0D
+    .byte $02, $02, $02, $0E, $0F, $10, $11, $12
+    .byte $02, $13, $14, $15, $16, $17, $18, $19
+    .byte $1A, $1B, $1C, $1D, $1E, $1F, $20, $21
+    .byte $22, $23, $23, $24, $25, $26, $27, $28
+    .byte $29, $2A, $2A, $2B, $2C, $2D, $2E, $12
+    .byte $2F, $2F, $2F, $2F, $2F, $2D, $1A, $02
+
+PreviewMap_060:
+; preview of record 60 (OUTRUN): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $01, $01
+    .byte $01, $07, $08, $09, $0A, $0B, $01, $01
+    .byte $0C, $0D, $0E, $0F, $10, $01, $01, $01
+    .byte $11, $12, $13, $14, $15, $01, $01, $01
+    .byte $01, $01, $16, $17, $18, $19, $01, $01
+    .byte $01, $01, $1A, $1B, $1C, $1D, $01, $01
+    .byte $01, $1E, $01, $1F, $01, $20, $01, $21
+    .byte $22, $23, $24, $25, $26, $23, $27, $28
+
+PreviewMap_061:
+; preview of record 61 (PATTERNMAKER): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $02, $03, $04, $05, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $06, $07, $01, $01, $01, $01, $08, $09
+    .byte $0A, $0B, $0A, $0A, $0A, $0A, $0A, $0C
+    .byte $0D, $0E, $0F, $10, $11, $0D, $12, $13
+    .byte $14, $15, $16, $17, $18, $19, $1A, $1B
+    .byte $1C, $1D, $1E, $1F, $1F, $1E, $20, $21
+    .byte $22, $23, $24, $24, $24, $24, $25, $26
+
+PreviewMap_062:
+; preview of record 62 (POLEAXE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $06, $07
+    .byte $08, $09, $0A, $0B, $0C, $0D, $0E, $0F
+    .byte $10, $11, $12, $13, $14, $15, $16, $17
+    .byte $18, $19, $1A, $1B, $1C, $1D, $1E, $1F
+    .byte $20, $21, $20, $20, $20, $22, $23, $24
+    .byte $25, $26, $27, $28, $20, $29, $2A, $2B
+    .byte $2C, $2D, $2E, $2F, $30, $31, $32, $33
+    .byte $34, $35, $36, $37, $38, $39, $3A, $3B
+
+PreviewMap_063:
+; preview of record 63 (PONG PONG): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $01, $01, $05, $05
+    .byte $01, $06, $07, $08, $01, $01, $05, $05
+    .byte $05, $09, $0A, $0B, $0C, $0D, $0E, $0F
+    .byte $05, $05, $01, $01, $05, $10, $11, $01
+    .byte $01, $01, $05, $05, $01, $12, $13, $05
+    .byte $01, $01, $05, $05, $01, $01, $05, $05
+    .byte $05, $05, $01, $01, $05, $05, $01, $01
+    .byte $05, $05, $01, $01, $05, $05, $01, $01
+
+PreviewMap_064:
+; preview of record 64 (PREY): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $02, $01
+    .byte $03, $03, $03, $03, $03, $03, $03, $03
+    .byte $04, $05, $06, $07, $08, $09, $0A, $0B
+    .byte $0C, $0D, $0E, $0F, $10, $11, $12, $13
+    .byte $14, $15, $16, $17, $18, $19, $1A, $1B
+    .byte $1C, $1D, $1E, $1F, $20, $21, $22, $23
+    .byte $24, $25, $26, $27, $28, $28, $29, $28
+    .byte $2A, $2B, $2C, $2D, $28, $28, $28, $28
+
+PreviewMap_065:
+; preview of record 65 (PUPPET SHOW): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $14, $15, $16, $17, $18
+    .byte $19, $1A, $1B, $1C, $1D, $1E, $1F, $20
+    .byte $21, $22, $23, $24, $25, $26, $27, $28
+    .byte $29, $2A, $2B, $2C, $2D, $2E, $2F, $30
+    .byte $31, $32, $33, $34, $35, $36, $37, $38
+    .byte $39, $39, $3A, $3B, $3C, $3D, $3E, $39
+
+PreviewMap_066:
+; preview of record 66 (PUZZLE BLOCKS): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $05, $06, $07
+    .byte $08, $09, $09, $0A, $0B, $05, $0C, $09
+    .byte $0D, $09, $0E, $0F, $10, $11, $05, $12
+    .byte $13, $09, $14, $15, $16, $17, $18, $05
+    .byte $05, $19, $1A, $1B, $1C, $1D, $05, $05
+    .byte $05, $05, $1E, $1F, $20, $21, $05, $05
+    .byte $22, $23, $24, $25, $05, $05, $05, $05
+    .byte $26, $27, $28, $29, $05, $05, $05, $05
+
+PreviewMap_067:
+; preview of record 67 (REPAIR URGENTLY): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $14, $15, $16, $17, $18
+    .byte $19, $1A, $1B, $1C, $1D, $1E, $1D, $1E
+    .byte $1F, $20, $21, $22, $23, $24, $25, $26
+    .byte $27, $28, $29, $2A, $2B, $2C, $2D, $2E
+    .byte $2F, $30, $31, $32, $33, $34, $35, $34
+    .byte $36, $37, $38, $39, $3A, $3B, $3C, $3D
+
+PreviewMap_068:
+; preview of record 68 (REVERSI): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $05, $06
+    .byte $07, $08, $09, $0A, $0B, $0C, $0B, $0C
+    .byte $03, $04, $01, $02, $05, $06, $05, $06
+    .byte $09, $0A, $07, $08, $0B, $0D, $0B, $0C
+    .byte $05, $06, $05, $06, $0E, $0F, $05, $06
+    .byte $0B, $0C, $0B, $0C, $0B, $0C, $0B, $0C
+    .byte $05, $06, $05, $06, $05, $06, $05, $06
+    .byte $0B, $0C, $0B, $0C, $0B, $0C, $0B, $0C
+
+PreviewMap_069:
+; preview of record 69 (ROAD MOUND): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $09, $0F
+    .byte $10, $11, $12, $13, $14, $15, $16, $11
+    .byte $17, $18, $19, $1A, $1B, $1C, $1D, $1E
+    .byte $1F, $20, $21, $22, $23, $24, $25, $26
+    .byte $27, $28, $29, $2A, $2B, $2C, $2D, $2E
+    .byte $2F, $30, $31, $32, $33, $34, $01, $02
+    .byte $35, $36, $37, $38, $39, $3A, $09, $3B
+
+PreviewMap_070:
+; preview of record 70 (ROULETTE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $14, $15, $16, $17, $14
+    .byte $18, $19, $1A, $1B, $1C, $1D, $1E, $1F
+    .byte $20, $21, $22, $23, $24, $25, $26, $27
+    .byte $28, $29, $2A, $2B, $0D, $0E, $0F, $2C
+    .byte $2D, $2E, $2F, $30, $31, $16, $17, $14
+    .byte $32, $32, $33, $34, $32, $35, $1E, $36
+
+PreviewMap_071:
+; preview of record 71 (SLOTS): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $02, $02
+    .byte $07, $08, $09, $0A, $0B, $0C, $0D, $02
+    .byte $0E, $0F, $10, $11, $12, $13, $14, $15
+    .byte $16, $17, $18, $19, $1A, $1B, $1C, $1D
+    .byte $02, $02, $03, $1E, $1F, $06, $01, $02
+    .byte $02, $20, $21, $22, $23, $24, $25, $02
+    .byte $26, $27, $28, $29, $0B, $2A, $2B, $2C
+    .byte $2D, $2E, $03, $2F, $30, $31, $32, $1D
+
+PreviewMap_072:
+; preview of record 72 (SNOW BALL): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $01, $02, $03, $03, $01, $02
+    .byte $04, $05, $04, $05, $03, $03, $04, $05
+    .byte $03, $03, $06, $07, $08, $09, $01, $02
+    .byte $03, $03, $0A, $0B, $0C, $0D, $04, $05
+    .byte $01, $02, $06, $07, $0E, $0F, $03, $03
+    .byte $04, $05, $0A, $0B, $03, $03, $03, $03
+    .byte $01, $02, $03, $03, $01, $02, $01, $02
+    .byte $04, $05, $03, $03, $04, $05, $04, $05
+
+PreviewMap_073:
+; preview of record 73 (SPADES): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $03, $03, $04, $01, $01
+    .byte $01, $05, $06, $07, $07, $08, $01, $01
+    .byte $01, $05, $09, $07, $07, $0A, $01, $01
+    .byte $0B, $0C, $0D, $0D, $0D, $0E, $0B, $0B
+    .byte $0F, $10, $11, $12, $13, $14, $15, $16
+    .byte $17, $17, $17, $17, $17, $18, $18, $18
+    .byte $19, $19, $19, $19, $19, $19, $19, $19
+    .byte $1A, $1A, $1A, $1A, $1A, $1A, $1A, $1A
+
+PreviewMap_074:
+; preview of record 74 (SPEED MAN): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $03, $03, $03, $04, $05
+    .byte $06, $07, $08, $03, $03, $03, $03, $09
+    .byte $0A, $0B, $0C, $0D, $03, $03, $03, $0E
+    .byte $0F, $10, $11, $12, $13, $14, $15, $16
+    .byte $03, $03, $17, $18, $19, $1A, $03, $1B
+    .byte $03, $03, $1C, $1D, $1E, $1F, $03, $03
+    .byte $03, $03, $20, $21, $22, $23, $03, $24
+    .byte $03, $03, $03, $03, $03, $03, $25, $26
+
+PreviewMap_075:
+; preview of record 75 (SPRING JESTER): 8 x 8 tiles (+$C0 when drawn)
+    .byte $02, $03, $03, $04, $05, $06, $07, $07
+    .byte $08, $09, $0A, $0B, $0C, $0D, $0E, $0F
+    .byte $10, $11, $12, $13, $14, $15, $16, $16
+    .byte $17, $18, $19, $1A, $1B, $1C, $1D, $1E
+    .byte $1F, $20, $21, $22, $23, $24, $25, $26
+    .byte $03, $03, $03, $27, $28, $29, $03, $03
+    .byte $2A, $2B, $2C, $2D, $2E, $2F, $30, $31
+    .byte $32, $33, $34, $35, $36, $37, $38, $39
+
+PreviewMap_076:
+; preview of record 76 (SUDOKU): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $14, $15, $16, $07, $08
+    .byte $17, $18, $19, $1A, $1B, $1C, $0F, $10
+    .byte $07, $08, $15, $1D, $1E, $12, $03, $04
+    .byte $0F, $10, $1B, $1C, $1F, $18, $0B, $0C
+    .byte $07, $08, $07, $08, $03, $04, $03, $04
+    .byte $0F, $10, $0F, $10, $0B, $0C, $0B, $0C
+
+PreviewMap_077:
+; preview of record 77 (SWING): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $02, $03, $04, $05
+    .byte $01, $01, $01, $01, $06, $07, $08, $09
+    .byte $0A, $0B, $0C, $01, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $01, $14, $15, $16, $17
+    .byte $01, $18, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $19, $1A, $19, $1B, $19, $1A, $19, $1B
+
+PreviewMap_078:
+; preview of record 78 (SYMBOL PUZZLE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $01, $01
+    .byte $01, $07, $08, $09, $0A, $0B, $0C, $01
+    .byte $01, $0D, $0E, $0F, $10, $11, $12, $01
+    .byte $01, $13, $14, $15, $16, $17, $18, $01
+    .byte $19, $1A, $1B, $1C, $1D, $1E, $1F, $01
+    .byte $20, $21, $22, $01, $01, $01, $01, $01
+    .byte $23, $24, $25, $01, $01, $01, $01, $01
+    .byte $26, $17, $27, $01, $01, $01, $01, $01
+
+PreviewMap_079:
+; preview of record 79 (TEAM STAR): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $14, $15, $16, $17, $18
+    .byte $19, $1A, $1B, $1C, $1D, $1E, $1F, $20
+    .byte $21, $22, $23, $24, $25, $26, $27, $28
+    .byte $29, $29, $2A, $2B, $2C, $2D, $2E, $2F
+    .byte $30, $31, $32, $33, $34, $35, $36, $37
+    .byte $38, $39, $3A, $3B, $3C, $3D, $3C, $3E
+
+PreviewMap_080:
+; preview of record 80 (TOWER): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $0A, $0B, $0C, $0D, $0E, $0F, $10, $11
+    .byte $12, $13, $14, $15, $16, $17, $18, $19
+    .byte $1A, $1B, $1C, $1D, $1E, $1F, $20, $21
+    .byte $22, $23, $24, $25, $26, $27, $28, $29
+    .byte $2A, $2B, $2C, $2D, $2E, $2F, $30, $31
+    .byte $32, $33, $34, $35, $36, $37, $38, $39
+    .byte $3A, $3B, $3C, $3D, $3E, $3F, $40, $41
+
+PreviewMap_081:
+; preview of record 81 (U F O): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $02, $02, $02, $02, $02
+    .byte $04, $05, $06, $02, $02, $02, $02, $02
+    .byte $07, $08, $02, $02, $09, $02, $02, $02
+    .byte $02, $02, $02, $0A, $0B, $02, $02, $02
+    .byte $0C, $0D, $0E, $02, $0F, $02, $02, $02
+    .byte $10, $11, $12, $13, $02, $02, $02, $02
+    .byte $02, $14, $15, $16, $02, $02, $02, $02
+    .byte $02, $17, $18, $19, $1A, $02, $02, $02
+
+PreviewMap_082:
+; preview of record 82 (UNUSUAL SPACE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $01, $03, $01, $04, $01, $05
+    .byte $06, $07, $08, $09, $08, $0A, $0B, $0C
+    .byte $01, $0D, $01, $0E, $01, $0F, $10, $01
+    .byte $01, $11, $12, $13, $01, $14, $15, $01
+    .byte $16, $17, $18, $19, $1A, $1B, $1C, $1D
+    .byte $1E, $1F, $20, $21, $22, $23, $24, $25
+    .byte $01, $26, $01, $27, $28, $29, $2A, $01
+    .byte $01, $2B, $01, $2C, $2D, $2E, $2F, $30
+
+PreviewMap_083:
+; preview of record 83 (WARRIOR): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $02, $03, $04, $05, $06, $06
+    .byte $01, $01, $07, $08, $09, $0A, $06, $06
+    .byte $04, $05, $0B, $0C, $04, $05, $0D, $0E
+    .byte $09, $0A, $0F, $10, $09, $0A, $11, $12
+    .byte $04, $05, $13, $14, $04, $05, $15, $16
+    .byte $09, $0A, $06, $06, $09, $0A, $06, $06
+    .byte $04, $05, $06, $06, $04, $05, $06, $06
+    .byte $09, $0A, $06, $06, $09, $0A, $06, $06
+
+PreviewMap_084:
+; preview of record 84 (WORM DREAM): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $14, $15, $16, $17, $18
+    .byte $19, $1A, $1B, $1C, $1D, $1E, $1F, $20
+    .byte $21, $22, $23, $24, $25, $26, $27, $28
+    .byte $29, $2A, $2B, $2C, $2D, $2E, $2F, $30
+    .byte $31, $32, $33, $34, $35, $36, $37, $38
+    .byte $01, $39, $3A, $3B, $3C, $3D, $37, $3E
+
+PreviewMap_085:
+; preview of record 85 (ARCHERY): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $02, $03, $03, $03, $03
+    .byte $01, $01, $01, $02, $03, $03, $03, $03
+    .byte $01, $04, $05, $02, $03, $03, $03, $03
+    .byte $06, $07, $08, $09, $03, $03, $03, $03
+    .byte $0A, $0B, $0C, $0D, $0E, $03, $03, $03
+    .byte $0F, $10, $11, $02, $03, $03, $03, $03
+    .byte $01, $01, $01, $02, $03, $03, $03, $03
+    .byte $01, $01, $01, $02, $03, $03, $03, $03
+
+PreviewMap_086:
+; preview of record 86 (BUBBLES): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $02, $03, $01, $01
+    .byte $01, $01, $01, $01, $04, $05, $01, $01
+    .byte $01, $01, $01, $01, $06, $07, $01, $01
+    .byte $01, $08, $09, $01, $01, $01, $01, $0A
+    .byte $01, $0B, $0C, $01, $01, $0D, $0E, $0F
+    .byte $10, $11, $12, $11, $13, $14, $15, $16
+    .byte $17, $18, $19, $1A, $1A, $1B, $1A, $1C
+
+PreviewMap_087:
+; preview of record 87 (CARIBBEAN): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $14, $15, $16, $17, $18
+    .byte $19, $1A, $1B, $1C, $1D, $1E, $1F, $20
+    .byte $21, $22, $23, $24, $25, $26, $27, $28
+    .byte $29, $2A, $2B, $2C, $2D, $2E, $2F, $30
+    .byte $31, $32, $33, $34, $35, $36, $37, $38
+    .byte $39, $3A, $3B, $3C, $3D, $3E, $3F, $39
+
+PreviewMap_088:
+; preview of record 88 (CRYSTAL): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $14, $15, $16, $17, $18
+    .byte $19, $1A, $1B, $1C, $1D, $1E, $1F, $20
+    .byte $21, $22, $23, $24, $25, $26, $27, $28
+    .byte $29, $2A, $2B, $2C, $2D, $2E, $2F, $30
+    .byte $31, $32, $33, $34, $35, $36, $37, $38
+    .byte $19, $39, $3A, $3B, $19, $3C, $3D, $3E
+
+PreviewMap_089:
+; preview of record 89 (DISCUS THROW): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $02, $03
+    .byte $04, $04, $04, $04, $04, $04, $05, $06
+    .byte $07, $08, $09, $0A, $0A, $0B, $0C, $07
+    .byte $07, $07, $0D, $0E, $0F, $10, $0B, $0C
+    .byte $0C, $07, $11, $12, $13, $14, $0A, $0B
+    .byte $15, $16, $17, $18, $19, $1A, $1B, $1C
+    .byte $1D, $1D, $1E, $1F, $20, $21, $1D, $22
+    .byte $23, $24, $25, $26, $26, $27, $28, $29
+
+PreviewMap_090:
+; preview of record 90 (EARTH FIGHTER): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $01, $02, $05, $04
+    .byte $06, $07, $08, $09, $06, $07, $08, $09
+    .byte $0A, $0B, $0C, $0D, $0E, $0F, $10, $11
+    .byte $12, $13, $14, $15, $13, $16, $17, $13
+    .byte $18, $19, $1A, $1B, $1C, $1D, $1E, $1F
+    .byte $20, $21, $22, $23, $24, $25, $26, $27
+    .byte $28, $29, $2A, $2B, $2C, $2D, $2E, $2F
+    .byte $30, $31, $32, $33, $34, $35, $36, $37
+
+PreviewMap_091:
+; preview of record 91 (FALLING): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $01, $05, $06, $07
+    .byte $08, $09, $0A, $0B, $08, $0C, $0D, $0E
+    .byte $0F, $10, $11, $12, $0F, $13, $14, $15
+    .byte $15, $15, $16, $17, $18, $19, $15, $15
+    .byte $15, $15, $15, $1A, $1B, $1C, $15, $15
+    .byte $15, $1D, $1E, $1F, $20, $21, $15, $15
+    .byte $15, $22, $23, $24, $25, $26, $15, $15
+    .byte $15, $15, $15, $15, $15, $15, $15, $15
+
+PreviewMap_092:
+; preview of record 92 (FIVE DAYS): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $04, $04
+    .byte $04, $04, $07, $04, $08, $09, $0A, $0B
+    .byte $04, $04, $04, $04, $0C, $0D, $0E, $0F
+    .byte $10, $11, $12, $04, $13, $01, $02, $03
+    .byte $14, $15, $16, $04, $04, $04, $04, $07
+    .byte $17, $18, $19, $04, $04, $04, $04, $04
+    .byte $1A, $1B, $04, $04, $04, $04, $04, $04
+    .byte $04, $04, $04, $04, $04, $04, $04, $04
+
+PreviewMap_093:
+; preview of record 93 (GHOST PALACE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $07, $0F
+    .byte $10, $11, $12, $13, $14, $15, $16, $17
+    .byte $18, $18, $19, $1A, $1B, $1C, $1D, $1E
+    .byte $1F, $1F, $1F, $20, $21, $22, $23, $24
+    .byte $1F, $1F, $1F, $25, $26, $27, $1F, $1F
+    .byte $1F, $1F, $1F, $28, $29, $2A, $1F, $1F
+    .byte $2B, $2C, $2D, $2E, $2F, $30, $31, $32
+
+PreviewMap_094:
+; preview of record 94 (GIRL): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $0A
+    .byte $10, $11, $12, $13, $14, $15, $16, $17
+    .byte $18, $19, $1A, $1B, $1C, $1D, $1E, $1F
+    .byte $20, $21, $22, $23, $24, $25, $26, $0D
+    .byte $27, $28, $29, $2A, $2B, $2C, $2D, $2E
+    .byte $2F, $30, $31, $32, $33, $34, $35, $36
+    .byte $37, $38, $39, $3A, $3B, $3C, $3D, $38
+
+PreviewMap_095:
+; preview of record 95 (HARBOR): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $05, $05, $05
+    .byte $06, $07, $08, $09, $0A, $05, $05, $05
+    .byte $0B, $0C, $0D, $0E, $05, $0F, $10, $05
+    .byte $11, $12, $13, $05, $14, $15, $16, $17
+    .byte $18, $19, $1A, $1B, $05, $05, $1C, $1D
+    .byte $1E, $1F, $20, $21, $05, $05, $22, $23
+    .byte $24, $25, $24, $26, $27, $27, $28, $27
+    .byte $29, $2A, $2B, $2C, $2D, $2E, $2F, $30
+
+PreviewMap_096:
+; preview of record 96 (HIGH JUMP): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $02, $03, $04, $01
+    .byte $05, $06, $06, $07, $08, $09, $0A, $0B
+    .byte $0C, $05, $06, $06, $0D, $0E, $09, $0A
+    .byte $0E, $0C, $0F, $10, $11, $12, $0E, $13
+    .byte $0E, $0E, $14, $15, $16, $17, $18, $19
+    .byte $1A, $1B, $1C, $1D, $1E, $1F, $1A, $20
+    .byte $21, $22, $23, $24, $25, $26, $27, $28
+    .byte $28, $28, $28, $28, $28, $29, $26, $27
+
+PreviewMap_097:
+; preview of record 97 (HUNTER ALONE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $01, $02, $03, $04, $05, $06
+    .byte $07, $08, $07, $08, $07, $08, $05, $05
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $05, $0F
+    .byte $10, $11, $12, $13, $14, $15, $16, $17
+    .byte $18, $19, $1A, $1B, $1C, $1D, $1E, $1F
+    .byte $20, $21, $22, $23, $24, $25, $26, $27
+    .byte $28, $29, $2A, $2B, $2C, $2D, $2E, $2F
+    .byte $05, $05, $30, $31, $32, $33, $05, $05
+
+PreviewMap_098:
+; preview of record 98 (ICARIAN): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $02, $03, $04, $05, $01, $01
+    .byte $01, $01, $06, $07, $08, $09, $01, $01
+    .byte $01, $01, $0A, $01, $0B, $0C, $01, $01
+    .byte $0D, $01, $01, $01, $01, $01, $0E, $0F
+    .byte $10, $01, $01, $01, $01, $01, $11, $12
+    .byte $13, $01, $01, $01, $01, $01, $14, $15
+    .byte $01, $01, $16, $17, $01, $01, $01, $01
+    .byte $01, $01, $18, $19, $1A, $01, $01, $01
+
+PreviewMap_099:
+; preview of record 99 (JAVELIN): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $04, $05, $06, $01
+    .byte $01, $01, $02, $03, $07, $08, $05, $06
+    .byte $06, $01, $01, $09, $0A, $0B, $04, $05
+    .byte $05, $0C, $0D, $0E, $0F, $10, $11, $04
+    .byte $12, $13, $12, $14, $15, $16, $17, $12
+    .byte $18, $18, $18, $18, $19, $1A, $18, $18
+    .byte $18, $18, $18, $1B, $1C, $1D, $18, $18
+    .byte $1E, $1F, $20, $21, $21, $21, $21, $21
+
+PreviewMap_100:
+; preview of record 100 (LONG JUMP): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $02, $03, $04, $05, $06, $07
+    .byte $07, $01, $02, $02, $03, $04, $05, $06
+    .byte $06, $08, $09, $0A, $02, $03, $04, $05
+    .byte $05, $0B, $0C, $0D, $02, $02, $03, $04
+    .byte $0E, $0F, $10, $0E, $0E, $0E, $0E, $0E
+    .byte $11, $12, $13, $14, $14, $14, $14, $14
+    .byte $14, $14, $14, $14, $14, $14, $14, $14
+    .byte $15, $15, $16, $17, $18, $19, $15, $15
+
+PreviewMap_101:
+; preview of record 101 (LUNATION): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $01, $01, $01, $01, $01
+    .byte $01, $04, $05, $01, $01, $06, $07, $01
+    .byte $01, $08, $09, $01, $01, $0A, $0B, $01
+    .byte $01, $0C, $0D, $01, $01, $0E, $0F, $01
+    .byte $01, $01, $01, $10, $11, $12, $01, $01
+    .byte $01, $01, $01, $13, $14, $15, $01, $01
+    .byte $01, $01, $01, $16, $17, $18, $01, $01
+    .byte $01, $01, $01, $01, $01, $19, $01, $01
+
+PreviewMap_102:
+; preview of record 102 (MAGIC POND): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $03, $03, $03, $03, $03
+    .byte $04, $05, $06, $03, $07, $08, $09, $03
+    .byte $03, $0A, $0B, $03, $0C, $0D, $0E, $03
+    .byte $03, $0F, $03, $03, $10, $11, $12, $03
+    .byte $03, $13, $03, $03, $03, $14, $03, $03
+    .byte $03, $03, $03, $03, $15, $16, $17, $03
+    .byte $03, $03, $03, $03, $18, $19, $1A, $03
+    .byte $03, $03, $03, $03, $03, $1B, $1C, $03
+
+PreviewMap_103:
+; preview of record 103 (OLDMAID): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $01, $03, $04, $05, $06, $07
+    .byte $08, $09, $08, $0A, $0B, $0C, $0D, $0E
+    .byte $0F, $10, $0F, $11, $12, $13, $14, $15
+    .byte $16, $17, $16, $18, $19, $1A, $1B, $1C
+    .byte $1D, $1D, $1D, $1D, $1D, $1D, $1D, $1D
+    .byte $1D, $1D, $1D, $1D, $1D, $1D, $1D, $1D
+    .byte $1E, $1F, $20, $21, $22, $1D, $1D, $1D
+    .byte $23, $24, $25, $26, $27, $1D, $1D, $1D
+
+PreviewMap_104:
+; preview of record 104 (100M DASH): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $0A, $0B, $0C, $0D, $0E, $0F, $10, $11
+    .byte $12, $13, $14, $15, $16, $17, $18, $18
+    .byte $19, $1A, $1B, $1C, $1D, $1E, $1F, $1F
+    .byte $20, $21, $22, $22, $23, $24, $25, $26
+    .byte $27, $28, $29, $29, $29, $29, $29, $29
+    .byte $2A, $08, $2B, $2C, $2D, $2E, $2F, $2C
+    .byte $30, $31, $32, $33, $30, $31, $32, $33
+
+PreviewMap_105:
+; preview of record 105 (110M HURDLES): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $14, $15, $16, $17, $18
+    .byte $19, $1A, $1B, $1C, $1D, $1E, $1F, $20
+    .byte $19, $19, $19, $19, $21, $22, $23, $24
+    .byte $25, $25, $26, $27, $28, $29, $2A, $2B
+    .byte $2C, $08, $2D, $2E, $2F, $30, $31, $32
+    .byte $33, $34, $35, $36, $37, $38, $35, $39
+
+PreviewMap_106:
+; preview of record 106 (SHARK): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $02, $03, $04
+    .byte $01, $01, $01, $01, $05, $06, $07, $08
+    .byte $01, $09, $0A, $0B, $01, $01, $01, $0C
+    .byte $01, $01, $0D, $01, $01, $0E, $0F, $10
+    .byte $11, $01, $01, $12, $13, $14, $15, $16
+    .byte $17, $18, $11, $19, $1A, $1B, $1C, $1D
+
+PreviewMap_107:
+; preview of record 107 (SHOOT): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $02, $01, $01, $03, $04, $01, $01, $01
+    .byte $05, $05, $06, $07, $08, $09, $05, $05
+    .byte $01, $01, $0A, $0B, $0C, $0D, $01, $01
+    .byte $0E, $0E, $0F, $10, $11, $12, $13, $0E
+    .byte $14, $14, $15, $16, $17, $18, $19, $14
+    .byte $1A, $1A, $1A, $1B, $1C, $1A, $1A, $1A
+
+PreviewMap_108:
+; preview of record 108 (SHOT PUT): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $02, $02, $02, $02, $02, $02, $02, $02
+    .byte $03, $04, $04, $05, $06, $07, $07, $08
+    .byte $08, $09, $0A, $0B, $0C, $0D, $07, $07
+    .byte $07, $0E, $0F, $10, $04, $05, $0D, $07
+    .byte $07, $11, $12, $13, $14, $15, $16, $17
+    .byte $0D, $18, $19, $1A, $1B, $1C, $1C, $1C
+    .byte $05, $1D, $1E, $1F, $20, $21, $21, $22
+
+PreviewMap_109:
+; preview of record 109 (SWIFT RIDER): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $07
+    .byte $08, $09, $0A, $0B, $0C, $0D, $0E, $0F
+    .byte $10, $11, $12, $13, $14, $15, $16, $17
+    .byte $18, $19, $1A, $1B, $1C, $1D, $1E, $1F
+    .byte $20, $21, $22, $23, $24, $25, $26, $27
+    .byte $28, $29, $2A, $2B, $2C, $2D, $2E, $2F
+    .byte $30, $31, $32, $33, $34, $35, $36, $37
+    .byte $38, $39, $3A, $3B, $3C, $3D, $3E, $3F
+
+PreviewMap_110:
+; preview of record 110 (TELEPORT): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $03, $03, $04, $05, $06
+    .byte $03, $07, $03, $03, $03, $08, $09, $0A
+    .byte $0B, $0C, $0D, $03, $0E, $03, $0F, $03
+    .byte $10, $11, $03, $12, $13, $14, $03, $03
+    .byte $15, $16, $17, $18, $19, $03, $1A, $1B
+    .byte $03, $1C, $03, $1D, $03, $1E, $1F, $20
+    .byte $21, $22, $23, $03, $03, $24, $25, $26
+    .byte $27, $28, $29, $03, $03, $2A, $2B, $2C
+
+PreviewMap_111:
+; preview of record 111 (THINICE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $02, $03, $04, $04
+    .byte $04, $04, $04, $04, $05, $06, $04, $04
+    .byte $04, $07, $08, $09, $04, $0A, $04, $04
+    .byte $04, $04, $0B, $0C, $04, $0A, $04, $04
+    .byte $04, $04, $0D, $0E, $0F, $10, $04, $04
+    .byte $04, $04, $04, $04, $11, $12, $04, $04
+    .byte $04, $04, $04, $04, $13, $14, $04, $04
+    .byte $04, $04, $04, $04, $15, $16, $04, $04
+
+PreviewMap_112:
+; preview of record 112 (TRIPLE JUMP): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $08, $01, $02, $03, $04, $05, $06, $07
+    .byte $07, $08, $01, $09, $0A, $04, $05, $06
+    .byte $06, $07, $0B, $0C, $0D, $0E, $04, $05
+    .byte $0F, $0F, $10, $11, $12, $13, $0F, $0F
+    .byte $14, $14, $15, $16, $17, $18, $14, $14
+    .byte $14, $14, $14, $14, $19, $1A, $1B, $14
+    .byte $1C, $1C, $1C, $1C, $1D, $1E, $1F, $20
+
+PreviewMap_113:
+; preview of record 113 (TWIN CARDS): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $01, $02, $03, $04
+    .byte $05, $06, $07, $08, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $09, $0A, $0B, $0C
+    .byte $0D, $0E, $0F, $10, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $04, $14, $15, $16, $04
+    .byte $17, $18, $19, $08, $1A, $1B, $1C, $08
+    .byte $1D, $1E, $1F, $0C, $20, $21, $22, $0C
+    .byte $23, $24, $25, $10, $0D, $0E, $0F, $10
+
+PreviewMap_114:
+; preview of record 114 (TWIN FISH): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $03, $04, $05, $01
+    .byte $06, $07, $08, $09, $0A, $0B, $0C, $0D
+    .byte $0E, $0F, $10, $11, $12, $13, $14, $15
+    .byte $16, $17, $18, $19, $1A, $1B, $1C, $1D
+    .byte $0E, $0F, $1E, $1F, $20, $21, $22, $23
+    .byte $16, $17, $24, $25, $26, $13, $27, $28
+    .byte $29, $2A, $2B, $2C, $2D, $2E, $2F, $30
+    .byte $01, $31, $32, $33, $32, $33, $34, $01
+
+PreviewMap_115:
+; preview of record 115 (GUARD RADISH): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $14, $15, $16, $11, $17
+    .byte $18, $19, $1A, $1B, $1C, $1D, $1E, $11
+    .byte $1F, $20, $21, $22, $23, $24, $25, $26
+    .byte $27, $28, $29, $2A, $2B, $2C, $2D, $2E
+    .byte $2F, $30, $31, $32, $33, $34, $35, $36
+    .byte $37, $38, $39, $3A, $3B, $3C, $3D, $3E
+
+PreviewMap_116:
+; preview of record 116 (JAN KEN PUNCH): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $01, $02
+    .byte $07, $08, $09, $0A, $0B, $0C, $07, $08
+    .byte $0D, $0E, $0F, $10, $10, $11, $12, $13
+    .byte $14, $15, $16, $17, $18, $19, $1A, $1B
+    .byte $1C, $1D, $1E, $1F, $20, $21, $22, $23
+    .byte $24, $25, $26, $27, $28, $29, $2A, $2B
+    .byte $2C, $2D, $2E, $2F, $30, $31, $32, $33
+    .byte $34, $35, $36, $37, $38, $39, $3A, $3B
+
+PreviewMap_117:
+; preview of record 117 (HORSE RACING): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $07
+    .byte $08, $09, $0A, $0B, $0C, $0D, $0E, $0F
+    .byte $10, $11, $12, $13, $14, $15, $16, $17
+    .byte $18, $19, $1A, $1B, $1C, $1D, $1E, $1F
+    .byte $20, $21, $22, $23, $24, $25, $26, $27
+    .byte $28, $29, $2A, $2B, $2C, $2D, $2E, $28
+    .byte $2F, $2F, $2F, $30, $31, $32, $2F, $2F
+    .byte $2F, $2F, $2F, $33, $34, $2F, $2F, $2F
+
+PreviewMap_118:
+; preview of record 118 (CUT FRUIT): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $04, $04, $04, $05
+    .byte $06, $07, $08, $09, $0A, $0B, $0C, $0D
+    .byte $0E, $0F, $10, $11, $12, $13, $14, $15
+    .byte $16, $17, $18, $19, $1A, $1B, $1C, $1D
+    .byte $1E, $1F, $20, $21, $22, $23, $24, $25
+    .byte $26, $27, $28, $29, $2A, $2B, $2C, $2D
+    .byte $2E, $2F, $30, $30, $31, $32, $33, $34
+    .byte $35, $36, $37, $37, $38, $39, $3A, $3B
+
+PreviewMap_119:
+; preview of record 119 (FISHING): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $04, $05, $06
+    .byte $06, $07, $08, $09, $0A, $0B, $0C, $06
+    .byte $0D, $0E, $0F, $10, $11, $12, $13, $06
+    .byte $14, $15, $16, $17, $18, $19, $06, $06
+    .byte $06, $06, $1A, $1B, $06, $06, $06, $06
+    .byte $04, $05, $1C, $1D, $1E, $06, $06, $1F
+    .byte $06, $20, $21, $22, $23, $24, $25, $26
+    .byte $06, $06, $06, $27, $06, $28, $29, $2A
+
+PreviewMap_120:
+; preview of record 120 (F22): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $02, $03, $04, $02, $02, $02
+    .byte $02, $02, $02, $05, $06, $02, $02, $02
+    .byte $02, $02, $02, $07, $08, $02, $02, $02
+    .byte $02, $02, $02, $09, $0A, $02, $02, $02
+    .byte $02, $02, $02, $0B, $0C, $02, $02, $02
+    .byte $02, $02, $0D, $0E, $0F, $10, $02, $02
+    .byte $02, $02, $11, $12, $13, $14, $02, $02
+    .byte $02, $02, $02, $02, $15, $02, $02, $02
+
+PreviewMap_121:
+; preview of record 121 (PRIMITIVE MAN): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $01, $01, $01, $01, $01
+    .byte $04, $05, $06, $07, $08, $09, $09, $09
+    .byte $0A, $0B, $0C, $0D, $0D, $0E, $0E, $0F
+    .byte $10, $11, $12, $0D, $0D, $13, $14, $15
+    .byte $16, $17, $18, $0D, $0D, $19, $1A, $1B
+    .byte $1C, $1D, $1E, $1F, $0D, $0D, $20, $21
+    .byte $0D, $0D, $0D, $0D, $0D, $0D, $0D, $0D
+    .byte $22, $23, $24, $24, $24, $25, $25, $24
+
+PreviewMap_122:
+; preview of record 122 (PRIMITIVE WOMAN): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $01, $02, $01, $01, $01, $03
+    .byte $04, $05, $06, $07, $08, $05, $09, $0A
+    .byte $0B, $0B, $0C, $0D, $0E, $05, $09, $01
+    .byte $09, $04, $0F, $10, $11, $05, $05, $09
+    .byte $09, $12, $13, $14, $15, $12, $16, $17
+    .byte $18, $18, $19, $1A, $1B, $18, $1C, $1D
+    .byte $1E, $1E, $1F, $20, $21, $1E, $22, $1E
+    .byte $23, $23, $24, $25, $23, $23, $23, $23
+
+PreviewMap_123:
+; preview of record 123 (SUNKEN SHIP): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $02, $03, $01, $01, $01, $04
+    .byte $01, $05, $06, $07, $01, $01, $01, $04
+    .byte $01, $08, $09, $0A, $01, $01, $01, $04
+    .byte $0B, $0B, $0C, $0D, $0B, $0B, $0B, $0E
+    .byte $0F, $0F, $10, $11, $12, $0F, $0F, $0F
+    .byte $0F, $0F, $13, $14, $15, $0F, $0F, $0F
+    .byte $0F, $0F, $16, $17, $18, $0F, $0F, $0F
+    .byte $19, $19, $19, $19, $19, $19, $19, $19
+
+PreviewMap_124:
+; preview of record 124 (SUPER HERO): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $02, $03, $03
+    .byte $01, $01, $01, $01, $01, $04, $05, $05
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $06, $07, $01, $01, $01, $01, $01
+    .byte $01, $08, $09, $0A, $0B, $0C, $0D, $0E
+    .byte $01, $0F, $10, $11, $01, $12, $13, $14
+    .byte $15, $16, $17, $18, $03, $03, $03, $03
+    .byte $05, $05, $05, $05, $05, $05, $05, $05
+
+PreviewMap_125:
+; preview of record 125 (THE HACKER): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $02, $03, $04, $01, $01
+    .byte $01, $01, $01, $05, $06, $07, $01, $01
+    .byte $08, $09, $0A, $0B, $0C, $0D, $0E, $0F
+    .byte $10, $11, $12, $13, $14, $15, $16, $17
+    .byte $18, $18, $18, $19, $1A, $1B, $1C, $1D
+    .byte $1E, $1E, $1E, $1E, $1E, $1F, $20, $1D
+
+PreviewMap_126:
+; preview of record 126 (EXTREME RALLY): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $01, $02, $01, $02, $01, $02
+    .byte $03, $03, $04, $05, $06, $07, $03, $03
+    .byte $03, $03, $08, $09, $0A, $0B, $03, $03
+    .byte $03, $03, $0C, $0D, $0E, $0F, $03, $03
+    .byte $03, $03, $10, $11, $12, $13, $14, $03
+    .byte $03, $03, $15, $16, $17, $18, $03, $03
+    .byte $03, $03, $19, $1A, $1B, $1C, $03, $03
+    .byte $01, $02, $01, $02, $01, $02, $01, $02
+
+PreviewMap_127:
+; preview of record 127 (FRONTLINE GALLOP): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $04
+    .byte $08, $02, $02, $09, $0A, $0B, $0C, $0C
+    .byte $0D, $02, $02, $02, $02, $02, $0B, $0C
+    .byte $0E, $0F, $10, $11, $02, $02, $03, $12
+    .byte $13, $14, $15, $16, $02, $17, $18, $19
+    .byte $1A, $1B, $1C, $1D, $03, $0C, $1E, $1F
+    .byte $07, $20, $02, $21, $22, $0C, $0C, $23
+    .byte $0C, $0C, $01, $03, $0C, $24, $25, $26
 
 ; ----------------------------------------------------------------------------
 ; bank $3D: ROM $7A000-$7BFFF, CPU $8000-$9FFF when $4107 = $3D
 ; ----------------------------------------------------------------------------
 .base $8000
-    .byte $01, $02, $01, $02, $01, $02, $01, $02, $03, $03, $03, $03, $03, $03, $03, $03   ; $7A000
-    .byte $03, $03, $03, $04, $03, $03, $03, $03, $03, $03, $05, $06, $07, $03, $03, $03   ; $7A010
-    .byte $03, $08, $09, $0A, $0B, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03   ; $7A020
-    .byte $03, $03, $03, $03, $03, $03, $03, $03, $0C, $0D, $0C, $0D, $0C, $0D, $0C, $0D   ; $7A030
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7A040
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $02, $03, $03   ; $7A050
-    .byte $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10, $11, $12, $13   ; $7A060
-    .byte $14, $15, $16, $17, $18, $19, $1A, $1B, $01, $01, $01, $01, $01, $1C, $1D, $1D   ; $7A070
-    .byte $01, $02, $02, $03, $02, $02, $04, $02, $01, $02, $02, $04, $02, $02, $04, $02   ; $7A080
-    .byte $01, $02, $02, $05, $06, $07, $08, $02, $01, $02, $02, $03, $09, $0A, $0B, $02   ; $7A090
-    .byte $01, $02, $02, $04, $0C, $0D, $0E, $02, $01, $02, $0F, $10, $11, $02, $04, $02   ; $7A0A0
-    .byte $01, $02, $12, $13, $14, $02, $04, $02, $01, $02, $15, $16, $17, $02, $04, $02   ; $7A0B0
-    .byte $01, $02, $01, $03, $04, $05, $06, $03, $02, $01, $02, $03, $07, $08, $09, $03   ; $7A0C0
-    .byte $01, $02, $01, $03, $0A, $0B, $0C, $03, $02, $01, $02, $03, $03, $03, $03, $03   ; $7A0D0
-    .byte $01, $0D, $0E, $06, $03, $03, $03, $03, $02, $0F, $10, $11, $03, $03, $03, $03   ; $7A0E0
-    .byte $01, $12, $13, $0C, $03, $03, $03, $03, $14, $01, $02, $03, $03, $03, $03, $03   ; $7A0F0
-    .byte $01, $02, $03, $04, $03, $05, $06, $07, $08, $09, $0A, $0B, $0A, $0C, $0D, $0D   ; $7A100
-    .byte $0E, $0F, $10, $11, $12, $13, $14, $14, $15, $16, $17, $18, $18, $18, $19, $1A   ; $7A110
-    .byte $1B, $1C, $1D, $14, $14, $1E, $1F, $14, $20, $21, $22, $22, $22, $22, $22, $23   ; $7A120
-    .byte $24, $24, $24, $24, $24, $24, $24, $25, $26, $26, $26, $26, $26, $26, $26, $27   ; $7A130
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7A140
-    .byte $02, $03, $04, $01, $01, $01, $01, $01, $05, $06, $07, $01, $01, $01, $01, $01   ; $7A150
-    .byte $01, $08, $09, $0A, $0B, $0C, $0D, $0E, $01, $01, $01, $0F, $10, $11, $12, $0E   ; $7A160
-    .byte $01, $01, $01, $13, $14, $15, $12, $0E, $01, $01, $01, $01, $01, $01, $16, $17   ; $7A170
-    .byte $01, $01, $01, $01, $01, $02, $03, $04, $05, $06, $07, $01, $01, $08, $09, $0A   ; $7A180
-    .byte $0B, $0C, $0D, $0E, $01, $02, $03, $04, $0F, $10, $11, $12, $13, $08, $09, $0A   ; $7A190
-    .byte $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20, $21, $22, $23   ; $7A1A0
-    .byte $24, $25, $24, $25, $24, $25, $24, $25, $26, $27, $26, $27, $26, $27, $26, $27   ; $7A1B0
-    .byte $01, $01, $01, $02, $01, $01, $01, $01, $03, $01, $04, $05, $01, $01, $01, $06   ; $7A1C0
-    .byte $01, $01, $07, $08, $01, $01, $09, $0A, $01, $01, $0B, $0C, $01, $01, $01, $01   ; $7A1D0
-    .byte $03, $01, $0D, $0E, $01, $01, $01, $01, $01, $01, $0F, $10, $01, $03, $11, $01   ; $7A1E0
-    .byte $01, $12, $13, $14, $15, $01, $01, $01, $01, $16, $17, $18, $01, $01, $01, $01   ; $7A1F0
-    .byte $01, $02, $03, $04, $05, $01, $01, $01, $06, $07, $08, $09, $0A, $0B, $06, $06   ; $7A200
-    .byte $0C, $0D, $0E, $0F, $10, $0C, $0C, $0C, $11, $11, $11, $11, $11, $11, $11, $11   ; $7A210
-    .byte $12, $12, $12, $12, $12, $12, $12, $12, $13, $14, $15, $15, $16, $17, $18, $15   ; $7A220
-    .byte $19, $1A, $15, $15, $1B, $1C, $1D, $15, $1E, $1F, $15, $20, $15, $15, $15, $15   ; $7A230
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7A240
-    .byte $01, $02, $03, $04, $01, $01, $01, $01, $01, $05, $06, $07, $01, $01, $01, $01   ; $7A250
-    .byte $01, $08, $09, $0A, $01, $0B, $0C, $0D, $01, $0E, $0F, $10, $01, $11, $12, $13   ; $7A260
-    .byte $14, $15, $16, $15, $14, $17, $18, $15, $19, $1A, $19, $1A, $19, $1A, $19, $1A   ; $7A270
-    .byte $01, $02, $03, $04, $01, $01, $01, $01, $01, $05, $06, $07, $01, $01, $01, $01   ; $7A280
-    .byte $01, $08, $09, $0A, $01, $01, $01, $01, $01, $01, $0B, $0C, $01, $01, $01, $01   ; $7A290
-    .byte $01, $01, $0D, $0E, $0F, $01, $01, $01, $01, $01, $10, $11, $12, $01, $01, $01   ; $7A2A0
-    .byte $01, $01, $13, $14, $15, $01, $01, $01, $01, $01, $16, $17, $18, $01, $01, $01   ; $7A2B0
-    .byte $01, $01, $02, $03, $04, $01, $01, $01, $01, $01, $05, $06, $07, $01, $01, $01   ; $7A2C0
-    .byte $01, $01, $08, $09, $0A, $01, $01, $01, $01, $01, $0B, $0C, $0D, $01, $01, $01   ; $7A2D0
-    .byte $01, $01, $0E, $0F, $10, $01, $01, $01, $11, $11, $11, $11, $11, $12, $12, $12   ; $7A2E0
-    .byte $13, $13, $13, $13, $14, $15, $16, $17, $18, $18, $18, $18, $19, $15, $1A, $1B   ; $7A2F0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $02, $03, $04   ; $7A300
-    .byte $01, $01, $05, $06, $07, $08, $09, $0A, $01, $01, $0B, $0C, $0D, $01, $01, $01   ; $7A310
-    .byte $0E, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7A320
-    .byte $01, $0F, $01, $01, $10, $01, $01, $01, $11, $01, $01, $01, $01, $01, $01, $01   ; $7A330
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $03, $04, $03, $04, $03, $04, $07, $09   ; $7A340
-    .byte $07, $07, $07, $07, $07, $07, $07, $0A, $07, $07, $0B, $0C, $07, $07, $07, $0D   ; $7A350
-    .byte $0E, $0F, $10, $11, $12, $13, $07, $14, $15, $16, $17, $18, $08, $19, $07, $1A   ; $7A360
-    .byte $1B, $1C, $03, $04, $09, $1D, $07, $1E, $03, $04, $03, $04, $03, $04, $07, $1F   ; $7A370
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7A380
-    .byte $01, $01, $01, $01, $01, $02, $03, $04, $01, $01, $01, $01, $01, $05, $06, $07   ; $7A390
-    .byte $08, $09, $01, $01, $01, $0A, $0B, $0C, $0D, $0E, $0F, $01, $01, $10, $11, $12   ; $7A3A0
-    .byte $13, $14, $15, $01, $01, $01, $01, $01, $16, $17, $01, $01, $01, $01, $01, $01   ; $7A3B0
-    .byte $01, $01, $01, $01, $01, $02, $03, $04, $01, $01, $01, $01, $01, $05, $06, $07   ; $7A3C0
-    .byte $01, $01, $08, $09, $01, $0A, $0B, $0C, $01, $0D, $0E, $0F, $10, $01, $11, $01   ; $7A3D0
-    .byte $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20, $21   ; $7A3E0
-    .byte $22, $23, $24, $25, $22, $26, $27, $28, $29, $2A, $2B, $2C, $29, $2A, $2D, $2E   ; $7A3F0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $02, $02, $01, $01, $01, $01   ; $7A400
-    .byte $01, $01, $01, $02, $02, $01, $01, $01, $01, $01, $03, $02, $02, $01, $01, $01   ; $7A410
-    .byte $01, $03, $03, $01, $02, $02, $01, $01, $01, $03, $01, $01, $01, $01, $01, $01   ; $7A420
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7A430
-    .byte $01, $02, $03, $04, $05, $06, $01, $02, $07, $08, $09, $0A, $0B, $08, $07, $08   ; $7A440
-    .byte $0C, $0C, $0D, $0E, $0F, $0C, $0C, $0C, $10, $10, $11, $12, $13, $10, $10, $10   ; $7A450
-    .byte $14, $14, $15, $0A, $16, $17, $17, $17, $18, $18, $19, $0E, $1A, $1B, $1B, $1B   ; $7A460
-    .byte $1C, $1D, $1E, $1C, $1C, $1D, $1E, $1C, $1F, $20, $21, $1F, $1F, $20, $21, $1F   ; $7A470
-    .byte $01, $02, $03, $04, $01, $05, $06, $07, $08, $09, $0A, $0B, $08, $0C, $0D, $0E   ; $7A480
-    .byte $0F, $0F, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $0F, $0F, $0F   ; $7A490
-    .byte $1B, $1C, $1D, $1E, $1F, $20, $21, $0F, $22, $23, $24, $25, $26, $27, $28, $20   ; $7A4A0
-    .byte $29, $2A, $29, $2A, $29, $2A, $29, $2A, $2B, $2B, $2B, $2C, $2C, $2D, $2D, $2D   ; $7A4B0
-    .byte $01, $02, $01, $01, $01, $01, $02, $01, $03, $04, $03, $03, $03, $03, $04, $03   ; $7A4C0
-    .byte $03, $03, $05, $06, $03, $07, $08, $09, $03, $03, $0A, $0B, $03, $0C, $0D, $04   ; $7A4D0
-    .byte $0E, $0E, $0F, $10, $11, $12, $13, $03, $14, $14, $14, $15, $16, $17, $18, $01   ; $7A4E0
-    .byte $19, $19, $19, $1A, $09, $1B, $1C, $03, $03, $03, $03, $03, $04, $1D, $1E, $03   ; $7A4F0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7A500
-    .byte $01, $01, $01, $02, $03, $01, $01, $01, $01, $01, $01, $04, $05, $01, $01, $01   ; $7A510
-    .byte $01, $01, $01, $06, $07, $08, $09, $01, $01, $01, $01, $0A, $0B, $0C, $0D, $01   ; $7A520
-    .byte $01, $01, $01, $0E, $0F, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7A530
-    .byte $01, $02, $03, $03, $03, $03, $03, $03, $01, $02, $04, $04, $03, $03, $03, $03   ; $7A540
-    .byte $01, $02, $05, $06, $03, $03, $07, $08, $01, $09, $0A, $0B, $03, $03, $03, $0C   ; $7A550
-    .byte $01, $0D, $0E, $0F, $03, $03, $03, $03, $01, $10, $11, $12, $03, $03, $03, $03   ; $7A560
-    .byte $01, $02, $03, $07, $08, $13, $14, $03, $01, $02, $03, $03, $0C, $15, $16, $03   ; $7A570
-    .byte $01, $02, $03, $04, $05, $06, $01, $02, $07, $08, $09, $0A, $0B, $0C, $07, $08   ; $7A580
-    .byte $03, $06, $0D, $0E, $0F, $10, $03, $06, $11, $0C, $12, $13, $14, $15, $11, $0C   ; $7A590
-    .byte $01, $02, $16, $17, $01, $02, $01, $02, $07, $08, $18, $19, $1A, $08, $07, $08   ; $7A5A0
-    .byte $01, $02, $1B, $1C, $1D, $02, $01, $02, $07, $08, $07, $08, $07, $08, $07, $08   ; $7A5B0
-    .byte $01, $02, $02, $02, $02, $02, $02, $02, $03, $04, $05, $02, $02, $02, $02, $02   ; $7A5C0
-    .byte $06, $07, $08, $09, $01, $01, $01, $01, $0A, $0B, $0C, $02, $01, $02, $02, $02   ; $7A5D0
-    .byte $01, $0D, $0E, $02, $01, $02, $02, $02, $01, $0F, $10, $02, $02, $02, $02, $02   ; $7A5E0
-    .byte $01, $11, $12, $02, $02, $02, $02, $02, $01, $01, $01, $01, $01, $01, $01, $02   ; $7A5F0
-    .byte $01, $01, $01, $01, $02, $03, $04, $01, $01, $01, $01, $01, $05, $06, $07, $01   ; $7A600
-    .byte $01, $01, $01, $01, $08, $09, $0A, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7A610
-    .byte $01, $0B, $0C, $0D, $0E, $0C, $0F, $10, $01, $11, $12, $13, $14, $15, $16, $17   ; $7A620
-    .byte $01, $18, $19, $19, $18, $19, $1A, $1B, $01, $1C, $1C, $1C, $1C, $1C, $1D, $1E   ; $7A630
-    .byte $01, $02, $03, $04, $04, $04, $04, $04, $05, $06, $07, $08, $09, $0A, $0B, $04   ; $7A640
-    .byte $04, $0C, $04, $0D, $0E, $0F, $10, $04, $04, $04, $04, $11, $12, $13, $14, $04   ; $7A650
-    .byte $04, $04, $04, $04, $15, $16, $04, $04, $17, $18, $04, $04, $04, $04, $04, $04   ; $7A660
-    .byte $19, $1A, $04, $04, $04, $04, $04, $04, $17, $18, $17, $18, $04, $04, $17, $18   ; $7A670
-    .byte $01, $02, $03, $03, $03, $03, $01, $02, $01, $02, $04, $05, $06, $07, $01, $02   ; $7A680
-    .byte $08, $02, $09, $0A, $0B, $0C, $01, $02, $0D, $02, $0E, $0F, $10, $11, $01, $02   ; $7A690
-    .byte $01, $02, $12, $13, $14, $03, $01, $02, $15, $16, $03, $03, $03, $03, $15, $16   ; $7A6A0
-    .byte $03, $03, $03, $17, $18, $03, $03, $03, $03, $03, $03, $19, $1A, $1B, $1C, $1D   ; $7A6B0
-    .byte $01, $02, $03, $04, $01, $02, $03, $04, $05, $06, $07, $08, $09, $06, $0A, $0B   ; $7A6C0
-    .byte $03, $04, $0C, $0D, $0E, $04, $03, $04, $0A, $0B, $0F, $10, $11, $0B, $0A, $0B   ; $7A6D0
-    .byte $01, $02, $12, $13, $14, $02, $03, $04, $05, $06, $15, $16, $05, $06, $0A, $17   ; $7A6E0
-    .byte $12, $18, $03, $04, $03, $04, $03, $19, $15, $16, $0A, $0B, $0A, $0B, $0A, $1A   ; $7A6F0
-    .byte $01, $01, $02, $03, $01, $01, $04, $05, $01, $01, $06, $07, $01, $01, $08, $09   ; $7A700
-    .byte $01, $01, $01, $0A, $0B, $0C, $0D, $0E, $0C, $0F, $0C, $10, $10, $10, $11, $12   ; $7A710
-    .byte $13, $14, $13, $10, $10, $10, $15, $16, $01, $17, $18, $10, $10, $10, $11, $12   ; $7A720
-    .byte $01, $19, $1A, $10, $10, $10, $15, $16, $01, $1B, $1C, $1D, $1C, $1D, $0D, $0E   ; $7A730
-    .byte $01, $01, $02, $03, $04, $05, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D   ; $7A740
-    .byte $0E, $0F, $10, $11, $12, $02, $03, $13, $14, $15, $16, $17, $14, $15, $18, $19   ; $7A750
-    .byte $1A, $1B, $1C, $1D, $1A, $1E, $1F, $20, $16, $17, $14, $15, $16, $17, $21, $22   ; $7A760
-    .byte $1C, $1D, $1A, $1B, $1C, $1D, $23, $24, $25, $26, $25, $26, $25, $26, $25, $26   ; $7A770
-    .byte $01, $02, $03, $04, $05, $05, $06, $07, $08, $09, $0A, $0B, $05, $05, $0C, $0D   ; $7A780
-    .byte $0E, $0F, $10, $11, $12, $0B, $06, $07, $01, $02, $13, $14, $15, $16, $17, $0D   ; $7A790
-    .byte $08, $09, $18, $07, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20, $15, $16, $21, $1C   ; $7A7A0
-    .byte $01, $02, $22, $23, $19, $1A, $24, $07, $25, $25, $25, $25, $25, $25, $25, $25   ; $7A7B0
-    .byte $01, $02, $03, $04, $01, $01, $01, $01, $01, $05, $06, $07, $01, $01, $01, $01   ; $7A7C0
-    .byte $01, $01, $08, $09, $01, $01, $01, $01, $01, $01, $0A, $0B, $0C, $01, $01, $01   ; $7A7D0
-    .byte $01, $01, $01, $01, $0D, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7A7E0
-    .byte $01, $01, $01, $01, $0E, $0F, $01, $01, $01, $01, $01, $01, $10, $11, $01, $01   ; $7A7F0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7A800
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $02, $02, $01, $01   ; $7A810
-    .byte $01, $01, $03, $01, $04, $04, $01, $01, $01, $01, $03, $03, $03, $03, $01, $01   ; $7A820
-    .byte $05, $06, $06, $06, $06, $06, $06, $06, $07, $08, $08, $08, $08, $08, $08, $09   ; $7A830
-    .byte $01, $02, $01, $02, $01, $02, $01, $02, $03, $04, $03, $04, $03, $04, $03, $04   ; $7A840
-    .byte $01, $02, $01, $05, $06, $07, $08, $02, $03, $04, $03, $09, $0A, $0B, $0C, $04   ; $7A850
-    .byte $01, $0D, $0E, $02, $01, $02, $01, $02, $03, $0F, $10, $04, $03, $04, $03, $04   ; $7A860
-    .byte $01, $02, $01, $02, $01, $02, $01, $02, $03, $04, $03, $04, $03, $04, $03, $04   ; $7A870
-    .byte $01, $02, $03, $04, $05, $05, $05, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D   ; $7A880
-    .byte $0E, $0F, $10, $11, $12, $13, $14, $15, $16, $16, $17, $18, $19, $1A, $1B, $1C   ; $7A890
-    .byte $16, $16, $1D, $1E, $1F, $20, $16, $16, $16, $21, $22, $23, $24, $25, $26, $16   ; $7A8A0
-    .byte $27, $27, $27, $28, $29, $29, $2A, $27, $2B, $2B, $2B, $2B, $2B, $2B, $2B, $2B   ; $7A8B0
-    .byte $01, $02, $03, $01, $01, $04, $05, $01, $06, $07, $08, $09, $01, $0A, $0B, $0C   ; $7A8C0
-    .byte $0D, $0E, $0F, $10, $01, $11, $12, $01, $01, $13, $14, $15, $01, $01, $01, $01   ; $7A8D0
-    .byte $01, $16, $17, $18, $01, $01, $01, $01, $01, $19, $1A, $1B, $1C, $01, $01, $01   ; $7A8E0
-    .byte $01, $1D, $1E, $1F, $20, $21, $22, $23, $01, $24, $25, $26, $27, $28, $29, $2A   ; $7A8F0
-    .byte $01, $02, $03, $04, $05, $06, $07, $01, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F   ; $7A900
-    .byte $10, $09, $11, $12, $13, $14, $0E, $15, $16, $17, $18, $19, $1A, $1B, $1C, $16   ; $7A910
-    .byte $1D, $1D, $1E, $1F, $20, $1D, $1D, $1D, $21, $21, $22, $23, $24, $21, $21, $21   ; $7A920
-    .byte $25, $26, $27, $28, $29, $25, $25, $25, $25, $25, $25, $2A, $2B, $25, $25, $25   ; $7A930
-    .byte $01, $02, $02, $02, $02, $02, $02, $03, $04, $05, $05, $05, $05, $05, $05, $06   ; $7A940
-    .byte $05, $05, $05, $05, $05, $05, $05, $05, $05, $05, $07, $08, $09, $0A, $05, $05   ; $7A950
-    .byte $05, $05, $0B, $0C, $0D, $0E, $05, $05, $05, $05, $05, $0F, $10, $11, $05, $05   ; $7A960
-    .byte $12, $05, $05, $13, $14, $05, $05, $15, $16, $17, $17, $17, $17, $17, $17, $18   ; $7A970
-    .byte $01, $01, $02, $03, $01, $01, $01, $04, $01, $01, $05, $06, $01, $01, $01, $04   ; $7A980
-    .byte $01, $01, $07, $08, $01, $01, $01, $04, $09, $0A, $0B, $0C, $09, $0A, $09, $0A   ; $7A990
-    .byte $0D, $0E, $0F, $10, $11, $10, $10, $12, $13, $14, $15, $16, $17, $10, $10, $12   ; $7A9A0
-    .byte $10, $13, $14, $18, $19, $1A, $10, $12, $09, $0A, $09, $0A, $1B, $1C, $09, $0A   ; $7A9B0
-    .byte $01, $02, $03, $01, $04, $05, $01, $01, $01, $06, $07, $01, $01, $01, $01, $01   ; $7A9C0
-    .byte $01, $04, $05, $01, $08, $03, $01, $09, $01, $01, $01, $01, $0A, $0B, $01, $0A   ; $7A9D0
-    .byte $0C, $03, $0D, $03, $04, $0E, $03, $04, $0F, $10, $0F, $10, $01, $0F, $10, $01   ; $7A9E0
-    .byte $04, $05, $04, $05, $01, $04, $05, $01, $01, $01, $11, $11, $01, $01, $01, $01   ; $7A9F0
-    .byte $01, $01, $01, $02, $03, $04, $04, $04, $01, $01, $01, $05, $06, $07, $07, $07   ; $7AA00
-    .byte $01, $01, $01, $08, $09, $0A, $0A, $0A, $01, $01, $01, $0B, $0C, $0D, $0D, $0D   ; $7AA10
-    .byte $0E, $0F, $10, $01, $01, $01, $01, $01, $11, $12, $13, $01, $01, $01, $01, $01   ; $7AA20
-    .byte $14, $15, $16, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7AA30
-    .byte $01, $02, $03, $04, $05, $01, $02, $03, $06, $07, $08, $09, $0A, $06, $07, $08   ; $7AA40
-    .byte $0B, $0C, $0D, $0E, $0B, $0C, $0D, $0E, $0F, $10, $11, $12, $13, $14, $11, $12   ; $7AA50
-    .byte $15, $16, $17, $18, $19, $1A, $15, $16, $1B, $1C, $1D, $1E, $1F, $20, $1B, $1C   ; $7AA60
-    .byte $21, $22, $23, $22, $21, $22, $21, $22, $24, $25, $24, $25, $24, $25, $24, $25   ; $7AA70
-    .byte $01, $01, $01, $01, $02, $03, $04, $05, $01, $06, $07, $01, $02, $08, $09, $0A   ; $7AA80
-    .byte $01, $0B, $0C, $01, $0D, $0E, $0F, $10, $01, $11, $12, $01, $13, $02, $02, $02   ; $7AA90
-    .byte $02, $14, $15, $02, $01, $01, $01, $01, $02, $16, $17, $02, $01, $01, $01, $01   ; $7AAA0
-    .byte $02, $18, $19, $02, $01, $01, $01, $01, $02, $02, $02, $02, $01, $01, $01, $01   ; $7AAB0
-    .byte $01, $01, $01, $02, $03, $04, $05, $01, $01, $01, $01, $06, $07, $08, $09, $01   ; $7AAC0
-    .byte $01, $01, $01, $0A, $0B, $0C, $0D, $01, $01, $01, $0E, $0F, $10, $11, $12, $01   ; $7AAD0
-    .byte $01, $01, $13, $14, $15, $16, $12, $01, $01, $01, $01, $01, $17, $18, $12, $01   ; $7AAE0
-    .byte $01, $01, $01, $01, $19, $01, $12, $01, $01, $01, $01, $01, $1A, $01, $12, $01   ; $7AAF0
-    .byte $01, $02, $02, $03, $04, $04, $01, $02, $05, $06, $07, $08, $04, $04, $05, $06   ; $7AB00
-    .byte $09, $0A, $0B, $0C, $04, $04, $09, $0A, $0D, $0E, $0F, $10, $04, $04, $0D, $0E   ; $7AB10
-    .byte $11, $12, $13, $14, $04, $04, $11, $12, $04, $04, $04, $04, $04, $04, $04, $04   ; $7AB20
-    .byte $01, $02, $02, $03, $04, $04, $01, $02, $05, $06, $07, $08, $04, $04, $05, $06   ; $7AB30
-    .byte $01, $02, $03, $04, $04, $04, $04, $04, $05, $06, $07, $04, $04, $04, $04, $04   ; $7AB40
-    .byte $08, $09, $0A, $04, $04, $04, $04, $04, $04, $04, $04, $0B, $0C, $0D, $0E, $04   ; $7AB50
-    .byte $04, $04, $04, $0F, $10, $11, $12, $04, $04, $04, $04, $13, $14, $15, $16, $17   ; $7AB60
-    .byte $04, $04, $04, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20, $21, $21, $22, $23   ; $7AB70
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10   ; $7AB80
-    .byte $11, $11, $11, $12, $13, $14, $15, $11, $11, $11, $11, $16, $17, $18, $11, $11   ; $7AB90
-    .byte $11, $11, $11, $19, $1A, $11, $11, $11, $11, $11, $1B, $1C, $1D, $11, $11, $11   ; $7ABA0
-    .byte $1E, $1F, $1F, $20, $21, $1F, $1F, $1F, $22, $23, $24, $25, $26, $26, $26, $26   ; $7ABB0
-    .byte $01, $01, $02, $03, $01, $01, $01, $01, $01, $01, $04, $05, $06, $01, $01, $01   ; $7ABC0
-    .byte $01, $01, $07, $08, $09, $01, $01, $01, $01, $0A, $0B, $0C, $01, $01, $01, $0D   ; $7ABD0
-    .byte $01, $0E, $0F, $10, $01, $01, $01, $11, $01, $12, $13, $01, $01, $01, $01, $14   ; $7ABE0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $15, $16, $01   ; $7ABF0
-    .byte $01, $02, $03, $04, $05, $06, $01, $07, $08, $09, $0A, $0B, $01, $01, $01, $0C   ; $7AC00
-    .byte $04, $0D, $06, $0B, $01, $01, $01, $0E, $0B, $0B, $01, $0B, $01, $0F, $10, $0E   ; $7AC10
-    .byte $11, $11, $11, $11, $11, $11, $11, $11, $12, $13, $14, $15, $16, $15, $15, $15   ; $7AC20
-    .byte $01, $17, $01, $01, $18, $19, $01, $01, $1A, $1B, $1C, $1D, $1E, $1F, $1C, $1D   ; $7AC30
-    .byte $01, $02, $03, $03, $03, $03, $03, $03, $04, $05, $03, $03, $03, $03, $03, $03   ; $7AC40
-    .byte $01, $02, $06, $07, $08, $09, $0A, $0A, $04, $05, $0B, $0C, $0D, $0E, $0F, $0F   ; $7AC50
-    .byte $01, $02, $10, $11, $12, $13, $03, $03, $04, $05, $14, $15, $16, $17, $03, $03   ; $7AC60
-    .byte $01, $18, $19, $1A, $1B, $1C, $03, $03, $04, $1D, $1E, $1F, $20, $21, $03, $03   ; $7AC70
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7AC80
-    .byte $01, $02, $01, $03, $04, $01, $01, $02, $01, $01, $05, $06, $07, $01, $01, $01   ; $7AC90
-    .byte $01, $01, $01, $05, $08, $01, $01, $01, $01, $02, $01, $01, $02, $01, $01, $02   ; $7ACA0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7ACB0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7ACC0
-    .byte $02, $03, $04, $05, $06, $07, $01, $01, $08, $09, $0A, $0B, $0C, $0D, $01, $01   ; $7ACD0
-    .byte $0E, $0F, $10, $11, $12, $13, $01, $01, $14, $15, $16, $17, $01, $01, $01, $01   ; $7ACE0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7ACF0
-    .byte $01, $02, $01, $02, $01, $03, $04, $02, $05, $06, $05, $06, $05, $07, $08, $09   ; $7AD00
-    .byte $0A, $0B, $0C, $0D, $0E, $0F, $10, $0B, $11, $12, $13, $14, $15, $16, $11, $16   ; $7AD10
-    .byte $17, $18, $19, $1A, $17, $1A, $17, $1A, $1B, $1C, $1B, $1C, $1B, $1C, $1B, $1C   ; $7AD20
-    .byte $1D, $1E, $1D, $1E, $1D, $1E, $1D, $1E, $1F, $20, $1F, $20, $21, $22, $23, $20   ; $7AD30
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $02, $03, $04, $05, $01, $01   ; $7AD40
-    .byte $01, $01, $06, $07, $08, $09, $01, $01, $01, $01, $0A, $08, $0B, $0C, $01, $01   ; $7AD50
-    .byte $01, $0D, $0E, $0F, $10, $11, $12, $01, $01, $13, $14, $15, $16, $17, $18, $01   ; $7AD60
-    .byte $01, $01, $19, $1A, $1B, $1C, $01, $01, $01, $01, $01, $1D, $1E, $01, $01, $01   ; $7AD70
-    .byte $01, $02, $02, $02, $02, $02, $02, $03, $04, $05, $06, $07, $07, $07, $08, $04   ; $7AD80
-    .byte $04, $09, $0A, $0B, $0B, $0B, $0C, $04, $04, $09, $0A, $0B, $0D, $0B, $0C, $04   ; $7AD90
-    .byte $04, $09, $0A, $0B, $0E, $0F, $0C, $04, $04, $10, $11, $12, $13, $12, $14, $04   ; $7ADA0
-    .byte $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04   ; $7ADB0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7ADC0
-    .byte $01, $01, $02, $03, $01, $04, $05, $06, $07, $08, $09, $0A, $01, $0B, $0C, $0D   ; $7ADD0
-    .byte $0E, $0F, $10, $01, $01, $11, $12, $13, $14, $15, $16, $01, $01, $17, $18, $19   ; $7ADE0
-    .byte $01, $1A, $1B, $01, $01, $01, $01, $01, $01, $01, $02, $03, $01, $01, $01, $01   ; $7ADF0
-    .byte $01, $01, $01, $01, $01, $02, $03, $01, $01, $04, $05, $04, $05, $06, $07, $01   ; $7AE00
-    .byte $01, $08, $09, $08, $09, $0A, $0B, $0C, $01, $04, $05, $04, $05, $02, $03, $01   ; $7AE10
-    .byte $01, $08, $09, $08, $09, $01, $01, $01, $05, $04, $05, $04, $05, $0D, $0E, $01   ; $7AE20
-    .byte $09, $08, $09, $08, $09, $0F, $10, $01, $11, $11, $11, $11, $11, $11, $11, $11   ; $7AE30
-    .byte $01, $02, $01, $02, $01, $02, $01, $02, $03, $04, $03, $04, $03, $04, $03, $04   ; $7AE40
-    .byte $01, $02, $05, $06, $05, $06, $01, $02, $03, $04, $07, $08, $07, $08, $03, $04   ; $7AE50
-    .byte $01, $02, $09, $0A, $0B, $0C, $0D, $02, $03, $04, $0E, $0F, $10, $11, $03, $04   ; $7AE60
-    .byte $01, $02, $01, $02, $01, $02, $01, $02, $03, $04, $03, $04, $03, $04, $03, $04   ; $7AE70
-    .byte $01, $02, $03, $04, $05, $05, $05, $05, $06, $07, $08, $09, $05, $05, $05, $05   ; $7AE80
-    .byte $0A, $0B, $0C, $0D, $0E, $0F, $0F, $10, $11, $12, $11, $12, $0E, $13, $14, $10   ; $7AE90
-    .byte $15, $0D, $16, $17, $0E, $18, $19, $10, $11, $12, $1A, $1B, $1C, $0F, $0F, $1D   ; $7AEA0
-    .byte $15, $0D, $15, $1E, $1F, $1F, $1F, $1F, $11, $12, $11, $12, $20, $20, $20, $20   ; $7AEB0
-    .byte $01, $01, $01, $01, $02, $03, $01, $01, $01, $01, $04, $05, $06, $07, $01, $01   ; $7AEC0
-    .byte $01, $01, $01, $01, $08, $09, $01, $01, $01, $01, $01, $01, $0A, $0B, $0C, $01   ; $7AED0
-    .byte $01, $01, $01, $01, $01, $0D, $0E, $01, $01, $01, $01, $01, $01, $0F, $10, $01   ; $7AEE0
-    .byte $01, $11, $12, $01, $01, $13, $14, $01, $01, $15, $16, $01, $01, $01, $01, $01   ; $7AEF0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $02, $03, $01, $01, $01, $04, $01, $01   ; $7AF00
-    .byte $05, $06, $01, $07, $08, $09, $01, $01, $0A, $0B, $01, $0C, $0D, $04, $01, $01   ; $7AF10
-    .byte $01, $01, $0E, $09, $0E, $09, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7AF20
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $0E, $09, $0E, $09, $0E, $09, $0E, $09   ; $7AF30
-    .byte $01, $02, $03, $04, $05, $06, $05, $06, $07, $08, $09, $0A, $05, $06, $05, $06   ; $7AF40
-    .byte $0B, $0C, $03, $04, $0D, $0E, $0D, $0E, $0F, $10, $11, $12, $13, $14, $15, $14   ; $7AF50
-    .byte $16, $17, $18, $19, $1A, $17, $16, $17, $1B, $1C, $1D, $1E, $1B, $1C, $1B, $1C   ; $7AF60
-    .byte $05, $06, $05, $06, $05, $06, $05, $06, $0D, $0E, $0D, $0E, $0D, $0E, $0D, $0E   ; $7AF70
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $02, $03, $04, $05, $01, $01   ; $7AF80
-    .byte $01, $06, $07, $08, $09, $0A, $01, $01, $01, $0B, $0C, $0D, $0E, $0F, $01, $01   ; $7AF90
-    .byte $01, $10, $11, $12, $13, $01, $01, $01, $01, $14, $15, $16, $17, $01, $01, $01   ; $7AFA0
-    .byte $01, $01, $01, $18, $19, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7AFB0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $02, $02, $02, $02, $02, $02, $02, $02   ; $7AFC0
-    .byte $03, $03, $03, $03, $04, $05, $03, $03, $06, $06, $06, $06, $07, $08, $06, $09   ; $7AFD0
-    .byte $0A, $0B, $0A, $0B, $0A, $0B, $0A, $0C, $02, $02, $02, $02, $02, $02, $02, $02   ; $7AFE0
-    .byte $01, $01, $0D, $03, $03, $03, $03, $03, $02, $02, $0E, $0F, $10, $06, $06, $06   ; $7AFF0
-    .byte $01, $01, $01, $02, $03, $01, $01, $01, $01, $01, $01, $04, $05, $01, $01, $01   ; $7B000
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $02, $03, $01, $01, $01   ; $7B010
-    .byte $01, $01, $01, $04, $05, $01, $01, $01, $06, $01, $01, $01, $01, $01, $01, $07   ; $7B020
-    .byte $08, $06, $01, $01, $01, $01, $07, $09, $01, $0A, $0B, $0C, $0D, $0E, $0A, $01   ; $7B030
-    .byte $01, $02, $03, $04, $03, $04, $03, $04, $05, $06, $07, $08, $07, $08, $07, $08   ; $7B040
-    .byte $03, $04, $03, $04, $09, $0A, $0B, $0C, $07, $08, $07, $08, $0D, $0E, $0F, $10   ; $7B050
-    .byte $03, $04, $0B, $0C, $11, $12, $0B, $0C, $07, $08, $0F, $10, $07, $08, $0F, $10   ; $7B060
-    .byte $0B, $0C, $0B, $0C, $03, $04, $0B, $0C, $0F, $10, $0F, $10, $07, $08, $0F, $10   ; $7B070
-    .byte $01, $02, $02, $02, $02, $03, $02, $02, $01, $02, $02, $02, $02, $04, $05, $02   ; $7B080
-    .byte $06, $07, $07, $08, $09, $0A, $0B, $02, $0C, $0D, $0D, $0E, $0F, $10, $11, $02   ; $7B090
-    .byte $01, $02, $02, $02, $12, $13, $14, $02, $01, $02, $02, $02, $15, $16, $17, $02   ; $7B0A0
-    .byte $06, $07, $07, $08, $18, $19, $1A, $02, $0C, $0D, $0D, $0E, $02, $1B, $02, $02   ; $7B0B0
-    .byte $01, $02, $03, $03, $03, $03, $01, $02, $03, $03, $03, $03, $04, $05, $03, $03   ; $7B0C0
-    .byte $03, $03, $06, $07, $08, $09, $01, $02, $03, $03, $0A, $0B, $0C, $0D, $03, $03   ; $7B0D0
-    .byte $01, $02, $0E, $0F, $10, $03, $03, $03, $03, $03, $11, $12, $13, $14, $02, $03   ; $7B0E0
-    .byte $03, $01, $15, $16, $17, $18, $03, $03, $03, $03, $19, $1A, $1B, $1C, $03, $03   ; $7B0F0
-    .byte $01, $02, $02, $02, $02, $02, $02, $02, $03, $02, $02, $02, $02, $02, $02, $02   ; $7B100
-    .byte $02, $02, $02, $02, $02, $02, $02, $02, $02, $04, $05, $06, $02, $02, $07, $02   ; $7B110
-    .byte $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10, $11, $12, $13, $14, $15, $10, $10   ; $7B120
-    .byte $02, $16, $17, $18, $02, $02, $19, $02, $02, $02, $02, $02, $02, $02, $02, $02   ; $7B130
-    .byte $01, $01, $01, $01, $01, $02, $03, $01, $01, $01, $01, $01, $01, $04, $05, $01   ; $7B140
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $06, $07, $08, $01, $01, $01, $01   ; $7B150
-    .byte $09, $0A, $0B, $0C, $01, $01, $0D, $0E, $0F, $10, $11, $01, $01, $01, $01, $12   ; $7B160
-    .byte $13, $14, $01, $01, $15, $16, $01, $17, $18, $19, $1A, $01, $1B, $1C, $01, $1D   ; $7B170
-    .byte $01, $02, $03, $04, $03, $04, $01, $02, $05, $06, $07, $08, $04, $08, $05, $06   ; $7B180
-    .byte $05, $06, $09, $0A, $0B, $0C, $05, $06, $05, $06, $0D, $0E, $0F, $10, $05, $06   ; $7B190
-    .byte $05, $06, $11, $12, $13, $14, $05, $06, $15, $16, $17, $18, $19, $1A, $15, $16   ; $7B1A0
-    .byte $1B, $1C, $1D, $1E, $1F, $20, $1B, $1C, $21, $22, $23, $24, $25, $26, $21, $22   ; $7B1B0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7B1C0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $02, $03, $04, $01, $01, $01, $01, $01   ; $7B1D0
-    .byte $05, $06, $07, $08, $09, $0A, $0B, $01, $0C, $0C, $0C, $0C, $0C, $0D, $0E, $0C   ; $7B1E0
-    .byte $0C, $0C, $0C, $0C, $0C, $0F, $10, $0C, $0C, $0C, $0C, $0C, $0C, $0C, $0C, $0C   ; $7B1F0
-    .byte $01, $02, $03, $04, $05, $06, $03, $04, $07, $08, $08, $09, $07, $08, $08, $09   ; $7B200
-    .byte $0A, $0B, $0C, $0D, $0E, $0F, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19   ; $7B210
-    .byte $1A, $1B, $1C, $1D, $1E, $1F, $20, $21, $07, $08, $08, $09, $07, $22, $08, $09   ; $7B220
-    .byte $23, $24, $24, $25, $23, $26, $24, $25, $27, $27, $27, $27, $27, $27, $27, $27   ; $7B230
-    .byte $01, $02, $03, $04, $05, $06, $07, $05, $08, $09, $0A, $0B, $0C, $0D, $08, $0C   ; $7B240
-    .byte $0E, $0F, $10, $11, $12, $13, $0E, $12, $07, $14, $15, $16, $02, $17, $04, $05   ; $7B250
-    .byte $08, $0C, $0D, $08, $09, $18, $0B, $0C, $0E, $12, $13, $0E, $0F, $19, $1A, $12   ; $7B260
-    .byte $07, $05, $06, $07, $14, $15, $16, $05, $08, $0C, $0D, $08, $0C, $0D, $08, $0C   ; $7B270
-    .byte $01, $01, $01, $02, $01, $01, $01, $01, $01, $01, $03, $04, $01, $01, $01, $01   ; $7B280
-    .byte $01, $01, $05, $06, $07, $01, $01, $01, $01, $01, $08, $09, $01, $01, $01, $01   ; $7B290
-    .byte $01, $0A, $0B, $0C, $01, $01, $0D, $0E, $01, $0F, $10, $11, $01, $01, $12, $13   ; $7B2A0
-    .byte $01, $01, $14, $01, $01, $01, $15, $16, $01, $01, $01, $01, $01, $01, $17, $18   ; $7B2B0
-    .byte $01, $01, $01, $01, $01, $02, $03, $04, $05, $06, $07, $08, $09, $0A, $0B, $0C   ; $7B2C0
-    .byte $0D, $0E, $0F, $10, $11, $0D, $0D, $0D, $12, $13, $14, $15, $16, $12, $12, $12   ; $7B2D0
-    .byte $12, $12, $17, $18, $12, $12, $12, $12, $12, $12, $19, $1A, $1B, $12, $12, $12   ; $7B2E0
-    .byte $12, $12, $1C, $1D, $1E, $12, $12, $12, $12, $12, $12, $12, $12, $12, $12, $12   ; $7B2F0
-    .byte $01, $01, $01, $01, $02, $03, $02, $03, $01, $01, $01, $01, $04, $05, $04, $05   ; $7B300
-    .byte $01, $01, $02, $03, $01, $01, $01, $01, $01, $01, $04, $05, $01, $01, $01, $01   ; $7B310
-    .byte $02, $03, $06, $07, $02, $03, $08, $09, $04, $05, $0A, $0B, $04, $05, $0C, $0D   ; $7B320
-    .byte $01, $01, $0E, $0F, $02, $03, $01, $01, $01, $01, $01, $01, $04, $05, $01, $01   ; $7B330
-    .byte $01, $02, $03, $04, $05, $06, $07, $08, $01, $01, $01, $09, $0A, $0B, $01, $01   ; $7B340
-    .byte $01, $01, $0C, $0D, $0E, $0F, $01, $01, $01, $01, $10, $11, $12, $13, $14, $01   ; $7B350
-    .byte $01, $15, $16, $17, $18, $19, $1A, $1B, $01, $02, $1C, $1D, $05, $1E, $1F, $08   ; $7B360
-    .byte $01, $01, $01, $20, $21, $22, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7B370
-    .byte $01, $02, $02, $03, $02, $02, $02, $02, $04, $02, $02, $05, $02, $06, $07, $02   ; $7B380
-    .byte $04, $02, $02, $05, $02, $08, $09, $02, $04, $02, $02, $05, $0A, $0B, $0C, $0D   ; $7B390
-    .byte $04, $0E, $0F, $05, $10, $11, $12, $13, $04, $14, $15, $05, $16, $17, $18, $19   ; $7B3A0
-    .byte $02, $1A, $1B, $02, $02, $02, $02, $02, $02, $02, $02, $02, $02, $02, $02, $02   ; $7B3B0
-    .byte $01, $02, $01, $01, $01, $01, $01, $03, $01, $01, $01, $04, $01, $01, $01, $05   ; $7B3C0
-    .byte $01, $01, $01, $06, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7B3D0
-    .byte $01, $01, $01, $07, $08, $09, $01, $01, $01, $01, $01, $0A, $0B, $0C, $01, $01   ; $7B3E0
-    .byte $01, $01, $01, $0D, $0E, $0F, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7B3F0
-    .byte $01, $01, $02, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7B400
-    .byte $01, $03, $04, $01, $05, $06, $07, $08, $09, $0A, $0B, $0C, $01, $01, $0D, $0E   ; $7B410
-    .byte $01, $0F, $01, $01, $01, $10, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7B420
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $11, $01   ; $7B430
-    .byte $01, $02, $01, $02, $01, $02, $03, $04, $05, $05, $05, $05, $05, $05, $06, $07   ; $7B440
-    .byte $08, $08, $09, $04, $08, $08, $08, $0A, $0B, $0C, $0D, $0E, $0F, $10, $11, $0C   ; $7B450
-    .byte $01, $02, $12, $13, $14, $15, $16, $02, $05, $05, $17, $18, $05, $05, $05, $05   ; $7B460
-    .byte $08, $08, $19, $1A, $1B, $1C, $08, $08, $0B, $0C, $0B, $0C, $0B, $0C, $0B, $0C   ; $7B470
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $02, $03, $04, $05, $06, $07, $02, $06   ; $7B480
-    .byte $02, $06, $08, $09, $0A, $0B, $0C, $06, $0D, $0E, $0D, $0D, $0E, $0F, $0D, $0E   ; $7B490
-    .byte $02, $10, $11, $12, $06, $07, $02, $06, $02, $13, $02, $14, $06, $15, $0C, $06   ; $7B4A0
-    .byte $0D, $16, $17, $18, $0E, $0D, $0D, $0E, $02, $06, $02, $02, $06, $02, $02, $06   ; $7B4B0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $02, $03, $01, $01, $01   ; $7B4C0
-    .byte $01, $01, $01, $04, $05, $06, $01, $01, $01, $07, $08, $09, $0A, $0B, $01, $01   ; $7B4D0
-    .byte $01, $0C, $0D, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7B4E0
-    .byte $01, $01, $01, $01, $0E, $0F, $0E, $0F, $01, $01, $10, $11, $12, $13, $12, $13   ; $7B4F0
-    .byte $01, $02, $03, $03, $03, $03, $04, $05, $03, $03, $06, $07, $03, $03, $03, $03   ; $7B500
-    .byte $08, $03, $09, $0A, $0B, $0C, $03, $03, $0D, $03, $03, $0E, $0F, $10, $11, $12   ; $7B510
-    .byte $13, $14, $03, $15, $16, $17, $18, $19, $1A, $1B, $03, $03, $1C, $1D, $1E, $1F   ; $7B520
-    .byte $20, $21, $03, $03, $22, $23, $24, $25, $26, $27, $03, $03, $03, $03, $03, $03   ; $7B530
-    .byte $01, $01, $01, $02, $03, $01, $01, $01, $01, $01, $01, $04, $05, $01, $01, $01   ; $7B540
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7B550
-    .byte $01, $06, $07, $08, $09, $0A, $0B, $01, $01, $0C, $0D, $0E, $0F, $10, $11, $01   ; $7B560
-    .byte $01, $12, $13, $14, $15, $16, $17, $01, $18, $19, $1A, $1B, $18, $18, $18, $18   ; $7B570
-    .byte $01, $02, $02, $02, $02, $02, $02, $02, $03, $02, $02, $02, $02, $02, $02, $02   ; $7B580
-    .byte $04, $02, $02, $02, $02, $02, $05, $06, $07, $02, $02, $02, $02, $08, $09, $0A   ; $7B590
-    .byte $02, $02, $0B, $02, $02, $02, $02, $02, $02, $02, $0C, $02, $02, $02, $02, $02   ; $7B5A0
-    .byte $02, $02, $0D, $02, $02, $02, $02, $02, $02, $02, $0E, $02, $02, $02, $02, $02   ; $7B5B0
-    .byte $01, $02, $03, $04, $04, $04, $05, $06, $07, $08, $09, $04, $04, $04, $0A, $0B   ; $7B5C0
-    .byte $0C, $0D, $0E, $04, $04, $04, $04, $04, $0F, $10, $11, $04, $04, $04, $04, $04   ; $7B5D0
-    .byte $04, $04, $04, $12, $13, $14, $04, $04, $04, $04, $04, $15, $16, $17, $04, $04   ; $7B5E0
-    .byte $04, $04, $04, $18, $19, $1A, $04, $04, $1B, $1C, $1B, $1D, $1E, $1C, $1B, $1C   ; $7B5F0
-    .byte $01, $02, $03, $04, $01, $02, $03, $04, $05, $06, $07, $08, $05, $06, $07, $08   ; $7B600
-    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10, $11, $12, $13, $14, $15, $16, $17, $18   ; $7B610
-    .byte $19, $1A, $1B, $1C, $1D, $1E, $1F, $20, $11, $21, $22, $14, $23, $24, $25, $26   ; $7B620
-    .byte $27, $28, $29, $2A, $27, $28, $29, $2A, $2B, $2C, $2D, $2E, $2B, $2C, $2D, $2E   ; $7B630
-    .byte $01, $02, $03, $04, $05, $06, $07, $04, $08, $09, $0A, $0A, $0B, $0C, $0A, $0A   ; $7B640
-    .byte $0D, $0E, $0A, $0A, $0A, $0A, $0A, $0A, $0F, $10, $0A, $0A, $11, $0A, $0A, $0A   ; $7B650
-    .byte $12, $13, $0A, $0A, $14, $15, $16, $0A, $0A, $0A, $0A, $17, $18, $19, $1A, $1B   ; $7B660
-    .byte $0A, $0A, $0A, $1C, $1D, $1E, $1F, $20, $0A, $0A, $0A, $0A, $21, $0A, $22, $23   ; $7B670
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7B680
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $02, $03, $04, $05, $01, $01, $01, $01   ; $7B690
-    .byte $06, $07, $07, $08, $09, $01, $01, $01, $0A, $07, $07, $0B, $0C, $01, $01, $01   ; $7B6A0
-    .byte $01, $01, $01, $0D, $0E, $01, $01, $01, $01, $0F, $10, $01, $01, $01, $01, $01   ; $7B6B0
-    .byte $01, $01, $01, $02, $01, $01, $01, $01, $01, $01, $01, $03, $04, $01, $01, $01   ; $7B6C0
-    .byte $01, $01, $01, $05, $06, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7B6D0
-    .byte $07, $07, $07, $07, $07, $07, $07, $07, $08, $08, $08, $09, $0A, $08, $08, $08   ; $7B6E0
-    .byte $0B, $0B, $0B, $0C, $0D, $0E, $0B, $0B, $0F, $0F, $0F, $10, $11, $12, $0F, $0F   ; $7B6F0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7B700
-    .byte $01, $01, $01, $01, $02, $03, $04, $01, $05, $06, $07, $08, $09, $0A, $0B, $01   ; $7B710
-    .byte $0C, $0D, $0E, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7B720
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7B730
-    .byte $01, $02, $03, $04, $01, $01, $01, $01, $01, $05, $06, $07, $08, $01, $01, $01   ; $7B740
-    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $01, $10, $11, $12, $13, $03, $03, $14, $15   ; $7B750
-    .byte $16, $16, $16, $16, $17, $16, $16, $16, $16, $16, $18, $19, $1A, $1B, $1C, $1D   ; $7B760
-    .byte $1E, $1F, $1E, $20, $21, $22, $23, $24, $25, $25, $25, $25, $25, $25, $25, $25   ; $7B770
-    .byte $01, $02, $03, $04, $03, $04, $05, $06, $01, $07, $08, $09, $08, $09, $0A, $0B   ; $7B780
-    .byte $05, $06, $03, $04, $0C, $0D, $05, $06, $0A, $0B, $08, $09, $0E, $0F, $0A, $0B   ; $7B790
-    .byte $05, $06, $05, $10, $11, $12, $03, $04, $0A, $0B, $0A, $13, $14, $15, $08, $09   ; $7B7A0
-    .byte $03, $04, $03, $04, $16, $06, $03, $04, $08, $09, $08, $09, $0A, $0B, $08, $09   ; $7B7B0
-    .byte $01, $02, $03, $04, $05, $06, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0B, $0C   ; $7B7C0
-    .byte $03, $04, $0D, $0E, $0D, $0E, $0D, $0E, $09, $0A, $0F, $10, $0F, $10, $0F, $10   ; $7B7D0
-    .byte $11, $12, $01, $01, $01, $01, $01, $01, $13, $14, $01, $01, $01, $01, $01, $01   ; $7B7E0
-    .byte $01, $15, $03, $04, $05, $06, $05, $06, $07, $08, $09, $0A, $0B, $0C, $0B, $0C   ; $7B7F0
-    .byte $01, $01, $01, $02, $03, $04, $01, $01, $01, $01, $01, $05, $06, $07, $01, $01   ; $7B800
-    .byte $01, $01, $08, $09, $0A, $0B, $08, $0B, $01, $01, $0C, $0D, $0C, $0D, $0C, $0D   ; $7B810
-    .byte $0E, $0F, $01, $01, $01, $01, $01, $01, $10, $11, $01, $01, $01, $01, $01, $01   ; $7B820
-    .byte $12, $13, $08, $0B, $08, $0B, $08, $0B, $01, $01, $0C, $0D, $0C, $0D, $0C, $0D   ; $7B830
-    .byte $01, $02, $03, $03, $03, $04, $05, $06, $01, $02, $03, $03, $03, $03, $07, $08   ; $7B840
-    .byte $09, $0A, $03, $03, $09, $0A, $01, $02, $09, $0A, $03, $03, $0B, $0C, $0D, $0E   ; $7B850
-    .byte $09, $0A, $0F, $10, $03, $03, $03, $03, $09, $0A, $11, $12, $13, $03, $03, $03   ; $7B860
-    .byte $01, $02, $14, $15, $09, $0A, $03, $03, $0D, $0E, $03, $03, $09, $0A, $03, $03   ; $7B870
-    .byte $01, $02, $01, $02, $01, $02, $01, $02, $03, $04, $03, $04, $03, $04, $03, $04   ; $7B880
-    .byte $05, $06, $07, $08, $07, $08, $07, $08, $09, $0A, $0B, $0C, $09, $0A, $0B, $0C   ; $7B890
-    .byte $0D, $0E, $0F, $10, $11, $0E, $12, $13, $0E, $14, $15, $16, $17, $14, $15, $11   ; $7B8A0
-    .byte $14, $18, $19, $1A, $1B, $1C, $1D, $17, $1E, $1F, $20, $21, $22, $23, $24, $25   ; $7B8B0
-    .byte $01, $01, $02, $03, $01, $01, $01, $01, $01, $04, $05, $06, $07, $01, $01, $01   ; $7B8C0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $08, $09, $0A, $0B, $0C, $01   ; $7B8D0
-    .byte $01, $01, $0D, $0E, $0F, $10, $11, $01, $01, $01, $12, $13, $01, $14, $15, $01   ; $7B8E0
-    .byte $01, $16, $17, $18, $01, $01, $01, $01, $01, $01, $19, $1A, $01, $01, $01, $01   ; $7B8F0
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $02, $03, $04, $01, $01   ; $7B900
-    .byte $01, $05, $06, $07, $08, $09, $01, $01, $0A, $0B, $0C, $0D, $0E, $0F, $10, $01   ; $7B910
-    .byte $01, $01, $11, $12, $13, $14, $15, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7B920
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7B930
-    .byte $01, $02, $03, $04, $05, $06, $03, $04, $07, $06, $03, $04, $08, $02, $03, $04   ; $7B940
-    .byte $09, $0A, $03, $04, $0B, $0C, $03, $04, $0D, $0E, $0E, $0F, $10, $0E, $0E, $0F   ; $7B950
-    .byte $11, $12, $13, $0F, $11, $14, $15, $0F, $11, $16, $17, $0F, $11, $18, $19, $0F   ; $7B960
-    .byte $11, $0E, $0E, $0F, $11, $0E, $0E, $0F, $11, $0E, $0E, $0F, $11, $0E, $0E, $0F   ; $7B970
-    .byte $01, $01, $02, $03, $04, $05, $01, $01, $01, $01, $06, $07, $08, $09, $01, $01   ; $7B980
-    .byte $01, $01, $0A, $0B, $0C, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7B990
-    .byte $0D, $0E, $0F, $0F, $0F, $0F, $10, $11, $01, $12, $13, $14, $14, $15, $16, $01   ; $7B9A0
-    .byte $01, $12, $17, $18, $19, $1A, $16, $01, $01, $12, $17, $1B, $1C, $1A, $16, $01   ; $7B9B0
-    .byte $01, $02, $03, $03, $03, $04, $03, $03, $03, $05, $03, $06, $03, $05, $01, $07   ; $7B9C0
-    .byte $03, $04, $08, $09, $03, $04, $0A, $0B, $03, $04, $03, $03, $03, $04, $0C, $0D   ; $7B9D0
-    .byte $03, $04, $0A, $0B, $03, $04, $03, $03, $03, $04, $0C, $0D, $03, $04, $03, $03   ; $7B9E0
-    .byte $03, $04, $03, $03, $03, $05, $03, $03, $03, $05, $01, $07, $01, $0E, $03, $03   ; $7B9F0
-    .byte $01, $02, $01, $02, $01, $02, $01, $02, $03, $04, $03, $04, $03, $05, $06, $04   ; $7BA00
-    .byte $07, $08, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F, $10, $11, $12, $13, $14   ; $7BA10
-    .byte $15, $16, $17, $18, $19, $1A, $1B, $1C, $1D, $1E, $1F, $20, $21, $22, $23, $24   ; $7BA20
-    .byte $25, $26, $27, $28, $29, $2A, $2A, $2B, $2C, $2C, $2C, $2C, $2C, $2C, $2C, $2C   ; $7BA30
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $02, $01, $01, $01   ; $7BA40
-    .byte $01, $01, $01, $01, $03, $01, $01, $01, $01, $01, $01, $04, $05, $06, $01, $01   ; $7BA50
-    .byte $01, $01, $01, $07, $08, $09, $01, $01, $01, $01, $01, $02, $02, $02, $01, $01   ; $7BA60
-    .byte $0A, $0B, $0C, $0D, $0D, $0D, $0C, $0E, $0F, $10, $11, $12, $13, $14, $15, $16   ; $7BA70
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $02, $02, $03, $02, $02, $02, $02, $02   ; $7BA80
-    .byte $04, $04, $02, $02, $05, $06, $06, $06, $01, $01, $07, $08, $09, $0A, $0B, $01   ; $7BA90
-    .byte $02, $02, $0C, $0D, $0E, $0F, $10, $02, $06, $06, $06, $11, $12, $06, $06, $02   ; $7BAA0
-    .byte $01, $01, $09, $0A, $0B, $01, $01, $02, $02, $02, $09, $0F, $10, $02, $02, $03   ; $7BAB0
-    .byte $01, $02, $02, $02, $02, $02, $02, $02, $03, $04, $02, $02, $02, $05, $06, $02   ; $7BAC0
-    .byte $07, $02, $02, $08, $02, $09, $0A, $02, $02, $02, $0B, $0C, $02, $02, $02, $02   ; $7BAD0
-    .byte $02, $02, $0D, $0E, $02, $02, $02, $02, $02, $02, $0F, $10, $11, $12, $13, $14   ; $7BAE0
-    .byte $11, $12, $11, $12, $15, $16, $17, $18, $15, $16, $15, $16, $19, $1A, $1B, $1C   ; $7BAF0
-    .byte $01, $02, $03, $04, $05, $06, $04, $07, $08, $04, $04, $04, $09, $06, $0A, $01   ; $7BB00
-    .byte $04, $04, $04, $04, $0B, $04, $04, $08, $04, $04, $04, $0C, $0D, $0E, $04, $04   ; $7BB10
-    .byte $04, $04, $04, $0F, $10, $11, $04, $04, $04, $04, $04, $12, $13, $14, $04, $04   ; $7BB20
-    .byte $04, $04, $04, $15, $16, $17, $04, $04, $18, $18, $18, $19, $1A, $1B, $18, $18   ; $7BB30
-    .byte $01, $02, $03, $01, $01, $04, $05, $01, $01, $06, $07, $01, $01, $08, $09, $01   ; $7BB40
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $0A, $0B, $0C, $0D   ; $7BB50
-    .byte $01, $01, $01, $01, $0E, $0F, $10, $11, $01, $01, $01, $01, $12, $01, $13, $14   ; $7BB60
-    .byte $01, $01, $01, $01, $01, $15, $16, $17, $01, $01, $01, $01, $01, $18, $19, $1A   ; $7BB70
-    .byte $01, $01, $01, $01, $01, $01, $02, $03, $01, $01, $01, $01, $01, $01, $01, $04   ; $7BB80
-    .byte $01, $01, $05, $06, $01, $01, $01, $07, $08, $08, $09, $0A, $0B, $08, $0C, $0D   ; $7BB90
-    .byte $0E, $0F, $10, $11, $12, $0E, $0E, $13, $14, $15, $16, $17, $18, $14, $14, $14   ; $7BBA0
-    .byte $19, $1A, $1B, $1C, $1D, $1E, $1E, $1E, $1F, $20, $20, $01, $01, $01, $01, $01   ; $7BBB0
-    .byte $01, $01, $02, $01, $01, $01, $01, $01, $01, $02, $03, $01, $01, $01, $01, $01   ; $7BBC0
-    .byte $01, $03, $04, $01, $01, $01, $01, $01, $01, $04, $01, $05, $05, $05, $01, $01   ; $7BBD0
-    .byte $01, $01, $01, $06, $05, $01, $01, $01, $01, $01, $06, $06, $01, $01, $01, $01   ; $7BBE0
-    .byte $05, $05, $06, $06, $06, $05, $01, $06, $05, $05, $06, $06, $05, $05, $05, $01   ; $7BBF0
-    .byte $01, $01, $01, $01, $01, $01, $02, $03, $01, $01, $01, $01, $01, $01, $04, $05   ; $7BC00
-    .byte $01, $06, $07, $01, $01, $01, $08, $09, $0A, $0B, $0C, $0D, $01, $01, $01, $01   ; $7BC10
-    .byte $0E, $0F, $10, $11, $01, $01, $01, $01, $12, $13, $14, $15, $01, $01, $01, $01   ; $7BC20
-    .byte $16, $16, $16, $16, $16, $16, $16, $16, $17, $18, $18, $18, $19, $19, $19, $19   ; $7BC30
-    .byte $01, $01, $01, $01, $01, $01, $02, $03, $01, $01, $01, $01, $01, $01, $04, $05   ; $7BC40
-    .byte $01, $01, $01, $01, $01, $06, $07, $08, $01, $01, $01, $01, $01, $09, $0A, $0B   ; $7BC50
-    .byte $0C, $0D, $0E, $0F, $01, $01, $10, $11, $12, $13, $14, $15, $01, $01, $01, $01   ; $7BC60
-    .byte $16, $17, $18, $19, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01   ; $7BC70
-    .byte $01, $02, $03, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04   ; $7BC80
-    .byte $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04   ; $7BC90
-    .byte $05, $06, $07, $08, $09, $0A, $04, $04, $0B, $0C, $0D, $0E, $0F, $10, $04, $04   ; $7BCA0
-    .byte $11, $12, $13, $14, $15, $16, $04, $04, $17, $18, $19, $1A, $1B, $1C, $1D, $1C   ; $7BCB0
-    .byte $01, $02, $02, $03, $04, $03, $04, $03, $05, $06, $02, $07, $08, $07, $08, $07   ; $7BCC0
-    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $0E, $10, $05, $11, $12, $13, $14, $15, $15   ; $7BCD0
-    .byte $16, $05, $17, $18, $19, $1A, $1B, $1C, $1D, $05, $1E, $1F, $20, $21, $22, $23   ; $7BCE0
-    .byte $02, $1D, $24, $25, $26, $24, $24, $24, $02, $02, $03, $04, $03, $04, $03, $04   ; $7BCF0
-    .byte $01, $02, $03, $03, $03, $04, $04, $05, $06, $03, $07, $08, $03, $04, $04, $05   ; $7BD00
-    .byte $09, $09, $0A, $0B, $0C, $09, $09, $09, $09, $0D, $0E, $0F, $10, $09, $09, $09   ; $7BD10
-    .byte $11, $12, $13, $14, $15, $16, $09, $11, $17, $18, $19, $1A, $1B, $1C, $09, $1D   ; $7BD20
-    .byte $1E, $1F, $1F, $1F, $1F, $20, $09, $21, $09, $09, $09, $09, $09, $09, $09, $09   ; $7BD30
-    .byte $01, $02, $02, $02, $02, $02, $03, $02, $01, $02, $02, $02, $02, $02, $03, $02   ; $7BD40
-    .byte $01, $02, $02, $02, $02, $02, $03, $02, $01, $01, $01, $04, $02, $02, $03, $02   ; $7BD50
-    .byte $02, $02, $02, $02, $02, $02, $03, $02, $02, $02, $02, $02, $02, $02, $03, $02   ; $7BD60
-    .byte $02, $02, $02, $02, $02, $02, $03, $02, $02, $02, $02, $02, $02, $02, $03, $03   ; $7BD70
-    .byte $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $02, $03, $04   ; $7BD80
-    .byte $05, $06, $07, $01, $01, $08, $09, $0A, $0B, $0C, $0D, $01, $01, $0E, $0F, $10   ; $7BD90
-    .byte $11, $12, $13, $01, $01, $14, $15, $01, $01, $16, $17, $01, $01, $01, $01, $01   ; $7BDA0
-    .byte $18, $19, $1A, $1B, $1C, $1D, $1E, $1B, $01, $1F, $20, $20, $01, $01, $01, $01   ; $7BDB0
-    .byte $01, $02, $01, $02, $01, $02, $01, $02, $03, $04, $03, $04, $03, $04, $03, $04   ; $7BDC0
-    .byte $05, $06, $05, $07, $05, $06, $05, $06, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F   ; $7BDD0
-    .byte $10, $11, $10, $12, $10, $11, $10, $11, $13, $13, $13, $13, $13, $13, $13, $13   ; $7BDE0
-    .byte $13, $13, $13, $13, $13, $13, $13, $13, $13, $13, $13, $13, $13, $13, $13, $13   ; $7BDF0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BE00
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BE10
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BE20
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BE30
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BE40
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BE50
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BE60
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BE70
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BE80
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BE90
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BEA0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BEB0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BEC0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BED0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BEE0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BEF0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BF00
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BF10
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BF20
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BF30
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BF40
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BF50
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BF60
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BF70
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BF80
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BF90
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BFA0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BFB0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BFC0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BFD0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BFE0
-    .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF   ; $7BFF0
+
+PreviewMap_128:
+; preview of record 128 (HIGHWAY RIDER): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $01, $02, $01, $02, $01, $02
+    .byte $03, $03, $03, $03, $03, $03, $03, $03
+    .byte $03, $03, $03, $04, $03, $03, $03, $03
+    .byte $03, $03, $05, $06, $07, $03, $03, $03
+    .byte $03, $08, $09, $0A, $0B, $03, $03, $03
+    .byte $03, $03, $03, $03, $03, $03, $03, $03
+    .byte $03, $03, $03, $03, $03, $03, $03, $03
+    .byte $0C, $0D, $0C, $0D, $0C, $0D, $0C, $0D
+
+PreviewMap_129:
+; preview of record 129 (MAHJONG): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $02, $03, $03
+    .byte $04, $05, $06, $07, $08, $09, $0A, $0B
+    .byte $0C, $0D, $0E, $0F, $10, $11, $12, $13
+    .byte $14, $15, $16, $17, $18, $19, $1A, $1B
+    .byte $01, $01, $01, $01, $01, $1C, $1D, $1D
+
+PreviewMap_130:
+; preview of record 130 (RACING FIGHTER): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $02, $03, $02, $02, $04, $02
+    .byte $01, $02, $02, $04, $02, $02, $04, $02
+    .byte $01, $02, $02, $05, $06, $07, $08, $02
+    .byte $01, $02, $02, $03, $09, $0A, $0B, $02
+    .byte $01, $02, $02, $04, $0C, $0D, $0E, $02
+    .byte $01, $02, $0F, $10, $11, $02, $04, $02
+    .byte $01, $02, $12, $13, $14, $02, $04, $02
+    .byte $01, $02, $15, $16, $17, $02, $04, $02
+
+PreviewMap_131:
+; preview of record 131 (SPEED CHALLENGE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $01, $03, $04, $05, $06, $03
+    .byte $02, $01, $02, $03, $07, $08, $09, $03
+    .byte $01, $02, $01, $03, $0A, $0B, $0C, $03
+    .byte $02, $01, $02, $03, $03, $03, $03, $03
+    .byte $01, $0D, $0E, $06, $03, $03, $03, $03
+    .byte $02, $0F, $10, $11, $03, $03, $03, $03
+    .byte $01, $12, $13, $0C, $03, $03, $03, $03
+    .byte $14, $01, $02, $03, $03, $03, $03, $03
+
+PreviewMap_132:
+; preview of record 132 (SUPER TENNIS): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $03, $05, $06, $07
+    .byte $08, $09, $0A, $0B, $0A, $0C, $0D, $0D
+    .byte $0E, $0F, $10, $11, $12, $13, $14, $14
+    .byte $15, $16, $17, $18, $18, $18, $19, $1A
+    .byte $1B, $1C, $1D, $14, $14, $1E, $1F, $14
+    .byte $20, $21, $22, $22, $22, $22, $22, $23
+    .byte $24, $24, $24, $24, $24, $24, $24, $25
+    .byte $26, $26, $26, $26, $26, $26, $26, $27
+
+PreviewMap_133:
+; preview of record 133 (VANGVARD): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $02, $03, $04, $01, $01, $01, $01, $01
+    .byte $05, $06, $07, $01, $01, $01, $01, $01
+    .byte $01, $08, $09, $0A, $0B, $0C, $0D, $0E
+    .byte $01, $01, $01, $0F, $10, $11, $12, $0E
+    .byte $01, $01, $01, $13, $14, $15, $12, $0E
+    .byte $01, $01, $01, $01, $01, $01, $16, $17
+
+PreviewMap_134:
+; preview of record 134 (WONDER RABBIT): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $02, $03, $04
+    .byte $05, $06, $07, $01, $01, $08, $09, $0A
+    .byte $0B, $0C, $0D, $0E, $01, $02, $03, $04
+    .byte $0F, $10, $11, $12, $13, $08, $09, $0A
+    .byte $14, $15, $16, $17, $18, $19, $1A, $1B
+    .byte $1C, $1D, $1E, $1F, $20, $21, $22, $23
+    .byte $24, $25, $24, $25, $24, $25, $24, $25
+    .byte $26, $27, $26, $27, $26, $27, $26, $27
+
+PreviewMap_135:
+; preview of record 135 (AETHER MISSION): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $02, $01, $01, $01, $01
+    .byte $03, $01, $04, $05, $01, $01, $01, $06
+    .byte $01, $01, $07, $08, $01, $01, $09, $0A
+    .byte $01, $01, $0B, $0C, $01, $01, $01, $01
+    .byte $03, $01, $0D, $0E, $01, $01, $01, $01
+    .byte $01, $01, $0F, $10, $01, $03, $11, $01
+    .byte $01, $12, $13, $14, $15, $01, $01, $01
+    .byte $01, $16, $17, $18, $01, $01, $01, $01
+
+PreviewMap_136:
+; preview of record 136 (FISHING CHALLENGE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $01, $01, $01
+    .byte $06, $07, $08, $09, $0A, $0B, $06, $06
+    .byte $0C, $0D, $0E, $0F, $10, $0C, $0C, $0C
+    .byte $11, $11, $11, $11, $11, $11, $11, $11
+    .byte $12, $12, $12, $12, $12, $12, $12, $12
+    .byte $13, $14, $15, $15, $16, $17, $18, $15
+    .byte $19, $1A, $15, $15, $1B, $1C, $1D, $15
+    .byte $1E, $1F, $15, $20, $15, $15, $15, $15
+
+PreviewMap_137:
+; preview of record 137 (MAGIC JONY): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $02, $03, $04, $01, $01, $01, $01
+    .byte $01, $05, $06, $07, $01, $01, $01, $01
+    .byte $01, $08, $09, $0A, $01, $0B, $0C, $0D
+    .byte $01, $0E, $0F, $10, $01, $11, $12, $13
+    .byte $14, $15, $16, $15, $14, $17, $18, $15
+    .byte $19, $1A, $19, $1A, $19, $1A, $19, $1A
+
+PreviewMap_138:
+; preview of record 138 (SEETHING): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $01, $01, $01, $01
+    .byte $01, $05, $06, $07, $01, $01, $01, $01
+    .byte $01, $08, $09, $0A, $01, $01, $01, $01
+    .byte $01, $01, $0B, $0C, $01, $01, $01, $01
+    .byte $01, $01, $0D, $0E, $0F, $01, $01, $01
+    .byte $01, $01, $10, $11, $12, $01, $01, $01
+    .byte $01, $01, $13, $14, $15, $01, $01, $01
+    .byte $01, $01, $16, $17, $18, $01, $01, $01
+
+PreviewMap_139:
+; preview of record 139 (AETHER CRUISER): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $02, $03, $04, $01, $01, $01
+    .byte $01, $01, $05, $06, $07, $01, $01, $01
+    .byte $01, $01, $08, $09, $0A, $01, $01, $01
+    .byte $01, $01, $0B, $0C, $0D, $01, $01, $01
+    .byte $01, $01, $0E, $0F, $10, $01, $01, $01
+    .byte $11, $11, $11, $11, $11, $12, $12, $12
+    .byte $13, $13, $13, $13, $14, $15, $16, $17
+    .byte $18, $18, $18, $18, $19, $15, $1A, $1B
+
+PreviewMap_140:
+; preview of record 140 (AIM CRUISE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $02, $03, $04
+    .byte $01, $01, $05, $06, $07, $08, $09, $0A
+    .byte $01, $01, $0B, $0C, $0D, $01, $01, $01
+    .byte $0E, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $0F, $01, $01, $10, $01, $01, $01
+    .byte $11, $01, $01, $01, $01, $01, $01, $01
+
+PreviewMap_141:
+; preview of record 141 (ANIMAL BLOCKS): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $03, $04, $03, $04, $03, $04, $07, $09
+    .byte $07, $07, $07, $07, $07, $07, $07, $0A
+    .byte $07, $07, $0B, $0C, $07, $07, $07, $0D
+    .byte $0E, $0F, $10, $11, $12, $13, $07, $14
+    .byte $15, $16, $17, $18, $08, $19, $07, $1A
+    .byte $1B, $1C, $03, $04, $09, $1D, $07, $1E
+    .byte $03, $04, $03, $04, $03, $04, $07, $1F
+
+PreviewMap_142:
+; preview of record 142 (ANIMAL CONTEST): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $02, $03, $04
+    .byte $01, $01, $01, $01, $01, $05, $06, $07
+    .byte $08, $09, $01, $01, $01, $0A, $0B, $0C
+    .byte $0D, $0E, $0F, $01, $01, $10, $11, $12
+    .byte $13, $14, $15, $01, $01, $01, $01, $01
+    .byte $16, $17, $01, $01, $01, $01, $01, $01
+
+PreviewMap_143:
+; preview of record 143 (BALLOON SHOOT): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $02, $03, $04
+    .byte $01, $01, $01, $01, $01, $05, $06, $07
+    .byte $01, $01, $08, $09, $01, $0A, $0B, $0C
+    .byte $01, $0D, $0E, $0F, $10, $01, $11, $01
+    .byte $12, $13, $14, $15, $16, $17, $18, $19
+    .byte $1A, $1B, $1C, $1D, $1E, $1F, $20, $21
+    .byte $22, $23, $24, $25, $22, $26, $27, $28
+    .byte $29, $2A, $2B, $2C, $29, $2A, $2D, $2E
+
+PreviewMap_144:
+; preview of record 144 (BLOCKS WORLD): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $02, $02, $01, $01, $01, $01
+    .byte $01, $01, $01, $02, $02, $01, $01, $01
+    .byte $01, $01, $03, $02, $02, $01, $01, $01
+    .byte $01, $03, $03, $01, $02, $02, $01, $01
+    .byte $01, $03, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+
+PreviewMap_145:
+; preview of record 145 (BROTHER BALL): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $01, $02
+    .byte $07, $08, $09, $0A, $0B, $08, $07, $08
+    .byte $0C, $0C, $0D, $0E, $0F, $0C, $0C, $0C
+    .byte $10, $10, $11, $12, $13, $10, $10, $10
+    .byte $14, $14, $15, $0A, $16, $17, $17, $17
+    .byte $18, $18, $19, $0E, $1A, $1B, $1B, $1B
+    .byte $1C, $1D, $1E, $1C, $1C, $1D, $1E, $1C
+    .byte $1F, $20, $21, $1F, $1F, $20, $21, $1F
+
+PreviewMap_146:
+; preview of record 146 (BUG CATCHER): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $01, $05, $06, $07
+    .byte $08, $09, $0A, $0B, $08, $0C, $0D, $0E
+    .byte $0F, $0F, $10, $11, $12, $13, $14, $15
+    .byte $16, $17, $18, $19, $1A, $0F, $0F, $0F
+    .byte $1B, $1C, $1D, $1E, $1F, $20, $21, $0F
+    .byte $22, $23, $24, $25, $26, $27, $28, $20
+    .byte $29, $2A, $29, $2A, $29, $2A, $29, $2A
+    .byte $2B, $2B, $2B, $2C, $2C, $2D, $2D, $2D
+
+PreviewMap_147:
+; preview of record 147 (BUSY BAR): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $01, $01, $01, $01, $02, $01
+    .byte $03, $04, $03, $03, $03, $03, $04, $03
+    .byte $03, $03, $05, $06, $03, $07, $08, $09
+    .byte $03, $03, $0A, $0B, $03, $0C, $0D, $04
+    .byte $0E, $0E, $0F, $10, $11, $12, $13, $03
+    .byte $14, $14, $14, $15, $16, $17, $18, $01
+    .byte $19, $19, $19, $1A, $09, $1B, $1C, $03
+    .byte $03, $03, $03, $03, $04, $1D, $1E, $03
+
+PreviewMap_148:
+; preview of record 148 (CANDY WORKSHOP): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $02, $03, $01, $01, $01
+    .byte $01, $01, $01, $04, $05, $01, $01, $01
+    .byte $01, $01, $01, $06, $07, $08, $09, $01
+    .byte $01, $01, $01, $0A, $0B, $0C, $0D, $01
+    .byte $01, $01, $01, $0E, $0F, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+
+PreviewMap_149:
+; preview of record 149 (CLIMBING): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $03, $03, $03, $03, $03
+    .byte $01, $02, $04, $04, $03, $03, $03, $03
+    .byte $01, $02, $05, $06, $03, $03, $07, $08
+    .byte $01, $09, $0A, $0B, $03, $03, $03, $0C
+    .byte $01, $0D, $0E, $0F, $03, $03, $03, $03
+    .byte $01, $10, $11, $12, $03, $03, $03, $03
+    .byte $01, $02, $03, $07, $08, $13, $14, $03
+    .byte $01, $02, $03, $03, $0C, $15, $16, $03
+
+PreviewMap_150:
+; preview of record 150 (CONTEST): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $01, $02
+    .byte $07, $08, $09, $0A, $0B, $0C, $07, $08
+    .byte $03, $06, $0D, $0E, $0F, $10, $03, $06
+    .byte $11, $0C, $12, $13, $14, $15, $11, $0C
+    .byte $01, $02, $16, $17, $01, $02, $01, $02
+    .byte $07, $08, $18, $19, $1A, $08, $07, $08
+    .byte $01, $02, $1B, $1C, $1D, $02, $01, $02
+    .byte $07, $08, $07, $08, $07, $08, $07, $08
+
+PreviewMap_151:
+; preview of record 151 (COOKIES LABYRINTH): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $02, $02, $02, $02, $02, $02
+    .byte $03, $04, $05, $02, $02, $02, $02, $02
+    .byte $06, $07, $08, $09, $01, $01, $01, $01
+    .byte $0A, $0B, $0C, $02, $01, $02, $02, $02
+    .byte $01, $0D, $0E, $02, $01, $02, $02, $02
+    .byte $01, $0F, $10, $02, $02, $02, $02, $02
+    .byte $01, $11, $12, $02, $02, $02, $02, $02
+    .byte $01, $01, $01, $01, $01, $01, $01, $02
+
+PreviewMap_152:
+; preview of record 152 (CRAZY EIGHTES): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $02, $03, $04, $01
+    .byte $01, $01, $01, $01, $05, $06, $07, $01
+    .byte $01, $01, $01, $01, $08, $09, $0A, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $0B, $0C, $0D, $0E, $0C, $0F, $10
+    .byte $01, $11, $12, $13, $14, $15, $16, $17
+    .byte $01, $18, $19, $19, $18, $19, $1A, $1B
+    .byte $01, $1C, $1C, $1C, $1C, $1C, $1D, $1E
+
+PreviewMap_153:
+; preview of record 153 (CRYSTAL BLAST): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $04, $04, $04, $04
+    .byte $05, $06, $07, $08, $09, $0A, $0B, $04
+    .byte $04, $0C, $04, $0D, $0E, $0F, $10, $04
+    .byte $04, $04, $04, $11, $12, $13, $14, $04
+    .byte $04, $04, $04, $04, $15, $16, $04, $04
+    .byte $17, $18, $04, $04, $04, $04, $04, $04
+    .byte $19, $1A, $04, $04, $04, $04, $04, $04
+    .byte $17, $18, $17, $18, $04, $04, $17, $18
+
+PreviewMap_154:
+; preview of record 154 (DANGER BRIDGE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $03, $03, $03, $01, $02
+    .byte $01, $02, $04, $05, $06, $07, $01, $02
+    .byte $08, $02, $09, $0A, $0B, $0C, $01, $02
+    .byte $0D, $02, $0E, $0F, $10, $11, $01, $02
+    .byte $01, $02, $12, $13, $14, $03, $01, $02
+    .byte $15, $16, $03, $03, $03, $03, $15, $16
+    .byte $03, $03, $03, $17, $18, $03, $03, $03
+    .byte $03, $03, $03, $19, $1A, $1B, $1C, $1D
+
+PreviewMap_155:
+; preview of record 155 (DEJECTILE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $01, $02, $03, $04
+    .byte $05, $06, $07, $08, $09, $06, $0A, $0B
+    .byte $03, $04, $0C, $0D, $0E, $04, $03, $04
+    .byte $0A, $0B, $0F, $10, $11, $0B, $0A, $0B
+    .byte $01, $02, $12, $13, $14, $02, $03, $04
+    .byte $05, $06, $15, $16, $05, $06, $0A, $17
+    .byte $12, $18, $03, $04, $03, $04, $03, $19
+    .byte $15, $16, $0A, $0B, $0A, $0B, $0A, $1A
+
+PreviewMap_156:
+; preview of record 156 (DIFFERENCE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $02, $03, $01, $01, $04, $05
+    .byte $01, $01, $06, $07, $01, $01, $08, $09
+    .byte $01, $01, $01, $0A, $0B, $0C, $0D, $0E
+    .byte $0C, $0F, $0C, $10, $10, $10, $11, $12
+    .byte $13, $14, $13, $10, $10, $10, $15, $16
+    .byte $01, $17, $18, $10, $10, $10, $11, $12
+    .byte $01, $19, $1A, $10, $10, $10, $15, $16
+    .byte $01, $1B, $1C, $1D, $1C, $1D, $0D, $0E
+
+PreviewMap_157:
+; preview of record 157 (EGG CONTEST): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $02, $03, $04, $05, $04, $05
+    .byte $06, $07, $08, $09, $0A, $0B, $0C, $0D
+    .byte $0E, $0F, $10, $11, $12, $02, $03, $13
+    .byte $14, $15, $16, $17, $14, $15, $18, $19
+    .byte $1A, $1B, $1C, $1D, $1A, $1E, $1F, $20
+    .byte $16, $17, $14, $15, $16, $17, $21, $22
+    .byte $1C, $1D, $1A, $1B, $1C, $1D, $23, $24
+    .byte $25, $26, $25, $26, $25, $26, $25, $26
+
+PreviewMap_158:
+; preview of record 158 (ESCAPEWAY): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $05, $06, $07
+    .byte $08, $09, $0A, $0B, $05, $05, $0C, $0D
+    .byte $0E, $0F, $10, $11, $12, $0B, $06, $07
+    .byte $01, $02, $13, $14, $15, $16, $17, $0D
+    .byte $08, $09, $18, $07, $19, $1A, $1B, $1C
+    .byte $1D, $1E, $1F, $20, $15, $16, $21, $1C
+    .byte $01, $02, $22, $23, $19, $1A, $24, $07
+    .byte $25, $25, $25, $25, $25, $25, $25, $25
+
+PreviewMap_159:
+; preview of record 159 (FAIRY'S TREASURE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $01, $01, $01, $01
+    .byte $01, $05, $06, $07, $01, $01, $01, $01
+    .byte $01, $01, $08, $09, $01, $01, $01, $01
+    .byte $01, $01, $0A, $0B, $0C, $01, $01, $01
+    .byte $01, $01, $01, $01, $0D, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $0E, $0F, $01, $01
+    .byte $01, $01, $01, $01, $10, $11, $01, $01
+
+PreviewMap_160:
+; preview of record 160 (FALLING BLOCKS): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $02, $02, $01, $01
+    .byte $01, $01, $03, $01, $04, $04, $01, $01
+    .byte $01, $01, $03, $03, $03, $03, $01, $01
+    .byte $05, $06, $06, $06, $06, $06, $06, $06
+    .byte $07, $08, $08, $08, $08, $08, $08, $09
+
+PreviewMap_161:
+; preview of record 161 (FATED PIRATE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $01, $02, $01, $02, $01, $02
+    .byte $03, $04, $03, $04, $03, $04, $03, $04
+    .byte $01, $02, $01, $05, $06, $07, $08, $02
+    .byte $03, $04, $03, $09, $0A, $0B, $0C, $04
+    .byte $01, $0D, $0E, $02, $01, $02, $01, $02
+    .byte $03, $0F, $10, $04, $03, $04, $03, $04
+    .byte $01, $02, $01, $02, $01, $02, $01, $02
+    .byte $03, $04, $03, $04, $03, $04, $03, $04
+
+PreviewMap_162:
+; preview of record 162 (FINAL BLOOD): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $05, $05, $05
+    .byte $06, $07, $08, $09, $0A, $0B, $0C, $0D
+    .byte $0E, $0F, $10, $11, $12, $13, $14, $15
+    .byte $16, $16, $17, $18, $19, $1A, $1B, $1C
+    .byte $16, $16, $1D, $1E, $1F, $20, $16, $16
+    .byte $16, $21, $22, $23, $24, $25, $26, $16
+    .byte $27, $27, $27, $28, $29, $29, $2A, $27
+    .byte $2B, $2B, $2B, $2B, $2B, $2B, $2B, $2B
+
+PreviewMap_163:
+; preview of record 163 (FISH STORY): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $01, $01, $04, $05, $01
+    .byte $06, $07, $08, $09, $01, $0A, $0B, $0C
+    .byte $0D, $0E, $0F, $10, $01, $11, $12, $01
+    .byte $01, $13, $14, $15, $01, $01, $01, $01
+    .byte $01, $16, $17, $18, $01, $01, $01, $01
+    .byte $01, $19, $1A, $1B, $1C, $01, $01, $01
+    .byte $01, $1D, $1E, $1F, $20, $21, $22, $23
+    .byte $01, $24, $25, $26, $27, $28, $29, $2A
+
+PreviewMap_164:
+; preview of record 164 (FLING BALL): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $01
+    .byte $08, $09, $0A, $0B, $0C, $0D, $0E, $0F
+    .byte $10, $09, $11, $12, $13, $14, $0E, $15
+    .byte $16, $17, $18, $19, $1A, $1B, $1C, $16
+    .byte $1D, $1D, $1E, $1F, $20, $1D, $1D, $1D
+    .byte $21, $21, $22, $23, $24, $21, $21, $21
+    .byte $25, $26, $27, $28, $29, $25, $25, $25
+    .byte $25, $25, $25, $2A, $2B, $25, $25, $25
+
+PreviewMap_165:
+; preview of record 165 (FRUIT GIFT): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $02, $02, $02, $02, $02, $03
+    .byte $04, $05, $05, $05, $05, $05, $05, $06
+    .byte $05, $05, $05, $05, $05, $05, $05, $05
+    .byte $05, $05, $07, $08, $09, $0A, $05, $05
+    .byte $05, $05, $0B, $0C, $0D, $0E, $05, $05
+    .byte $05, $05, $05, $0F, $10, $11, $05, $05
+    .byte $12, $05, $05, $13, $14, $05, $05, $15
+    .byte $16, $17, $17, $17, $17, $17, $17, $18
+
+PreviewMap_166:
+; preview of record 166 (GHOST CASTLE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $02, $03, $01, $01, $01, $04
+    .byte $01, $01, $05, $06, $01, $01, $01, $04
+    .byte $01, $01, $07, $08, $01, $01, $01, $04
+    .byte $09, $0A, $0B, $0C, $09, $0A, $09, $0A
+    .byte $0D, $0E, $0F, $10, $11, $10, $10, $12
+    .byte $13, $14, $15, $16, $17, $10, $10, $12
+    .byte $10, $13, $14, $18, $19, $1A, $10, $12
+    .byte $09, $0A, $09, $0A, $1B, $1C, $09, $0A
+
+PreviewMap_167:
+; preview of record 167 (GIN RUMMY): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $01, $04, $05, $01, $01
+    .byte $01, $06, $07, $01, $01, $01, $01, $01
+    .byte $01, $04, $05, $01, $08, $03, $01, $09
+    .byte $01, $01, $01, $01, $0A, $0B, $01, $0A
+    .byte $0C, $03, $0D, $03, $04, $0E, $03, $04
+    .byte $0F, $10, $0F, $10, $01, $0F, $10, $01
+    .byte $04, $05, $04, $05, $01, $04, $05, $01
+    .byte $01, $01, $11, $11, $01, $01, $01, $01
+
+PreviewMap_168:
+; preview of record 168 (GO FISH): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $02, $03, $04, $04, $04
+    .byte $01, $01, $01, $05, $06, $07, $07, $07
+    .byte $01, $01, $01, $08, $09, $0A, $0A, $0A
+    .byte $01, $01, $01, $0B, $0C, $0D, $0D, $0D
+    .byte $0E, $0F, $10, $01, $01, $01, $01, $01
+    .byte $11, $12, $13, $01, $01, $01, $01, $01
+    .byte $14, $15, $16, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+
+PreviewMap_169:
+; preview of record 169 (GOLDEN BIRD): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $01, $02, $03
+    .byte $06, $07, $08, $09, $0A, $06, $07, $08
+    .byte $0B, $0C, $0D, $0E, $0B, $0C, $0D, $0E
+    .byte $0F, $10, $11, $12, $13, $14, $11, $12
+    .byte $15, $16, $17, $18, $19, $1A, $15, $16
+    .byte $1B, $1C, $1D, $1E, $1F, $20, $1B, $1C
+    .byte $21, $22, $23, $22, $21, $22, $21, $22
+    .byte $24, $25, $24, $25, $24, $25, $24, $25
+
+PreviewMap_170:
+; preview of record 170 (HAMMER AND NAIL): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $02, $03, $04, $05
+    .byte $01, $06, $07, $01, $02, $08, $09, $0A
+    .byte $01, $0B, $0C, $01, $0D, $0E, $0F, $10
+    .byte $01, $11, $12, $01, $13, $02, $02, $02
+    .byte $02, $14, $15, $02, $01, $01, $01, $01
+    .byte $02, $16, $17, $02, $01, $01, $01, $01
+    .byte $02, $18, $19, $02, $01, $01, $01, $01
+    .byte $02, $02, $02, $02, $01, $01, $01, $01
+
+PreviewMap_171:
+; preview of record 171 (HANG MAN): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $02, $03, $04, $05, $01
+    .byte $01, $01, $01, $06, $07, $08, $09, $01
+    .byte $01, $01, $01, $0A, $0B, $0C, $0D, $01
+    .byte $01, $01, $0E, $0F, $10, $11, $12, $01
+    .byte $01, $01, $13, $14, $15, $16, $12, $01
+    .byte $01, $01, $01, $01, $17, $18, $12, $01
+    .byte $01, $01, $01, $01, $19, $01, $12, $01
+    .byte $01, $01, $01, $01, $1A, $01, $12, $01
+
+PreviewMap_172:
+; preview of record 172 (HAPPY MATCH): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $02, $03, $04, $04, $01, $02
+    .byte $05, $06, $07, $08, $04, $04, $05, $06
+    .byte $09, $0A, $0B, $0C, $04, $04, $09, $0A
+    .byte $0D, $0E, $0F, $10, $04, $04, $0D, $0E
+    .byte $11, $12, $13, $14, $04, $04, $11, $12
+    .byte $04, $04, $04, $04, $04, $04, $04, $04
+    .byte $01, $02, $02, $03, $04, $04, $01, $02
+    .byte $05, $06, $07, $08, $04, $04, $05, $06
+
+PreviewMap_173:
+; preview of record 173 (HIGHCARD): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $04, $04, $04, $04
+    .byte $05, $06, $07, $04, $04, $04, $04, $04
+    .byte $08, $09, $0A, $04, $04, $04, $04, $04
+    .byte $04, $04, $04, $0B, $0C, $0D, $0E, $04
+    .byte $04, $04, $04, $0F, $10, $11, $12, $04
+    .byte $04, $04, $04, $13, $14, $15, $16, $17
+    .byte $04, $04, $04, $18, $19, $1A, $1B, $1C
+    .byte $1D, $1E, $1F, $20, $21, $21, $22, $23
+
+PreviewMap_174:
+; preview of record 174 (ICE OCEAN): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $11, $11, $12, $13, $14, $15, $11
+    .byte $11, $11, $11, $16, $17, $18, $11, $11
+    .byte $11, $11, $11, $19, $1A, $11, $11, $11
+    .byte $11, $11, $1B, $1C, $1D, $11, $11, $11
+    .byte $1E, $1F, $1F, $20, $21, $1F, $1F, $1F
+    .byte $22, $23, $24, $25, $26, $26, $26, $26
+
+PreviewMap_175:
+; preview of record 175 (ISLAND): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $02, $03, $01, $01, $01, $01
+    .byte $01, $01, $04, $05, $06, $01, $01, $01
+    .byte $01, $01, $07, $08, $09, $01, $01, $01
+    .byte $01, $0A, $0B, $0C, $01, $01, $01, $0D
+    .byte $01, $0E, $0F, $10, $01, $01, $01, $11
+    .byte $01, $12, $13, $01, $01, $01, $01, $14
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $15, $16, $01
+
+PreviewMap_176:
+; preview of record 176 (JUMPING KID): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $01, $07
+    .byte $08, $09, $0A, $0B, $01, $01, $01, $0C
+    .byte $04, $0D, $06, $0B, $01, $01, $01, $0E
+    .byte $0B, $0B, $01, $0B, $01, $0F, $10, $0E
+    .byte $11, $11, $11, $11, $11, $11, $11, $11
+    .byte $12, $13, $14, $15, $16, $15, $15, $15
+    .byte $01, $17, $01, $01, $18, $19, $01, $01
+    .byte $1A, $1B, $1C, $1D, $1E, $1F, $1C, $1D
+
+PreviewMap_177:
+; preview of record 177 (JUMP JUMP): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $03, $03, $03, $03, $03
+    .byte $04, $05, $03, $03, $03, $03, $03, $03
+    .byte $01, $02, $06, $07, $08, $09, $0A, $0A
+    .byte $04, $05, $0B, $0C, $0D, $0E, $0F, $0F
+    .byte $01, $02, $10, $11, $12, $13, $03, $03
+    .byte $04, $05, $14, $15, $16, $17, $03, $03
+    .byte $01, $18, $19, $1A, $1B, $1C, $03, $03
+    .byte $04, $1D, $1E, $1F, $20, $21, $03, $03
+
+PreviewMap_178:
+; preview of record 178 (LATTICE WINNER): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $02, $01, $03, $04, $01, $01, $02
+    .byte $01, $01, $05, $06, $07, $01, $01, $01
+    .byte $01, $01, $01, $05, $08, $01, $01, $01
+    .byte $01, $02, $01, $01, $02, $01, $01, $02
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+
+PreviewMap_179:
+; preview of record 179 (LIGHTNING): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $02, $03, $04, $05, $06, $07, $01, $01
+    .byte $08, $09, $0A, $0B, $0C, $0D, $01, $01
+    .byte $0E, $0F, $10, $11, $12, $13, $01, $01
+    .byte $14, $15, $16, $17, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+
+PreviewMap_180:
+; preview of record 180 (LITTLE WITCH): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $01, $02, $01, $03, $04, $02
+    .byte $05, $06, $05, $06, $05, $07, $08, $09
+    .byte $0A, $0B, $0C, $0D, $0E, $0F, $10, $0B
+    .byte $11, $12, $13, $14, $15, $16, $11, $16
+    .byte $17, $18, $19, $1A, $17, $1A, $17, $1A
+    .byte $1B, $1C, $1B, $1C, $1B, $1C, $1B, $1C
+    .byte $1D, $1E, $1D, $1E, $1D, $1E, $1D, $1E
+    .byte $1F, $20, $1F, $20, $21, $22, $23, $20
+
+PreviewMap_181:
+; preview of record 181 (MAGIC EGG): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $02, $03, $04, $05, $01, $01
+    .byte $01, $01, $06, $07, $08, $09, $01, $01
+    .byte $01, $01, $0A, $08, $0B, $0C, $01, $01
+    .byte $01, $0D, $0E, $0F, $10, $11, $12, $01
+    .byte $01, $13, $14, $15, $16, $17, $18, $01
+    .byte $01, $01, $19, $1A, $1B, $1C, $01, $01
+    .byte $01, $01, $01, $1D, $1E, $01, $01, $01
+
+PreviewMap_182:
+; preview of record 182 (MECCANO): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $02, $02, $02, $02, $02, $03
+    .byte $04, $05, $06, $07, $07, $07, $08, $04
+    .byte $04, $09, $0A, $0B, $0B, $0B, $0C, $04
+    .byte $04, $09, $0A, $0B, $0D, $0B, $0C, $04
+    .byte $04, $09, $0A, $0B, $0E, $0F, $0C, $04
+    .byte $04, $10, $11, $12, $13, $12, $14, $04
+    .byte $04, $04, $04, $04, $04, $04, $04, $04
+    .byte $04, $04, $04, $04, $04, $04, $04, $04
+
+PreviewMap_183:
+; preview of record 183 (METRO MANIA): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $02, $03, $01, $04, $05, $06
+    .byte $07, $08, $09, $0A, $01, $0B, $0C, $0D
+    .byte $0E, $0F, $10, $01, $01, $11, $12, $13
+    .byte $14, $15, $16, $01, $01, $17, $18, $19
+    .byte $01, $1A, $1B, $01, $01, $01, $01, $01
+    .byte $01, $01, $02, $03, $01, $01, $01, $01
+
+PreviewMap_184:
+; preview of record 184 (MIRROR DEVIL WORD): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $02, $03, $01
+    .byte $01, $04, $05, $04, $05, $06, $07, $01
+    .byte $01, $08, $09, $08, $09, $0A, $0B, $0C
+    .byte $01, $04, $05, $04, $05, $02, $03, $01
+    .byte $01, $08, $09, $08, $09, $01, $01, $01
+    .byte $05, $04, $05, $04, $05, $0D, $0E, $01
+    .byte $09, $08, $09, $08, $09, $0F, $10, $01
+    .byte $11, $11, $11, $11, $11, $11, $11, $11
+
+PreviewMap_185:
+; preview of record 185 (MOUSE SNARE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $01, $02, $01, $02, $01, $02
+    .byte $03, $04, $03, $04, $03, $04, $03, $04
+    .byte $01, $02, $05, $06, $05, $06, $01, $02
+    .byte $03, $04, $07, $08, $07, $08, $03, $04
+    .byte $01, $02, $09, $0A, $0B, $0C, $0D, $02
+    .byte $03, $04, $0E, $0F, $10, $11, $03, $04
+    .byte $01, $02, $01, $02, $01, $02, $01, $02
+    .byte $03, $04, $03, $04, $03, $04, $03, $04
+
+PreviewMap_186:
+; preview of record 186 (MOWING): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $05, $05, $05
+    .byte $06, $07, $08, $09, $05, $05, $05, $05
+    .byte $0A, $0B, $0C, $0D, $0E, $0F, $0F, $10
+    .byte $11, $12, $11, $12, $0E, $13, $14, $10
+    .byte $15, $0D, $16, $17, $0E, $18, $19, $10
+    .byte $11, $12, $1A, $1B, $1C, $0F, $0F, $1D
+    .byte $15, $0D, $15, $1E, $1F, $1F, $1F, $1F
+    .byte $11, $12, $11, $12, $20, $20, $20, $20
+
+PreviewMap_187:
+; preview of record 187 (NUT CRACKY): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $02, $03, $01, $01
+    .byte $01, $01, $04, $05, $06, $07, $01, $01
+    .byte $01, $01, $01, $01, $08, $09, $01, $01
+    .byte $01, $01, $01, $01, $0A, $0B, $0C, $01
+    .byte $01, $01, $01, $01, $01, $0D, $0E, $01
+    .byte $01, $01, $01, $01, $01, $0F, $10, $01
+    .byte $01, $11, $12, $01, $01, $13, $14, $01
+    .byte $01, $15, $16, $01, $01, $01, $01, $01
+
+PreviewMap_188:
+; preview of record 188 (PINDABLE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $02, $03, $01, $01, $01, $04, $01, $01
+    .byte $05, $06, $01, $07, $08, $09, $01, $01
+    .byte $0A, $0B, $01, $0C, $0D, $04, $01, $01
+    .byte $01, $01, $0E, $09, $0E, $09, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $0E, $09, $0E, $09, $0E, $09, $0E, $09
+
+PreviewMap_189:
+; preview of record 189 (PIZZA BOY): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $05, $06
+    .byte $07, $08, $09, $0A, $05, $06, $05, $06
+    .byte $0B, $0C, $03, $04, $0D, $0E, $0D, $0E
+    .byte $0F, $10, $11, $12, $13, $14, $15, $14
+    .byte $16, $17, $18, $19, $1A, $17, $16, $17
+    .byte $1B, $1C, $1D, $1E, $1B, $1C, $1B, $1C
+    .byte $05, $06, $05, $06, $05, $06, $05, $06
+    .byte $0D, $0E, $0D, $0E, $0D, $0E, $0D, $0E
+
+PreviewMap_190:
+; preview of record 190 (POLICE DOG): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $02, $03, $04, $05, $01, $01
+    .byte $01, $06, $07, $08, $09, $0A, $01, $01
+    .byte $01, $0B, $0C, $0D, $0E, $0F, $01, $01
+    .byte $01, $10, $11, $12, $13, $01, $01, $01
+    .byte $01, $14, $15, $16, $17, $01, $01, $01
+    .byte $01, $01, $01, $18, $19, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+
+PreviewMap_191:
+; preview of record 191 (POLICE VS THIEF): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $02, $02, $02, $02, $02, $02, $02, $02
+    .byte $03, $03, $03, $03, $04, $05, $03, $03
+    .byte $06, $06, $06, $06, $07, $08, $06, $09
+    .byte $0A, $0B, $0A, $0B, $0A, $0B, $0A, $0C
+    .byte $02, $02, $02, $02, $02, $02, $02, $02
+    .byte $01, $01, $0D, $03, $03, $03, $03, $03
+    .byte $02, $02, $0E, $0F, $10, $06, $06, $06
+
+PreviewMap_192:
+; preview of record 192 (POLK): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $02, $03, $01, $01, $01
+    .byte $01, $01, $01, $04, $05, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $02, $03, $01, $01, $01
+    .byte $01, $01, $01, $04, $05, $01, $01, $01
+    .byte $06, $01, $01, $01, $01, $01, $01, $07
+    .byte $08, $06, $01, $01, $01, $01, $07, $09
+    .byte $01, $0A, $0B, $0C, $0D, $0E, $0A, $01
+
+PreviewMap_193:
+; preview of record 193 (PULVERATION): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $03, $04, $03, $04
+    .byte $05, $06, $07, $08, $07, $08, $07, $08
+    .byte $03, $04, $03, $04, $09, $0A, $0B, $0C
+    .byte $07, $08, $07, $08, $0D, $0E, $0F, $10
+    .byte $03, $04, $0B, $0C, $11, $12, $0B, $0C
+    .byte $07, $08, $0F, $10, $07, $08, $0F, $10
+    .byte $0B, $0C, $0B, $0C, $03, $04, $0B, $0C
+    .byte $0F, $10, $0F, $10, $07, $08, $0F, $10
+
+PreviewMap_194:
+; preview of record 194 (RABBIT VILLAGE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $02, $02, $02, $03, $02, $02
+    .byte $01, $02, $02, $02, $02, $04, $05, $02
+    .byte $06, $07, $07, $08, $09, $0A, $0B, $02
+    .byte $0C, $0D, $0D, $0E, $0F, $10, $11, $02
+    .byte $01, $02, $02, $02, $12, $13, $14, $02
+    .byte $01, $02, $02, $02, $15, $16, $17, $02
+    .byte $06, $07, $07, $08, $18, $19, $1A, $02
+    .byte $0C, $0D, $0D, $0E, $02, $1B, $02, $02
+
+PreviewMap_195:
+; preview of record 195 (RIVER JUMP): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $03, $03, $03, $01, $02
+    .byte $03, $03, $03, $03, $04, $05, $03, $03
+    .byte $03, $03, $06, $07, $08, $09, $01, $02
+    .byte $03, $03, $0A, $0B, $0C, $0D, $03, $03
+    .byte $01, $02, $0E, $0F, $10, $03, $03, $03
+    .byte $03, $03, $11, $12, $13, $14, $02, $03
+    .byte $03, $01, $15, $16, $17, $18, $03, $03
+    .byte $03, $03, $19, $1A, $1B, $1C, $03, $03
+
+PreviewMap_196:
+; preview of record 196 (ROAD WORKER): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $02, $02, $02, $02, $02, $02
+    .byte $03, $02, $02, $02, $02, $02, $02, $02
+    .byte $02, $02, $02, $02, $02, $02, $02, $02
+    .byte $02, $04, $05, $06, $02, $02, $07, $02
+    .byte $08, $09, $0A, $0B, $0C, $0D, $0E, $0F
+    .byte $10, $11, $12, $13, $14, $15, $10, $10
+    .byte $02, $16, $17, $18, $02, $02, $19, $02
+    .byte $02, $02, $02, $02, $02, $02, $02, $02
+
+PreviewMap_197:
+; preview of record 197 (SEAMAID): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $02, $03, $01
+    .byte $01, $01, $01, $01, $01, $04, $05, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $06, $07, $08, $01, $01, $01, $01
+    .byte $09, $0A, $0B, $0C, $01, $01, $0D, $0E
+    .byte $0F, $10, $11, $01, $01, $01, $01, $12
+    .byte $13, $14, $01, $01, $15, $16, $01, $17
+    .byte $18, $19, $1A, $01, $1B, $1C, $01, $1D
+
+PreviewMap_198:
+; preview of record 198 (SEAPORT GUARL): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $03, $04, $01, $02
+    .byte $05, $06, $07, $08, $04, $08, $05, $06
+    .byte $05, $06, $09, $0A, $0B, $0C, $05, $06
+    .byte $05, $06, $0D, $0E, $0F, $10, $05, $06
+    .byte $05, $06, $11, $12, $13, $14, $05, $06
+    .byte $15, $16, $17, $18, $19, $1A, $15, $16
+    .byte $1B, $1C, $1D, $1E, $1F, $20, $1B, $1C
+    .byte $21, $22, $23, $24, $25, $26, $21, $22
+
+PreviewMap_199:
+; preview of record 199 (SEA WOLF): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $02, $03, $04, $01, $01, $01, $01, $01
+    .byte $05, $06, $07, $08, $09, $0A, $0B, $01
+    .byte $0C, $0C, $0C, $0C, $0C, $0D, $0E, $0C
+    .byte $0C, $0C, $0C, $0C, $0C, $0F, $10, $0C
+    .byte $0C, $0C, $0C, $0C, $0C, $0C, $0C, $0C
+
+PreviewMap_200:
+; preview of record 200 (SOLITAIRE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $03, $04
+    .byte $07, $08, $08, $09, $07, $08, $08, $09
+    .byte $0A, $0B, $0C, $0D, $0E, $0F, $10, $11
+    .byte $12, $13, $14, $15, $16, $17, $18, $19
+    .byte $1A, $1B, $1C, $1D, $1E, $1F, $20, $21
+    .byte $07, $08, $08, $09, $07, $22, $08, $09
+    .byte $23, $24, $24, $25, $23, $26, $24, $25
+    .byte $27, $27, $27, $27, $27, $27, $27, $27
+
+PreviewMap_201:
+; preview of record 201 (DICE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $05
+    .byte $08, $09, $0A, $0B, $0C, $0D, $08, $0C
+    .byte $0E, $0F, $10, $11, $12, $13, $0E, $12
+    .byte $07, $14, $15, $16, $02, $17, $04, $05
+    .byte $08, $0C, $0D, $08, $09, $18, $0B, $0C
+    .byte $0E, $12, $13, $0E, $0F, $19, $1A, $12
+    .byte $07, $05, $06, $07, $14, $15, $16, $05
+    .byte $08, $0C, $0D, $08, $0C, $0D, $08, $0C
+
+PreviewMap_202:
+; preview of record 202 (SPRING WORLD): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $02, $01, $01, $01, $01
+    .byte $01, $01, $03, $04, $01, $01, $01, $01
+    .byte $01, $01, $05, $06, $07, $01, $01, $01
+    .byte $01, $01, $08, $09, $01, $01, $01, $01
+    .byte $01, $0A, $0B, $0C, $01, $01, $0D, $0E
+    .byte $01, $0F, $10, $11, $01, $01, $12, $13
+    .byte $01, $01, $14, $01, $01, $01, $15, $16
+    .byte $01, $01, $01, $01, $01, $01, $17, $18
+
+PreviewMap_203:
+; preview of record 203 (SUBMARINE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $02, $03, $04
+    .byte $05, $06, $07, $08, $09, $0A, $0B, $0C
+    .byte $0D, $0E, $0F, $10, $11, $0D, $0D, $0D
+    .byte $12, $13, $14, $15, $16, $12, $12, $12
+    .byte $12, $12, $17, $18, $12, $12, $12, $12
+    .byte $12, $12, $19, $1A, $1B, $12, $12, $12
+    .byte $12, $12, $1C, $1D, $1E, $12, $12, $12
+    .byte $12, $12, $12, $12, $12, $12, $12, $12
+
+PreviewMap_204:
+; preview of record 204 (STRONG PJCC): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $02, $03, $02, $03
+    .byte $01, $01, $01, $01, $04, $05, $04, $05
+    .byte $01, $01, $02, $03, $01, $01, $01, $01
+    .byte $01, $01, $04, $05, $01, $01, $01, $01
+    .byte $02, $03, $06, $07, $02, $03, $08, $09
+    .byte $04, $05, $0A, $0B, $04, $05, $0C, $0D
+    .byte $01, $01, $0E, $0F, $02, $03, $01, $01
+    .byte $01, $01, $01, $01, $04, $05, $01, $01
+
+PreviewMap_205:
+; preview of record 205 (TOAD IN THE HOLE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $08
+    .byte $01, $01, $01, $09, $0A, $0B, $01, $01
+    .byte $01, $01, $0C, $0D, $0E, $0F, $01, $01
+    .byte $01, $01, $10, $11, $12, $13, $14, $01
+    .byte $01, $15, $16, $17, $18, $19, $1A, $1B
+    .byte $01, $02, $1C, $1D, $05, $1E, $1F, $08
+    .byte $01, $01, $01, $20, $21, $22, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+
+PreviewMap_206:
+; preview of record 206 (TOY FACTORY): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $02, $03, $02, $02, $02, $02
+    .byte $04, $02, $02, $05, $02, $06, $07, $02
+    .byte $04, $02, $02, $05, $02, $08, $09, $02
+    .byte $04, $02, $02, $05, $0A, $0B, $0C, $0D
+    .byte $04, $0E, $0F, $05, $10, $11, $12, $13
+    .byte $04, $14, $15, $05, $16, $17, $18, $19
+    .byte $02, $1A, $1B, $02, $02, $02, $02, $02
+    .byte $02, $02, $02, $02, $02, $02, $02, $02
+
+PreviewMap_207:
+; preview of record 207 (UTMOST WARFARE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $01, $01, $01, $01, $01, $03
+    .byte $01, $01, $01, $04, $01, $01, $01, $05
+    .byte $01, $01, $01, $06, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $07, $08, $09, $01, $01
+    .byte $01, $01, $01, $0A, $0B, $0C, $01, $01
+    .byte $01, $01, $01, $0D, $0E, $0F, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+
+PreviewMap_208:
+; preview of record 208 (VIGILANT): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $02, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $03, $04, $01, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $01, $01, $0D, $0E
+    .byte $01, $0F, $01, $01, $01, $10, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $11, $01
+
+PreviewMap_209:
+; preview of record 209 (WAR ZONE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $01, $02, $01, $02, $03, $04
+    .byte $05, $05, $05, $05, $05, $05, $06, $07
+    .byte $08, $08, $09, $04, $08, $08, $08, $0A
+    .byte $0B, $0C, $0D, $0E, $0F, $10, $11, $0C
+    .byte $01, $02, $12, $13, $14, $15, $16, $02
+    .byte $05, $05, $17, $18, $05, $05, $05, $05
+    .byte $08, $08, $19, $1A, $1B, $1C, $08, $08
+    .byte $0B, $0C, $0B, $0C, $0B, $0C, $0B, $0C
+
+PreviewMap_210:
+; preview of record 210 (WATER PIPE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $02, $03, $04, $05, $06, $07, $02, $06
+    .byte $02, $06, $08, $09, $0A, $0B, $0C, $06
+    .byte $0D, $0E, $0D, $0D, $0E, $0F, $0D, $0E
+    .byte $02, $10, $11, $12, $06, $07, $02, $06
+    .byte $02, $13, $02, $14, $06, $15, $0C, $06
+    .byte $0D, $16, $17, $18, $0E, $0D, $0D, $0E
+    .byte $02, $06, $02, $02, $06, $02, $02, $06
+
+PreviewMap_211:
+; preview of record 211 (WILD WORM): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $02, $03, $01, $01, $01
+    .byte $01, $01, $01, $04, $05, $06, $01, $01
+    .byte $01, $07, $08, $09, $0A, $0B, $01, $01
+    .byte $01, $0C, $0D, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $0E, $0F, $0E, $0F
+    .byte $01, $01, $10, $11, $12, $13, $12, $13
+
+PreviewMap_212:
+; preview of record 212 (WONDER BALL): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $03, $03, $03, $04, $05
+    .byte $03, $03, $06, $07, $03, $03, $03, $03
+    .byte $08, $03, $09, $0A, $0B, $0C, $03, $03
+    .byte $0D, $03, $03, $0E, $0F, $10, $11, $12
+    .byte $13, $14, $03, $15, $16, $17, $18, $19
+    .byte $1A, $1B, $03, $03, $1C, $1D, $1E, $1F
+    .byte $20, $21, $03, $03, $22, $23, $24, $25
+    .byte $26, $27, $03, $03, $03, $03, $03, $03
+
+PreviewMap_213:
+; preview of record 213 (ENCHANTER 2): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $02, $03, $01, $01, $01
+    .byte $01, $01, $01, $04, $05, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $06, $07, $08, $09, $0A, $0B, $01
+    .byte $01, $0C, $0D, $0E, $0F, $10, $11, $01
+    .byte $01, $12, $13, $14, $15, $16, $17, $01
+    .byte $18, $19, $1A, $1B, $18, $18, $18, $18
+
+PreviewMap_214:
+; preview of record 214 (AQUARIUM): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $02, $02, $02, $02, $02, $02
+    .byte $03, $02, $02, $02, $02, $02, $02, $02
+    .byte $04, $02, $02, $02, $02, $02, $05, $06
+    .byte $07, $02, $02, $02, $02, $08, $09, $0A
+    .byte $02, $02, $0B, $02, $02, $02, $02, $02
+    .byte $02, $02, $0C, $02, $02, $02, $02, $02
+    .byte $02, $02, $0D, $02, $02, $02, $02, $02
+    .byte $02, $02, $0E, $02, $02, $02, $02, $02
+
+PreviewMap_215:
+; preview of record 215 (ARENA): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $04, $04, $05, $06
+    .byte $07, $08, $09, $04, $04, $04, $0A, $0B
+    .byte $0C, $0D, $0E, $04, $04, $04, $04, $04
+    .byte $0F, $10, $11, $04, $04, $04, $04, $04
+    .byte $04, $04, $04, $12, $13, $14, $04, $04
+    .byte $04, $04, $04, $15, $16, $17, $04, $04
+    .byte $04, $04, $04, $18, $19, $1A, $04, $04
+    .byte $1B, $1C, $1B, $1D, $1E, $1C, $1B, $1C
+
+PreviewMap_216:
+; preview of record 216 (ASSART): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $01, $02, $03, $04
+    .byte $05, $06, $07, $08, $05, $06, $07, $08
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $10
+    .byte $11, $12, $13, $14, $15, $16, $17, $18
+    .byte $19, $1A, $1B, $1C, $1D, $1E, $1F, $20
+    .byte $11, $21, $22, $14, $23, $24, $25, $26
+    .byte $27, $28, $29, $2A, $27, $28, $29, $2A
+    .byte $2B, $2C, $2D, $2E, $2B, $2C, $2D, $2E
+
+PreviewMap_217:
+; preview of record 217 (BURBLES): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $07, $04
+    .byte $08, $09, $0A, $0A, $0B, $0C, $0A, $0A
+    .byte $0D, $0E, $0A, $0A, $0A, $0A, $0A, $0A
+    .byte $0F, $10, $0A, $0A, $11, $0A, $0A, $0A
+    .byte $12, $13, $0A, $0A, $14, $15, $16, $0A
+    .byte $0A, $0A, $0A, $17, $18, $19, $1A, $1B
+    .byte $0A, $0A, $0A, $1C, $1D, $1E, $1F, $20
+    .byte $0A, $0A, $0A, $0A, $21, $0A, $22, $23
+
+PreviewMap_218:
+; preview of record 218 (BURROW EXPLORER): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $02, $03, $04, $05, $01, $01, $01, $01
+    .byte $06, $07, $07, $08, $09, $01, $01, $01
+    .byte $0A, $07, $07, $0B, $0C, $01, $01, $01
+    .byte $01, $01, $01, $0D, $0E, $01, $01, $01
+    .byte $01, $0F, $10, $01, $01, $01, $01, $01
+
+PreviewMap_219:
+; preview of record 219 (CANNONADE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $02, $01, $01, $01, $01
+    .byte $01, $01, $01, $03, $04, $01, $01, $01
+    .byte $01, $01, $01, $05, $06, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $07, $07, $07, $07, $07, $07, $07, $07
+    .byte $08, $08, $08, $09, $0A, $08, $08, $08
+    .byte $0B, $0B, $0B, $0C, $0D, $0E, $0B, $0B
+    .byte $0F, $0F, $0F, $10, $11, $12, $0F, $0F
+
+PreviewMap_220:
+; preview of record 220 (CLOSE QUARTERS): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $02, $03, $04, $01
+    .byte $05, $06, $07, $08, $09, $0A, $0B, $01
+    .byte $0C, $0D, $0E, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+
+PreviewMap_221:
+; preview of record 221 (COAST GUARD): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $01, $01, $01, $01
+    .byte $01, $05, $06, $07, $08, $01, $01, $01
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $01
+    .byte $10, $11, $12, $13, $03, $03, $14, $15
+    .byte $16, $16, $16, $16, $17, $16, $16, $16
+    .byte $16, $16, $18, $19, $1A, $1B, $1C, $1D
+    .byte $1E, $1F, $1E, $20, $21, $22, $23, $24
+    .byte $25, $25, $25, $25, $25, $25, $25, $25
+
+PreviewMap_222:
+; preview of record 222 (CUB ADVENTURE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $03, $04, $05, $06
+    .byte $01, $07, $08, $09, $08, $09, $0A, $0B
+    .byte $05, $06, $03, $04, $0C, $0D, $05, $06
+    .byte $0A, $0B, $08, $09, $0E, $0F, $0A, $0B
+    .byte $05, $06, $05, $10, $11, $12, $03, $04
+    .byte $0A, $0B, $0A, $13, $14, $15, $08, $09
+    .byte $03, $04, $03, $04, $16, $06, $03, $04
+    .byte $08, $09, $08, $09, $0A, $0B, $08, $09
+
+PreviewMap_223:
+; preview of record 223 (DARK CASTLE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $05, $06
+    .byte $07, $08, $09, $0A, $0B, $0C, $0B, $0C
+    .byte $03, $04, $0D, $0E, $0D, $0E, $0D, $0E
+    .byte $09, $0A, $0F, $10, $0F, $10, $0F, $10
+    .byte $11, $12, $01, $01, $01, $01, $01, $01
+    .byte $13, $14, $01, $01, $01, $01, $01, $01
+    .byte $01, $15, $03, $04, $05, $06, $05, $06
+    .byte $07, $08, $09, $0A, $0B, $0C, $0B, $0C
+
+PreviewMap_224:
+; preview of record 224 (TACTFUL): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $02, $03, $04, $01, $01
+    .byte $01, $01, $01, $05, $06, $07, $01, $01
+    .byte $01, $01, $08, $09, $0A, $0B, $08, $0B
+    .byte $01, $01, $0C, $0D, $0C, $0D, $0C, $0D
+    .byte $0E, $0F, $01, $01, $01, $01, $01, $01
+    .byte $10, $11, $01, $01, $01, $01, $01, $01
+    .byte $12, $13, $08, $0B, $08, $0B, $08, $0B
+    .byte $01, $01, $0C, $0D, $0C, $0D, $0C, $0D
+
+PreviewMap_225:
+; preview of record 225 (DEVILDOM DOOM): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $03, $03, $04, $05, $06
+    .byte $01, $02, $03, $03, $03, $03, $07, $08
+    .byte $09, $0A, $03, $03, $09, $0A, $01, $02
+    .byte $09, $0A, $03, $03, $0B, $0C, $0D, $0E
+    .byte $09, $0A, $0F, $10, $03, $03, $03, $03
+    .byte $09, $0A, $11, $12, $13, $03, $03, $03
+    .byte $01, $02, $14, $15, $09, $0A, $03, $03
+    .byte $0D, $0E, $03, $03, $09, $0A, $03, $03
+
+PreviewMap_226:
+; preview of record 226 (DIAMOND): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $01, $02, $01, $02, $01, $02
+    .byte $03, $04, $03, $04, $03, $04, $03, $04
+    .byte $05, $06, $07, $08, $07, $08, $07, $08
+    .byte $09, $0A, $0B, $0C, $09, $0A, $0B, $0C
+    .byte $0D, $0E, $0F, $10, $11, $0E, $12, $13
+    .byte $0E, $14, $15, $16, $17, $14, $15, $11
+    .byte $14, $18, $19, $1A, $1B, $1C, $1D, $17
+    .byte $1E, $1F, $20, $21, $22, $23, $24, $25
+
+PreviewMap_227:
+; preview of record 227 (FIRST DEFENDER): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $02, $03, $01, $01, $01, $01
+    .byte $01, $04, $05, $06, $07, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $08, $09, $0A, $0B, $0C, $01
+    .byte $01, $01, $0D, $0E, $0F, $10, $11, $01
+    .byte $01, $01, $12, $13, $01, $14, $15, $01
+    .byte $01, $16, $17, $18, $01, $01, $01, $01
+    .byte $01, $01, $19, $1A, $01, $01, $01, $01
+
+PreviewMap_228:
+; preview of record 228 (FRANTIC MOUSE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $02, $03, $04, $01, $01
+    .byte $01, $05, $06, $07, $08, $09, $01, $01
+    .byte $0A, $0B, $0C, $0D, $0E, $0F, $10, $01
+    .byte $01, $01, $11, $12, $13, $14, $15, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+
+PreviewMap_229:
+; preview of record 229 (FREECELL): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $03, $04
+    .byte $07, $06, $03, $04, $08, $02, $03, $04
+    .byte $09, $0A, $03, $04, $0B, $0C, $03, $04
+    .byte $0D, $0E, $0E, $0F, $10, $0E, $0E, $0F
+    .byte $11, $12, $13, $0F, $11, $14, $15, $0F
+    .byte $11, $16, $17, $0F, $11, $18, $19, $0F
+    .byte $11, $0E, $0E, $0F, $11, $0E, $0E, $0F
+    .byte $11, $0E, $0E, $0F, $11, $0E, $0E, $0F
+
+PreviewMap_230:
+; preview of record 230 (FRUITDISH): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $02, $03, $04, $05, $01, $01
+    .byte $01, $01, $06, $07, $08, $09, $01, $01
+    .byte $01, $01, $0A, $0B, $0C, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $0D, $0E, $0F, $0F, $0F, $0F, $10, $11
+    .byte $01, $12, $13, $14, $14, $15, $16, $01
+    .byte $01, $12, $17, $18, $19, $1A, $16, $01
+    .byte $01, $12, $17, $1B, $1C, $1A, $16, $01
+
+PreviewMap_231:
+; preview of record 231 (GATE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $03, $03, $04, $03, $03
+    .byte $03, $05, $03, $06, $03, $05, $01, $07
+    .byte $03, $04, $08, $09, $03, $04, $0A, $0B
+    .byte $03, $04, $03, $03, $03, $04, $0C, $0D
+    .byte $03, $04, $0A, $0B, $03, $04, $03, $03
+    .byte $03, $04, $0C, $0D, $03, $04, $03, $03
+    .byte $03, $04, $03, $03, $03, $05, $03, $03
+    .byte $03, $05, $01, $07, $01, $0E, $03, $03
+
+PreviewMap_232:
+; preview of record 232 (GOAL KEEPER): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $01, $02, $01, $02, $01, $02
+    .byte $03, $04, $03, $04, $03, $05, $06, $04
+    .byte $07, $08, $07, $08, $09, $0A, $0B, $0C
+    .byte $0D, $0E, $0F, $10, $11, $12, $13, $14
+    .byte $15, $16, $17, $18, $19, $1A, $1B, $1C
+    .byte $1D, $1E, $1F, $20, $21, $22, $23, $24
+    .byte $25, $26, $27, $28, $29, $2A, $2A, $2B
+    .byte $2C, $2C, $2C, $2C, $2C, $2C, $2C, $2C
+
+PreviewMap_233:
+; preview of record 233 (GOBLET TOWER): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $02, $01, $01, $01
+    .byte $01, $01, $01, $01, $03, $01, $01, $01
+    .byte $01, $01, $01, $04, $05, $06, $01, $01
+    .byte $01, $01, $01, $07, $08, $09, $01, $01
+    .byte $01, $01, $01, $02, $02, $02, $01, $01
+    .byte $0A, $0B, $0C, $0D, $0D, $0D, $0C, $0E
+    .byte $0F, $10, $11, $12, $13, $14, $15, $16
+
+PreviewMap_234:
+; preview of record 234 (HALLIHOO): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $02, $02, $03, $02, $02, $02, $02, $02
+    .byte $04, $04, $02, $02, $05, $06, $06, $06
+    .byte $01, $01, $07, $08, $09, $0A, $0B, $01
+    .byte $02, $02, $0C, $0D, $0E, $0F, $10, $02
+    .byte $06, $06, $06, $11, $12, $06, $06, $02
+    .byte $01, $01, $09, $0A, $0B, $01, $01, $02
+    .byte $02, $02, $09, $0F, $10, $02, $02, $03
+
+PreviewMap_235:
+; preview of record 235 (HEXAPOD WAR): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $02, $02, $02, $02, $02, $02
+    .byte $03, $04, $02, $02, $02, $05, $06, $02
+    .byte $07, $02, $02, $08, $02, $09, $0A, $02
+    .byte $02, $02, $0B, $0C, $02, $02, $02, $02
+    .byte $02, $02, $0D, $0E, $02, $02, $02, $02
+    .byte $02, $02, $0F, $10, $11, $12, $13, $14
+    .byte $11, $12, $11, $12, $15, $16, $17, $18
+    .byte $15, $16, $15, $16, $19, $1A, $1B, $1C
+
+PreviewMap_236:
+; preview of record 236 (IQ CHAMPION): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $05, $06, $04, $07
+    .byte $08, $04, $04, $04, $09, $06, $0A, $01
+    .byte $04, $04, $04, $04, $0B, $04, $04, $08
+    .byte $04, $04, $04, $0C, $0D, $0E, $04, $04
+    .byte $04, $04, $04, $0F, $10, $11, $04, $04
+    .byte $04, $04, $04, $12, $13, $14, $04, $04
+    .byte $04, $04, $04, $15, $16, $17, $04, $04
+    .byte $18, $18, $18, $19, $1A, $1B, $18, $18
+
+PreviewMap_237:
+; preview of record 237 (LABYRINTH): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $01, $01, $04, $05, $01
+    .byte $01, $06, $07, $01, $01, $08, $09, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $0A, $0B, $0C, $0D
+    .byte $01, $01, $01, $01, $0E, $0F, $10, $11
+    .byte $01, $01, $01, $01, $12, $01, $13, $14
+    .byte $01, $01, $01, $01, $01, $15, $16, $17
+    .byte $01, $01, $01, $01, $01, $18, $19, $1A
+
+PreviewMap_238:
+; preview of record 238 (LUNARIAN): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $02, $03
+    .byte $01, $01, $01, $01, $01, $01, $01, $04
+    .byte $01, $01, $05, $06, $01, $01, $01, $07
+    .byte $08, $08, $09, $0A, $0B, $08, $0C, $0D
+    .byte $0E, $0F, $10, $11, $12, $0E, $0E, $13
+    .byte $14, $15, $16, $17, $18, $14, $14, $14
+    .byte $19, $1A, $1B, $1C, $1D, $1E, $1E, $1E
+    .byte $1F, $20, $20, $01, $01, $01, $01, $01
+
+PreviewMap_239:
+; preview of record 239 (MAGIC BUBBLE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $02, $01, $01, $01, $01, $01
+    .byte $01, $02, $03, $01, $01, $01, $01, $01
+    .byte $01, $03, $04, $01, $01, $01, $01, $01
+    .byte $01, $04, $01, $05, $05, $05, $01, $01
+    .byte $01, $01, $01, $06, $05, $01, $01, $01
+    .byte $01, $01, $06, $06, $01, $01, $01, $01
+    .byte $05, $05, $06, $06, $06, $05, $01, $06
+    .byte $05, $05, $06, $06, $05, $05, $05, $01
+
+PreviewMap_240:
+; preview of record 240 (PANZER ATTACK): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $02, $03
+    .byte $01, $01, $01, $01, $01, $01, $04, $05
+    .byte $01, $06, $07, $01, $01, $01, $08, $09
+    .byte $0A, $0B, $0C, $0D, $01, $01, $01, $01
+    .byte $0E, $0F, $10, $11, $01, $01, $01, $01
+    .byte $12, $13, $14, $15, $01, $01, $01, $01
+    .byte $16, $16, $16, $16, $16, $16, $16, $16
+    .byte $17, $18, $18, $18, $19, $19, $19, $19
+
+PreviewMap_241:
+; preview of record 241 (POBBLE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $02, $03
+    .byte $01, $01, $01, $01, $01, $01, $04, $05
+    .byte $01, $01, $01, $01, $01, $06, $07, $08
+    .byte $01, $01, $01, $01, $01, $09, $0A, $0B
+    .byte $0C, $0D, $0E, $0F, $01, $01, $10, $11
+    .byte $12, $13, $14, $15, $01, $01, $01, $01
+    .byte $16, $17, $18, $19, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+
+PreviewMap_242:
+; preview of record 242 (POLAR BAT): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $04, $04, $04, $04, $04
+    .byte $04, $04, $04, $04, $04, $04, $04, $04
+    .byte $04, $04, $04, $04, $04, $04, $04, $04
+    .byte $04, $04, $04, $04, $04, $04, $04, $04
+    .byte $05, $06, $07, $08, $09, $0A, $04, $04
+    .byte $0B, $0C, $0D, $0E, $0F, $10, $04, $04
+    .byte $11, $12, $13, $14, $15, $16, $04, $04
+    .byte $17, $18, $19, $1A, $1B, $1C, $1D, $1C
+
+PreviewMap_243:
+; preview of record 243 (RURAL GOBLIN): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $02, $03, $04, $03, $04, $03
+    .byte $05, $06, $02, $07, $08, $07, $08, $07
+    .byte $09, $0A, $0B, $0C, $0D, $0E, $0F, $0E
+    .byte $10, $05, $11, $12, $13, $14, $15, $15
+    .byte $16, $05, $17, $18, $19, $1A, $1B, $1C
+    .byte $1D, $05, $1E, $1F, $20, $21, $22, $23
+    .byte $02, $1D, $24, $25, $26, $24, $24, $24
+    .byte $02, $02, $03, $04, $03, $04, $03, $04
+
+PreviewMap_244:
+; preview of record 244 (SEASON GARDEN): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $03, $03, $03, $04, $04, $05
+    .byte $06, $03, $07, $08, $03, $04, $04, $05
+    .byte $09, $09, $0A, $0B, $0C, $09, $09, $09
+    .byte $09, $0D, $0E, $0F, $10, $09, $09, $09
+    .byte $11, $12, $13, $14, $15, $16, $09, $11
+    .byte $17, $18, $19, $1A, $1B, $1C, $09, $1D
+    .byte $1E, $1F, $1F, $1F, $1F, $20, $09, $21
+    .byte $09, $09, $09, $09, $09, $09, $09, $09
+
+PreviewMap_245:
+; preview of record 245 (SHREW MOUSE): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $02, $02, $02, $02, $03, $02
+    .byte $01, $02, $02, $02, $02, $02, $03, $02
+    .byte $01, $02, $02, $02, $02, $02, $03, $02
+    .byte $01, $01, $01, $04, $02, $02, $03, $02
+    .byte $02, $02, $02, $02, $02, $02, $03, $02
+    .byte $02, $02, $02, $02, $02, $02, $03, $02
+    .byte $02, $02, $02, $02, $02, $02, $03, $02
+    .byte $02, $02, $02, $02, $02, $02, $03, $03
+
+PreviewMap_246:
+; preview of record 246 (THE ARCHER): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $01, $01, $01, $01, $01, $01, $01
+    .byte $01, $01, $01, $01, $01, $02, $03, $04
+    .byte $05, $06, $07, $01, $01, $08, $09, $0A
+    .byte $0B, $0C, $0D, $01, $01, $0E, $0F, $10
+    .byte $11, $12, $13, $01, $01, $14, $15, $01
+    .byte $01, $16, $17, $01, $01, $01, $01, $01
+    .byte $18, $19, $1A, $1B, $1C, $1D, $1E, $1B
+    .byte $01, $1F, $20, $20, $01, $01, $01, $01
+
+PreviewMap_247:
+; preview of record 247 (UNDERSEA ARENA): 8 x 8 tiles (+$C0 when drawn)
+    .byte $01, $02, $01, $02, $01, $02, $01, $02
+    .byte $03, $04, $03, $04, $03, $04, $03, $04
+    .byte $05, $06, $05, $07, $05, $06, $05, $06
+    .byte $08, $09, $0A, $0B, $0C, $0D, $0E, $0F
+    .byte $10, $11, $10, $12, $10, $11, $10, $11
+    .byte $13, $13, $13, $13, $13, $13, $13, $13
+    .byte $13, $13, $13, $13, $13, $13, $13, $13
+    .byte $13, $13, $13, $13, $13, $13, $13, $13
+    .res 512, $FF          ; $7BE00-$7BFFF erased (unused)

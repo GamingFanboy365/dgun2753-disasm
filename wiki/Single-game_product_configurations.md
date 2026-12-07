@@ -12,10 +12,12 @@ each with a menu screen and a game list of one game:
 
 ## How it works
 The product index is at `$0111`. The routine at `$D9C7` copies it to `$03D5` and loads that product's
-128-byte settings block from menu bank `$3A`. The screen shown is product index + 4, and the game
+128-byte font map (which tiles draw each letter) from menu bank `$3A`. The screen shown is product index + 4, and the game
 list comes from the table at ROM `$70202`.
 
-The settings blocks contain the codes NCC308315, NCC309315 and NCC505315.
+Each product also has a line of text that the menu draws in its bottom corner (column 22, row 22).
+For the 220-in-1 menu it is a single space; the single-game products have NCC308315 (products 1
+and 2), NCC309315 (products 3 and 5) and NCC505315 (product 4).
 
 ## Game counts
 <table align="right"><tr><td align="center"><img src="images/Menu_888888.png" width="256" alt="The 220-in-1 menu with its count patched to 888,888. Pressing Left on page 1 goes to the last page, where every entry is a random game."><br><sub>The 220-in-1 menu with its count patched to 888,888. Pressing Left on page 1 goes to the last page, where every entry is a random game.</sub></td></tr></table>

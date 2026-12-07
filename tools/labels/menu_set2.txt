@@ -82,7 +82,7 @@ D8B9 State1_Input
 D8FF State2_Input
 D90B ProductSelectInput
 D9A1 SetProduct
-D9C7 LoadProductConfig ; $03D5 = ProductIndex; copy its 128-byte settings block from bank $3A.
+D9C7 LoadProductConfig ; $03D5 = ProductIndex; copy its 128-byte font map from bank $3A to $03D8\n(top and bottom tile of each character $20-$5F).
 D9ED CheckTestModeCombo ; If Pad1 is exactly A+B+Start, copy TestModeStub to $0300 and run it.
 DA0D TestModeStub ; Copied to $0300: map the last 16 KiB of the flash and jump to its reset\nvector (the hidden factory test program, src/test/).
 DA42 DrawGameListPage

@@ -15,14 +15,14 @@ It also covers:
 ## Progress
 
 <!-- progress:start -->
-**Overall: 78.1%** `███████████████████████░░░░░░░`
+**Overall: 87.8%** `██████████████████████████░░░░`
 
 | Area | Progress | % | Detail |
 |---|---|---:|---|
 | ROM contents identified | `████████████████████` |  99.8% | 81,920 of 32 MiB unidentified |
 | Firmware reassembles byte-for-byte | `████████████████████` | 100.0% | 3 of 3 parts (set 1 menu, set 2 menu, test program); SHA-1 checked by build.py |
 | Firmware routines named | `█████████████░░░░░░░` |  67.3% | 152 of 226 called routines |
-| Menu data decoded (vs. raw hex) | `███░░░░░░░░░░░░░░░░░` |  14.6% | 41,953 of 49,152 bytes still raw hex |
+| Menu data decoded (vs. raw hex) | `████████████████░░░░` |  79.1% | 10,269 of 49,152 bytes still raw hex |
 | Launch records catalogued and booted | `████████████████████` | 100.0% | 248 of 248 |
 | Wiki articles written | `████████████████░░░░` |  79.4% | 16 of 16 topic pages; 248 of 248 game pages, 139 with more than a stub |
 

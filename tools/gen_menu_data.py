@@ -10,6 +10,9 @@ Usage: gen_menu_data.py ROM OUT.s
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import menu_structs  # noqa: E402
+
 BASE = 0x70000
 END = 0x7C000
 NAMES = 0x70680
@@ -66,14 +69,26 @@ def main():
         lists[start] = ents
         a += 2
 
+    # structured data (screens, sprites, fonts, previews); drop any that overlap
+    # another or cross an 8 KiB bank boundary
+    S = {}
+    end = 0
+    for o, v in sorted(menu_structs.structs(rom, [n for _, n in names]).items()):
+        if o < end or (o - BASE) // 0x2000 != (o + v[2] - 1 - BASE) // 0x2000 or o + v[2] > END:
+            print('skipping %s at $%05X (overlap or bank crossing)' % (v[0], o))
+            continue
+        S[o] = v
+        end = o + v[2]
+
     labels = {}          # rom offset -> label
     labels[BASE] = 'MenuDataBase'
     labels[BASE + 2] = 'ScreenTable'
     labels[0x70202] = 'ProductListTable'
-    labels[0x70210] = 'ProductConfigTable'
     for s in lists:
         labels[s] = 'GameList_Main' if s == LIST_MAIN else 'GameList_Single_%04X' % cpu(s)
     labels.update(lab_name)
+    for o, v in S.items():
+        labels.setdefault(o, v[0])
     labels[RECPTR] = 'LaunchRecordPtrs'
     for k, o in enumerate(rec_ofs):
         labels[o] = 'Rec_%03d' % k
@@ -96,9 +111,19 @@ def main():
     def hexrows(a, b, comment=None):
         if comment:
             w('; ' + comment)
-        for r in range(a, b, 16):
-            row = rom[r:min(b, r + 16)]
+        r = a
+        while r < b:
+            e = r
+            while e < b and rom[e] == 0xFF:
+                e += 1
+            if e - r >= 32:
+                w('    .res %d, $FF          ; $%05X-$%05X erased (unused)' % (e - r, r, e - 1))
+                r = e
+                continue
+            e = min(b, r + 16)
+            row = rom[r:e]
             w('    .byte ' + ', '.join('$%02X' % x for x in row) + '   ; $%05X' % r)
+            r = e
 
     while pos < END:
         if (pos - BASE) % 0x2000 == 0 and bank != (pos - BASE) // 0x2000:
@@ -168,6 +193,11 @@ def main():
             w('    .word $%04X, $%04X         ; PRG offset / $1000, CHR offset word' % (r[4] | r[5] << 8, chrw))
             w('    .byte $%02X, $%02X, $%02X, $%02X   ; CHR bank init, CHR bank init 2, $411D, mirroring' % tuple(r[8:12]))
             pos += 12
+            continue
+        if pos in S:
+            label, lines, size = S[pos]
+            L.extend(lines)
+            pos += size
             continue
         # plain data up to the next label / bank boundary
         nxt = min([x for x in labels if x > pos] + [pos - (pos - BASE) % 0x2000 + 0x2000, END])

@@ -110,14 +110,18 @@ flash:
 `ProductListTable` (ROM `$70202`) has six game lists: list 0 is the
 220-in-1 menu, and lists 1-5 each hold one game (*Cut Fruit*,
 *Jan Ken Punch*, *Sketchpad*, *Pick Apples*, *Frog Home*). Each has its own
-menu screen (screens 5-9) and a 128-byte settings block in bank `$3A`
-(`LoadProductConfig`, `$D9C7`). `ProductIndex` (`$0111`) is cleared at reset
+menu screen (screens 5-9) and its own 128-byte font map in bank `$3A`
+(`LoadProductConfig`, `$D9C7`, copies it to `$03D8`: the top and bottom tile
+of each character `$20-$5F`). `ProductIndex` (`$0111`) is cleared at reset
 and never set, so only the 220-in-1 configuration is ever used. Forcing it to
 1-5 gives an empty blue menu screen. Three of the five products would launch
 one of the missing games above.
 
-The settings blocks contain the product codes NCC308315, NCC309315 and
-NCC505315.
+Each product also has a line of text that `DrawGameListPage` draws at
+column 22, row 22 (`Product0_Text`... in `src/menu/data.s`). For the
+220-in-1 menu it is a single space. Products 1 and 2 have `NCC308315`,
+products 3 and 5 `NCC309315` and product 4 `NCC505315`, so the single-game
+menus would show that code in the bottom corner.
 
 Each product's 16-byte list descriptor (pointers at ROM `$7020E`) starts
 with a 32-bit `ListTotal` (`$0354`), the number of entries the menu claims,
