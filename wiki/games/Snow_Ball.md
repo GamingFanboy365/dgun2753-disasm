@@ -2,8 +2,8 @@
 
 **Snow Ball** (shown in the menu's name table as "SNOW BALL") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 72, and it is number 58 on the 220-game menu.
 
-## Description
-A ball-rolling puzzle on a grid of tiles; the title shows a creature pushing a snowball. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "snowball" in blue, with a green creature pushing a large snowball, and the options "NEW GAME" and "STAGE 01". The game is a Sokoban-style puzzle: the creature stands in a small maze of blue blocks with several green snowballs and the same number of black holes. Pushing a snowball into a hole fills it, and the counter at the top right counts the "MOVES", while "STAGE01" is shown at the top left. The goal appears to be to push every snowball into a hole.
 
 ## Technical data
 

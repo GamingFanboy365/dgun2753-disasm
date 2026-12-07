@@ -2,8 +2,8 @@
 
 **Poleaxe** (shown in the menu's name table as "POLEAXE") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 62, and it is number 50 on the 220-game menu.
 
-## Description
-A platform game on a lit stage; the title shows a doorway labelled "Poleaxe". (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "POLEAXE" in a striped frame inside a machine, with "START" on a green grid. After Start, a screen reads "PLAYER 1" and "START", and the game begins. It is a sideways-scrolling shoot-'em-up: the player flies a small ship to the right through a mechanical base of pipes, vents and machinery, and A appears to fire. The bar at the bottom shows the remaining ships (3), a green energy bar and the score. The ship was lost quickly in the tests, and the "PLAYER 1" "START" screen came back before each new life.
 
 ## Technical data
 

@@ -2,8 +2,8 @@
 
 **Primitive Woman** (shown in the menu's name table as "PRIMITIVE WOMAN") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 122, and it is number 193 on the 220-game menu.
 
-## Description
-A side-scrolling platformer with a cavewoman through a snowy village. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "PRIMITIVE WOMAN", with a cavewoman standing between two rocks, and "START". The player controls a cavewoman with blue hair in a snowy village with houses and a brick tower. A jumps, letting her climb onto the snowy roofs, and B makes her kick or strike. The bar at the bottom is the same as in [Primitive Man](Primitive_Man.md): lives ("03"), a bottle counter and three pieces of meat that appear to be health.
 
 ## Technical data
 

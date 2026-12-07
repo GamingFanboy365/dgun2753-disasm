@@ -2,8 +2,8 @@
 
 **Monster Chaser** (shown in the menu's name table as "MONSTER CHASER") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 57, and it is number 45 on the 220-game menu.
 
-## Description
-A two-player maze chase on a winding track. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), this game starts straight away on a grassy board criss-crossed by pale blue paths. The player (marked "1P" at the bottom left, with a lives count "×02") moves a small blue and orange creature along the paths, while a red and black creature marked "COM" also moves through the maze, and a "TIME" counter in the middle counts down. When the time ran out in one test, the player lost a life and the "COM" creature changed colour, so the two sides appear to take turns chasing each other. Small items sometimes appear on the paths.
 
 ## Technical data
 

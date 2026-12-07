@@ -2,8 +2,8 @@
 
 **Horse Racing** (shown in the menu's name table as "HORSE RACING") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 117, and it is number 215 on the 220-game menu.
 
-## Description
-Horse racing, seen from the side. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), Horse Racing has no title screen of its own: the game begins at once with a rider galloping to the right on a brown horse across a dirt track, with trees and clouds scrolling behind. Obstacles such as logs and rocks roll in along the ground, and if the horse runs into one the rider is thrown off and lies on the track while the riderless horse runs off. Pressing A made the horse leap; jumping too early still let a log hit it. No score, timer or lives counter was shown on screen in the runs made, so the goal appears to be simply to jump the obstacles and stay in the saddle.
 
 ## Technical data
 

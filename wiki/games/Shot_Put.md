@@ -2,8 +2,8 @@
 
 **Shot Put** (shown in the menu's name table as "SHOT PUT") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 108, and it is number 91 on the 220-game menu.
 
-## Description
-Shot put (track and field set). (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the shot put starts straight away, without a title screen: a panda athlete stands in a throwing circle under a "SHOT PUT" banner, and the scoreboard shows "QUALIFY 15m57", rows for "1P" and "CPU", three tries and a "POWER" bar. Tapping A and B in turn fills the power bar. After a short press of Right, holding Up threw the shot, and the angle shown at the bottom left rose while Up was held (from 20° to 70°); one throw went 08m06, short of the qualifying mark. Holding Right for longer gave a "FOUL". It shares its scoreboard with [Javelin](Javelin.md), [Long Jump](Long_Jump.md) and [Shoot](Shoot.md).
 
 ## Technical data
 

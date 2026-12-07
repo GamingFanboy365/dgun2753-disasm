@@ -2,8 +2,8 @@
 
 **Javelin** (shown in the menu's name table as "JAVELIN") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 99, and it is number 82 on the 220-game menu.
 
-## Description
-Javelin (track and field set). (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the javelin event starts straight away, without a title screen: a panda athlete stands on a pink runway under a "JAVELIN THROW" banner, with a crowd of pandas behind. The scoreboard at the top shows a qualifying distance ("QUALIFY 85m00"), rows for "1P" and "CPU", three tries, and a "POWER" bar with a speed in cm/sec. Tapping A and B in turn makes the panda run and fills the power bar. Holding Up throws the javelin, and the angle shown at the bottom left rises while Up is held (from 20° up to 70°). Running past the line without throwing gives "FOUL", and the game then moves on to the "2nd TRY". It is one of a set of track-and-field games with the same scoreboard, with [Long Jump](Long_Jump.md), [Shot Put](Shot_Put.md) and [Shoot](Shoot.md).
 
 ## Technical data
 

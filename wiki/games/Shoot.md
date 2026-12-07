@@ -2,8 +2,8 @@
 
 **Shoot** (shown in the menu's name table as "SHOOT") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 107, and it is number 90 on the 220-game menu.
 
-## Description
-Shooting (track and field set): targets over a grass range. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the shooting event starts straight away, without a title screen, on a green range with trees and hills. A panda with a gun stands at the bottom of the screen, and red square targets move across the range. The scoreboard shows "QUALIFY 3500", rows for "1P" and "CPU" and three tries, and a clock at the bottom right counts down. Left and Right turned the panda's gun, and A fired; hitting a target added 100 points. It shares its scoreboard with [Javelin](Javelin.md), [Long Jump](Long_Jump.md) and [Shot Put](Shot_Put.md).
 
 ## Technical data
 

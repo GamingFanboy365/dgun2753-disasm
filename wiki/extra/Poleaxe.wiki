@@ -1,0 +1,2 @@
+== Gameplay ==
+In [[Furbtendulator]], the title screen shows "POLEAXE" in a striped frame inside a machine, with "START" on a green grid. After Start, a screen reads "PLAYER 1" and "START", and the game begins. It is a sideways-scrolling shoot-'em-up: the player flies a small ship to the right through a mechanical base of pipes, vents and machinery, and A appears to fire. The bar at the bottom shows the remaining ships (3), a green energy bar and the score. The ship was lost quickly in the tests, and the "PLAYER 1" "START" screen came back before each new life.

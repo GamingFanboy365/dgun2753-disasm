@@ -2,8 +2,8 @@
 
 **Long Jump** (shown in the menu's name table as "LONG JUMP") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 100, and it is number 83 on the 220-game menu.
 
-## Description
-Long jump (track and field set). (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the long jump starts straight away, without a title screen: a panda athlete stands at the start of a pink runway under a "LONG JUMP" banner, and the scoreboard shows "QUALIFY 05m50", rows for "1P" and "CPU", three tries and a "POWER" bar with a speed in cm/sec. Tapping A and B in turn makes the panda run and fills the power bar. Up makes it jump, and the angle shown at the bottom left rises while Up is held. Running past the take-off board without jumping gives "FOUL"; a jump that was too early landed short of the sand pit and was not counted. It shares its scoreboard with [Javelin](Javelin.md), [Shot Put](Shot_Put.md) and [Shoot](Shoot.md).
 
 ## Technical data
 

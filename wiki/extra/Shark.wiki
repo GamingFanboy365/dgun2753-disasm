@@ -1,0 +1,2 @@
+== Gameplay ==
+In [[Furbtendulator]], the title screen reads "SHARK" in blue letters around a shark, with "START" below. The game shows an underwater reef full of seaweed and rocks, with a dark shark, small orange fish, a crab walking along the sea bed and a small white figure near the bottom. A number at the top left went from 5 to 4 during play, and a number at the top right stayed at 0, possibly the score. Which sprite the player controls could not be worked out from the tests: the shark and the crab both kept moving whatever was pressed.

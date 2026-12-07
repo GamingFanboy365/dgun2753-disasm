@@ -2,8 +2,8 @@
 
 **Pindable** (shown in the menu's name table as "PINDABLE") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 188, and it is number 147 on the 220-game menu.
 
-## Description
-A ball game on a pinball-like board; the title carries a "Nature Clan" label and the subtitle "Crystal Ball". (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "NATURE CLAN" and "PINDABLE", with the subtitle "CRYSTAL BALL"; Start shows "STAGE 1", "1P × 3" and the score. The player controls a round purple creature on an orange floor edged with rows of blue balls. The playing area is larger than the screen and scrolls as the creature moves left and right. Green balls sit in corners made of blue balls, and blue sparkling enemies drift around; the player lost a life during the tests. The bar at the top shows "1 P" lives, a "TIME" counter that counts down from 999, and "SCORE". See also [Island](Island.md) and [Mirror Devil Word](Mirror_Devil_Word.md), which carry the same "Nature Clan" label.
 
 ## Technical data
 

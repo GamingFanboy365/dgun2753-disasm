@@ -2,8 +2,8 @@
 
 **Nut Cracky** (shown in the menu's name table as "NUT CRACKY") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 187, and it is number 146 on the 220-game menu.
 
-## Description
-An overhead game on a green table; the title shows a nutcracker. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "NUT CRACKY" between rows of stars, with a nutcracker figure and "PRESS START BUTTON". Start shows "SAVE THE PRINCESS" and then the playing field, a green table seen from above with a princess in the top left corner, holes, grates and a pink disc. The player controls a small black nutcracker soldier that starts at the right side and walks in all four directions; orange and red figures walk around the board. The player lost a life when one of them reached the soldier, after which the screen showed "STAGE 1", "1P×2" and the score. The goal appears to be to reach the princess.
 
 ## Technical data
 

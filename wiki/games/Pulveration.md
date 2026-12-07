@@ -2,8 +2,8 @@
 
 **Pulveration** (shown in the menu's name table as "PULVERATION") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 193, and it is number 152 on the 220-game menu.
 
-## Description
-An overhead game in a town with rivers and buildings. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "PULVERATION" in green, with a block-built letter "P", a yellow dome and "START". The game is seen from above, on a single screen of a town with lakes, buildings, trees and bridges. The player controls a small yellow tank that starts near the bottom middle and moves in all four directions; A appears to fire. Several purple enemy tanks move around the town. No score or lives counter was visible in the tests.
 
 ## Technical data
 

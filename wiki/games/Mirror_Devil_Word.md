@@ -2,8 +2,8 @@
 
 **Mirror Devil Word** (shown in the menu's name table as "MIRROR DEVIL WORD") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 184, and it is number 143 on the 220-game menu.
 
-## Description
-A tile puzzle in a green-brick room; the title carries a "Nature Clan" label. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "NATURE CLAN" and "MIRROR DEVIL WORLD" (the menu name is "Mirror Devil Word"), with a devil face in a red window, a blue mirror and "START". Before the stage, a screen shows a heart in a frame of green blocks, a ring of digits and a compass with N, E, S and W, and then "STAGE 1", "1P×3" and the score. In the game, a small character stands at the bottom of a green brick room with three mirrors in the wall; red devil faces appear in the mirrors from time to time, and a red ball bounces around the room. The bar at the top shows lives ("×3"), a "BONUS" number counting down from 999, and the score. Its goal was not worked out in these tests. See also [Island](Island.md) and [Pindable](Pindable.md), which carry the same "Nature Clan" label.
 
 ## Technical data
 

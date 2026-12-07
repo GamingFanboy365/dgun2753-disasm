@@ -2,8 +2,8 @@
 
 **IQ Champion** (shown in the menu's name table as "IQ CHAMPION") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 236, and it is number 184 on the 220-game menu.
 
-## Description
-A side-scrolling game; the title shows a cartoon boy. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows a cartoon boy jumping beside a smiling sun, with a bee flying past, the words "presents to start", the title "IQ CHAMPION" and "LEVEL 1". Pressing A started the game. The player controls a small boy who walks left and right along the grass at the bottom of the screen; A fires a shot straight up. Small birds or insects fly about near the top of the screen, and shooting one added 100 points to the five-digit score at the bottom right. Two pumpkin icons at the bottom left appear to be lives, and orange heart outlines appeared in the sky as the round went on.
 
 ## Technical data
 

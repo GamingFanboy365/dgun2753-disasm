@@ -2,8 +2,8 @@
 
 **Shark** (shown in the menu's name table as "SHARK") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 106, and it is number 89 on the 220-game menu.
 
-## Description
-An underwater game in a reef; the title shows a shark. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "SHARK" in blue letters around a shark, with "START" below. The game shows an underwater reef full of seaweed and rocks, with a dark shark, small orange fish, a crab walking along the sea bed and a small white figure near the bottom. A number at the top left went from 5 to 4 during play, and a number at the top right stayed at 0, possibly the score. Which sprite the player controls could not be worked out from the tests: the shark and the crab both kept moving whatever was pressed.
 
 ## Technical data
 

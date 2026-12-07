@@ -2,8 +2,8 @@
 
 **Jan Ken Punch** (shown in the menu's name table as "JAN KEN PUNCH") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 116, and it is number 3 on the 220-game menu.
 
-## Description
-Rock-paper-scissors (jan-ken) for two players, red against blue. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), this game starts straight away with a red hand on the left and a blue hand on the right, each showing rock, paper or scissors, above three boxes labelled "RED WINS", "DRAW" and "BLUE WINS". Each box shows the button for it: Left for red, A for a draw and Right for blue. The player has to judge the throw: when both hands showed rock, pressing A put a green tick on the screen with "FAST +1". A millisecond timer counts up in the corner, and waiting too long brings up "INSTANT FAIL", "Time out You spend too much time to answer the question" and a "RETRY" button.
 
 ## Technical data
 

@@ -1,0 +1,2 @@
+== Gameplay ==
+In [[Furbtendulator]], the title screen reads "MAN IN RED" over a man in red clothes seen from behind, with "START" below; Start shows "LEVEL 1". The player controls the man in red, who runs left and right along the grass at the bottom of the screen with a gun. Birds fly across the sky, and A fires a shot straight up; hitting a bird added 100 points to the score at the top right. The bar at the top also shows the lives ("x 3").

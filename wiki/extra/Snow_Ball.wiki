@@ -1,0 +1,2 @@
+== Gameplay ==
+In [[Furbtendulator]], the title screen reads "snowball" in blue, with a green creature pushing a large snowball, and the options "NEW GAME" and "STAGE 01". The game is a Sokoban-style puzzle: the creature stands in a small maze of blue blocks with several green snowballs and the same number of black holes. Pushing a snowball into a hole fills it, and the counter at the top right counts the "MOVES", while "STAGE01" is shown at the top left. The goal appears to be to push every snowball into a hole.

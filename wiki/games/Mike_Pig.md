@@ -2,8 +2,8 @@
 
 **Mike Pig** (shown in the menu's name table as "MIKE PIG") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 56, and it is number 44 on the 220-game menu.
 
-## Description
-A maze game with a pig on a tiled board. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "Mike Pig" beside a cartoon pig standing on grass, with "START" below. The game is a maze: the player moves a small character through a maze of purple bead walls on a blue background, and wedges of cheese are placed around it, with a cheese counter ("000") in a box in the middle. The bar at the top shows "TIME", which counts down, "LEVEL 1" and "SCORE". The goal appears to be to collect all the cheese before the time runs out.
 
 ## Technical data
 

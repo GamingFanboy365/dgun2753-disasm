@@ -2,8 +2,8 @@
 
 **Man in Red** (shown in the menu's name table as "MAN IN RED") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 54, and it is number 42 on the 220-game menu.
 
-## Description
-An action game in which a figure dressed in red runs over mountains. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "MAN IN RED" over a man in red clothes seen from behind, with "START" below; Start shows "LEVEL 1". The player controls the man in red, who runs left and right along the grass at the bottom of the screen with a gun. Birds fly across the sky, and A fires a shot straight up; hitting a bird added 100 points to the score at the top right. The bar at the top also shows the lives ("x 3").
 
 ## Technical data
 

@@ -2,8 +2,8 @@
 
 **Polk** (shown in the menu's name table as "POLK") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 192, and it is number 151 on the 220-game menu.
 
-## Description
-Pinball on a single table; the title shows a person at a machine. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "POLK" over a picture of a person at a machine, with "START"; the next screen reads "SELECT OR PLAYERS: 1". The game is pinball on a single table with bumpers, targets, two lanes at the top and two flippers at the bottom. Holding Down and letting go launched the ball from the lane on the right. A number at the top left shows the balls left (it went from 5 to 4 when a ball drained), and hitting targets raised the score in the box at the bottom left (to 150 and then 250); a second score box is at the bottom right, possibly for a second player.
 
 ## Technical data
 

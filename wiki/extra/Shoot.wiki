@@ -1,0 +1,2 @@
+== Gameplay ==
+In [[Furbtendulator]], the shooting event starts straight away, without a title screen, on a green range with trees and hills. A panda with a gun stands at the bottom of the screen, and red square targets move across the range. The scoreboard shows "QUALIFY 3500", rows for "1P" and "CPU" and three tries, and a clock at the bottom right counts down. Left and Right turned the panda's gun, and A fired; hitting a target added 100 points. It shares its scoreboard with [[Javelin]], [[Long Jump]] and [[Shot Put]].

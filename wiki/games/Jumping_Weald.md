@@ -2,8 +2,8 @@
 
 **Jumping Weald** (shown in the menu's name table as "JUMPING WEALD") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 50, and it is number 38 on the 220-game menu.
 
-## Description
-A side-scrolling platformer over green pipes and water. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), after Start the screen shows "STAGE 01" and then a riverside scene with tall green pipes standing in the water. The player controls a small blue creature that starts on top of a pipe; A jumps, and holding Right while jumping carried it to the right. Falling into the water costs a life, and the heart counter at the top left went down from 5 in the tests. Small items such as bells and torches float in the air, and a "BONUS" number counts down next to the score. Later a tally screen showed four kinds of item worth 500, 300, 200 and 100 points each, so the goal appears to be to jump from pipe to pipe and collect them.
 
 ## Technical data
 

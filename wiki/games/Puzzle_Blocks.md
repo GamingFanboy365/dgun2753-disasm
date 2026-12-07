@@ -8,6 +8,9 @@
 The menu keeps a 64×64 preview picture for every launch record, and shows the one for the game under the cursor. This game is never on a menu page, so its picture is never shown. It was viewed by patching the menu's game list in an emulator. See [Unused content#Unused preview pictures](../Unused_content.md#unused-preview-pictures).
 <br clear="all">
 
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the game shows "STAGE 1", "1P × 3" and "TOTAL SCORE" before each stage. On the left is a pink board with several black shapes (silhouettes); on the right, a column of orange pieces made of small squares. The bar at the top shows "STAGE", "SCORE" and "CHANCE" (three hearts), and a coloured bar below it gets shorter over time, so it appears to be a timer. The player moves a magic-wand cursor over the board; in the attract demo an orange piece was placed into one of the silhouettes, so the goal appears to be to fill each silhouette with the matching piece. In these tests the wand moved but no piece could be picked up.
+
 ## Technical data
 
 | Byte | Value | Meaning |

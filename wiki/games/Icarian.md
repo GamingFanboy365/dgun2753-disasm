@@ -8,6 +8,9 @@
 The menu keeps a 64×64 preview picture for every launch record, and shows the one for the game under the cursor. This game is never on a menu page, so its picture is never shown. It was viewed by patching the menu's game list in an emulator. See [Unused content#Unused preview pictures](../Unused_content.md#unused-preview-pictures).
 <br clear="all">
 
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "ICARIAN" over a blue and white light streak, with "START" below it. The game is a fixed shooter in the style of Space Invaders: four rows of alien craft (flying saucers at the top, then winged creatures) move across a red background and drop shots, while the player's small ship moves left and right along the bottom and fires upward. Three orange bunkers stand above the ship and are worn away by shots. A small counter at the bottom right appears to show the remaining lives; no score was seen on screen.
+
 ## Technical data
 
 | Byte | Value | Meaning |

@@ -2,8 +2,8 @@
 
 **Primitive Man** (shown in the menu's name table as "PRIMITIVE MAN") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 121, and it is number 192 on the 220-game menu.
 
-## Description
-A side-scrolling platformer with a caveman; the title shows him by a fire. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "PRIMITIVE MAN", with a caveman sitting by a fire and roasting meat, and "START". The player controls a caveman with red hair walking to the right along a night-time city street with a fence, bins and pink trees. A jumps, and B makes him swing or throw something. A bar at the bottom shows lives ("03"), a counter for bottles, which went up when he picked one up, and three pieces of meat that appear to be health; the caveman lost a piece of meat and then a life after being hit by enemies such as purple flying creatures. See also [Primitive Woman](Primitive_Woman.md).
 
 ## Technical data
 

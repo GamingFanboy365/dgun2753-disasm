@@ -2,8 +2,8 @@
 
 **King** (shown in the menu's name table as "KING") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 13, and it is number 220 on the 220-game menu.
 
-## Description
-A side-scrolling jungle platformer; the title shows a giant gorilla. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows a roaring gorilla above a gold frame reading "KING", and Start begins "STAGE 1". The player controls a small blue gorilla walking right through a jungle with stone blocks overhead and three hearts at the top right. A jumps; there are gaps in the ground, and the gorilla fell into them several times when walking right. Further on, ropes or vines hang down from stone blocks and a striped creature sits on a raised block, so the stage appears to involve climbing as well as jumping.
 
 ## Technical data
 

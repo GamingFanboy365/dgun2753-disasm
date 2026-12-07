@@ -1,0 +1,2 @@
+== Gameplay ==
+In [[Furbtendulator]], the title screen reads "PULVERATION" in green, with a block-built letter "P", a yellow dome and "START". The game is seen from above, on a single screen of a town with lakes, buildings, trees and bridges. The player controls a small yellow tank that starts near the bottom middle and moves in all four directions; A appears to fire. Several purple enemy tanks move around the town. No score or lives counter was visible in the tests.

@@ -2,8 +2,8 @@
 
 **Road Mound** (shown in the menu's name table as "ROAD MOUND") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 69, and it is number 56 on the 220-game menu.
 
-## Description
-A pipe-laying puzzle on a blue grid. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "ROAD MOUND" in a purple oval, with fireworks behind it, and Start begins the game. The board is a blue grid with a grey road piece in the top left corner and another near the bottom. The player moves a cursor and presses A to put down road pieces; the next pieces are shown at the top. B takes back the last piece, using up the "UNDO" counter (from 1 to 0). The bar at the top also shows "LEVEL 1", lives ("1P × 3") and "SCORE", and a red bar stands at the right side of the board. The goal appears to be to build a road joining the two grey pieces.
 
 ## Technical data
 

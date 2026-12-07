@@ -2,8 +2,8 @@
 
 **Sky Dreamer** (shown in the menu's name table as "SKY DREAMER") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 15, and it is number 216 on the 220-game menu.
 
-## Description
-A side-scrolling platformer among floating grass islands and clouds. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "Sky Dreamer" in striped letters in front of a floating island, with a red round creature bouncing on top of it. Start shows "STAGE 1" with the lives (3) and a heart counter (00). The player controls the red creature, which wears goggles, among floating grass islands in the sky, with trees, fences, a hot-air balloon and a rainbow. A makes it jump high, and the screen scrolls up and down to follow it; a spiky hedgehog-like enemy walks along the lower platforms. The top left shows a red bar, the lives and the heart counter, which appears to count collected items.
 
 ## Technical data
 
