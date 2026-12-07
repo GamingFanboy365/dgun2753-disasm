@@ -2,8 +2,8 @@
 
 **Utmost Warfare** (shown in the menu's name table as "UTMOST WARFARE") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 207, and it is number 164 on the 220-game menu.
 
-## Description
-A space shooter with planets. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "UTMOST WARFARE" beside a small planet on a starfield. Pressing Start shows "1P×5", "SCORE 000000" and "GO TO THE V STAR" under a floating island and a planet. The game is a vertical shooter: the player flies a blue and white fighter over a starfield with a large orange planet, against orange domed saucers, teal bat-shaped craft and blue robots. The corner shows "1P×" with the lives left and the score; in the test three lives were lost within about 20 seconds, for a score of 30.
 
 ## Technical data
 

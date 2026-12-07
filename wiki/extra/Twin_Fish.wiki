@@ -1,0 +1,2 @@
+== Gameplay ==
+In [[Furbtendulator]], the title screen shows "TWIN FISH" above a yellow fish looking at its reflection in a mirror on the sea floor, with "START". Pressing Start shows twelve windows in three rows, each briefly showing a purple, green or orange fish before they all go dark. The D-pad moves a pointing hand, and pressing A with the hand over a window shows the fish behind it, so the goal appears to be to find matching pairs from memory. Along the bottom is a bar with an hourglass, a shell and a green fish that swims back and forth, which appears to be a timer.

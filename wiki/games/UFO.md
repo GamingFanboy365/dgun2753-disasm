@@ -2,8 +2,8 @@
 
 **UFO** (shown in the menu's name table as "U F O") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 81, and it is number 66 on the 220-game menu.
 
-## Description
-A space shooter on a dark starfield. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), a demo in a dark, scrolling starfield plays first, then the title screen shows "UFO" over a flying saucer, with "start". Pressing A and then Start on the title shows "STAGE 01" and begins the game in the same dim starfield with faint planets. The corner shows a blue crystal with "×00" and a heart with "×03" (apparently lives). A blue crystal, a blue saucer, an orange blob and small coloured balls drift about the screen, but in the tests it was not clear which of them the player controls, as none clearly followed the D-pad; Start pauses the game ("PAUSE").
 
 ## Technical data
 

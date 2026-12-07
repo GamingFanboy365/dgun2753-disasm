@@ -1,0 +1,2 @@
+== Gameplay ==
+In [[Furbtendulator]], the title screen shows "Zooming" above a red and blue fighter jet in front of the Earth, with "START". In the tests, pressing Start or A on the title did not reliably begin a game. Every so often a screen with "STAGE 1" and "SCORE 00000" appeared, with a red ship at the bottom between rows of metal girders, three hearts and a ship with "×3" in the corner, but the title screen came back soon afterwards without any input, so this appears to be a demo. How to start the game itself was not found.

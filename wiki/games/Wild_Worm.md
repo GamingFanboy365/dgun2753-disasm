@@ -2,8 +2,8 @@
 
 **Wild Worm** (shown in the menu's name table as "WILD WORM") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 211, and it is number 168 on the 220-game menu.
 
-## Description
-A side-scrolling game with a worm over grass. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "WILD WORM" by a tree with a face, with a worm on the grass and "START". Pressing Start shows "STAGE 1", "1P X 5" and "TOTAL SCORE 0000", then a meadow with tufts of grass below the tree. The player is a green worm that the D-pad moves around the meadow, where apples and cherries appear along with an ant, a bee and other small creatures. The corner shows the worm with "X5" (lives) and the score; a life was lost in the test, returning to the "STAGE 1" screen. One description of the game says the worm goes around the level eating food, and that the food disappears once the worm is full.[^n1]
 
 ## Technical data
 
@@ -27,3 +27,5 @@ A side-scrolling game with a worm over grass. (From the [Furbtendulator](../Furb
 
 ---
 *Categories: Games, Action games*
+
+[^n1]: [Wild Worm](https://gamesdb.launchbox-app.com/games/details/416096-wild-worm), LaunchBox Games Database.

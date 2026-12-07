@@ -8,6 +8,9 @@
 The menu keeps a 64×64 preview picture for every launch record, and shows the one for the game under the cursor. This game is never on a menu page, so its picture is never shown. It was viewed by patching the menu's game list in an emulator. See [Unused content#Unused preview pictures](../Unused_content.md#unused-preview-pictures).
 <br clear="all">
 
+## Gameplay
+This game is not listed in the menu (see [Hidden games](../Hidden_games.md)). In [Furbtendulator](../Furbtendulator.md), the title screen reads "VANGUARD" in a different, ragged font, with "1 PLAYER" and "2 PLAYERS" above a green tank in front of clouds. A did not start the game, but Start did, showing "STAGE 1" with a grey drawing of a landscape, "1P×03" and "SCORE 000000". The game itself looked the same as [Vanguard](Vanguard.md): an overhead dirt field with fences, bunkers, crates, sandbags and tank traps, with the player's green tank at the bottom and a blue enemy tank at the top.
+
 ## Technical data
 
 | Byte | Value | Meaning |

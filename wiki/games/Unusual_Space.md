@@ -2,8 +2,8 @@
 
 **Unusual Space** (shown in the menu's name table as "UNUSUAL SPACE") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 82, and it is number 67 on the 220-game menu.
 
-## Description
-A game played inside a 3-D grid of girders, one player against the computer. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the game begins with "STAGE 1" inside a tunnel of green girders drawn in 3-D, with a red armoured figure (the player) at the near end and a blue robot at the far end. Both move around the edges of the tunnel and fire green energy balls at each other. The bar at the bottom shows a red energy bar for "1P" and a blue one for "COM" with "VS" between them, apparently showing each side's energy. The goal appears to be to empty the computer's energy bar before losing your own; Start pauses the game ("PAUSED").
 
 ## Technical data
 

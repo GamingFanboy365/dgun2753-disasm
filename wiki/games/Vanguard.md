@@ -2,8 +2,8 @@
 
 **Vanguard** (shown in the menu's name table as "VANGUARD") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 7, and it is number 5 on the 220-game menu.
 
-## Description
-An overhead tank game across dirt, grass and gun emplacements. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), a demo plays first, then the title screen shows "VANGUARD" over a painting of a burning tank. Pressing Start shows "STAGE 1" with a grey drawing of a landscape, "1P×03" and "SCORE 000000". The game is an overhead tank game: the player's green tank starts at the bottom of a dirt field with fences, bunkers, crates, sandbags and tank traps, edged by forest, and the D-pad moves it in four directions. Blue enemy tanks come down from the top and fire green shells. [Vangvard](Vangvard.md) is another build of the same game with a different title screen.
 
 ## Technical data
 

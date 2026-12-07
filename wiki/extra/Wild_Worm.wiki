@@ -1,0 +1,5 @@
+== Gameplay ==
+In [[Furbtendulator]], the title screen shows "WILD WORM" by a tree with a face, with a worm on the grass and "START". Pressing Start shows "STAGE 1", "1P X 5" and "TOTAL SCORE 0000", then a meadow with tufts of grass below the tree. The player is a green worm that the D-pad moves around the meadow, where apples and cherries appear along with an ant, a bee and other small creatures. The corner shows the worm with "X5" (lives) and the score; a life was lost in the test, returning to the "STAGE 1" screen. One description of the game says the worm goes around the level eating food, and that the food disappears once the worm is full.<ref>[https://gamesdb.launchbox-app.com/games/details/416096-wild-worm Wild Worm], LaunchBox Games Database.</ref>
+
+== References ==
+<references/>

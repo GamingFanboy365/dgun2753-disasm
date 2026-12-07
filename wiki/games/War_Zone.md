@@ -2,8 +2,8 @@
 
 **War Zone** (shown in the menu's name table as "WAR ZONE") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 209, and it is number 166 on the 220-game menu.
 
-## Description
-An overhead game in a maze; the title shows a soldier. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "WAR ZONE" above a soldier with a large gun in front of a tank. Pressing Start shows "STAGE 01" and "PLAYER ATTACK", where Up and Down switch between "ATTACK" and "DEFEND" and Start begins the stage. On the attack side, the screen shows grey roads winding through green land up to a wall with two gun emplacements and a robot-like figure at the top, and the player's red helicopter flies along the bottom, moved with Left and Right. A number in a red box counts down from 0120. This matches a description of the game in which the player either attacks with soldiers sent from the air or defends with tanks, while the computer plays the other side.[^n1]
 
 ## Technical data
 
@@ -27,3 +27,5 @@ An overhead game in a maze; the title shows a soldier. (From the [Furbtendulator
 
 ---
 *Categories: Games, Maze games*
+
+[^n1]: [War Zone](https://gamesdb.launchbox-app.com/games/details/416130-war-zone), LaunchBox Games Database.

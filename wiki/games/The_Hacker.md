@@ -8,6 +8,9 @@
 The menu keeps a 64×64 preview picture for every launch record, and shows the one for the game under the cursor. This game is never on a menu page, so its picture is never shown. It was viewed by patching the menu's game list in an emulator. See [Unused content#Unused preview pictures](../Unused_content.md#unused-preview-pictures).
 <br clear="all">
 
+## Gameplay
+This game is not listed in the menu (see [Hidden games](../Hidden_games.md)). In [Furbtendulator](../Furbtendulator.md), the title screen shows "The Hacker" above a dark silhouette of a long-haired figure in a coat on a green background, with "START". It is a side-scrolling platformer with the same screen layout and counters as [Super Hero](Super_Hero.md): the player is a man in black and white who runs along green girders over brown machinery, with Right moving forward and A jumping. Orange discs float in the air and raise the disc counter when touched, and an orange jellyfish-like creature floats near the path. The bar at the bottom shows the disc count, "TIME" counting down from about 290 and "×05" (lives); falling into a gap between girders cost a life.
+
 ## Technical data
 
 | Byte | Value | Meaning |

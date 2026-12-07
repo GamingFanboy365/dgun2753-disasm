@@ -2,8 +2,8 @@
 
 **Star** (shown in the menu's name table as "STAR") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 42, and it is number 30 on the 220-game menu.
 
-## Description
-A platform game in a dark building with ladders and barrels. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "STAR" and "START" on a black background; pressing Start begins the game. Despite the "platform" label, it plays as a side-scrolling shooter: the player steers a small green winged craft through a purple building with columns, barrels and carved orange blocks along the ceiling and floor. Holding Right or Left scrolls the level in that direction, A fires a short burst of three white shots, and B produced a spread of cyan dots. Small yellow and cyan flying enemies appear along the way. No score, lives or timer were shown on screen during the test.
 
 ## Technical data
 

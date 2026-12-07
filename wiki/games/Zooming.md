@@ -2,8 +2,8 @@
 
 **Zooming** (shown in the menu's name table as "ZOOMING") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 17, and it is number 218 on the 220-game menu.
 
-## Description
-A shooter set on a space station with metal walkways. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "Zooming" above a red and blue fighter jet in front of the Earth, with "START". In the tests, pressing Start or A on the title did not reliably begin a game. Every so often a screen with "STAGE 1" and "SCORE 00000" appeared, with a red ship at the bottom between rows of metal girders, three hearts and a ship with "×3" in the corner, but the title screen came back soon afterwards without any input, so this appears to be a demo. How to start the game itself was not found.
 
 ## Technical data
 

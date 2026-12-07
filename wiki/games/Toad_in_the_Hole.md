@@ -2,8 +2,8 @@
 
 **Toad in the Hole** (shown in the menu's name table as "TOAD IN THE HOLE") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 205, and it is number 162 on the 220-game menu.
 
-## Description
-Toad in the Hole: whack creatures that pop out of holes. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), no title screen was seen: the game starts straight away on a field with nine holes in three rows, under a bar showing a countdown timer (00:36 a few seconds in), "STAGE 01" and a hit counter. Purple and pink creatures and green plants pop out of the holes; the D-pad moves a wooden mallet between the holes and A brings it down, and hitting a purple creature raised the counter from 00 to 01. When the timer reaches 00:00, a "SCORE" screen lists the plant at -200, the purple creature at 100 and the pink creature at 300 points each, with a "TOTAL". The goal is therefore to hit the creatures and leave the plants alone.
 
 ## Technical data
 

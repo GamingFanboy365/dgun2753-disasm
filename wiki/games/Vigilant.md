@@ -2,8 +2,8 @@
 
 **Vigilant** (shown in the menu's name table as "VIGILANT") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 208, and it is number 165 on the 220-game menu.
 
-## Description
-A vertical shooter over a grey landscape. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "VIGILANT" above a grey spaceship on a starfield. Pressing Start shows "STAGE 01", "1P×3" and "SCORE 000000". The game is a horizontal shooter: the player's small white ship flies to the right between a grey rocky ceiling and floor, and flying into the ceiling destroyed it. The bar at the bottom shows a ship with the lives left, a "GAS" gauge (apparently fuel) and "SCORE". Each new life starts with a "PLAYER 1" screen, and "GAME OVER" appears when the lives run out; the test scored 100 points.
 
 ## Technical data
 

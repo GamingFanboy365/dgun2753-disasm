@@ -2,8 +2,8 @@
 
 **Twin Cards** (shown in the menu's name table as "TWIN CARDS") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 113, and it is number 96 on the 220-game menu.
 
-## Description
-A card-matching memory game; the title shows two children. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "TWIN CARDS" above a boy and a girl walking towards each other. Pressing Start shows "Stage 01" and "000000", then eight face-down blue cards in a diamond pattern inside a frame. The D-pad moves a red cursor between the cards, and B turns the selected card over to show an animal picture (a bear-like face and a rabbit were seen); A did nothing in the test. When two different pictures were turned up, both cards were turned back down, so the goal appears to be to find matching pairs. On the left are a robot face, which changes expression, and an alarm clock that slowly turns red, apparently a timer.
 
 ## Technical data
 

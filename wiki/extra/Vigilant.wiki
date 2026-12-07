@@ -1,0 +1,2 @@
+== Gameplay ==
+In [[Furbtendulator]], the title screen reads "VIGILANT" above a grey spaceship on a starfield. Pressing Start shows "STAGE 01", "1P×3" and "SCORE 000000". The game is a horizontal shooter: the player's small white ship flies to the right between a grey rocky ceiling and floor, and flying into the ceiling destroyed it. The bar at the bottom shows a ship with the lives left, a "GAS" gauge (apparently fuel) and "SCORE". Each new life starts with a "PLAYER 1" screen, and "GAME OVER" appears when the lives run out; the test scored 100 points.

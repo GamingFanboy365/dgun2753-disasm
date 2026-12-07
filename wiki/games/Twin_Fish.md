@@ -2,8 +2,8 @@
 
 **Twin Fish** (shown in the menu's name table as "TWIN FISH") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 114, and it is number 97 on the 220-game menu.
 
-## Description
-A matching game with fish under the sea. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "TWIN FISH" above a yellow fish looking at its reflection in a mirror on the sea floor, with "START". Pressing Start shows twelve windows in three rows, each briefly showing a purple, green or orange fish before they all go dark. The D-pad moves a pointing hand, and pressing A with the hand over a window shows the fish behind it, so the goal appears to be to find matching pairs from memory. Along the bottom is a bar with an hourglass, a shell and a green fish that swims back and forth, which appears to be a timer.
 
 ## Technical data
 

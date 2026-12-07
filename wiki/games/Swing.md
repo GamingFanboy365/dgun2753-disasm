@@ -2,8 +2,8 @@
 
 **Swing** (shown in the menu's name table as "SWING") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 77, and it is number 62 on the 220-game menu.
 
-## Description
-A two-player game on a board of blocks and balls. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "SWING" and a smiling blue blob wearing a Santa hat, with "START". Pressing Start shows "STAGE 1", "1P X 3" and "SCORE 000", then a dark green board with crystal blocks, coil springs, grey boulders, blue gems, flames and drifting snowflakes. The player is the blue blob, which the D-pad moves around the board; what A does was not found. The bar at the bottom shows "1P X3" (lives), "TIME" counting down from 80 and "SCORE". In the first test lives were lost after a few seconds of play, each time returning to the "STAGE 1" screen. The board layout is the same as in [Spring World](Spring_World.md).
 
 ## Technical data
 

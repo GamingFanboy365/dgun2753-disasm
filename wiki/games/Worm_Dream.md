@@ -2,8 +2,8 @@
 
 **Worm Dream** (shown in the menu's name table as "WORM DREAM") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 84, and it is number 69 on the 220-game menu.
 
-## Description
-A maze game with a worm; the title shows a pink worm. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "WORM DREAM" with a pink worm on a hill beside a small house, and "START". The game is a maze on a green field with walls of orange and blue beads; the player is a pink worm moved with the D-pad, among round brown enemies with yellow rings, orange fruits and a blue cross that turns like a turnstile. The bar at the top shows "1 P ×3" (lives), "TIME" counting down from 999 and "SCORE", and Start pauses the game ("PAUSE"). Touching an enemy appears to cost a life, after which a "STAGE 1" screen shows the lives and score left.
 
 ## Technical data
 

@@ -2,8 +2,8 @@
 
 **Toy Factory** (shown in the menu's name table as "TOY FACTORY") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 206, and it is number 163 on the 220-game menu.
 
-## Description
-A toy-factory game with conveyor belts and hooks. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "TOY FACTORY" and "START" above four coloured bins. Pressing Start shows "STAGE 01", "1P×3" and "SCORE 000000", then the factory: objects such as alarm clocks, black bombs and a red ball drop from a red funnel onto conveyor belts and then fall towards a row of four bins (red, green, pink with recycling arrows, and blue) hanging on a chain at the bottom. Left and Right shift the row of bins along the chain, and a green frog-like figure sits in a glass tube on the left. The goal appears to be to move the right bin under each falling object. The bar at the top shows green icons (apparently lives), "TIME" counting down from 0555 and "SCORE"; in the first test a life was lost after about 15 seconds.
 
 ## Technical data
 

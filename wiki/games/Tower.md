@@ -2,8 +2,8 @@
 
 **Tower** (shown in the menu's name table as "TOWER") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 80, and it is number 65 on the 220-game menu.
 
-## Description
-A climbing game around a tall brick tower. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), a short demo plays first, then the title screen shows "TOWER" over a picture of a girl in a tower window, with "START". Pressing Start shows "STAGE 01", "1P × 03" and "SCORE 000000". The player is a boy with green hair who climbs ladders up the side of a tall brick tower: holding Up makes him climb and the tower scrolls down. A girl waits in one of the windows, a red sign reads "01", and hot-air balloons, a small airship and a cloud with a face fly past. The corner shows the boy's face with "×3" (lives) and three hearts; the goal appears to be to climb to the top of the tower.
 
 ## Technical data
 

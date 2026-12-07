@@ -2,8 +2,8 @@
 
 **Thinice** (shown in the menu's name table as "THINICE") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 111, and it is number 94 on the 220-game menu.
 
-## Description
-A game on ice; the title reads "Thinice". (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows a "THINICE" logo on a green background, with "START". After "GET READY", the game shows a dark blue ice field below a striped bank with fir trees. The player is a white rabbit-like character that the D-pad moves across the ice, leaving a pink line behind it; the lines appear to be cuts in the ice, possibly to cut off the creatures. A blue bird, a yellow bear, a pink mushroom and a brown fox wander the field, along with a small orange key-like item. The numbers along the top read "00", "3" and "5"; the middle number fell by one each time the player was lost, so it appears to count lives, and "GET READY" was shown again before each restart.
 
 ## Technical data
 

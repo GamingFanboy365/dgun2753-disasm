@@ -2,8 +2,8 @@
 
 **Super Tennis** (shown in the menu's name table as "SUPER TENNIS") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 132, and it is number 200 on the 220-game menu.
 
-## Description
-Tennis, with one-set or longer matches and a difficulty setting. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen is a picture of a boy hitting a tennis ball, with no text. Start leads to a "SINGLE GAME" / "SELECT OPPONENT" screen with six portraits (three boys, a panda, a white rabbit-like animal and a black silhouette), then to a "TENNIS" screen to "SELECT SET COUNT" ("1 SET", "MATCH") and the "DIFFICULY" (sic), set to "EASY"; Start confirms each screen. The match is viewed from one end of a court among tree trunks, with the opponent at the far end. The bar at the top shows points for "1P" and "COM", the ball speed in "KM/H" and "GAMES". Pressing A served, but the test serves were called "FAULT" and then "DOUBLE FAULT", giving the computer 15; Start pauses the match.
 
 ## Technical data
 

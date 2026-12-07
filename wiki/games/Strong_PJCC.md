@@ -2,8 +2,8 @@
 
 **Strong PJCC** (shown in the menu's name table as "STRONG PJCC") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 204, and it is number 191 on the 220-game menu.
 
-## Description
-A maze game with pills; the title reads "Strong Pill". (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "STRONG PILL" (the game is listed in the menu as Strong PJCC), with "PUSH START BUTTON" and two options, "START" and "STRONG PILL", picked with a pill-shaped cursor. Pressing Start leads to a "STAGE 1" screen that stays until Start is pressed again; pressing the D-pad on this screen changed the stage number, so it appears to work as a stage select. The stage is a framed green board filled with rows of light-blue pots and orange pumpkin-like creatures, with a red sparkling object near the middle. The player is a small green creature with red feet that starts in the bottom-left corner and is moved with the D-pad. No score, lives or timer were shown, and the goal could not be worked out from the test.
 
 ## Technical data
 

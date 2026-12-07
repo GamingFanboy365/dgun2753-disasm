@@ -1,0 +1,2 @@
+== Gameplay ==
+In [[Furbtendulator]], the game begins with "STAGE 1" inside a tunnel of green girders drawn in 3-D, with a red armoured figure (the player) at the near end and a blue robot at the far end. Both move around the edges of the tunnel and fire green energy balls at each other. The bar at the bottom shows a red energy bar for "1P" and a blue one for "COM" with "VS" between them, apparently showing each side's energy. The goal appears to be to empty the computer's energy bar before losing your own; Start pauses the game ("PAUSED").

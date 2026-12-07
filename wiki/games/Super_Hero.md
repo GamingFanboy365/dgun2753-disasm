@@ -2,8 +2,8 @@
 
 **Super Hero** (shown in the menu's name table as "SUPER HERO") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 124, and it is number 10 on the 220-game menu.
 
-## Description
-A side-scrolling platformer; the title shows a superhero in red. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "Super Hero" above a grinning man in red giving a thumbs-up among coloured stars, with "START". The game is a side-scrolling platformer on green girders over grey machinery: the player starts in a small pink car, Right moves forward and A jumps. Touching the floating stars raises the star counter, and arrow signs, floating platforms and small dark crouching enemies line the way. The bar at the bottom shows the star count, "TIME" counting down from about 290, and a face with "×05" (lives); after a life was lost the hero reappeared on foot. The screen layout and counters are the same as in [The Hacker](The_Hacker.md).
 
 ## Technical data
 

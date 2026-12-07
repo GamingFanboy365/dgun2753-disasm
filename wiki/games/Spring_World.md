@@ -2,8 +2,8 @@
 
 **Spring World** (shown in the menu's name table as "SPRING WORLD") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 202, and it is number 160 on the 220-game menu.
 
-## Description
-A two-player puzzle with blocks on an orange board. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows a "NATURE CLAN" plaque above the words "SPRING WORLD", framed by coloured blocks. Pressing Start shows "STAGE 1", "1P × 3" and "SCORE 000", then an orange board laid out with glassy blocks, hatched coil springs and wandering creatures (purple spinning shapes, brown beetles and sparkles). The player is a small red round character that the D-pad moves around the board; what A does was not found. The bar at the bottom shows "1P ×3" (lives), a "TIME" counting down from 80 and "SCORE". In the first test two lives were lost within about half a minute, each time returning to the "STAGE 1" screen, so touching the creatures appears to be fatal. The board layout is the same as in [Swing](Swing.md).
 
 ## Technical data
 
