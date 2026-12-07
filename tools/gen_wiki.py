@@ -104,6 +104,11 @@ def main():
         for tag in ('title', 'game'):
             if os.path.exists(os.path.join(idir, 'Rec_%03d_%s.png' % (r.num, tag))):
                 imgs.append('Rec_%03d_%s.png' % (r.num, tag))
+        preview = 'Preview_%03d.png' % r.num
+        if not os.path.exists(os.path.join(idir, preview)):
+            preview = None
+        if missing and preview:
+            imgs = [preview]
         same = [p for q, p in zip(recs, pages) if q.name == r.name and q.num != r.num]
         L = []
         if same:
@@ -112,7 +117,7 @@ def main():
         L += ['{{Infobox game',
               '| title       = %s' % title_case(r.name),
               '| image       = %s' % (imgs[0] if imgs else ''),
-              '| caption     = %s' % ('Title screen' if imgs else ''),
+              '| caption     = %s' % ('Unused menu preview' if missing and imgs else 'Title screen' if imgs else ''),
               '| record      = %d' % r.num,
               '| menu        = %s' % (st.get(r.num) or 'none (unlisted)'),
               '| genre       = %s' % ('' if genre == '-' else genre),
@@ -128,6 +133,17 @@ def main():
             L += ['The record points at ROM $%07X, but that area of the flash is erased in both '
                   'known dumps, so the game is not on the system. Launching it gives a black screen. '
                   'See [[Unused content]].' % r.prg, '']
+        if preview:
+            L += ['== Unused menu preview ==']
+            if not missing:
+                L += ['[[File:%s|frame|left|The preview picture the menu has for this game]]' % preview]
+            L += [
+                  'The menu keeps a 64×64 preview picture for every launch record, and shows the one for '
+                  'the game under the cursor. This game is never on a menu page, so its picture is never '
+                  'shown. It was viewed by patching the menu\'s game list in an emulator. See '
+                  '[[Unused content#Unused preview pictures]].' + (
+                      ' The picture is the only part of the game left on the flash.' if missing else '')]
+            L += ['{{clear}}', ''] if not missing else ['']
         else:
             L += ['== Description ==', desc + ' (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)', '']
         for sub in ('', 'bootleg'):

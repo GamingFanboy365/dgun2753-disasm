@@ -11,8 +11,10 @@
 }}
 '''Dark Castle''' (shown in the menu's name table as "DARK CASTLE") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 223, and it is entry 225 of the main game list, past the menu's 220-game count, so the menu never shows it.
 
-== Description ==
-A maze game in a castle with a green dragon; the title shows a witch on a broom. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+== Unused menu preview ==
+[[File:Preview_223.png|frame|left|The preview picture the menu has for this game]]
+The menu keeps a 64×64 preview picture for every launch record, and shows the one for the game under the cursor. This game is never on a menu page, so its picture is never shown. It was viewed by patching the menu's game list in an emulator. See [[Unused content#Unused preview pictures]].
+{{clear}}
 
 == Technical data ==
 {| class="wikitable"

@@ -39,6 +39,19 @@ are the [[single-game product configurations]], which are never selected. Each l
 bytes: a pointer to the game's name, the launch record number and a zero. The main list has 226
 entries but the game count is 220, so the last six are [[hidden games]].
 
+Each product's settings give two numbers: how many entries the menu claims to have, and how many
+of them are real. Each entry is numbered on screen ("1.", "2.", …, up to nine digits). Entries
+past the real limit are filled with a random game from the list that is not already on the page.
+For the 220-in-1 menu both numbers are 220, so this never happens. The single-game products
+claim 888,888 or 999,999 entries with one real game (see
+[[Single-game product configurations#Game counts|Game counts]]).
+
+=== Preview pictures ===
+The preview picture comes from a table at $EAC5 in the menu program with 8 bytes for each of the
+248 [[launch record]]s, so it follows the record number, not the list position. The table has a
+picture for every record, including the 28 games the menu never shows (see
+[[Unused content#Unused preview pictures]]).
+
 === Starting a game ===
 When Start is pressed, the menu fades out, stops the sound, clears RAM and video memory, and copies
 the selected game's 12-byte [[launch record]] to $0400. It then copies the game launcher to $0408

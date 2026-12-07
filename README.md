@@ -15,13 +15,13 @@ It also covers:
 ## Progress
 
 <!-- progress:start -->
-**Overall: 76.0%** `███████████████████████░░░░░░░`
+**Overall: 78.2%** `███████████████████████░░░░░░░`
 
 | Area | Progress | % | Detail |
 |---|---|---:|---|
 | ROM contents identified | `████████████████████` |  99.8% | 81,920 of 32 MiB unidentified |
 | Firmware reassembles byte-for-byte | `████████████████████` | 100.0% | 3 of 3 parts (set 1 menu, set 2 menu, test program); SHA-1 checked by build.py |
-| Firmware routines named | `███████████░░░░░░░░░` |  52.7% | 119 of 226 called routines |
+| Firmware routines named | `█████████████░░░░░░░` |  67.3% | 152 of 226 called routines |
 | Menu data decoded (vs. raw hex) | `███░░░░░░░░░░░░░░░░░` |  14.6% | 41,953 of 49,152 bytes still raw hex |
 | Launch records catalogued and booted | `████████████████████` | 100.0% | 248 of 248 |
 | Wiki articles written | `████████████████░░░░` |  79.5% | 18 of 18 topic pages; 248 of 248 game pages, 139 with more than a stub |
@@ -39,6 +39,10 @@ _Weights: rom 15, build 20, names 15, data 15, games 15, wiki 20. Regenerate wit
   A + B + Start on the game menu to open it. Inside it is an unused test
   menu, a flash checksum whose result is never shown, and two hidden staff
   credits (programmer and sound).
+* **Preview pictures for all 28 unshown games**, including the 5 whose
+  program data is gone. The menu's preview table covers every record.
+* **Fake "888888 in 1" counts.** The single-game product settings claim
+  888,888 or 999,999 games and would fill the list with random repeats.
 * **Five single-game product versions** of the menu (*Cut Fruit*,
   *Jan Ken Punch*, *Sketchpad*, *Pick Apples*, *Frog Home*), plus an unused
   product-picker screen.

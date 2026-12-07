@@ -11,8 +11,10 @@
 }}
 '''Goblet Tower''' (shown in the menu's name table as "GOBLET TOWER") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 233, and it is entry 226 of the main game list, past the menu's 220-game count, so the menu never shows it.
 
-== Description ==
-A goblet-stacking puzzle with a target number of moves ("Optimal step" and "Your move"). (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+== Unused menu preview ==
+[[File:Preview_233.png|frame|left|The preview picture the menu has for this game]]
+The menu keeps a 64×64 preview picture for every launch record, and shows the one for the game under the cursor. This game is never on a menu page, so its picture is never shown. It was viewed by patching the menu's game list in an emulator. See [[Unused content#Unused preview pictures]].
+{{clear}}
 
 == Background ==
 The BootlegGames Wiki lists ''Goblet Tower'' among the games of [[Nice Code Software]].<ref name="bgw">[https://bootleggames.fandom.com/wiki/Nice_Code_Software/8-bit_plug_%26_play_console_games_(G-L)#Goblet_Tower Nice Code Software/8-bit plug & play console games (G-L)], BootlegGames Wiki (text CC BY-SA 3.0).</ref> It describes the game as follows:

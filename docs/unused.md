@@ -77,6 +77,26 @@ All five records use PRG size 0 (512 KiB), mapper mode `$411D` = 0 and
 mirroring byte `$10`. That combination appears nowhere else, so these were
 probably native VT32 titles, unlike the NES-format games used elsewhere.
 
+### Preview pictures for the games the menu never shows
+
+`UpdatePreviewPicture` (`$E823`) picks the 64x64 preview from an 8-byte
+table at `$EAC5` (ROM `$7EAC5`), indexed by **record number**, not by list
+position. Each entry holds two data pointers, the picture number (= record
+number), a bank (`$04` or `$05`) and `$01`. All 248 entries are present and
+distinct, so all 28 games above have previews that are never displayed.
+
+To view them, point the first 28 entries of the main list (ROM `$702D8`, 4
+bytes each: name pointer, record, 0) at those records and move the cursor
+down the list. The pictures are `wiki/images/Preview_NNN.png`. Those of the
+five missing games (records 0-4) are the only data those games left on the
+flash:
+
+* *Pick Apples*: a red dinosaur carrying a tray, next to a bush.
+* *Sketchpad*: framed pictures, one of them a mushroom house.
+* *Got On*: four numbered panels, 1-4.
+* *Merry Christmas* (record 3): the red dinosaur holding a gift box.
+* *Frog Home*: a frog under a "6-1" sign.
+
 ### Duplicate names on the visible menu
 
 * **FISHING** appears twice in the 220-game list. Record 12 is a fishing game
@@ -98,6 +118,27 @@ one of the missing games above.
 
 The settings blocks contain the product codes NCC308315, NCC309315 and
 NCC505315.
+
+Each product's 16-byte list descriptor (pointers at ROM `$7020E`) starts
+with a 32-bit `ListTotal` (`$0354`), the number of entries the menu claims,
+and ends with `RealGameLimit` (`$0362`):
+
+| Product | ListTotal | RealGameLimit |
+|---|---:|---:|
+| 0 (220-in-1) | 220 | 220 |
+| 1-4 | 888,888 (`$0D9038`) | 1 |
+| 5 | 999,999 (`$0F423F`) | 1 |
+
+Every entry is printed with its number (`FormatEntryNumber`, up to 9
+digits). `AppendGameName` fills each entry at or past `RealGameLimit` with
+`PickRandomGame`: a random list index that is not already on the page. The
+single-game products would have shown an "888888 in 1" or "999999 in 1" list
+repeating their one game. With a one-game list, `PickRandomGame` can never
+succeed for the second row and loops forever, which is probably why forcing
+these products gives an empty screen. Patching product 0's `ListTotal`
+(ROM `$7022D`) to 888,888 shows the effect: Left on page 1 goes to the last
+page, entries 888881-888888, each a random game
+(`wiki/images/Menu_888888.png`).
 
 ### Unused menu states
 

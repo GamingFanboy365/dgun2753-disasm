@@ -21,9 +21,16 @@ SubState                 = $0061
 StateExit                = $0062
 PadPrevious              = $0068
 ScreenIndex              = $006A
+RowGameIndexHi           = $009E
 ProductIndex             = $0111    ; 0 = 220-in-1; 1-5 = single-game products (never set)
+RandomSeed               = $0120    ; 16-bit LFSR state ($0120-$0121), see NextRandom
+ListTotal                = $0354    ; 32-bit number of entries the menu claims (220; 888,888 or 999,999 in products 1-5)
+RowsPerPage              = $0358
+GameListPtr              = $035C
+RealGameLimit            = $0362    ; entries from here on are random picks
+EntryNumber              = $0370    ; 32-bit number printed before each name
 CursorRow                = $03BA
-PageNumber               = $03BC
+RowGameIndex             = $03BC    ; list index of the game on each row (low byte; $FF = empty row)
 ProductConfig            = $03D5
 PPUCTRL                  = $2000
 PPUMASK                  = $2001

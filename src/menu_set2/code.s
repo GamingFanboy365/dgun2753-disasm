@@ -820,29 +820,44 @@ loc_C3ED:
     LSR tbl_FFFF,X                      ; $C7FA
     LSR tbl_FFFF,X                      ; $C7FD
 
-sub_C800:
+; Jump table entry: wait Y frames.
+WaitFrames:
     JMP loc_D1FE                        ; $C800
 
-sub_C803:
+; Jump table entry (JMP $CC05): hide the sprites from slot $0083 on.
+HideUnusedSprites:
     JMP loc_CC05                        ; $C803
+
+; Jump table entry (JMP $D2B9): $0116-$0119 = $0124-$0127 x $0128-$0129.
+Multiply16x32:
     JMP loc_D2B9                        ; $C806
+
+; Jump table entry (JMP $D30C): (probably) a 24-bit division by $0129-$012A.
+DivideByShift:
     JMP loc_D30C                        ; $C809
+
+; Jump table entry (JMP $D246): split $0129-$012A into thousands, hundreds,
+; tens and units by repeated subtraction.
+SplitDecimal:
     JMP loc_D246                        ; $C80C
 
 ; A = next mode, X = next sub-state; the current state handler exits.
 RequestState:
     JMP loc_D43F                        ; $C80F
 
-sub_C812:
+; Jump table entries $C812/$C815/$C818 each jump to an RTS.
+EmptyStub1:
     JMP loc_D44B                        ; $C812
     JMP loc_D449                        ; $C815
     JMP loc_D44A                        ; $C818
 
-sub_C81B:
-    JMP TickTimer                       ; $C81B
+; Jump table entry for NextRandom.
+Random:
+    JMP NextRandom                      ; $C81B
 
-TickTimer:
-    LDA $0120                           ; $C81E
+; Step the 16-bit LFSR in $0120-$0121: bit 1 of each byte XORed, rotated in at the top.
+NextRandom:
+    LDA RandomSeed                      ; $C81E
     AND #$02                            ; $C821
     STA $0122                           ; $C823
     LDA $0121                           ; $C826
@@ -853,7 +868,7 @@ TickTimer:
     SEC                                 ; $C831
 
 loc_C832:
-    ROR $0120                           ; $C832
+    ROR RandomSeed                      ; $C832
     ROR $0121                           ; $C835
     RTS                                 ; $C838
 
@@ -870,7 +885,7 @@ InitApuPpu:
     LDA #$C0                            ; $C850
     STA JOY2                            ; $C852
     LDA #$0F                            ; $C855
-    STA $0120                           ; $C857
+    STA RandomSeed                      ; $C857
     RTS                                 ; $C85A
 
 ; Zero the PPU shadow registers $00-$07 and set the VT video mode.
@@ -996,7 +1011,7 @@ LoadScreen:
     STA Bank8000                        ; $C907
     STA VT_PRG_8000                     ; $C909
     JSR LoadSpritePalettes              ; $C90C
-    JSR sub_CBB0                        ; $C90F
+    JSR WaitPaletteUpload               ; $C90F
     JSR ReadScreenHeader                ; $C912
     LDY #$0E                            ; $C915
     LDA ($34),Y                         ; $C917
@@ -1013,10 +1028,10 @@ loc_C92B:
     STA Bank8000                        ; $C92D
     STA VT_PRG_8000                     ; $C92F
     JSR CopyNameTable                   ; $C932
-    JSR sub_CA3B                        ; $C935
+    JSR Copy1KToRam                     ; $C935
 
 loc_C938:
-    JSR sub_C9D5                        ; $C938
+    JSR MapScreenData                   ; $C938
     LDA PpuMaskShadow                   ; $C93B
     AND #$E7                            ; $C93D
     STA PpuMaskShadow                   ; $C93F
@@ -1114,7 +1129,8 @@ loc_C9CC:
     BCC loc_C9CC                        ; $C9D2
     RTS                                 ; $C9D4
 
-sub_C9D5:
+; Map the screen's data bank at $8000 (bank $38 when the screen has none).
+MapScreenData:
     JSR ReadScreenBanks                 ; $C9D5
     LDA $3B                             ; $C9D8
     CMP #$FF                            ; $C9DA
@@ -1183,7 +1199,8 @@ loc_CA27:
     STA $3A                             ; $CA38
     RTS                                 ; $CA3A
 
-sub_CA3B:
+; Copy 1 KiB from ($3A) to $0400-$07FF.
+Copy1KToRam:
     LDY #$00                            ; $CA3B
 
 loc_CA3D:
@@ -1291,7 +1308,7 @@ loc_CAA9:
     JMP loc_CAA7                        ; $CAD7
 
 loc_CADA:
-    JSR sub_CB64                        ; $CADA
+    JSR MirrorBackdropColour            ; $CADA
     PLA                                 ; $CADD
     STA $37                             ; $CADE
     PLA                                 ; $CAE0
@@ -1375,14 +1392,15 @@ loc_CB29:
     JMP loc_CB27                        ; $CB57
 
 loc_CB5A:
-    JSR sub_CB64                        ; $CB5A
+    JSR MirrorBackdropColour            ; $CB5A
     PLA                                 ; $CB5D
     STA $39                             ; $CB5E
     PLA                                 ; $CB60
     STA $38                             ; $CB61
     RTS                                 ; $CB63
 
-sub_CB64:
+; Copy palette entry 0 into the mirrored backdrop slots.
+MirrorBackdropColour:
     LDX #$00                            ; $CB64
     LDA $0400,X                         ; $CB66
     STA $0410,X                         ; $CB69
@@ -1396,9 +1414,9 @@ sub_CB64:
     STA $049C,X                         ; $CB81
     RTS                                 ; $CB84
     JSR ReadScreenBanks                 ; $CB85
-    JSR sub_CBBD                        ; $CB88
+    JSR EmptyStub2                      ; $CB88
     LDY #$05                            ; $CB8B
-    JSR sub_C800                        ; $CB8D
+    JSR WaitFrames                      ; $CB8D
     LDA a:$0063                         ; $CB90
     STA Bank8000                        ; $CB93
     STA VT_PRG_8000                     ; $CB95
@@ -1407,12 +1425,13 @@ sub_CB64:
     STA Bank8000                        ; $CB9E
     STA VT_PRG_8000                     ; $CBA0
     JSR LoadSpritePalettes              ; $CBA3
-    JSR sub_CBB0                        ; $CBA6
+    JSR WaitPaletteUpload               ; $CBA6
     JSR SpritesOn                       ; $CBA9
     JSR BackgroundOn                    ; $CBAC
     RTS                                 ; $CBAF
 
-sub_CBB0:
+; Set NmiFlags bit 6 and wait until the NMI has done the upload.
+WaitPaletteUpload:
     LDA #$40                            ; $CBB0
     ORA NmiFlags                        ; $CBB2
     STA NmiFlags                        ; $CBB4
@@ -1423,7 +1442,8 @@ loc_CBB6:
     BNE loc_CBB6                        ; $CBBA
     RTS                                 ; $CBBC
 
-sub_CBBD:
+; Just an RTS.
+EmptyStub2:
     RTS                                 ; $CBBD
     JSR ReadScreenBanks                 ; $CBBE
     CLC                                 ; $CBC1
@@ -1442,9 +1462,9 @@ sub_CBBD:
     STA $39                             ; $CBD9
     LDA #$04                            ; $CBDB
     STA $011C                           ; $CBDD
-    JSR sub_CBBD                        ; $CBE0
+    JSR EmptyStub2                      ; $CBE0
     LDY #$05                            ; $CBE3
-    JSR sub_C800                        ; $CBE5
+    JSR WaitFrames                      ; $CBE5
     LDA a:$0063                         ; $CBE8
     STA Bank8000                        ; $CBEB
     STA VT_PRG_8000                     ; $CBED
@@ -1511,7 +1531,7 @@ loc_CC36:
     TAX                                 ; $CC44
     CPX #$10                            ; $CC45
     BCC loc_CC36                        ; $CC47
-    JSR sub_C803                        ; $CC49
+    JSR HideUnusedSprites               ; $CC49
     RTS                                 ; $CC4C
 
 AnimateSprites:
@@ -1744,7 +1764,8 @@ loc_CE01:
     BNE DrawMetaSpriteFlipped           ; $CE06
     RTS                                 ; $CE08
 
-sub_CE09:
+; Load sprite objects from the list at ($54) into $0170-$0177.
+LoadObjectList:
     LDX #$00                            ; $CE09
     LDY #$00                            ; $CE0B
     LDA ($54),Y                         ; $CE0D
@@ -1787,7 +1808,8 @@ loc_CE12:
 loc_CE50:
     RTS                                 ; $CE50
 
-sub_CE51:
+; Animate the menu's sprite objects (cursor, mascot).
+UpdateMenuObjects:
     LDA #$38                            ; $CE51
     STA Bank8000                        ; $CE53
     STA VT_PRG_8000                     ; $CE55
@@ -1826,7 +1848,7 @@ sub_CE51:
     LDA $16                             ; $CE90
     STA Bank8000                        ; $CE92
     STA VT_PRG_8000                     ; $CE94
-    JSR sub_CECB                        ; $CE97
+    JSR GetObjectFrame                  ; $CE97
     INY                                 ; $CE9A
     LDA ($44),Y                         ; $CE9B
     STA $011D                           ; $CE9D
@@ -1837,7 +1859,7 @@ sub_CE51:
     LDA #$00                            ; $CEAB
     STA $0173,X                         ; $CEAD
     INC $0172,X                         ; $CEB0
-    JSR sub_CECB                        ; $CEB3
+    JSR GetObjectFrame                  ; $CEB3
     LDA $47                             ; $CEB6
     CMP #$FF                            ; $CEB8
     BEQ loc_CEBF                        ; $CEBA
@@ -1852,7 +1874,8 @@ loc_CEBF:
 loc_CECA:
     RTS                                 ; $CECA
 
-sub_CECB:
+; ($46) = frame pointer for object X.
+GetObjectFrame:
     LDA $0172,X                         ; $CECB
     ASL A                               ; $CECE
     ASL A                               ; $CECF
@@ -1891,7 +1914,7 @@ EnterNextState:
     RTS                                 ; $CF06
 
 ResetScreenState:
-    JSR sub_D23C                        ; $CF07
+    JSR DisableNmi                      ; $CF07
     JSR SpritesOff                      ; $CF0A
     JSR BackgroundOff                   ; $CF0D
     JSR ClearScanlineSplit              ; $CF10
@@ -2030,7 +2053,7 @@ loc_D015:
 loc_D01D:
     LDA a:$0097                         ; $D01D
     BEQ loc_D025                        ; $D020
-    JSR sub_D19C                        ; $D022
+    JSR QueueNameTableUpload            ; $D022
 
 loc_D025:
     RTS                                 ; $D025
@@ -2275,7 +2298,8 @@ loc_D16E:
     PLP                                 ; $D19A
     RTS                                 ; $D19B
 
-sub_D19C:
+; Queue a DMA of page $04 to name table $2000 (or $2400 if $0065 is set).
+QueueNameTableUpload:
     LDA #$00                            ; $D19C
     STA $32                             ; $D19E
     STA $30                             ; $D1A0
@@ -2394,7 +2418,7 @@ EnableNmi:
     STA PPUCTRL                         ; $D238
     RTS                                 ; $D23B
 
-sub_D23C:
+DisableNmi:
     LDA #$7F                            ; $D23C
     AND PpuCtrlShadow                   ; $D23E
     STA PpuCtrlShadow                   ; $D240
@@ -2706,10 +2730,11 @@ loc_D44B:
     LDA #$00                            ; $D44C
     LDX #$02                            ; $D44E
     LDY #$06                            ; $D450
-    JSR sub_C812                        ; $D452
+    JSR EmptyStub1                      ; $D452
     RTS                                 ; $D455
 
-sub_D456:
+; $0124-$0127 / $0128-$012B: quotient in $0124-$0127, remainder in $012C-$012F.
+Divide32:
     TXA                                 ; $D456
     PHA                                 ; $D457
     TYA                                 ; $D458
@@ -2763,7 +2788,8 @@ loc_D4C4:
     TAX                                 ; $D4CA
     RTS                                 ; $D4CB
 
-sub_D4CC:
+; $0124-$0127 x $0128-$012B = 64-bit product in $012C-$0133.
+Multiply32:
     LDA #$00                            ; $D4CC
     STA $0133                           ; $D4CE
     STA $0132                           ; $D4D1
@@ -3087,7 +3113,7 @@ loc_D76E:
     LDA FrameDone                       ; $D76E
     BNE loc_D788                        ; $D770
     LDX #$00                            ; $D772
-    JSR sub_CE51                        ; $D774
+    JSR UpdateMenuObjects               ; $D774
     JSR GameMenuInput                   ; $D777
     JSR UpdateSprites                   ; $D77A
     JSR UpdateGameMenu                  ; $D77D
@@ -3100,11 +3126,11 @@ loc_D788:
     BEQ loc_D76E                        ; $D78B
     JSR EnterNextState                  ; $D78D
     JSR SilenceApu                      ; $D790
-    JSR sub_D7AD                        ; $D793
+    JSR ClearZp80                       ; $D793
     LDA $0140                           ; $D796
     BNE loc_D7AC                        ; $D799
     LDY #$08                            ; $D79B
-    JSR sub_C800                        ; $D79D
+    JSR WaitFrames                      ; $D79D
     JSR StopSoundA                      ; $D7A0
     JSR StopSoundB                      ; $D7A3
     JSR SilenceAll                      ; $D7A6
@@ -3113,7 +3139,8 @@ loc_D788:
 loc_D7AC:
     RTS                                 ; $D7AC
 
-sub_D7AD:
+; Clear $80-$8E.
+ClearZp80:
     LDA #$00                            ; $D7AD
     TAX                                 ; $D7AF
 
@@ -3140,7 +3167,7 @@ loc_D7CE:
     LDA FrameDone                       ; $D7CE
     BNE loc_D7DA                        ; $D7D0
     JSR State1_Input                    ; $D7D2
-    JSR sub_D9C6                        ; $D7D5
+    JSR EmptyStub3                      ; $D7D5
     INC FrameDone                       ; $D7D8
 
 loc_D7DA:
@@ -3233,13 +3260,13 @@ InitCursorSprite:
     STA $54                             ; $D87C
     LDA #$D6                            ; $D87E
     STA $55                             ; $D880
-    JSR sub_CE09                        ; $D882
+    JSR LoadObjectList                  ; $D882
     RTS                                 ; $D885
     LDA #$EE                            ; $D886
     STA $54                             ; $D888
     LDA #$D6                            ; $D88A
     STA $55                             ; $D88C
-    JSR sub_CE09                        ; $D88E
+    JSR LoadObjectList                  ; $D88E
     RTS                                 ; $D891
     LDA Pad1                            ; $D892
     CMP a:PadPrevious                   ; $D894
@@ -3400,8 +3427,8 @@ loc_D982:
     STA ProductConfig                   ; $D987
     LDA #$00                            ; $D98A
     STA CursorRow                       ; $D98C
-    STA PageNumber                      ; $D98F
-    STA a:$009E                         ; $D992
+    STA RowGameIndex                    ; $D98F
+    STA a:RowGameIndexHi                ; $D992
     JSR StartSelectedGame               ; $D995
     RTS                                 ; $D998
 
@@ -3414,7 +3441,7 @@ loc_D9A0:
     RTS                                 ; $D9A0
 
 SetProduct:
-    JSR sub_D9BA                        ; $D9A1
+    JSR RestartCursorSound              ; $D9A1
     LDA $0103                           ; $D9A4
     STA ProductIndex                    ; $D9A7
     ASL A                               ; $D9AA
@@ -3426,14 +3453,16 @@ SetProduct:
     RTS                                 ; $D9B8
     RTS                                 ; $D9B9
 
-sub_D9BA:
+; Stop sound A and play the cursor sound again.
+RestartCursorSound:
     JSR StopSoundA                      ; $D9BA
     LDA #$01                            ; $D9BD
     STA a:$00C9                         ; $D9BF
     JSR PlayCursorSound                 ; $D9C2
     RTS                                 ; $D9C5
 
-sub_D9C6:
+; Just an RTS.
+EmptyStub3:
     RTS                                 ; $D9C6
 
 ; $03D5 = ProductIndex; copy its 128-byte settings block from bank $3A.
@@ -3544,12 +3573,12 @@ loc_DA7A:
     STA $4E                             ; $DA81
     LDA #$03                            ; $DA83
     STA $4F                             ; $DA85
-    JSR sub_E7B0                        ; $DA87
+    JSR DrawTextRecord                  ; $DA87
     LDA #$95                            ; $DA8A
     STA $4E                             ; $DA8C
     LDA #$03                            ; $DA8E
     STA $4F                             ; $DA90
-    JSR sub_E7E8                        ; $DA92
+    JSR DrawTextRecord2                 ; $DA92
     LDX #$00                            ; $DA95
     LDA #$00                            ; $DA97
 
@@ -3606,24 +3635,24 @@ loc_DAEB:
     JMP loc_DB28                        ; $DAEB
 
 loc_DAEE:
-    JSR sub_E5E6                        ; $DAEE
+    JSR PlayPageSound                   ; $DAEE
     JSR NextPage                        ; $DAF1
     JMP loc_DB28                        ; $DAF4
 
 loc_DAF7:
-    JSR sub_E5E6                        ; $DAF7
+    JSR PlayPageSound                   ; $DAF7
     JSR CursorDown                      ; $DAFA
     JMP loc_DB28                        ; $DAFD
 
 loc_DB00:
-    JSR sub_E5E6                        ; $DB00
+    JSR PlayPageSound                   ; $DB00
     LDA CursorRow                       ; $DB03
     BEQ loc_DB1F                        ; $DB06
     DEC CursorRow                       ; $DB08
     JMP loc_DB28                        ; $DB0B
 
 loc_DB0E:
-    JSR sub_E5E6                        ; $DB0E
+    JSR PlayPageSound                   ; $DB0E
     INC CursorRow                       ; $DB11
     LDA CursorRow                       ; $DB14
     CMP $03B8                           ; $DB17
@@ -3639,7 +3668,7 @@ loc_DB25:
 
 loc_DB28:
     JSR PlayMoveSound                   ; $DB28
-    JSR sub_DFC8                        ; $DB2B
+    JSR GetRowsOnPage                   ; $DB2B
     RTS                                 ; $DB2E
 
 CursorDown:
@@ -3664,7 +3693,7 @@ CursorDown:
     STA $036F                           ; $DB5F
     STA CursorRow                       ; $DB62
     LDA #$01                            ; $DB65
-    STA $0370                           ; $DB67
+    STA EntryNumber                     ; $DB67
     LDA #$00                            ; $DB6A
     STA $0371                           ; $DB6C
     STA $0372                           ; $DB6F
@@ -3730,7 +3759,7 @@ CursorUp:
     STA $036E                           ; $DBFB
     STA $036F                           ; $DBFE
     LDA #$01                            ; $DC01
-    STA $0370                           ; $DC03
+    STA EntryNumber                     ; $DC03
     LDA #$00                            ; $DC06
     STA $0371                           ; $DC08
     STA $0372                           ; $DC0B
@@ -3810,17 +3839,17 @@ loc_DCA4:
     STA $0126                           ; $DCB3
     LDA $036F                           ; $DCB6
     STA $0127                           ; $DCB9
-    LDA $0358                           ; $DCBC
+    LDA RowsPerPage                     ; $DCBC
     STA $0128                           ; $DCBF
     LDA #$00                            ; $DCC2
     STA $0129                           ; $DCC4
     STA $012A                           ; $DCC7
     STA $012B                           ; $DCCA
-    JSR sub_D4CC                        ; $DCCD
+    JSR Multiply32                      ; $DCCD
     LDA $012C                           ; $DCD0
     CLC                                 ; $DCD3
     ADC #$01                            ; $DCD4
-    STA $0370                           ; $DCD6
+    STA EntryNumber                     ; $DCD6
     LDA $012D                           ; $DCD9
     ADC #$00                            ; $DCDC
     STA $0371                           ; $DCDE
@@ -3871,7 +3900,7 @@ loc_DD2F:
     LDA $036F                           ; $DD48
     SBC #$00                            ; $DD4B
     STA $036F                           ; $DD4D
-    LDA $0358                           ; $DD50
+    LDA RowsPerPage                     ; $DD50
     SEC                                 ; $DD53
     SBC #$01                            ; $DD54
     STA CursorRow                       ; $DD56
@@ -3885,17 +3914,17 @@ loc_DD59:
     STA $0126                           ; $DD68
     LDA $036F                           ; $DD6B
     STA $0127                           ; $DD6E
-    LDA $0358                           ; $DD71
+    LDA RowsPerPage                     ; $DD71
     STA $0128                           ; $DD74
     LDA #$00                            ; $DD77
     STA $0129                           ; $DD79
     STA $012A                           ; $DD7C
     STA $012B                           ; $DD7F
-    JSR sub_D4CC                        ; $DD82
+    JSR Multiply32                      ; $DD82
     LDA $012C                           ; $DD85
     CLC                                 ; $DD88
     ADC #$01                            ; $DD89
-    STA $0370                           ; $DD8B
+    STA EntryNumber                     ; $DD8B
     LDA $012D                           ; $DD8E
     ADC #$00                            ; $DD91
     STA $0371                           ; $DD93
@@ -3934,7 +3963,7 @@ DrawGameMenu:
     STA Bank8000                        ; $DDD2
     STA VT_PRG_8000                     ; $DDD4
     LDA #$01                            ; $DDD7
-    STA $0370                           ; $DDD9
+    STA EntryNumber                     ; $DDD9
     LDA #$00                            ; $DDDC
     STA $0371                           ; $DDDE
     STA $0372                           ; $DDE1
@@ -3955,13 +3984,13 @@ DrawGameMenu:
 
 loc_DE05:
     LDA ($50),Y                         ; $DE05
-    STA $0354,Y                         ; $DE07
+    STA ListTotal,Y                     ; $DE07
     INY                                 ; $DE0A
     CPY #$10                            ; $DE0B
     BNE loc_DE05                        ; $DE0D
-    JSR sub_E139                        ; $DE0F
-    JSR sub_E17D                        ; $DE12
-    LDA $0354                           ; $DE15
+    JSR CountGameList                   ; $DE0F
+    JSR CountSecondList                 ; $DE12
+    LDA ListTotal                       ; $DE15
     STA $0124                           ; $DE18
     LDA $0355                           ; $DE1B
     STA $0125                           ; $DE1E
@@ -3969,13 +3998,13 @@ loc_DE05:
     STA $0126                           ; $DE24
     LDA $0357                           ; $DE27
     STA $0127                           ; $DE2A
-    LDA $0358                           ; $DE2D
+    LDA RowsPerPage                     ; $DE2D
     STA $0128                           ; $DE30
     LDA #$00                            ; $DE33
     STA $0129                           ; $DE35
     STA $012A                           ; $DE38
     STA $012B                           ; $DE3B
-    JSR sub_D456                        ; $DE3E
+    JSR Divide32                        ; $DE3E
     LDA $012C                           ; $DE41
     BNE loc_DE7F                        ; $DE44
     LDA $012D                           ; $DE46
@@ -3997,7 +4026,7 @@ loc_DE05:
     LDA $0127                           ; $DE6E
     SBC #$00                            ; $DE71
     STA $0367                           ; $DE73
-    LDA $0358                           ; $DE76
+    LDA RowsPerPage                     ; $DE76
     STA $0368                           ; $DE79
     JMP loc_DE9D                        ; $DE7C
 
@@ -4014,11 +4043,12 @@ loc_DE7F:
     STA $0368                           ; $DE9A
 
 loc_DE9D:
-    JSR sub_DEA4                        ; $DE9D
+    JSR PlaceCursor                     ; $DE9D
     JSR QueueVramJob                    ; $DEA0
     RTS                                 ; $DEA3
 
-sub_DEA4:
+; Put the cursor sprite next to the first row of the list.
+PlaceCursor:
     LDA #$01                            ; $DEA4
     STA $0170                           ; $DEA6
     LDA $035A                           ; $DEA9
@@ -4080,18 +4110,18 @@ loc_DF0D:
     LDA #$38                            ; $DF0D
     STA Bank8000                        ; $DF0F
     STA VT_PRG_8000                     ; $DF11
-    JSR sub_DFA5                        ; $DF14
+    JSR BeginListPage                   ; $DF14
     LDA $036C                           ; $DF17
-    STA $0120                           ; $DF1A
+    STA RandomSeed                      ; $DF1A
     LDA $036D                           ; $DF1D
     STA $0121                           ; $DF20
 
 loc_DF23:
-    JSR sub_E05E                        ; $DF23
-    JSR sub_E1D2                        ; $DF26
-    JSR sub_E1E2                        ; $DF29
+    JSR FormatEntryNumber               ; $DF23
+    JSR AppendDot                       ; $DF26
+    JSR AppendGameName                  ; $DF29
     JSR DrawGameNumber                  ; $DF2C
-    JSR sub_DF60                        ; $DF2F
+    JSR NextListEntry                   ; $DF2F
     INC $03B9                           ; $DF32
     LDA $03B9                           ; $DF35
     CMP $03B8                           ; $DF38
@@ -4099,7 +4129,7 @@ loc_DF23:
 
 loc_DF3D:
     LDA $03B9                           ; $DF3D
-    CMP $0358                           ; $DF40
+    CMP RowsPerPage                     ; $DF40
     BEQ loc_DF5A                        ; $DF43
     JSR DrawGameNumber                  ; $DF45
     INC $03B9                           ; $DF48
@@ -4115,11 +4145,12 @@ loc_DF5A:
     STA $03BB                           ; $DF5C
     RTS                                 ; $DF5F
 
-sub_DF60:
-    LDA $0370                           ; $DF60
+; Add 1 to the entry number ($0370-$0373), move down a row and clear the text buffer.
+NextListEntry:
+    LDA EntryNumber                     ; $DF60
     CLC                                 ; $DF63
     ADC #$01                            ; $DF64
-    STA $0370                           ; $DF66
+    STA EntryNumber                     ; $DF66
     LDA $0371                           ; $DF69
     ADC #$00                            ; $DF6C
     STA $0371                           ; $DF6E
@@ -4148,12 +4179,13 @@ loc_DF99:
     BNE loc_DF99                        ; $DFA2
     RTS                                 ; $DFA4
 
-sub_DFA5:
+; Mark every row empty ($FF) and move the text position to the top of the list.
+BeginListPage:
     LDX #$00                            ; $DFA5
     LDA #$FF                            ; $DFA7
 
 loc_DFA9:
-    STA PageNumber,X                    ; $DFA9
+    STA RowGameIndex,X                  ; $DFA9
     INX                                 ; $DFAC
     CPX #$19                            ; $DFAD
     BNE loc_DFA9                        ; $DFAF
@@ -4166,7 +4198,8 @@ loc_DFA9:
     STA $03B7                           ; $DFC2
     STA $03B9                           ; $DFC5
 
-sub_DFC8:
+; $03B8 = rows on this page: $0368 on the last page, otherwise $0358 (8).
+GetRowsOnPage:
     LDA $036C                           ; $DFC8
     CMP $0364                           ; $DFCB
     BNE loc_DFF1                        ; $DFCE
@@ -4184,7 +4217,7 @@ sub_DFC8:
     JMP loc_DFF7                        ; $DFEE
 
 loc_DFF1:
-    LDA $0358                           ; $DFF1
+    LDA RowsPerPage                     ; $DFF1
     STA $03B8                           ; $DFF4
 
 loc_DFF7:
@@ -4243,8 +4276,9 @@ loc_E04D:
     BCC loc_E04D                        ; $E05B
     RTS                                 ; $E05D
 
-sub_E05E:
-    LDA $0370                           ; $E05E
+; Write the entry number ($0370-$0373) as up to 9 decimal digits, no leading zeros.
+FormatEntryNumber:
+    LDA EntryNumber                     ; $E05E
     STA $0124                           ; $E061
     LDA $0371                           ; $E064
     STA $0125                           ; $E067
@@ -4262,7 +4296,7 @@ sub_E05E:
     STA $012B                           ; $E087
 
 loc_E08A:
-    JSR sub_D456                        ; $E08A
+    JSR Divide32                        ; $E08A
     LDA $0124                           ; $E08D
     CLC                                 ; $E090
     ADC #$10                            ; $E091
@@ -4307,7 +4341,7 @@ loc_E0BB:
     STA $0129                           ; $E0EA
     STA $012A                           ; $E0ED
     STA $012B                           ; $E0F0
-    JSR sub_D456                        ; $E0F3
+    JSR Divide32                        ; $E0F3
     LDA $0124                           ; $E0F6
     STA $0128                           ; $E0F9
     LDA $0125                           ; $E0FC
@@ -4340,8 +4374,9 @@ loc_E135:
 loc_E138:
     RTS                                 ; $E138
 
-sub_E139:
-    LDA $035C                           ; $E139
+; $0369-$036A = number of 4-byte entries in the game list ($035C).
+CountGameList:
+    LDA GameListPtr                     ; $E139
     STA $50                             ; $E13C
     LDA $035D                           ; $E13E
     STA $51                             ; $E141
@@ -4380,7 +4415,8 @@ loc_E15B:
 loc_E17C:
     RTS                                 ; $E17C
 
-sub_E17D:
+; $036B = number of 2-byte entries in the list at ($0360).
+CountSecondList:
     LDA $0360                           ; $E17D
     STA $50                             ; $E180
     LDA $0361                           ; $E182
@@ -4408,33 +4444,36 @@ loc_E19D:
 loc_E1A5:
     RTS                                 ; $E1A5
 
-sub_E1A6:
-    JSR sub_C81B                        ; $E1A6
+; Pick a random list index below the list length that is not already on
+; the page.  With a one-game list it can never succeed once the first row is filled.
+PickRandomGame:
+    JSR Random                          ; $E1A6
     LDA $036A                           ; $E1A9
     BNE loc_E1B6                        ; $E1AC
-    LDA $0120                           ; $E1AE
+    LDA RandomSeed                      ; $E1AE
     CMP $0369                           ; $E1B1
-    BCS sub_E1A6                        ; $E1B4
+    BCS PickRandomGame                  ; $E1B4
 
 loc_E1B6:
     LDX #$00                            ; $E1B6
 
 loc_E1B8:
-    LDA PageNumber,X                    ; $E1B8
+    LDA RowGameIndex,X                  ; $E1B8
     CMP #$FF                            ; $E1BB
     BEQ loc_E1C8                        ; $E1BD
-    CMP $0120                           ; $E1BF
-    BEQ sub_E1A6                        ; $E1C2
+    CMP RandomSeed                      ; $E1BF
+    BEQ PickRandomGame                  ; $E1C2
     INX                                 ; $E1C4
     JMP loc_E1B8                        ; $E1C5
 
 loc_E1C8:
-    LDA $0120                           ; $E1C8
-    STA PageNumber,X                    ; $E1CB
-    LDA $0120                           ; $E1CE
+    LDA RandomSeed                      ; $E1C8
+    STA RowGameIndex,X                  ; $E1CB
+    LDA RandomSeed                      ; $E1CE
     RTS                                 ; $E1D1
 
-sub_E1D2:
+; Put a "." after the entry number.
+AppendDot:
     LDX $03B5                           ; $E1D2
     LDA $03E6                           ; $E1D5
     STA $0375,X                         ; $E1D8
@@ -4442,13 +4481,16 @@ sub_E1D2:
     STA $0395,X                         ; $E1DE
     RTS                                 ; $E1E1
 
-sub_E1E2:
+; Fill a row: entries below the real-game limit ($0362-$0363) use the next
+; game in the list; entries past it get PickRandomGame.  Then copy up to 20 letters of
+; the name into the text buffer.
+AppendGameName:
     INC $03B5                           ; $E1E2
-    LDA $035C                           ; $E1E5
+    LDA GameListPtr                     ; $E1E5
     STA $50                             ; $E1E8
     LDA $035D                           ; $E1EA
     STA $51                             ; $E1ED
-    LDA $0370                           ; $E1EF
+    LDA EntryNumber                     ; $E1EF
     SEC                                 ; $E1F2
     SBC #$01                            ; $E1F3
     STA a:$009A                         ; $E1F5
@@ -4469,28 +4511,28 @@ sub_E1E2:
 
 loc_E21C:
     LDA a:$009A                         ; $E21C
-    CMP $0362                           ; $E21F
+    CMP RealGameLimit                   ; $E21F
     BCC loc_E238                        ; $E222
 
 loc_E224:
-    JSR sub_E1A6                        ; $E224
+    JSR PickRandomGame                  ; $E224
     LDX $03B9                           ; $E227
-    STA PageNumber,X                    ; $E22A
+    STA RowGameIndex,X                  ; $E22A
     LDA #$00                            ; $E22D
-    STA a:$009E,X                       ; $E22F
+    STA a:RowGameIndexHi,X              ; $E22F
     STA $03D7                           ; $E232
     JMP loc_E24A                        ; $E235
 
 loc_E238:
     LDX $03B9                           ; $E238
     LDA a:$009B                         ; $E23B
-    STA a:$009E,X                       ; $E23E
+    STA a:RowGameIndexHi,X              ; $E23E
     STA $03D7                           ; $E241
     LDA a:$009A                         ; $E244
-    STA PageNumber,X                    ; $E247
+    STA RowGameIndex,X                  ; $E247
 
 loc_E24A:
-    LDA PageNumber,X                    ; $E24A
+    LDA RowGameIndex,X                  ; $E24A
     STA $03D6                           ; $E24D
     ASL $03D6                           ; $E250
     ROL $03D7                           ; $E253
@@ -4634,9 +4676,9 @@ loc_E331:
     LDA $8203,Y                         ; $E37A
     STA $51                             ; $E37D
     LDX CursorRow                       ; $E37F
-    LDA PageNumber,X                    ; $E382
+    LDA RowGameIndex,X                  ; $E382
     STA $03D6                           ; $E385
-    LDA a:$009E,X                       ; $E388
+    LDA a:RowGameIndexHi,X              ; $E388
     STA $03D7                           ; $E38B
     ASL $03D6                           ; $E38E
     ROL $03D7                           ; $E391
@@ -4960,8 +5002,9 @@ loc_04DD:
 .base $E5E5
     RTS                                 ; $E5E5
 
-sub_E5E6:
-    JSR sub_D9BA                        ; $E5E6
+; (probably) Sound for an input in GameMenuInput (calls RestartCursorSound).
+PlayPageSound:
+    JSR RestartCursorSound              ; $E5E6
     RTS                                 ; $E5E9
 
 DrawTextLine:
@@ -5203,7 +5246,8 @@ loc_E7AA:
     RTS                                 ; $E7AE
     RTS                                 ; $E7AF
 
-sub_E7B0:
+; Read a 5-byte header (row, column, colour, ...) at ($4E) and draw the text after it.
+DrawTextRecord:
     TYA                                 ; $E7B0
     PHA                                 ; $E7B1
     TXA                                 ; $E7B2
@@ -5237,7 +5281,8 @@ sub_E7B0:
     TAY                                 ; $E7E6
     RTS                                 ; $E7E7
 
-sub_E7E8:
+; (probably) The same with a different header layout.
+DrawTextRecord2:
     TYA                                 ; $E7E8
     PHA                                 ; $E7E9
     TXA                                 ; $E7EA
@@ -5285,7 +5330,7 @@ UpdatePreviewPicture:
     LDA $8203,Y                         ; $E834
     STA $51                             ; $E837
     LDX CursorRow                       ; $E839
-    LDA PageNumber,X                    ; $E83C
+    LDA RowGameIndex,X                  ; $E83C
     STA $03D6                           ; $E83F
     LDA #$00                            ; $E842
     STA $03D7                           ; $E844
@@ -5308,7 +5353,7 @@ UpdatePreviewPicture:
 
 loc_E86E:
     STA $010E                           ; $E86E
-    JSR sub_E915                        ; $E871
+    JSR UploadPictureInNmi              ; $E871
     LDA #$00                            ; $E874
     STA $011D                           ; $E876
     LDA $010E                           ; $E879
@@ -5395,7 +5440,8 @@ loc_E90B:
 loc_E914:
     RTS                                 ; $E914
 
-sub_E915:
+; Run the preview-picture upload ($E6F6) as a deferred NMI job and wait for it.
+UploadPictureInNmi:
     LDA #$81                            ; $E915
     STA $4E                             ; $E917
     LDA #$EA                            ; $E919
@@ -5877,7 +5923,7 @@ loc_F3CE:
     CLI                                 ; $F3EA
     INC FrameCounter                    ; $F3EB
     JSR ReadJoypads                     ; $F3ED
-    JSR TickTimer                       ; $F3F0
+    JSR NextRandom                      ; $F3F0
     JSR UpdateSound                     ; $F3F3
     LDA FrameDone                       ; $F3F6
     BEQ loc_F3FE                        ; $F3F8

@@ -2,8 +2,8 @@
 
 {{Infobox game
 | title       = Merry Christmas
-| image       = 
-| caption     = 
+| image       = Preview_003.png
+| caption     = Unused menu preview
 | record      = 3
 | menu        = none (unlisted)
 | genre       = 
@@ -14,6 +14,9 @@
 '''Merry Christmas''' (shown in the menu's name table as "MERRY CHRISTMAS") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 3, and it is not in any of the menu's game lists, so it cannot be selected.
 
 The record points at ROM $0480000, but that area of the flash is erased in both known dumps, so the game is not on the system. Launching it gives a black screen. See [[Unused content]].
+
+== Unused menu preview ==
+The menu keeps a 64×64 preview picture for every launch record, and shows the one for the game under the cursor. This game is never on a menu page, so its picture is never shown. It was viewed by patching the menu's game list in an emulator. See [[Unused content#Unused preview pictures]]. The picture is the only part of the game left on the flash.
 
 == Technical data ==
 {| class="wikitable"
@@ -33,6 +36,11 @@ The record points at ROM $0480000, but that area of the flash is erased in both 
 |-
 | 11 || $10 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
 |}
+
+== Gallery ==
+<gallery>
+Preview_003.png|About 40 seconds in
+</gallery>
 
 == See also ==
 * [[List of games]]

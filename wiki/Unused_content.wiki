@@ -14,10 +14,46 @@ The menu has 248 [[launch record]]s but shows 220 games.
   [[Merry Christmas (record 3)|Merry Christmas]] and [[Frog Home]]) have records that point at
   $380000-$5FFFFF, which is erased. Their data was never put on the flash.
 
+== Unused preview pictures ==
+The menu has a 64×64 preview picture for every [[launch record]], including all 28 games it never
+shows. They were viewed by patching the menu's game list in [[Furbtendulator]]. The five missing
+games' pictures are the only part of those games left on the flash.
+<gallery>
+Preview_000.png|[[Pick Apples]] (missing)
+Preview_001.png|[[Sketchpad]] (missing)
+Preview_002.png|[[Got On]] (missing)
+Preview_003.png|[[Merry Christmas (record 3)|Merry Christmas]] (missing)
+Preview_004.png|[[Frog Home]] (missing)
+Preview_223.png|[[Dark Castle]] (hidden)
+Preview_227.png|[[First Defender]] (hidden)
+Preview_233.png|[[Goblet Tower]] (hidden)
+Preview_237.png|[[Labyrinth]] (hidden)
+Preview_239.png|[[Magic Bubble]] (hidden)
+Preview_245.png|[[Shrew Mouse]] (hidden)
+Preview_014.png|[[Hard Mission]] (unlisted)
+Preview_022.png|[[Aviator]] (unlisted)
+Preview_030.png|[[Craps]] (unlisted)
+Preview_066.png|[[Puzzle Blocks]] (unlisted)
+Preview_070.png|[[Roulette]] (unlisted)
+Preview_076.png|[[Sudoku]] (unlisted)
+Preview_086.png|[[Bubbles]] (unlisted)
+Preview_098.png|[[Icarian]] (unlisted)
+Preview_103.png|[[Oldmaid]] (unlisted)
+Preview_123.png|[[Sunken Ship]] (unlisted)
+Preview_125.png|[[The Hacker]] (unlisted)
+Preview_129.png|[[Mahjong]] (unlisted)
+Preview_133.png|[[Vangvard]] (unlisted)
+Preview_144.png|[[Blocks World]] (unlisted)
+Preview_152.png|[[Crazy Eightes]] (unlisted)
+Preview_160.png|[[Falling Blocks]] (unlisted)
+Preview_176.png|[[Jumping Kid (record 176)|Jumping Kid]] (unlisted)
+</gallery>
+
 == Menu ==
 === Single-game products ===
 {{main|Single-game product configurations}}
-Settings for five one-game versions of the menu, never selected.
+Settings for five one-game versions of the menu, never selected. They claim 888,888 or 999,999
+games and would fill every entry after the first with a random repeat.
 
 === Unused menu states ===
 The menu's state machine has five sub-states, but only sub-state 0 (the game menu) is used:

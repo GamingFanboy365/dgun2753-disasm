@@ -11,8 +11,10 @@
 }}
 '''Oldmaid''' (shown in the menu's name table as "OLDMAID") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 103, and it is not in any of the menu's game lists, so it cannot be selected.
 
-== Description ==
-Old Maid for four players. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+== Unused menu preview ==
+[[File:Preview_103.png|frame|left|The preview picture the menu has for this game]]
+The menu keeps a 64×64 preview picture for every launch record, and shows the one for the game under the cursor. This game is never on a menu page, so its picture is never shown. It was viewed by patching the menu's game list in an emulator. See [[Unused content#Unused preview pictures]].
+{{clear}}
 
 == Background ==
 The BootlegGames Wiki lists ''Old Maid (VT03)'' in the ''Techno Source casual games'' section of its page on [[Nice Code Software]]'s casino and casual games.<ref name="bgw">[https://bootleggames.fandom.com/wiki/Nice_Code_Software/Casino_and_casual_games#Old_Maid_(VT03) Nice Code Software/Casino and casual games], BootlegGames Wiki (text CC BY-SA 3.0).</ref>

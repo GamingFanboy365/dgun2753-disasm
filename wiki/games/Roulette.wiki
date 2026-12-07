@@ -11,8 +11,10 @@
 }}
 '''Roulette''' (shown in the menu's name table as "ROULETTE") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 70, and it is not in any of the menu's game lists, so it cannot be selected.
 
-== Description ==
-Roulette on a casino table layout. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+== Unused menu preview ==
+[[File:Preview_070.png|frame|left|The preview picture the menu has for this game]]
+The menu keeps a 64×64 preview picture for every launch record, and shows the one for the game under the cursor. This game is never on a menu page, so its picture is never shown. It was viewed by patching the menu's game list in an emulator. See [[Unused content#Unused preview pictures]].
+{{clear}}
 
 == Background ==
 The BootlegGames Wiki lists ''Roulette (VT32)'' in the ''Techno Source casino games'' section of its page on [[Nice Code Software]]'s casino and casual games.<ref name="bgw">[https://bootleggames.fandom.com/wiki/Nice_Code_Software/Casino_and_casual_games#Roulette_(VT32) Nice Code Software/Casino and casual games], BootlegGames Wiki (text CC BY-SA 3.0).</ref>

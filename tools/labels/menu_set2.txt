@@ -21,7 +21,7 @@ F40D NmiVramDma ; Queued VRAM transfer: DMA page $31 to PPU address ($32,$33) th
 F48E NmiVramDma2
 F4C0 NmiVramDma3
 C80F RequestState ; A = next mode, X = next sub-state; the current state handler exits.
-C81E TickTimer
+C81E NextRandom ; Step the 16-bit LFSR in $0120-$0121: bit 1 of each byte XORed, rotated in at the top.
 C839 InitApuPpu ; Silence the APU, reset the pads and the PPU, wait for the PPU to warm up.
 C85B InitPpuShadows ; Zero the PPU shadow registers $00-$07 and set the VT video mode.
 C877 ReturnStub
@@ -128,6 +128,51 @@ E94C UploadPreviewPicture
 006A =ScreenIndex
 0111 =ProductIndex ; 0 = 220-in-1; 1-5 = single-game products (never set)
 03BA =CursorRow
-03BC =PageNumber
+03BC =RowGameIndex ; list index of the game on each row (low byte; $FF = empty row)
 03D5 =ProductConfig
 6001 =VolumeLevel
+0120 =RandomSeed ; 16-bit LFSR state ($0120-$0121), see NextRandom
+0354 =ListTotal ; 32-bit number of entries the menu claims (220; 888,888 or 999,999 in products 1-5)
+0358 =RowsPerPage
+035C =GameListPtr
+0362 =RealGameLimit ; entries from here on are random picks
+0370 =EntryNumber ; 32-bit number printed before each name
+009E =RowGameIndexHi
+
+# --- added: jump table, maths, game list builder ---
+C800 WaitFrames ; Jump table entry: wait Y frames.
+C803 HideUnusedSprites ; Jump table entry (JMP $CC05): hide the sprites from slot $0083 on.
+C806 Multiply16x32 ; Jump table entry (JMP $D2B9): $0116-$0119 = $0124-$0127 x $0128-$0129.
+C809 DivideByShift ; Jump table entry (JMP $D30C): (probably) a 24-bit division by $0129-$012A.
+C80C SplitDecimal ; Jump table entry (JMP $D246): split $0129-$012A into thousands, hundreds,\ntens and units by repeated subtraction.
+C812 EmptyStub1 ; Jump table entries $C812/$C815/$C818 each jump to an RTS.
+C81B Random ; Jump table entry for NextRandom.
+C9D5 MapScreenData ; Map the screen's data bank at $8000 (bank $38 when the screen has none).
+CA3B Copy1KToRam ; Copy 1 KiB from ($3A) to $0400-$07FF.
+CB64 MirrorBackdropColour ; Copy palette entry 0 into the mirrored backdrop slots.
+CBB0 WaitPaletteUpload ; Set NmiFlags bit 6 and wait until the NMI has done the upload.
+CBBD EmptyStub2 ; Just an RTS.
+CE09 LoadObjectList ; Load sprite objects from the list at ($54) into $0170-$0177.
+CE51 UpdateMenuObjects ; Animate the menu's sprite objects (cursor, mascot).
+CECB GetObjectFrame ; ($46) = frame pointer for object X.
+D19C QueueNameTableUpload ; Queue a DMA of page $04 to name table $2000 (or $2400 if $0065 is set).
+D23C DisableNmi
+D456 Divide32 ; $0124-$0127 / $0128-$012B: quotient in $0124-$0127, remainder in $012C-$012F.
+D4CC Multiply32 ; $0124-$0127 x $0128-$012B = 64-bit product in $012C-$0133.
+D7AD ClearZp80 ; Clear $80-$8E.
+D9BA RestartCursorSound ; Stop sound A and play the cursor sound again.
+D9C6 EmptyStub3 ; Just an RTS.
+DEA4 PlaceCursor ; Put the cursor sprite next to the first row of the list.
+DF60 NextListEntry ; Add 1 to the entry number ($0370-$0373), move down a row and clear the text buffer.
+DFA5 BeginListPage ; Mark every row empty ($FF) and move the text position to the top of the list.
+DFC8 GetRowsOnPage ; $03B8 = rows on this page: $0368 on the last page, otherwise $0358 (8).
+E05E FormatEntryNumber ; Write the entry number ($0370-$0373) as up to 9 decimal digits, no leading zeros.
+E139 CountGameList ; $0369-$036A = number of 4-byte entries in the game list ($035C).
+E17D CountSecondList ; $036B = number of 2-byte entries in the list at ($0360).
+E1A6 PickRandomGame ; Pick a random list index below the list length that is not already on\nthe page.  With a one-game list it can never succeed once the first row is filled.
+E1D2 AppendDot ; Put a "." after the entry number.
+E1E2 AppendGameName ; Fill a row: entries below the real-game limit ($0362-$0363) use the next\ngame in the list; entries past it get PickRandomGame.  Then copy up to 20 letters of\nthe name into the text buffer.
+E5E6 PlayPageSound ; (probably) Sound for an input in GameMenuInput (calls RestartCursorSound).
+E7B0 DrawTextRecord ; Read a 5-byte header (row, column, colour, ...) at ($4E) and draw the text after it.
+E7E8 DrawTextRecord2 ; (probably) The same with a different header layout.
+E915 UploadPictureInNmi ; Run the preview-picture upload ($E6F6) as a deferred NMI job and wait for it.
