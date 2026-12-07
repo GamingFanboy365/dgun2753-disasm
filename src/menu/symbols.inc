@@ -1,6 +1,30 @@
 ; RAM variables and hardware registers used by the menu.
 ; Generated from tools/labels/menu_set1.txt by gen_menu_asm.py.
 
+PpuCtrlShadow            = $0000
+PpuMaskShadow            = $0001
+VideoModeShadow          = $0002    ; written to $2010 each NMI
+ScrollX                  = $0003
+ScrollY                  = $0004
+NmiFlags                 = $0005    ; bit 7 queued VRAM DMA, bit 6 second DMA type
+FrameCounter             = $0006
+Bank8000                 = $0008    ; shadow of $4107, restored at the end of NMI
+Pad1                     = $000E
+Pad2                     = $000F
+NextMode                 = $0017
+NextSubState             = $0018
+FrameDone                = $001B    ; set by the state loop after its per-frame work, cleared by NMI
+DeferredJob              = $001C
+DeferredJobPtr           = $0024
+Mode                     = $0060
+SubState                 = $0061
+StateExit                = $0062
+PadPrevious              = $0068
+ScreenIndex              = $006A
+ProductIndex             = $0111    ; 0 = 220-in-1; 1-5 = single-game products (never set)
+CursorRow                = $03BA
+PageNumber               = $03BC
+ProductConfig            = $03D5
 PPUCTRL                  = $2000
 PPUMASK                  = $2001
 PPUSTATUS                = $2002
@@ -56,4 +80,5 @@ VT32_SPI_4141            = $4141
 VT32_SPI_4142            = $4142
 VT32_4147                = $4147
 VT32_4149                = $4149
+VolumeLevel              = $6001
 MMC3_MIRROR              = $A000

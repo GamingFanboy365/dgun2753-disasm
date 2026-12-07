@@ -468,15 +468,15 @@ loc_C3ED:
     TAX                                 ; $C3ED
     TXA                                 ; $C3EE
     LDY #$5E                            ; $C3EF
-    AND ($00,X)                         ; $C3F1
-    LDA $01                             ; $C3F3
-    AND $03,X                           ; $C3F5
+    AND (PpuCtrlShadow,X)               ; $C3F1
+    LDA PpuMaskShadow                   ; $C3F3
+    AND ScrollX,X                       ; $C3F5
     SBC ($0D),Y                         ; $C3F7
-    SBC ($0E,X)                         ; $C3F9
-    SBC ($0F,X)                         ; $C3FB
+    SBC (Pad1,X)                        ; $C3F9
+    SBC (Pad2,X)                        ; $C3FB
     SBC ($10,X)                         ; $C3FD
     SBC ($11,X)                         ; $C3FF
-    SBC ($05,X)                         ; $C401
+    SBC (NmiFlags,X)                    ; $C401
     INC $3567,X                         ; $C403
     .byte $BB                      ; undocumented 1-byte NOP
     TAY                                 ; $C407
@@ -829,7 +829,8 @@ sub_C803:
     JMP loc_D30C                        ; $C809
     JMP loc_D246                        ; $C80C
 
-sub_C80F:
+; A = next mode, X = next sub-state; the current state handler exits.
+RequestState:
     JMP loc_D43F                        ; $C80F
 
 sub_C812:
@@ -838,9 +839,9 @@ sub_C812:
     JMP loc_D44A                        ; $C818
 
 sub_C81B:
-    JMP sub_C81E                        ; $C81B
+    JMP TickTimer                       ; $C81B
 
-sub_C81E:
+TickTimer:
     LDA $0120                           ; $C81E
     AND #$02                            ; $C821
     STA $0122                           ; $C823
@@ -856,41 +857,44 @@ loc_C832:
     ROR $0121                           ; $C835
     RTS                                 ; $C838
 
-sub_C839:
+; Silence the APU, reset the pads and the PPU, wait for the PPU to warm up.
+InitApuPpu:
     LDA #$00                            ; $C839
     STA PPUCTRL                         ; $C83B
     STA PPUMASK                         ; $C83E
     STA JOY1                            ; $C841
     STA APU_STATUS                      ; $C844
-    JSR sub_C8D4                        ; $C847
-    JSR sub_D1E6                        ; $C84A
-    JSR sub_D1E6                        ; $C84D
+    JSR ClearRam                        ; $C847
+    JSR WaitVblank                      ; $C84A
+    JSR WaitVblank                      ; $C84D
     LDA #$C0                            ; $C850
     STA JOY2                            ; $C852
     LDA #$0F                            ; $C855
     STA $0120                           ; $C857
     RTS                                 ; $C85A
 
-sub_C85B:
+; Zero the PPU shadow registers $00-$07 and set the VT video mode.
+InitPpuShadows:
     LDA #$10                            ; $C85B
-    STA $00                             ; $C85D
+    STA PpuCtrlShadow                   ; $C85D
     LDA #$06                            ; $C85F
-    STA $01                             ; $C861
+    STA PpuMaskShadow                   ; $C861
     LDA #$86                            ; $C863
     STA VT_VIDEO_MODE                   ; $C865
-    STA $02                             ; $C868
+    STA VideoModeShadow                 ; $C868
     LDA #$00                            ; $C86A
-    STA $03                             ; $C86C
-    STA $04                             ; $C86E
-    STA $05                             ; $C870
-    STA $06                             ; $C872
+    STA ScrollX                         ; $C86C
+    STA ScrollY                         ; $C86E
+    STA NmiFlags                        ; $C870
+    STA FrameCounter                    ; $C872
     STA $07                             ; $C874
     RTS                                 ; $C876
 
-sub_C877:
+ReturnStub:
     RTS                                 ; $C877
 
-; Read both pads into $0E (pad 1) and $0F (pad 2).
+; Read both pads into Pad1 ($0E) and Pad2 ($0F).
+; Bits: A $80, B $40, Select $20, Start $10, Up $08, Down $04, Left $02, Right $01.
 ReadJoypads:
     LDA #$01                            ; $C878
     STA JOY1                            ; $C87A
@@ -906,7 +910,7 @@ loc_C886:
     LSR A                               ; $C88C
 
 loc_C88D:
-    ROL $0E                             ; $C88D
+    ROL Pad1                            ; $C88D
     DEX                                 ; $C88F
     BNE loc_C886                        ; $C890
     LDX #$08                            ; $C892
@@ -919,7 +923,7 @@ loc_C896:
     LSR A                               ; $C89C
 
 loc_C89D:
-    ROL $0F                             ; $C89D
+    ROL Pad2                            ; $C89D
     DEX                                 ; $C89F
     BNE loc_C896                        ; $C8A0
     RTS                                 ; $C8A2
@@ -963,12 +967,12 @@ loc_C8CB:
     PLA                                 ; $C8D2
     RTS                                 ; $C8D3
 
-sub_C8D4:
+ClearRam:
     LDY #$00                            ; $C8D4
     LDA #$00                            ; $C8D6
 
 loc_C8D8:
-    STA a:$0000,Y                       ; $C8D8
+    STA a:PpuCtrlShadow,Y               ; $C8D8
     STA $0300,Y                         ; $C8DB
     STA $0500,Y                         ; $C8DE
     STA $0600,Y                         ; $C8E1
@@ -977,55 +981,58 @@ loc_C8D8:
     BNE loc_C8D8                        ; $C8E8
     RTS                                 ; $C8EA
 
-sub_C8EB:
+; Build screen $006A: banks, palettes, name tables, sprites, scanline split.
+LoadScreen:
     LDA #$00                            ; $C8EB
     STA PPUMASK                         ; $C8ED
     STA PPUSCROLL                       ; $C8F0
     STA PPUSCROLL                       ; $C8F3
-    JSR sub_C98F                        ; $C8F6
+    JSR ReadScreenBanks                 ; $C8F6
     LDA a:$0063                         ; $C8F9
-    STA $08                             ; $C8FC
+    STA Bank8000                        ; $C8FC
     STA VT_PRG_8000                     ; $C8FE
-    JSR sub_CA64                        ; $C901
+    JSR LoadBgPalettes                  ; $C901
     LDA a:$0064                         ; $C904
-    STA $08                             ; $C907
+    STA Bank8000                        ; $C907
     STA VT_PRG_8000                     ; $C909
-    JSR sub_CAE4                        ; $C90C
+    JSR LoadSpritePalettes              ; $C90C
     JSR sub_CBB0                        ; $C90F
-    JSR sub_C95D                        ; $C912
+    JSR ReadScreenHeader                ; $C912
     LDY #$0E                            ; $C915
     LDA ($34),Y                         ; $C917
     BEQ loc_C92B                        ; $C919
     LDA $0A                             ; $C91B
-    STA $08                             ; $C91D
+    STA Bank8000                        ; $C91D
     STA VT_PRG_8000                     ; $C91F
-    JSR sub_D366                        ; $C922
-    JSR sub_D3B1                        ; $C925
+    JSR DrawScreenText                  ; $C922
+    JSR RunScreenScript                 ; $C925
     JMP loc_C938                        ; $C928
 
 loc_C92B:
     LDA $0A                             ; $C92B
-    STA $08                             ; $C92D
+    STA Bank8000                        ; $C92D
     STA VT_PRG_8000                     ; $C92F
-    JSR sub_CA1A                        ; $C932
+    JSR CopyNameTable                   ; $C932
     JSR sub_CA3B                        ; $C935
 
 loc_C938:
     JSR sub_C9D5                        ; $C938
-    LDA $01                             ; $C93B
+    LDA PpuMaskShadow                   ; $C93B
     AND #$E7                            ; $C93D
-    STA $01                             ; $C93F
+    STA PpuMaskShadow                   ; $C93F
     STA PPUMASK                         ; $C941
     RTS                                 ; $C944
 
-sub_C945:
+; $8000 = bank $38 (ROM $70000), the menu's tables.
+MapMenuBank:
     LDA #$38                            ; $C945
-    STA $08                             ; $C947
+    STA Bank8000                        ; $C947
     STA VT_PRG_8000                     ; $C949
     RTS                                 ; $C94C
 
-sub_C94D:
-    LDA a:$006A                         ; $C94D
+; ($34) = ScreenTable[$006A].
+GetScreenDescriptor:
+    LDA a:ScreenIndex                   ; $C94D
     ASL A                               ; $C950
     TAY                                 ; $C951
     LDA $8002,Y                         ; $C952
@@ -1034,9 +1041,9 @@ sub_C94D:
     STA $35                             ; $C95A
     RTS                                 ; $C95C
 
-sub_C95D:
-    JSR sub_C945                        ; $C95D
-    JSR sub_C94D                        ; $C960
+ReadScreenHeader:
+    JSR MapMenuBank                     ; $C95D
+    JSR GetScreenDescriptor             ; $C960
     LDY #$04                            ; $C963
     LDA ($34),Y                         ; $C965
     STA $3A                             ; $C967
@@ -1063,9 +1070,9 @@ sub_C95D:
     STA $0A                             ; $C98C
     RTS                                 ; $C98E
 
-sub_C98F:
-    JSR sub_C945                        ; $C98F
-    JSR sub_C94D                        ; $C992
+ReadScreenBanks:
+    JSR MapMenuBank                     ; $C98F
+    JSR GetScreenDescriptor             ; $C992
     LDY #$00                            ; $C995
     LDA ($34),Y                         ; $C997
     STA $3A                             ; $C999
@@ -1096,7 +1103,7 @@ sub_C98F:
     STA a:$0064                         ; $C9C5
     RTS                                 ; $C9C8
 
-sub_C9C9:
+ClearScanlineSplit:
     LDA #$00                            ; $C9C9
     TAX                                 ; $C9CB
 
@@ -1108,25 +1115,25 @@ loc_C9CC:
     RTS                                 ; $C9D4
 
 sub_C9D5:
-    JSR sub_C98F                        ; $C9D5
+    JSR ReadScreenBanks                 ; $C9D5
     LDA $3B                             ; $C9D8
     CMP #$FF                            ; $C9DA
     BNE loc_C9EF                        ; $C9DC
     LDA #$38                            ; $C9DE
-    STA $08                             ; $C9E0
+    STA Bank8000                        ; $C9E0
     STA VT_PRG_8000                     ; $C9E2
     LDA #$00                            ; $C9E5
     STA $3A                             ; $C9E7
     LDA #$80                            ; $C9E9
     STA $3B                             ; $C9EB
-    BNE sub_C9F7                        ; $C9ED
+    BNE SetScanlineSplit                ; $C9ED
 
 loc_C9EF:
     LDA a:$0063                         ; $C9EF
-    STA $08                             ; $C9F2
+    STA Bank8000                        ; $C9F2
     STA VT_PRG_8000                     ; $C9F4
 
-sub_C9F7:
+SetScanlineSplit:
     LDY #$FF                            ; $C9F7
     LDX #$FF                            ; $C9F9
 
@@ -1138,7 +1145,7 @@ loc_C9FB:
     BNE loc_C9FB                        ; $CA02
     RTS                                 ; $CA04
 
-sub_CA05:
+SetPpuAddress:
     LDA a:$0065                         ; $CA05
     BNE loc_CA0F                        ; $CA08
     LDA #$20                            ; $CA0A
@@ -1153,12 +1160,12 @@ loc_CA11:
     STA PPUADDR                         ; $CA16
     RTS                                 ; $CA19
 
-sub_CA1A:
+CopyNameTable:
     LDA $3A                             ; $CA1A
     PHA                                 ; $CA1C
     LDA $3B                             ; $CA1D
     PHA                                 ; $CA1F
-    JSR sub_CA05                        ; $CA20
+    JSR SetPpuAddress                   ; $CA20
     LDY #$00                            ; $CA23
     LDX #$04                            ; $CA25
 
@@ -1207,7 +1214,7 @@ loc_CA5B:
     BNE loc_CA5B                        ; $CA61
     RTS                                 ; $CA63
 
-sub_CA64:
+LoadBgPalettes:
     LDA $36                             ; $CA64
     PHA                                 ; $CA66
     LDA $37                             ; $CA67
@@ -1291,7 +1298,7 @@ loc_CADA:
     STA $36                             ; $CAE1
     RTS                                 ; $CAE3
 
-sub_CAE4:
+LoadSpritePalettes:
     LDA $38                             ; $CAE4
     PHA                                 ; $CAE6
     LDA $39                             ; $CAE7
@@ -1388,37 +1395,37 @@ sub_CB64:
     STA $0498,X                         ; $CB7E
     STA $049C,X                         ; $CB81
     RTS                                 ; $CB84
-    JSR sub_C98F                        ; $CB85
+    JSR ReadScreenBanks                 ; $CB85
     JSR sub_CBBD                        ; $CB88
     LDY #$05                            ; $CB8B
     JSR sub_C800                        ; $CB8D
     LDA a:$0063                         ; $CB90
-    STA $08                             ; $CB93
+    STA Bank8000                        ; $CB93
     STA VT_PRG_8000                     ; $CB95
-    JSR sub_CA64                        ; $CB98
+    JSR LoadBgPalettes                  ; $CB98
     LDA a:$0064                         ; $CB9B
-    STA $08                             ; $CB9E
+    STA Bank8000                        ; $CB9E
     STA VT_PRG_8000                     ; $CBA0
-    JSR sub_CAE4                        ; $CBA3
+    JSR LoadSpritePalettes              ; $CBA3
     JSR sub_CBB0                        ; $CBA6
-    JSR sub_D216                        ; $CBA9
-    JSR sub_D224                        ; $CBAC
+    JSR SpritesOn                       ; $CBA9
+    JSR BackgroundOn                    ; $CBAC
     RTS                                 ; $CBAF
 
 sub_CBB0:
     LDA #$40                            ; $CBB0
-    ORA $05                             ; $CBB2
-    STA $05                             ; $CBB4
+    ORA NmiFlags                        ; $CBB2
+    STA NmiFlags                        ; $CBB4
 
 loc_CBB6:
-    LDA $05                             ; $CBB6
+    LDA NmiFlags                        ; $CBB6
     AND #$40                            ; $CBB8
     BNE loc_CBB6                        ; $CBBA
     RTS                                 ; $CBBC
 
 sub_CBBD:
     RTS                                 ; $CBBD
-    JSR sub_C98F                        ; $CBBE
+    JSR ReadScreenBanks                 ; $CBBE
     CLC                                 ; $CBC1
     LDA $36                             ; $CBC2
     ADC #$00                            ; $CBC4
@@ -1439,16 +1446,16 @@ sub_CBBD:
     LDY #$05                            ; $CBE3
     JSR sub_C800                        ; $CBE5
     LDA a:$0063                         ; $CBE8
-    STA $08                             ; $CBEB
+    STA Bank8000                        ; $CBEB
     STA VT_PRG_8000                     ; $CBED
-    JSR sub_CA64                        ; $CBF0
+    JSR LoadBgPalettes                  ; $CBF0
     LDA a:$0064                         ; $CBF3
-    STA $08                             ; $CBF6
+    STA Bank8000                        ; $CBF6
     STA VT_PRG_8000                     ; $CBF8
-    JSR sub_CAE4                        ; $CBFB
+    JSR LoadSpritePalettes              ; $CBFB
     LDA #$40                            ; $CBFE
-    ORA $05                             ; $CC00
-    STA $05                             ; $CC02
+    ORA NmiFlags                        ; $CC00
+    STA NmiFlags                        ; $CC02
     RTS                                 ; $CC04
 
 loc_CC05:
@@ -1458,12 +1465,12 @@ loc_CC05:
     ASL A                               ; $CC0C
     ASL A                               ; $CC0D
     TAY                                 ; $CC0E
-    JSR sub_CC25                        ; $CC0F
+    JSR HideAllSprites                  ; $CC0F
 
 loc_CC12:
     RTS                                 ; $CC12
 
-sub_CC13:
+ResetSpriteState:
     LDX #$00                            ; $CC13
 
 loc_CC15:
@@ -1477,7 +1484,7 @@ loc_CC15:
     BCC loc_CC15                        ; $CC21
     LDY #$00                            ; $CC23
 
-sub_CC25:
+HideAllSprites:
     LDA #$F0                            ; $CC25
 
 loc_CC27:
@@ -1489,15 +1496,15 @@ loc_CC27:
     BNE loc_CC27                        ; $CC2E
     RTS                                 ; $CC30
 
-sub_CC31:
+UpdateSprites:
     LDX #$00                            ; $CC31
     STX a:$0083                         ; $CC33
 
 loc_CC36:
     LDA #$38                            ; $CC36
-    STA $08                             ; $CC38
+    STA Bank8000                        ; $CC38
     STA VT_PRG_8000                     ; $CC3A
-    JSR sub_CC4D                        ; $CC3D
+    JSR AnimateSprites                  ; $CC3D
     TXA                                 ; $CC40
     CLC                                 ; $CC41
     ADC #$08                            ; $CC42
@@ -1507,7 +1514,7 @@ loc_CC36:
     JSR sub_C803                        ; $CC49
     RTS                                 ; $CC4C
 
-sub_CC4D:
+AnimateSprites:
     LDA $0170,X                         ; $CC4D
     CMP #$FF                            ; $CC50
     BNE loc_CC57                        ; $CC52
@@ -1527,7 +1534,7 @@ loc_CC57:
     STA a:$008D                         ; $CC75
     LDA $0176,X                         ; $CC78
     SEC                                 ; $CC7B
-    SBC $03                             ; $CC7C
+    SBC ScrollX                         ; $CC7C
     STA a:$008E                         ; $CC7E
     LDA $0177,X                         ; $CC81
     SBC $1A                             ; $CC84
@@ -1567,7 +1574,7 @@ loc_CC57:
     ADC #$38                            ; $CCC2
     STA $16                             ; $CCC4
     LDA $16                             ; $CCC6
-    STA $08                             ; $CCC8
+    STA Bank8000                        ; $CCC8
     STA VT_PRG_8000                     ; $CCCA
     LDA a:$008B                         ; $CCCD
     ASL A                               ; $CCD0
@@ -1585,7 +1592,7 @@ loc_CC57:
     ADC #$38                            ; $CCE1
     STA $16                             ; $CCE3
     LDA $16                             ; $CCE5
-    STA $08                             ; $CCE7
+    STA Bank8000                        ; $CCE7
     STA VT_PRG_8000                     ; $CCE9
     LDY #$02                            ; $CCEC
     LDA ($42),Y                         ; $CCEE
@@ -1601,16 +1608,16 @@ loc_CC57:
     JMP loc_CD0D                        ; $CD01
 
 loc_CD04:
-    JSR sub_CD0E                        ; $CD04
+    JSR DrawMetaSprite                  ; $CD04
     JMP loc_CD0D                        ; $CD07
 
 loc_CD0A:
-    JSR sub_CD8B                        ; $CD0A
+    JSR DrawMetaSpriteFlipped           ; $CD0A
 
 loc_CD0D:
     RTS                                 ; $CD0D
 
-sub_CD0E:
+DrawMetaSprite:
     INY                                 ; $CD0E
     LDA ($42),Y                         ; $CD0F
     STA a:$0088                         ; $CD11
@@ -1669,12 +1676,12 @@ loc_CD80:
     TAY                                 ; $CD81
     DEC a:$0084                         ; $CD82
     BEQ loc_CD8A                        ; $CD85
-    JMP sub_CD0E                        ; $CD87
+    JMP DrawMetaSprite                  ; $CD87
 
 loc_CD8A:
     RTS                                 ; $CD8A
 
-sub_CD8B:
+DrawMetaSpriteFlipped:
     INY                                 ; $CD8B
     LDA ($42),Y                         ; $CD8C
     STA a:$0088                         ; $CD8E
@@ -1734,7 +1741,7 @@ loc_CE01:
     PLA                                 ; $CE01
     TAY                                 ; $CE02
     DEC a:$0084                         ; $CE03
-    BNE sub_CD8B                        ; $CE06
+    BNE DrawMetaSpriteFlipped           ; $CE06
     RTS                                 ; $CE08
 
 sub_CE09:
@@ -1782,7 +1789,7 @@ loc_CE50:
 
 sub_CE51:
     LDA #$38                            ; $CE51
-    STA $08                             ; $CE53
+    STA Bank8000                        ; $CE53
     STA VT_PRG_8000                     ; $CE55
     LDA $0170,X                         ; $CE58
     CMP #$FF                            ; $CE5B
@@ -1817,7 +1824,7 @@ sub_CE51:
     ADC #$38                            ; $CE8C
     STA $16                             ; $CE8E
     LDA $16                             ; $CE90
-    STA $08                             ; $CE92
+    STA Bank8000                        ; $CE92
     STA VT_PRG_8000                     ; $CE94
     JSR sub_CECB                        ; $CE97
     INY                                 ; $CE9A
@@ -1857,7 +1864,7 @@ sub_CECB:
     STA $47                             ; $CED8
     RTS                                 ; $CEDA
 
-sub_CEDB:
+ResetSelectors:
     LDX #$00                            ; $CEDB
 
 loc_CEDD:
@@ -1872,46 +1879,47 @@ loc_CEDD:
     BCC loc_CEDD                        ; $CEF0
     RTS                                 ; $CEF2
 
-sub_CEF3:
-    JSR sub_D21D                        ; $CEF3
-    JSR sub_D22B                        ; $CEF6
-    JSR sub_CC13                        ; $CEF9
-    LDA $17                             ; $CEFC
-    STA a:$0060                         ; $CEFE
-    LDA $18                             ; $CF01
-    STA a:$0061                         ; $CF03
+; Copy NextMode/NextSubState ($17,$18) to the state variables.
+EnterNextState:
+    JSR SpritesOff                      ; $CEF3
+    JSR BackgroundOff                   ; $CEF6
+    JSR ResetSpriteState                ; $CEF9
+    LDA NextMode                        ; $CEFC
+    STA a:Mode                          ; $CEFE
+    LDA NextSubState                    ; $CF01
+    STA a:SubState                      ; $CF03
     RTS                                 ; $CF06
 
-sub_CF07:
+ResetScreenState:
     JSR sub_D23C                        ; $CF07
-    JSR sub_D21D                        ; $CF0A
-    JSR sub_D22B                        ; $CF0D
-    JSR sub_C9C9                        ; $CF10
-    JSR sub_CEDB                        ; $CF13
+    JSR SpritesOff                      ; $CF0A
+    JSR BackgroundOff                   ; $CF0D
+    JSR ClearScanlineSplit              ; $CF10
+    JSR ResetSelectors                  ; $CF13
     LDA #$00                            ; $CF16
-    STA a:$0062                         ; $CF18
-    STA $05                             ; $CF1B
+    STA a:StateExit                     ; $CF18
+    STA NmiFlags                        ; $CF1B
     STA $1A                             ; $CF1D
     STA a:$0096                         ; $CF1F
     STA $0C                             ; $CF22
-    STA $03                             ; $CF24
-    STA $04                             ; $CF26
+    STA ScrollX                         ; $CF24
+    STA ScrollY                         ; $CF26
     STA a:$006C                         ; $CF28
     STA a:$0082                         ; $CF2B
-    STA $1C                             ; $CF2E
-    LDA $00                             ; $CF30
+    STA DeferredJob                     ; $CF2E
+    LDA PpuCtrlShadow                   ; $CF30
     AND #$FC                            ; $CF32
-    STA $00                             ; $CF34
+    STA PpuCtrlShadow                   ; $CF34
     RTS                                 ; $CF36
 
-sub_CF37:
-    JSR sub_D1E6                        ; $CF37
-    JSR sub_D1E6                        ; $CF3A
-    JSR sub_D1E6                        ; $CF3D
-    JSR sub_D1E6                        ; $CF40
-    JSR sub_D1E6                        ; $CF43
-    JSR sub_D216                        ; $CF46
-    JSR sub_D224                        ; $CF49
+ScreenOn:
+    JSR WaitVblank                      ; $CF37
+    JSR WaitVblank                      ; $CF3A
+    JSR WaitVblank                      ; $CF3D
+    JSR WaitVblank                      ; $CF40
+    JSR WaitVblank                      ; $CF43
+    JSR SpritesOn                       ; $CF46
+    JSR BackgroundOn                    ; $CF49
     LDA VT32_4147                       ; $CF4C
     AND #$40                            ; $CF4F
     BEQ loc_CF58                        ; $CF51
@@ -1919,7 +1927,7 @@ sub_CF37:
     STA VT32_4147                       ; $CF55
 
 loc_CF58:
-    JSR sub_D1E6                        ; $CF58
+    JSR WaitVblank                      ; $CF58
     LDA #$E0                            ; $CF5B
     STA VT32_4149                       ; $CF5D
     LDA #$01                            ; $CF60
@@ -1927,14 +1935,15 @@ loc_CF58:
     STA $0C                             ; $CF65
     RTS                                 ; $CF67
 
-sub_CF68:
-    LDA a:$0062                         ; $CF68
+; Used only by the unused states 2 and 3.
+UpdateSelectorScreen:
+    LDA a:StateExit                     ; $CF68
     BEQ loc_CF70                        ; $CF6B
     JMP loc_D025                        ; $CF6D
 
 loc_CF70:
     LDA #$38                            ; $CF70
-    STA $08                             ; $CF72
+    STA Bank8000                        ; $CF72
     STA VT_PRG_8000                     ; $CF74
     LDA a:$0098                         ; $CF77
     ASL A                               ; $CF7A
@@ -1948,7 +1957,7 @@ loc_CF70:
 
 loc_CF8B:
     LDA #$38                            ; $CF8B
-    STA $08                             ; $CF8D
+    STA Bank8000                        ; $CF8D
     STA VT_PRG_8000                     ; $CF8F
     LDA $0100,X                         ; $CF92
     CMP #$FF                            ; $CF95
@@ -1992,7 +2001,7 @@ loc_CFE5:
     JSR sub_D0AE                        ; $CFE5
 
 loc_CFE8:
-    LDA $05                             ; $CFE8
+    LDA NmiFlags                        ; $CFE8
     BNE loc_D015                        ; $CFEA
     LDA a:$006C                         ; $CFEC
     BNE loc_D015                        ; $CFEF
@@ -2001,12 +2010,12 @@ loc_CFE8:
     BEQ loc_D005                        ; $CFF7
     STA a:$0065                         ; $CFF9
     LDA a:$006B                         ; $CFFC
-    STA a:$006A                         ; $CFFF
+    STA a:ScreenIndex                   ; $CFFF
     INC a:$006C                         ; $D002
 
 loc_D005:
     LDA $16                             ; $D005
-    STA $08                             ; $D007
+    STA Bank8000                        ; $D007
     STA VT_PRG_8000                     ; $D009
     JSR sub_D0C6                        ; $D00C
     JSR sub_D10E                        ; $D00F
@@ -2035,7 +2044,7 @@ loc_D025:
     PHA                                 ; $D033
     LDA $3B                             ; $D034
     PHA                                 ; $D036
-    JSR sub_C94D                        ; $D037
+    JSR GetScreenDescriptor             ; $D037
     LDY #$00                            ; $D03A
     LDA ($34),Y                         ; $D03C
     STA $3A                             ; $D03E
@@ -2054,11 +2063,11 @@ loc_D025:
     STA a:$0063                         ; $D056
     LDA a:$0063                         ; $D059
     STA VT_PRG_8000                     ; $D05C
-    JSR sub_C9F7                        ; $D05F
-    LDA $00                             ; $D062
+    JSR SetScanlineSplit                ; $D05F
+    LDA PpuCtrlShadow                   ; $D062
     AND #$FC                            ; $D064
     ORA a:$0065                         ; $D066
-    STA $00                             ; $D069
+    STA PpuCtrlShadow                   ; $D069
     LDA #$00                            ; $D06B
     STA a:$006C                         ; $D06D
     PLA                                 ; $D070
@@ -2283,11 +2292,11 @@ loc_D1AE:
     LDA #$04                            ; $D1B0
     STA $31                             ; $D1B2
     LDA #$80                            ; $D1B4
-    ORA $05                             ; $D1B6
-    STA $05                             ; $D1B8
+    ORA NmiFlags                        ; $D1B6
+    STA NmiFlags                        ; $D1B8
     RTS                                 ; $D1BA
 
-sub_D1BB:
+SilenceApu:
     LDA #$00                            ; $D1BB
     STA APU_STATUS                      ; $D1BD
     RTS                                 ; $D1C0
@@ -2308,8 +2317,8 @@ sub_D1BB:
     INC $0C                             ; $D1E3
     RTS                                 ; $D1E5
 
-sub_D1E6:
-    LDA $00                             ; $D1E6
+WaitVblank:
+    LDA PpuCtrlShadow                   ; $D1E6
     BMI loc_D1F5                        ; $D1E8
 
 loc_D1EA:
@@ -2322,11 +2331,11 @@ loc_D1EF:
     RTS                                 ; $D1F4
 
 loc_D1F5:
-    LDA $06                             ; $D1F5
+    LDA FrameCounter                    ; $D1F5
 
 loc_D1F7:
     INC $10                             ; $D1F7
-    CMP $06                             ; $D1F9
+    CMP FrameCounter                    ; $D1F9
     BEQ loc_D1F7                        ; $D1FB
     RTS                                 ; $D1FD
 
@@ -2335,7 +2344,7 @@ loc_D1FE:
     BEQ loc_D208                        ; $D200
 
 loc_D202:
-    JSR sub_D1E6                        ; $D202
+    JSR WaitVblank                      ; $D202
     DEY                                 ; $D205
     BNE loc_D202                        ; $D206
 
@@ -2343,7 +2352,7 @@ loc_D208:
     RTS                                 ; $D208
 
 loc_D209:
-    LDA $05                             ; $D209
+    LDA NmiFlags                        ; $D209
     AND #$20                            ; $D20B
     BNE loc_D209                        ; $D20D
     RTS                                 ; $D20F
@@ -2354,41 +2363,41 @@ loc_D210:
     RTS                                 ; $D214
     RTS                                 ; $D215
 
-sub_D216:
+SpritesOn:
     LDA #$08                            ; $D216
-    ORA $01                             ; $D218
-    STA $01                             ; $D21A
+    ORA PpuMaskShadow                   ; $D218
+    STA PpuMaskShadow                   ; $D21A
     RTS                                 ; $D21C
 
-sub_D21D:
-    LDA $01                             ; $D21D
+SpritesOff:
+    LDA PpuMaskShadow                   ; $D21D
     AND #$F7                            ; $D21F
-    STA $01                             ; $D221
+    STA PpuMaskShadow                   ; $D221
     RTS                                 ; $D223
 
-sub_D224:
+BackgroundOn:
     LDA #$10                            ; $D224
-    ORA $01                             ; $D226
-    STA $01                             ; $D228
+    ORA PpuMaskShadow                   ; $D226
+    STA PpuMaskShadow                   ; $D228
     RTS                                 ; $D22A
 
-sub_D22B:
+BackgroundOff:
     LDA #$EF                            ; $D22B
-    AND $01                             ; $D22D
-    STA $01                             ; $D22F
+    AND PpuMaskShadow                   ; $D22D
+    STA PpuMaskShadow                   ; $D22F
     RTS                                 ; $D231
 
-sub_D232:
+EnableNmi:
     LDA #$80                            ; $D232
-    ORA $00                             ; $D234
-    STA $00                             ; $D236
+    ORA PpuCtrlShadow                   ; $D234
+    STA PpuCtrlShadow                   ; $D236
     STA PPUCTRL                         ; $D238
     RTS                                 ; $D23B
 
 sub_D23C:
     LDA #$7F                            ; $D23C
-    AND $00                             ; $D23E
-    STA $00                             ; $D240
+    AND PpuCtrlShadow                   ; $D23E
+    STA PpuCtrlShadow                   ; $D240
     STA PPUCTRL                         ; $D242
     RTS                                 ; $D245
 
@@ -2529,12 +2538,12 @@ loc_D356:
     BNE loc_D31F                        ; $D363
     RTS                                 ; $D365
 
-sub_D366:
+DrawScreenText:
     LDA $3A                             ; $D366
     PHA                                 ; $D368
     LDA $3B                             ; $D369
     PHA                                 ; $D36B
-    JSR sub_CA05                        ; $D36C
+    JSR SetPpuAddress                   ; $D36C
 
 loc_D36F:
     LDY #$00                            ; $D36F
@@ -2586,7 +2595,8 @@ loc_D3AA:
     STA $3A                             ; $D3AE
     RTS                                 ; $D3B0
 
-sub_D3B1:
+; Interpret the screen's command list; a command can request a state change.
+RunScreenScript:
     LDA #$00                            ; $D3B1
     STA $38                             ; $D3B3
     LDA #$04                            ; $D3B5
@@ -2679,10 +2689,10 @@ loc_D43E:
     RTS                                 ; $D43E
 
 loc_D43F:
-    STA $17                             ; $D43F
-    STX $18                             ; $D441
+    STA NextMode                        ; $D43F
+    STX NextSubState                    ; $D441
     LDA #$FF                            ; $D443
-    STA a:$0062                         ; $D445
+    STA a:StateExit                     ; $D445
     RTS                                 ; $D448
 
 loc_D449:
@@ -2794,7 +2804,8 @@ loc_D50F:
     BNE loc_D4DC                        ; $D528
     RTS                                 ; $D52A
 
-sub_D52B:
+; VT32 PCM/ADPCM channel ($4030-$4038).
+PlayPcmSample:
     CLD                                 ; $D52B
     LDA #$00                            ; $D52C
     STA $011D                           ; $D52E
@@ -2827,7 +2838,7 @@ loc_D54F:
     STA $4010                           ; $D56A
     RTS                                 ; $D56D
 
-sub_D56E:
+StartPcmChannelA:
     LDA #$80                            ; $D56E
     STA $4031                           ; $D570
     LDA a:$00C4                         ; $D573
@@ -2848,7 +2859,7 @@ loc_D592:
     STA $4033                           ; $D594
     RTS                                 ; $D597
 
-sub_D598:
+StartPcmChannelB:
     STA $4038                           ; $D598
     LDA a:$00C7                         ; $D59B
     STA $4032                           ; $D59E
@@ -2870,7 +2881,7 @@ loc_D5C0:
     STA $4033                           ; $D5C2
     RTS                                 ; $D5C5
 
-sub_D5C6:
+StopPcmChannelA:
     LDA OAMDMA                          ; $D5C6
     AND #$02                            ; $D5C9
     BNE loc_D5D3                        ; $D5CB
@@ -2883,7 +2894,7 @@ loc_D5D3:
     STA $4033                           ; $D5D5
     RTS                                 ; $D5D8
 
-sub_D5D9:
+StopPcmChannelB:
     LDA OAMDMA                          ; $D5D9
     AND #$01                            ; $D5DC
     BNE loc_D5E6                        ; $D5DE
@@ -2896,7 +2907,7 @@ loc_D5E6:
     STA $4033                           ; $D5E8
     RTS                                 ; $D5EB
 
-sub_D5EC:
+PlayCursorSound:
     LDA a:$00C9                         ; $D5EC
     ASL A                               ; $D5EF
     ASL A                               ; $D5F0
@@ -2915,10 +2926,10 @@ sub_D5EC:
     ROL a:$00C6                         ; $D60E
     LDA #$0C                            ; $D611
     STA $4010                           ; $D613
-    JSR sub_D56E                        ; $D616
+    JSR StartPcmChannelA                ; $D616
     RTS                                 ; $D619
 
-sub_D61A:
+PlayMenuMusic:
     LDA a:$00CA                         ; $D61A
     ASL A                               ; $D61D
     ASL A                               ; $D61E
@@ -2937,12 +2948,12 @@ sub_D61A:
     ROL a:$00C6                         ; $D63C
     LDA tbl_D6AE                        ; $D63F
     STA a:$00C7                         ; $D642
-    JSR sub_D598                        ; $D645
+    JSR StartPcmChannelB                ; $D645
     LDA #$FF                            ; $D648
     STA a:$00CB                         ; $D64A
     RTS                                 ; $D64D
 
-sub_D64E:
+UpdateSound:
     LDA a:$00CB                         ; $D64E
     BEQ loc_D66C                        ; $D651
     LDA OAMDMA                          ; $D653
@@ -2956,22 +2967,22 @@ sub_D64E:
     STA a:$00C8                         ; $D666
 
 loc_D669:
-    JSR sub_D61A                        ; $D669
+    JSR PlayMenuMusic                   ; $D669
 
 loc_D66C:
     RTS                                 ; $D66C
 
-sub_D66D:
-    JSR sub_D5C6                        ; $D66D
+StopSoundA:
+    JSR StopPcmChannelA                 ; $D66D
     RTS                                 ; $D670
 
-sub_D671:
-    JSR sub_D5D9                        ; $D671
+StopSoundB:
+    JSR StopPcmChannelB                 ; $D671
     LDA #$00                            ; $D674
     STA a:$00CB                         ; $D676
     RTS                                 ; $D679
 
-sub_D67A:
+SilenceAll:
     LDA #$80                            ; $D67A
     STA $4033                           ; $D67C
     LDA #$00                            ; $D67F
@@ -3004,13 +3015,19 @@ tbl_D6B9:
     .byte $06, $00, $68, $71, $06, $00, $00, $20, $06, $00, $2F, $33, $86, $FC, $1F, $30
     .byte $07, $92, $A1, $3D, $FD, $BA
 
-tbl_D6CF:
+; Pointer to each mode's sub-state table.  Only mode 0 exists.
+StateTables:
     .byte $D1
 
 tbl_D6D0:
-    .byte $D6, $1D, $D7, $00, $00, $B8, $D7, $00, $00, $E3, $D7, $00, $00, $20, $D8, $00
-    .byte $00, $79, $D8, $00, $00, $01, $FF, $00, $00, $80, $28, $00, $28, $00, $01, $00
-    .byte $00, $00, $80, $50, $00, $28, $00
+    .byte $D6
+
+; Sub-state handlers.  Only sub-state 0 (the game menu) is ever entered;
+; 1-3 are complete but unreachable screens (see docs/unused.md).
+StateTable0:
+    .byte $1D, $D7, $00, $00, $B8, $D7, $00, $00, $E3, $D7, $00, $00, $20, $D8, $00, $00
+    .byte $79, $D8, $00, $00, $01, $FF, $00, $00, $80, $28, $00, $28, $00, $01, $00, $00
+    .byte $00, $80, $50, $00, $28, $00
 
 tbl_D6F7:
     .byte $28
@@ -3019,74 +3036,78 @@ tbl_D6F8:
     .byte $50, $78, $50, $C8, $50, $28, $A0, $78, $A0, $C8, $A0, $D8, $12, $74, $48, $FC
     .byte $74
 
-sub_D709:
+InitScreen:
     CLI                                 ; $D709
-    JSR sub_CF07                        ; $D70A
+    JSR ResetScreenState                ; $D70A
     LDA #$00                            ; $D70D
     STA a:$0065                         ; $D70F
     STA a:$0067                         ; $D712
-    JSR sub_D232                        ; $D715
-    JSR sub_C8EB                        ; $D718
+    JSR EnableNmi                       ; $D715
+    JSR LoadScreen                      ; $D718
     RTS                                 ; $D71B
     RTS                                 ; $D71C
+
+; The game menu.  ProductIndex ($0111) is always 0 here, so the
+; 220-in-1 list is used; screens 5-9 / lists 1-5 belong to single-game products.
+State0_GameMenu:
     LDA #$00                            ; $D71D
     STA VT_CHR_HIGH                     ; $D71F
     CLI                                 ; $D722
-    LDA $0111                           ; $D723
+    LDA ProductIndex                    ; $D723
     CLC                                 ; $D726
     ADC #$04                            ; $D727
-    STA a:$006A                         ; $D729
-    JSR sub_D709                        ; $D72C
-    JSR sub_D87A                        ; $D72F
-    LDA $0111                           ; $D732
+    STA a:ScreenIndex                   ; $D729
+    JSR InitScreen                      ; $D72C
+    JSR InitCursorSprite                ; $D72F
+    LDA ProductIndex                    ; $D732
     STA $0171                           ; $D735
-    JSR sub_D9C7                        ; $D738
+    JSR LoadProductConfig               ; $D738
     LDA #$00                            ; $D73B
-    STA $03BA                           ; $D73D
-    JSR sub_DA42                        ; $D740
-    JSR sub_DDD0                        ; $D743
+    STA CursorRow                       ; $D73D
+    JSR DrawGameListPage                ; $D740
+    JSR DrawGameMenu                    ; $D743
     LDA #$01                            ; $D746
     STA $03BB                           ; $D748
-    JSR sub_DF07                        ; $D74B
-    JSR sub_D671                        ; $D74E
+    JSR UpdateGameMenu                  ; $D74B
+    JSR StopSoundB                      ; $D74E
     LDA #$02                            ; $D751
     STA a:$00CA                         ; $D753
-    JSR sub_D61A                        ; $D756
-    JSR sub_CF37                        ; $D759
+    JSR PlayMenuMusic                   ; $D756
+    JSR ScreenOn                        ; $D759
     LDA #$00                            ; $D75C
     STA a:$0099                         ; $D75E
     STA $0140                           ; $D761
     LDA #$FF                            ; $D764
     STA $010E                           ; $D766
-    LDA $0E                             ; $D769
-    STA a:$0068                         ; $D76B
+    LDA Pad1                            ; $D769
+    STA a:PadPrevious                   ; $D76B
 
 loc_D76E:
-    LDA $1B                             ; $D76E
+    LDA FrameDone                       ; $D76E
     BNE loc_D788                        ; $D770
     LDX #$00                            ; $D772
     JSR sub_CE51                        ; $D774
-    JSR sub_DAB3                        ; $D777
-    JSR sub_CC31                        ; $D77A
-    JSR sub_DF07                        ; $D77D
-    JSR sub_E823                        ; $D780
-    JSR sub_D9ED                        ; $D783
-    INC $1B                             ; $D786
+    JSR GameMenuInput                   ; $D777
+    JSR UpdateSprites                   ; $D77A
+    JSR UpdateGameMenu                  ; $D77D
+    JSR UpdatePreviewPicture            ; $D780
+    JSR CheckTestModeCombo              ; $D783
+    INC FrameDone                       ; $D786
 
 loc_D788:
-    LDA a:$0062                         ; $D788
+    LDA a:StateExit                     ; $D788
     BEQ loc_D76E                        ; $D78B
-    JSR sub_CEF3                        ; $D78D
-    JSR sub_D1BB                        ; $D790
+    JSR EnterNextState                  ; $D78D
+    JSR SilenceApu                      ; $D790
     JSR sub_D7AD                        ; $D793
     LDA $0140                           ; $D796
     BNE loc_D7AC                        ; $D799
     LDY #$08                            ; $D79B
     JSR sub_C800                        ; $D79D
-    JSR sub_D66D                        ; $D7A0
-    JSR sub_D671                        ; $D7A3
-    JSR sub_D67A                        ; $D7A6
-    JSR sub_E2A6                        ; $D7A9
+    JSR StopSoundA                      ; $D7A0
+    JSR StopSoundB                      ; $D7A3
+    JSR SilenceAll                      ; $D7A6
+    JSR StartSelectedGame               ; $D7A9
 
 loc_D7AC:
     RTS                                 ; $D7AC
@@ -3101,63 +3122,73 @@ loc_D7B0:
     CPX #$0F                            ; $D7B3
     BCC loc_D7B0                        ; $D7B5
     RTS                                 ; $D7B7
+
+; UNUSED screen: Up/Down/Start choose one of four items ($0104).
+State1_Unused:
     LDA #$00                            ; $D7B8
     STA VT_CHR_HIGH                     ; $D7BA
     CLI                                 ; $D7BD
     LDA #$02                            ; $D7BE
-    STA a:$006A                         ; $D7C0
-    JSR sub_D709                        ; $D7C3
-    JSR sub_CF37                        ; $D7C6
-    LDA $0E                             ; $D7C9
-    STA a:$0068                         ; $D7CB
+    STA a:ScreenIndex                   ; $D7C0
+    JSR InitScreen                      ; $D7C3
+    JSR ScreenOn                        ; $D7C6
+    LDA Pad1                            ; $D7C9
+    STA a:PadPrevious                   ; $D7CB
 
 loc_D7CE:
-    LDA $1B                             ; $D7CE
+    LDA FrameDone                       ; $D7CE
     BNE loc_D7DA                        ; $D7D0
-    JSR sub_D8B9                        ; $D7D2
+    JSR State1_Input                    ; $D7D2
     JSR sub_D9C6                        ; $D7D5
-    INC $1B                             ; $D7D8
+    INC FrameDone                       ; $D7D8
 
 loc_D7DA:
-    LDA a:$0062                         ; $D7DA
+    LDA a:StateExit                     ; $D7DA
     BEQ loc_D7CE                        ; $D7DD
-    JSR sub_CEF3                        ; $D7DF
+    JSR EnterNextState                  ; $D7DF
     RTS                                 ; $D7E2
+
+; UNUSED screen: pick the product (ProductIndex 0-5) from a 3-column grid.
+; A non-zero choice launches that single game; 0 opens the 220-in-1 menu.
+State2_ProductSelect:
     LDA #$10                            ; $D7E3
     STA VT_CHR_HIGH                     ; $D7E5
     CLI                                 ; $D7E8
     LDA #$03                            ; $D7E9
-    STA a:$006A                         ; $D7EB
-    JSR sub_D709                        ; $D7EE
+    STA a:ScreenIndex                   ; $D7EB
+    JSR InitScreen                      ; $D7EE
     LDA #$03                            ; $D7F1
     STA a:$0098                         ; $D7F3
     LDA #$00                            ; $D7F6
     STA $0100                           ; $D7F8
     LDA #$50                            ; $D7FB
     STA $0123                           ; $D7FD
-    JSR sub_CF37                        ; $D800
-    LDA $0E                             ; $D803
-    STA a:$0068                         ; $D805
+    JSR ScreenOn                        ; $D800
+    LDA Pad1                            ; $D803
+    STA a:PadPrevious                   ; $D805
 
 loc_D808:
-    LDA $1B                             ; $D808
+    LDA FrameDone                       ; $D808
     BNE loc_D817                        ; $D80A
-    JSR sub_D8FF                        ; $D80C
-    JSR sub_D9ED                        ; $D80F
-    JSR sub_CF68                        ; $D812
-    INC $1B                             ; $D815
+    JSR State2_Input                    ; $D80C
+    JSR CheckTestModeCombo              ; $D80F
+    JSR UpdateSelectorScreen            ; $D812
+    INC FrameDone                       ; $D815
 
 loc_D817:
-    LDA a:$0062                         ; $D817
+    LDA a:StateExit                     ; $D817
     BEQ loc_D808                        ; $D81A
-    JSR sub_CEF3                        ; $D81C
+    JSR EnterNextState                  ; $D81C
     RTS                                 ; $D81F
+
+; UNUSED screen, also driven by ProductIndex.
+State3_Unused:
     LDA #$00                            ; $D820
     STA VT_CHR_HIGH                     ; $D822
     CLI                                 ; $D825
     LDA #$02                            ; $D826
-    STA a:$006A                         ; $D828
-    JSR sub_D709                        ; $D82B
+    STA a:ScreenIndex                   ; $D828
+    JSR InitScreen                      ; $D82B
     LDA #$00                            ; $D82E
     STA a:$0098                         ; $D830
     STA $0100                           ; $D833
@@ -3165,35 +3196,38 @@ loc_D817:
     STA $0101                           ; $D838
     LDA #$50                            ; $D83B
     STA $0123                           ; $D83D
-    LDA $0111                           ; $D840
+    LDA ProductIndex                    ; $D840
     STA $0103                           ; $D843
-    JSR sub_D671                        ; $D846
+    JSR StopSoundB                      ; $D846
     LDA #$02                            ; $D849
     STA a:$00CA                         ; $D84B
-    JSR sub_D61A                        ; $D84E
+    JSR PlayMenuMusic                   ; $D84E
     LDA #$0F                            ; $D851
     STA APU_STATUS                      ; $D853
-    JSR sub_CF37                        ; $D856
-    LDA $0E                             ; $D859
-    STA a:$0068                         ; $D85B
+    JSR ScreenOn                        ; $D856
+    LDA Pad1                            ; $D859
+    STA a:PadPrevious                   ; $D85B
 
 loc_D85E:
-    LDA $1B                             ; $D85E
+    LDA FrameDone                       ; $D85E
     BNE loc_D870                        ; $D860
-    JSR sub_CC31                        ; $D862
-    JSR sub_CF68                        ; $D865
-    JSR sub_D90B                        ; $D868
-    JSR sub_D9ED                        ; $D86B
-    INC $1B                             ; $D86E
+    JSR UpdateSprites                   ; $D862
+    JSR UpdateSelectorScreen            ; $D865
+    JSR ProductSelectInput              ; $D868
+    JSR CheckTestModeCombo              ; $D86B
+    INC FrameDone                       ; $D86E
 
 loc_D870:
-    LDA a:$0062                         ; $D870
+    LDA a:StateExit                     ; $D870
     BEQ loc_D85E                        ; $D873
-    JSR sub_CEF3                        ; $D875
+    JSR EnterNextState                  ; $D875
     RTS                                 ; $D878
+
+; UNUSED: just returns.
+State4_Empty:
     RTS                                 ; $D879
 
-sub_D87A:
+InitCursorSprite:
     LDA #$E5                            ; $D87A
     STA $54                             ; $D87C
     LDA #$D6                            ; $D87E
@@ -3206,15 +3240,15 @@ sub_D87A:
     STA $55                             ; $D88C
     JSR sub_CE09                        ; $D88E
     RTS                                 ; $D891
-    LDA $0E                             ; $D892
-    CMP a:$0068                         ; $D894
+    LDA Pad1                            ; $D892
+    CMP a:PadPrevious                   ; $D894
     BEQ loc_D8B8                        ; $D897
-    STA a:$0068                         ; $D899
-    LDA $0E                             ; $D89C
+    STA a:PadPrevious                   ; $D899
+    LDA Pad1                            ; $D89C
     AND #$80                            ; $D89E
     CMP #$80                            ; $D8A0
     BEQ loc_D8B8                        ; $D8A2
-    LDA $0E                             ; $D8A4
+    LDA Pad1                            ; $D8A4
     AND #$10                            ; $D8A6
     CMP #$10                            ; $D8A8
     BEQ loc_D8AF                        ; $D8AA
@@ -3224,16 +3258,16 @@ loc_D8AF:
     INC a:$0099                         ; $D8AF
     LDA #$00                            ; $D8B2
     TAX                                 ; $D8B4
-    JSR sub_C80F                        ; $D8B5
+    JSR RequestState                    ; $D8B5
 
 loc_D8B8:
     RTS                                 ; $D8B8
 
-sub_D8B9:
-    LDA $0E                             ; $D8B9
-    CMP a:$0068                         ; $D8BB
+State1_Input:
+    LDA Pad1                            ; $D8B9
+    CMP a:PadPrevious                   ; $D8BB
     BEQ loc_D8FE                        ; $D8BE
-    STA a:$0068                         ; $D8C0
+    STA a:PadPrevious                   ; $D8C0
     BEQ loc_D8FE                        ; $D8C3
     CMP #$08                            ; $D8C5
     BEQ loc_D8D9                        ; $D8C7
@@ -3243,7 +3277,7 @@ sub_D8B9:
     BNE loc_D8FE                        ; $D8CF
     LDA #$00                            ; $D8D1
     TAX                                 ; $D8D3
-    JSR sub_C80F                        ; $D8D4
+    JSR RequestState                    ; $D8D4
     BNE loc_D8FE                        ; $D8D7
 
 loc_D8D9:
@@ -3272,21 +3306,21 @@ loc_D8FB:
 loc_D8FE:
     RTS                                 ; $D8FE
 
-sub_D8FF:
-    LDA $0E                             ; $D8FF
+State2_Input:
+    LDA Pad1                            ; $D8FF
     BEQ loc_D90A                        ; $D901
     LDA #$00                            ; $D903
     LDX #$00                            ; $D905
-    JSR sub_C80F                        ; $D907
+    JSR RequestState                    ; $D907
 
 loc_D90A:
     RTS                                 ; $D90A
 
-sub_D90B:
-    LDA $0E                             ; $D90B
-    CMP a:$0068                         ; $D90D
+ProductSelectInput:
+    LDA Pad1                            ; $D90B
+    CMP a:PadPrevious                   ; $D90D
     BEQ loc_D929                        ; $D910
-    STA a:$0068                         ; $D912
+    STA a:PadPrevious                   ; $D912
     CMP #$02                            ; $D915
     BEQ loc_D92C                        ; $D917
     CMP #$01                            ; $D919
@@ -3356,32 +3390,32 @@ loc_D973:
     STA $0103                           ; $D979
 
 loc_D97C:
-    JSR sub_D9A1                        ; $D97C
+    JSR SetProduct                      ; $D97C
     JMP loc_D9A0                        ; $D97F
 
 loc_D982:
-    LDA $0111                           ; $D982
+    LDA ProductIndex                    ; $D982
     BEQ loc_D999                        ; $D985
-    STA $03D5                           ; $D987
+    STA ProductConfig                   ; $D987
     LDA #$00                            ; $D98A
-    STA $03BA                           ; $D98C
-    STA $03BC                           ; $D98F
+    STA CursorRow                       ; $D98C
+    STA PageNumber                      ; $D98F
     STA a:$009E                         ; $D992
-    JSR sub_E2A6                        ; $D995
+    JSR StartSelectedGame               ; $D995
     RTS                                 ; $D998
 
 loc_D999:
     LDA #$00                            ; $D999
     LDX #$00                            ; $D99B
-    JSR sub_C80F                        ; $D99D
+    JSR RequestState                    ; $D99D
 
 loc_D9A0:
     RTS                                 ; $D9A0
 
-sub_D9A1:
+SetProduct:
     JSR sub_D9BA                        ; $D9A1
     LDA $0103                           ; $D9A4
-    STA $0111                           ; $D9A7
+    STA ProductIndex                    ; $D9A7
     ASL A                               ; $D9AA
     TAY                                 ; $D9AB
     LDA tbl_D6F7,Y                      ; $D9AC
@@ -3392,21 +3426,22 @@ sub_D9A1:
     RTS                                 ; $D9B9
 
 sub_D9BA:
-    JSR sub_D66D                        ; $D9BA
+    JSR StopSoundA                      ; $D9BA
     LDA #$01                            ; $D9BD
     STA a:$00C9                         ; $D9BF
-    JSR sub_D5EC                        ; $D9C2
+    JSR PlayCursorSound                 ; $D9C2
     RTS                                 ; $D9C5
 
 sub_D9C6:
     RTS                                 ; $D9C6
 
-sub_D9C7:
+; $03D5 = ProductIndex; copy its 128-byte settings block from bank $3A.
+LoadProductConfig:
     LDA #$3A                            ; $D9C7
-    STA $08                             ; $D9C9
+    STA Bank8000                        ; $D9C9
     STA VT_PRG_8000                     ; $D9CB
-    LDA $0111                           ; $D9CE
-    STA $03D5                           ; $D9D1
+    LDA ProductIndex                    ; $D9CE
+    STA ProductConfig                   ; $D9D1
     ASL A                               ; $D9D4
     TAY                                 ; $D9D5
     LDA $9153,Y                         ; $D9D6
@@ -3423,27 +3458,30 @@ loc_D9E2:
     BCC loc_D9E2                        ; $D9EA
     RTS                                 ; $D9EC
 
-sub_D9ED:
-    LDA $0E                             ; $D9ED
+; If Pad1 is exactly A+B+Start, copy TestModeStub to $0300 and run it.
+CheckTestModeCombo:
+    LDA Pad1                            ; $D9ED
     CMP #$D0                            ; $D9EF
     BNE loc_DA0C                        ; $D9F1
     LDX #$00                            ; $D9F3
 
 loc_D9F5:
-    LDA loc_DA0D,X                      ; $D9F5
+    LDA TestModeStub,X                  ; $D9F5
     STA $0300,X                         ; $D9F8
     INX                                 ; $D9FB
     CPX #$34                            ; $D9FC
     BCC loc_D9F5                        ; $D9FE
-    JSR sub_D66D                        ; $DA00
-    JSR sub_D671                        ; $DA03
-    JSR sub_D67A                        ; $DA06
+    JSR StopSoundA                      ; $DA00
+    JSR StopSoundB                      ; $DA03
+    JSR SilenceAll                      ; $DA06
     JMP $0300                           ; $DA09
 
 loc_DA0C:
     RTS                                 ; $DA0C
 
-loc_DA0D:
+; Copied to $0300: map the last 16 KiB of the flash and jump to its reset
+; vector (the hidden factory test program, src/test/).
+TestModeStub:
     LDA #$00                            ; $DA0D
     STA PPUCTRL                         ; $DA0F
     STA PPUMASK                         ; $DA12
@@ -3466,11 +3504,11 @@ loc_DA0D:
     JMP (tbl_FFFC)                      ; $DA3E
     RTS                                 ; $DA41
 
-sub_DA42:
+DrawGameListPage:
     LDA #$38                            ; $DA42
-    STA $08                             ; $DA44
+    STA Bank8000                        ; $DA44
     STA VT_PRG_8000                     ; $DA46
-    LDA $03D5                           ; $DA49
+    LDA ProductConfig                   ; $DA49
     ASL A                               ; $DA4C
     ASL A                               ; $DA4D
     TAY                                 ; $DA4E
@@ -3530,26 +3568,27 @@ loc_DA99:
     STA $5B                             ; $DAB0
     RTS                                 ; $DAB2
 
-sub_DAB3:
-    LDA $0E                             ; $DAB3
-    CMP a:$0068                         ; $DAB5
+; Up/Down move the cursor, Left/Right turn the page, Start launches.
+GameMenuInput:
+    LDA Pad1                            ; $DAB3
+    CMP a:PadPrevious                   ; $DAB5
     BEQ loc_DADF                        ; $DAB8
-    STA a:$0068                         ; $DABA
+    STA a:PadPrevious                   ; $DABA
     AND #$08                            ; $DABD
     BNE loc_DB00                        ; $DABF
-    LDA $0E                             ; $DAC1
+    LDA Pad1                            ; $DAC1
     AND #$04                            ; $DAC3
     BNE loc_DB0E                        ; $DAC5
-    LDA $0E                             ; $DAC7
+    LDA Pad1                            ; $DAC7
     AND #$02                            ; $DAC9
     BNE loc_DAEE                        ; $DACB
-    LDA $0E                             ; $DACD
+    LDA Pad1                            ; $DACD
     AND #$01                            ; $DACF
     BNE loc_DAF7                        ; $DAD1
-    LDA $0E                             ; $DAD3
+    LDA Pad1                            ; $DAD3
     AND #$10                            ; $DAD5
     BNE loc_DAE2                        ; $DAD7
-    LDA $0E                             ; $DAD9
+    LDA Pad1                            ; $DAD9
     AND #$20                            ; $DADB
     BNE loc_DAEB                        ; $DADD
 
@@ -3559,7 +3598,7 @@ loc_DADF:
 loc_DAE2:
     LDA #$00                            ; $DAE2
     TAX                                 ; $DAE4
-    JSR sub_C80F                        ; $DAE5
+    JSR RequestState                    ; $DAE5
     JMP loc_DB28                        ; $DAE8
 
 loc_DAEB:
@@ -3567,42 +3606,42 @@ loc_DAEB:
 
 loc_DAEE:
     JSR sub_E5E6                        ; $DAEE
-    JSR sub_DC3E                        ; $DAF1
+    JSR NextPage                        ; $DAF1
     JMP loc_DB28                        ; $DAF4
 
 loc_DAF7:
     JSR sub_E5E6                        ; $DAF7
-    JSR sub_DB2F                        ; $DAFA
+    JSR CursorDown                      ; $DAFA
     JMP loc_DB28                        ; $DAFD
 
 loc_DB00:
     JSR sub_E5E6                        ; $DB00
-    LDA $03BA                           ; $DB03
+    LDA CursorRow                       ; $DB03
     BEQ loc_DB1F                        ; $DB06
-    DEC $03BA                           ; $DB08
+    DEC CursorRow                       ; $DB08
     JMP loc_DB28                        ; $DB0B
 
 loc_DB0E:
     JSR sub_E5E6                        ; $DB0E
-    INC $03BA                           ; $DB11
-    LDA $03BA                           ; $DB14
+    INC CursorRow                       ; $DB11
+    LDA CursorRow                       ; $DB14
     CMP $03B8                           ; $DB17
     BCS loc_DB25                        ; $DB1A
     JMP loc_DB28                        ; $DB1C
 
 loc_DB1F:
-    JSR sub_DCF2                        ; $DB1F
+    JSR PreviousPage                    ; $DB1F
     JMP loc_DB28                        ; $DB22
 
 loc_DB25:
-    JSR sub_DBCE                        ; $DB25
+    JSR CursorUp                        ; $DB25
 
 loc_DB28:
-    JSR sub_DDA7                        ; $DB28
+    JSR PlayMoveSound                   ; $DB28
     JSR sub_DFC8                        ; $DB2B
     RTS                                 ; $DB2E
 
-sub_DB2F:
+CursorDown:
     LDA #$FF                            ; $DB2F
     STA $03BB                           ; $DB31
     LDA $036C                           ; $DB34
@@ -3622,7 +3661,7 @@ sub_DB2F:
     STA $036D                           ; $DB59
     STA $036E                           ; $DB5C
     STA $036F                           ; $DB5F
-    STA $03BA                           ; $DB62
+    STA CursorRow                       ; $DB62
     LDA #$01                            ; $DB65
     STA $0370                           ; $DB67
     LDA #$00                            ; $DB6A
@@ -3657,19 +3696,19 @@ loc_DB78:
     LDA $036F                           ; $DBB1
     CMP $0367                           ; $DBB4
     BNE loc_DBCD                        ; $DBB7
-    LDA $03BA                           ; $DBB9
+    LDA CursorRow                       ; $DBB9
     CMP $0368                           ; $DBBC
     BCC loc_DBCD                        ; $DBBF
     LDA $0368                           ; $DBC1
     SEC                                 ; $DBC4
     SBC #$01                            ; $DBC5
-    STA $03BA                           ; $DBC7
+    STA CursorRow                       ; $DBC7
     JMP loc_DBCD                        ; $DBCA
 
 loc_DBCD:
     RTS                                 ; $DBCD
 
-sub_DBCE:
+CursorUp:
     LDA #$FF                            ; $DBCE
     STA $03BB                           ; $DBD0
     LDA $036C                           ; $DBD3
@@ -3695,7 +3734,7 @@ sub_DBCE:
     STA $0371                           ; $DC08
     STA $0372                           ; $DC0B
     STA $0373                           ; $DC0E
-    STA $03BA                           ; $DC11
+    STA CursorRow                       ; $DC11
     JMP loc_DC3D                        ; $DC14
 
 loc_DC17:
@@ -3713,12 +3752,12 @@ loc_DC17:
     ADC #$00                            ; $DC33
     STA $036F                           ; $DC35
     LDA #$00                            ; $DC38
-    STA $03BA                           ; $DC3A
+    STA CursorRow                       ; $DC3A
 
 loc_DC3D:
     RTS                                 ; $DC3D
 
-sub_DC3E:
+NextPage:
     LDA #$FF                            ; $DC3E
     STA $03BB                           ; $DC40
     LDA $036C                           ; $DC43
@@ -3737,13 +3776,13 @@ sub_DC3E:
     STA $036E                           ; $DC66
     LDA $0367                           ; $DC69
     STA $036F                           ; $DC6C
-    LDA $03BA                           ; $DC6F
+    LDA CursorRow                       ; $DC6F
     CMP $0368                           ; $DC72
     BCC loc_DCA4                        ; $DC75
     LDA $0368                           ; $DC77
     SEC                                 ; $DC7A
     SBC #$01                            ; $DC7B
-    STA $03BA                           ; $DC7D
+    STA CursorRow                       ; $DC7D
     JMP loc_DCA4                        ; $DC80
 
 loc_DC83:
@@ -3792,7 +3831,7 @@ loc_DCA4:
     STA $0373                           ; $DCEE
     RTS                                 ; $DCF1
 
-sub_DCF2:
+PreviousPage:
     LDA #$FF                            ; $DCF2
     STA $03BB                           ; $DCF4
     LDA $036C                           ; $DCF7
@@ -3814,7 +3853,7 @@ sub_DCF2:
     LDA $0368                           ; $DD23
     SEC                                 ; $DD26
     SBC #$01                            ; $DD27
-    STA $03BA                           ; $DD29
+    STA CursorRow                       ; $DD29
     JMP loc_DD59                        ; $DD2C
 
 loc_DD2F:
@@ -3834,7 +3873,7 @@ loc_DD2F:
     LDA $0358                           ; $DD50
     SEC                                 ; $DD53
     SBC #$01                            ; $DD54
-    STA $03BA                           ; $DD56
+    STA CursorRow                       ; $DD56
 
 loc_DD59:
     LDA $036C                           ; $DD59
@@ -3867,7 +3906,7 @@ loc_DD59:
     STA $0373                           ; $DDA3
     RTS                                 ; $DDA6
 
-sub_DDA7:
+PlayMoveSound:
     LDA $0359                           ; $DDA7
     CLC                                 ; $DDAA
     ADC #$01                            ; $DDAB
@@ -3875,9 +3914,9 @@ sub_DDA7:
     ASL A                               ; $DDAE
     ASL A                               ; $DDAF
     STA $0134                           ; $DDB0
-    LDA $03BA                           ; $DDB3
+    LDA CursorRow                       ; $DDB3
     STA $0135                           ; $DDB6
-    JSR sub_D52B                        ; $DDB9
+    JSR PlayPcmSample                   ; $DDB9
     LDA $0136                           ; $DDBC
     STA $0174                           ; $DDBF
     LDA $035B                           ; $DDC2
@@ -3889,9 +3928,9 @@ sub_DDA7:
     STA $0174                           ; $DDCC
     RTS                                 ; $DDCF
 
-sub_DDD0:
+DrawGameMenu:
     LDA #$38                            ; $DDD0
-    STA $08                             ; $DDD2
+    STA Bank8000                        ; $DDD2
     STA VT_PRG_8000                     ; $DDD4
     LDA #$01                            ; $DDD7
     STA $0370                           ; $DDD9
@@ -3903,7 +3942,7 @@ sub_DDD0:
     STA $036D                           ; $DDEA
     STA $036E                           ; $DDED
     STA $036F                           ; $DDF0
-    LDA $03D5                           ; $DDF3
+    LDA ProductConfig                   ; $DDF3
     ASL A                               ; $DDF6
     ASL A                               ; $DDF7
     TAY                                 ; $DDF8
@@ -3975,7 +4014,7 @@ loc_DE7F:
 
 loc_DE9D:
     JSR sub_DEA4                        ; $DE9D
-    JSR sub_DEBF                        ; $DEA0
+    JSR QueueVramJob                    ; $DEA0
     RTS                                 ; $DEA3
 
 sub_DEA4:
@@ -3995,16 +4034,16 @@ sub_DEA4:
     STA $0174                           ; $DEBB
     RTS                                 ; $DEBE
 
-sub_DEBF:
+QueueVramJob:
     LDA #$D0                            ; $DEBF
-    STA $24                             ; $DEC1
+    STA DeferredJobPtr                  ; $DEC1
     LDA #$DE                            ; $DEC3
     STA $25                             ; $DEC5
     LDA #$01                            ; $DEC7
-    STA $1C                             ; $DEC9
+    STA DeferredJob                     ; $DEC9
 
 loc_DECB:
-    LDA $1C                             ; $DECB
+    LDA DeferredJob                     ; $DECB
     BNE loc_DECB                        ; $DECD
     RTS                                 ; $DECF
     LDA #$23                            ; $DED0
@@ -4028,17 +4067,17 @@ loc_DECB:
     LDA #$77                            ; $DEFD
     STA PPUDATA                         ; $DEFF
     LDA #$00                            ; $DF02
-    STA $1C                             ; $DF04
+    STA DeferredJob                     ; $DF04
     RTS                                 ; $DF06
 
-sub_DF07:
+UpdateGameMenu:
     LDA $03BB                           ; $DF07
     BNE loc_DF0D                        ; $DF0A
     RTS                                 ; $DF0C
 
 loc_DF0D:
     LDA #$38                            ; $DF0D
-    STA $08                             ; $DF0F
+    STA Bank8000                        ; $DF0F
     STA VT_PRG_8000                     ; $DF11
     JSR sub_DFA5                        ; $DF14
     LDA $036C                           ; $DF17
@@ -4050,7 +4089,7 @@ loc_DF23:
     JSR sub_E05E                        ; $DF23
     JSR sub_E1D2                        ; $DF26
     JSR sub_E1E2                        ; $DF29
-    JSR sub_DFF8                        ; $DF2C
+    JSR DrawGameNumber                  ; $DF2C
     JSR sub_DF60                        ; $DF2F
     INC $03B9                           ; $DF32
     LDA $03B9                           ; $DF35
@@ -4061,7 +4100,7 @@ loc_DF3D:
     LDA $03B9                           ; $DF3D
     CMP $0358                           ; $DF40
     BEQ loc_DF5A                        ; $DF43
-    JSR sub_DFF8                        ; $DF45
+    JSR DrawGameNumber                  ; $DF45
     INC $03B9                           ; $DF48
     LDA a:$00BF                         ; $DF4B
     CLC                                 ; $DF4E
@@ -4113,7 +4152,7 @@ sub_DFA5:
     LDA #$FF                            ; $DFA7
 
 loc_DFA9:
-    STA $03BC,X                         ; $DFA9
+    STA PageNumber,X                    ; $DFA9
     INX                                 ; $DFAC
     CPX #$19                            ; $DFAD
     BNE loc_DFA9                        ; $DFAF
@@ -4150,7 +4189,7 @@ loc_DFF1:
 loc_DFF7:
     RTS                                 ; $DFF7
 
-sub_DFF8:
+DrawGameNumber:
     LDA #$14                            ; $DFF8
     STA a:$00C2                         ; $DFFA
     LDA #$02                            ; $DFFD
@@ -4161,7 +4200,7 @@ sub_DFF8:
     STA $4F                             ; $E008
     LDA #$00                            ; $E00A
     STA a:$00C1                         ; $E00C
-    JSR sub_E5EA                        ; $E00F
+    JSR DrawTextLine                    ; $E00F
     RTS                                 ; $E012
     LDA #$00                            ; $E013
     STA $0112                           ; $E015
@@ -4380,7 +4419,7 @@ loc_E1B6:
     LDX #$00                            ; $E1B6
 
 loc_E1B8:
-    LDA $03BC,X                         ; $E1B8
+    LDA PageNumber,X                    ; $E1B8
     CMP #$FF                            ; $E1BB
     BEQ loc_E1C8                        ; $E1BD
     CMP $0120                           ; $E1BF
@@ -4390,7 +4429,7 @@ loc_E1B8:
 
 loc_E1C8:
     LDA $0120                           ; $E1C8
-    STA $03BC,X                         ; $E1CB
+    STA PageNumber,X                    ; $E1CB
     LDA $0120                           ; $E1CE
     RTS                                 ; $E1D1
 
@@ -4435,7 +4474,7 @@ loc_E21C:
 loc_E224:
     JSR sub_E1A6                        ; $E224
     LDX $03B9                           ; $E227
-    STA $03BC,X                         ; $E22A
+    STA PageNumber,X                    ; $E22A
     LDA #$00                            ; $E22D
     STA a:$009E,X                       ; $E22F
     STA $03D7                           ; $E232
@@ -4447,10 +4486,10 @@ loc_E238:
     STA a:$009E,X                       ; $E23E
     STA $03D7                           ; $E241
     LDA a:$009A                         ; $E244
-    STA $03BC,X                         ; $E247
+    STA PageNumber,X                    ; $E247
 
 loc_E24A:
-    LDA $03BC,X                         ; $E24A
+    LDA PageNumber,X                    ; $E24A
     STA $03D6                           ; $E24D
     ASL $03D6                           ; $E250
     ROL $03D7                           ; $E253
@@ -4497,19 +4536,20 @@ loc_E2A3:
     RTS                                 ; $E2A4
     RTS                                 ; $E2A5
 
-sub_E2A6:
+; Fade out, silence everything, clear RAM and VRAM, then LaunchGame.
+StartSelectedGame:
     LDA #$38                            ; $E2A6
-    STA $08                             ; $E2A8
+    STA Bank8000                        ; $E2A8
     STA VT_PRG_8000                     ; $E2AA
-    JSR sub_D66D                        ; $E2AD
-    JSR sub_D671                        ; $E2B0
-    JSR sub_D67A                        ; $E2B3
-    JSR CopyNmiHookAlt                  ; $E2B6
+    JSR StopSoundA                      ; $E2AD
+    JSR StopSoundB                      ; $E2B0
+    JSR SilenceAll                      ; $E2B3
+    JSR CopyGameNmiHook                 ; $E2B6
     LDA #$00                            ; $E2B9
     STA PPUCTRL                         ; $E2BB
     STA PPUMASK                         ; $E2BE
-    STA $00                             ; $E2C1
-    STA $01                             ; $E2C3
+    STA PpuCtrlShadow                   ; $E2C1
+    STA PpuMaskShadow                   ; $E2C3
     STA APU_STATUS                      ; $E2C5
     STA JOY1                            ; $E2C8
     STA $4000                           ; $E2CB
@@ -4585,15 +4625,15 @@ loc_E331:
     CLC                                 ; $E36A
     ADC #$02                            ; $E36B
     STA VT_CHR_R1                       ; $E36D
-    LDA $03D5                           ; $E370
+    LDA ProductConfig                   ; $E370
     ASL A                               ; $E373
     TAY                                 ; $E374
     LDA $8202,Y                         ; $E375
     STA $50                             ; $E378
     LDA $8203,Y                         ; $E37A
     STA $51                             ; $E37D
-    LDX $03BA                           ; $E37F
-    LDA $03BC,X                         ; $E382
+    LDX CursorRow                       ; $E37F
+    LDA PageNumber,X                    ; $E382
     STA $03D6                           ; $E385
     LDA a:$009E,X                       ; $E388
     STA $03D7                           ; $E38B
@@ -4620,8 +4660,8 @@ loc_E331:
     CLC                                 ; $E3BF
 
 ; Copy the selected game's 12-byte record to $0400 and start it.
-; Record: +0 PRG size ($410B) +2 CHR size ($201A) +4 PRG offset/4K
-; +6 CHR offset/8K  +8,+9 initial CHR banks  +10 $411D mode  +11 mirroring.
+; Record: +0 PRG size ($410B) +2 CHR size ($201A) +4 PRG offset/$1000
+; +6 CHR offset word  +8,+9 initial CHR banks  +10 $411D mode  +11 mirroring.
 LaunchGame:
     ADC #$45                            ; $E3C0
     STA $52                             ; $E3C2
@@ -4923,7 +4963,7 @@ sub_E5E6:
     JSR sub_D9BA                        ; $E5E6
     RTS                                 ; $E5E9
 
-sub_E5EA:
+DrawTextLine:
     TYA                                 ; $E5EA
     PHA                                 ; $E5EB
     TXA                                 ; $E5EC
@@ -4957,14 +4997,14 @@ sub_E5EA:
     LDA #$00                            ; $E621
     STA a:$00BD                         ; $E623
     LDA #$3B                            ; $E626
-    STA $24                             ; $E628
+    STA DeferredJobPtr                  ; $E628
     LDA #$E6                            ; $E62A
     STA $25                             ; $E62C
     LDA #$01                            ; $E62E
-    STA $1C                             ; $E630
+    STA DeferredJob                     ; $E630
 
 loc_E632:
-    LDA $1C                             ; $E632
+    LDA DeferredJob                     ; $E632
     BNE loc_E632                        ; $E634
     PLA                                 ; $E636
     TAX                                 ; $E637
@@ -5054,9 +5094,9 @@ loc_E6DC:
 
 loc_E6E5:
     LDA #$00                            ; $E6E5
-    STA $1C                             ; $E6E7
+    STA DeferredJob                     ; $E6E7
     LDA #$AF                            ; $E6E9
-    STA $24                             ; $E6EB
+    STA DeferredJobPtr                  ; $E6EB
     LDA #$E7                            ; $E6ED
     STA $25                             ; $E6EF
 
@@ -5148,9 +5188,9 @@ loc_E795:
 
 loc_E79E:
     LDA #$00                            ; $E79E
-    STA $1C                             ; $E7A0
+    STA DeferredJob                     ; $E7A0
     LDA #$AF                            ; $E7A2
-    STA $24                             ; $E7A4
+    STA DeferredJobPtr                  ; $E7A4
     LDA #$E7                            ; $E7A6
     STA $25                             ; $E7A8
 
@@ -5189,7 +5229,7 @@ sub_E7B0:
     LDA $4F                             ; $E7DA
     ADC #$00                            ; $E7DC
     STA $4F                             ; $E7DE
-    JSR sub_E5EA                        ; $E7E0
+    JSR DrawTextLine                    ; $E7E0
     PLA                                 ; $E7E3
     TAX                                 ; $E7E4
     PLA                                 ; $E7E5
@@ -5224,26 +5264,27 @@ sub_E7E8:
     LDA $4F                             ; $E815
     ADC #$00                            ; $E817
     STA $4F                             ; $E819
-    JSR sub_E5EA                        ; $E81B
+    JSR DrawTextLine                    ; $E81B
     PLA                                 ; $E81E
     TAX                                 ; $E81F
     PLA                                 ; $E820
     TAY                                 ; $E821
     RTS                                 ; $E822
 
-sub_E823:
+; Load the selected game's preview picture when the cursor moves.
+UpdatePreviewPicture:
     LDA #$38                            ; $E823
-    STA $08                             ; $E825
+    STA Bank8000                        ; $E825
     STA VT_PRG_8000                     ; $E827
-    LDA $03D5                           ; $E82A
+    LDA ProductConfig                   ; $E82A
     ASL A                               ; $E82D
     TAY                                 ; $E82E
     LDA $8202,Y                         ; $E82F
     STA $50                             ; $E832
     LDA $8203,Y                         ; $E834
     STA $51                             ; $E837
-    LDX $03BA                           ; $E839
-    LDA $03BC,X                         ; $E83C
+    LDX CursorRow                       ; $E839
+    LDA PageNumber,X                    ; $E83C
     STA $03D6                           ; $E83F
     LDA #$00                            ; $E842
     STA $03D7                           ; $E844
@@ -5315,9 +5356,9 @@ loc_E86E:
     ADC #$38                            ; $E8C3
     STA $19                             ; $E8C5
     LDA $19                             ; $E8C7
-    STA $08                             ; $E8C9
+    STA Bank8000                        ; $E8C9
     STA VT_PRG_8000                     ; $E8CB
-    JSR sub_E94C                        ; $E8CE
+    JSR UploadPreviewPicture            ; $E8CE
     LDA #$08                            ; $E8D1
     STA a:$00B7                         ; $E8D3
     STA a:$00B8                         ; $E8D6
@@ -5335,17 +5376,17 @@ loc_E86E:
     LDA $5B                             ; $E8F4
     STA $4F                             ; $E8F6
     LDA $0A                             ; $E8F8
-    STA $08                             ; $E8FA
+    STA Bank8000                        ; $E8FA
     STA VT_PRG_8000                     ; $E8FC
     LDA #$F6                            ; $E8FF
-    STA $24                             ; $E901
+    STA DeferredJobPtr                  ; $E901
     LDA #$E6                            ; $E903
     STA $25                             ; $E905
     LDA #$01                            ; $E907
-    STA $1C                             ; $E909
+    STA DeferredJob                     ; $E909
 
 loc_E90B:
-    LDA $1C                             ; $E90B
+    LDA DeferredJob                     ; $E90B
     BNE loc_E90B                        ; $E90D
     LDA #$00                            ; $E90F
     STA a:$00C1                         ; $E911
@@ -5370,32 +5411,32 @@ sub_E915:
     STA a:$00BD                         ; $E934
     STA a:$00C1                         ; $E937
     LDA #$F6                            ; $E93A
-    STA $24                             ; $E93C
+    STA DeferredJobPtr                  ; $E93C
     LDA #$E6                            ; $E93E
     STA $25                             ; $E940
     LDA #$01                            ; $E942
-    STA $1C                             ; $E944
+    STA DeferredJob                     ; $E944
 
 loc_E946:
-    LDA $1C                             ; $E946
+    LDA DeferredJob                     ; $E946
     BNE loc_E946                        ; $E948
     RTS                                 ; $E94A
     RTS                                 ; $E94B
 
-sub_E94C:
+UploadPreviewPicture:
     LDA $54                             ; $E94C
     STA $4E                             ; $E94E
     LDA $55                             ; $E950
     STA $4F                             ; $E952
     LDA #$65                            ; $E954
-    STA $24                             ; $E956
+    STA DeferredJobPtr                  ; $E956
     LDA #$E9                            ; $E958
     STA $25                             ; $E95A
     LDA #$01                            ; $E95C
-    STA $1C                             ; $E95E
+    STA DeferredJob                     ; $E95E
 
 loc_E960:
-    LDA $1C                             ; $E960
+    LDA DeferredJob                     ; $E960
     BNE loc_E960                        ; $E962
     RTS                                 ; $E964
     LDA #$3F                            ; $E965
@@ -5527,7 +5568,7 @@ loc_E960:
     LDA ($4E),Y                         ; $EA71
     STA PPUDATA                         ; $EA73
     LDA #$00                            ; $EA76
-    STA $1C                             ; $EA78
+    STA DeferredJob                     ; $EA78
     RTS                                 ; $EA7A
     .byte $37, $60, $C2, $43, $8B, $98, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
     .byte $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
@@ -5680,7 +5721,8 @@ loc_F2A1:
     JMP ResetEncrypted                  ; $F2A2
     .byte $87, $77, $F3, $B0, $1F, $B6
 
-; First encrypted instruction: clear the stack page, initialise the hardware.
+; First encrypted instruction: clear the stack page, initialise the hardware,
+; then run the state machine forever.
 ResetEncrypted:
 .xor $A1
     LDA #$00                            ; $F2AB
@@ -5700,10 +5742,10 @@ loc_F2AE:
     STA VT_CHR_HIGH                     ; $F2C1
     STA VT_CHR_SIZE                     ; $F2C4
     STA PPUMASK                         ; $F2C7
-    JSR sub_C839                        ; $F2CA
-    JSR sub_C85B                        ; $F2CD
-    JSR sub_C877                        ; $F2D0
-    JSR sub_CC13                        ; $F2D3
+    JSR InitApuPpu                      ; $F2CA
+    JSR InitPpuShadows                  ; $F2CD
+    JSR ReturnStub                      ; $F2D0
+    JSR ResetSpriteState                ; $F2D3
     JSR sub_C000                        ; $F2D6
     LDA VT32_4134                       ; $F2D9
     CMP #$55                            ; $F2DC
@@ -5711,13 +5753,13 @@ loc_F2AE:
     LDA #$55                            ; $F2E0
     STA VT32_4134                       ; $F2E2
     LDA #$02                            ; $F2E5
-    STA a:$0061                         ; $F2E7
+    STA a:SubState                      ; $F2E7
     BNE loc_F2EC                        ; $F2EA
 
 loc_F2EC:
     LDA #$00                            ; $F2EC
-    STA a:$0061                         ; $F2EE
-    STA a:$0060                         ; $F2F1
+    STA a:SubState                      ; $F2EE
+    STA a:Mode                          ; $F2F1
     LDA #$20                            ; $F2F4
     STA $010D                           ; $F2F6
     LDA #$00                            ; $F2F9
@@ -5728,15 +5770,16 @@ loc_F2EC:
     ORA #$80                            ; $F306
     STA VT32_4147                       ; $F308
     LDA #$01                            ; $F30B
-    STA $6001                           ; $F30D
+    STA VolumeLevel                     ; $F30D
     JSR SetVolume                       ; $F310
     JSR CopyNmiHook                     ; $F313
 
-loc_F316:
-    JSR sub_F532                        ; $F316
-    JMP loc_F316                        ; $F319
+MainLoop:
+    JSR RunState                        ; $F316
+    JMP MainLoop                        ; $F319
 
-; Vertical-blank handler.
+; Vertical-blank handler: sprite DMA into the VT32's eight OAM pages, CHR banks,
+; queued VRAM DMA, PPU registers from the shadows, pads, sound, then the RAM hook at $6100.
 NMI:
     PHP                                 ; $F31C
     PHA                                 ; $F31D
@@ -5744,7 +5787,7 @@ NMI:
     PHA                                 ; $F31F
     TXA                                 ; $F320
     PHA                                 ; $F321
-    JSR sub_F524                        ; $F322
+    JSR RunDeferredJob                  ; $F322
     LDA #$00                            ; $F325
     STA OAMADDR                         ; $F327
     LDA #$0A                            ; $F32A
@@ -5805,44 +5848,44 @@ NMI:
     STA VT_IRQ_ENABLE                   ; $F3B3
 
 loc_F3B6:
-    LDA $05                             ; $F3B6
+    LDA NmiFlags                        ; $F3B6
     AND #$40                            ; $F3B8
     BEQ loc_F3C2                        ; $F3BA
-    JSR sub_F4C0                        ; $F3BC
+    JSR NmiVramDma3                     ; $F3BC
     JMP loc_F3CE                        ; $F3BF
 
 loc_F3C2:
-    LDA $05                             ; $F3C2
+    LDA NmiFlags                        ; $F3C2
     AND #$80                            ; $F3C4
     BEQ loc_F3CE                        ; $F3C6
-    JSR sub_F40D                        ; $F3C8
-    JSR sub_F48E                        ; $F3CB
+    JSR NmiVramDma                      ; $F3C8
+    JSR NmiVramDma2                     ; $F3CB
 
 loc_F3CE:
     LDA PPUSTATUS                       ; $F3CE
-    LDA $00                             ; $F3D1
+    LDA PpuCtrlShadow                   ; $F3D1
     STA PPUCTRL                         ; $F3D3
-    LDA $01                             ; $F3D6
+    LDA PpuMaskShadow                   ; $F3D6
     STA PPUMASK                         ; $F3D8
-    LDA $02                             ; $F3DB
+    LDA VideoModeShadow                 ; $F3DB
     STA VT_VIDEO_MODE                   ; $F3DD
-    LDA $03                             ; $F3E0
+    LDA ScrollX                         ; $F3E0
     STA PPUSCROLL                       ; $F3E2
-    LDA $04                             ; $F3E5
+    LDA ScrollY                         ; $F3E5
     STA PPUSCROLL                       ; $F3E7
     CLI                                 ; $F3EA
-    INC $06                             ; $F3EB
+    INC FrameCounter                    ; $F3EB
     JSR ReadJoypads                     ; $F3ED
-    JSR sub_C81E                        ; $F3F0
-    JSR sub_D64E                        ; $F3F3
-    LDA $1B                             ; $F3F6
+    JSR TickTimer                       ; $F3F0
+    JSR UpdateSound                     ; $F3F3
+    LDA FrameDone                       ; $F3F6
     BEQ loc_F3FE                        ; $F3F8
     LDA #$00                            ; $F3FA
-    STA $1B                             ; $F3FC
+    STA FrameDone                       ; $F3FC
 
 loc_F3FE:
-    JSR sub_6100                        ; $F3FE
-    LDA $08                             ; $F401
+    JSR NmiHook                         ; $F3FE
+    LDA Bank8000                        ; $F401
     STA VT_PRG_8000                     ; $F403
     PLA                                 ; $F406
     TAX                                 ; $F407
@@ -5852,7 +5895,8 @@ loc_F3FE:
     PLP                                 ; $F40B
     RTI                                 ; $F40C
 
-sub_F40D:
+; Queued VRAM transfer: DMA page $31 to PPU address ($32,$33) through $4034.
+NmiVramDma:
     LDA PPUSTATUS                       ; $F40D
     LDX #$00                            ; $F410
 
@@ -5902,9 +5946,9 @@ loc_F412:
     CMP #$08                            ; $F477
     BNE loc_F48D                        ; $F479
     DEC $33                             ; $F47B
-    LDA $05                             ; $F47D
+    LDA NmiFlags                        ; $F47D
     AND #$7F                            ; $F47F
-    STA $05                             ; $F481
+    STA NmiFlags                        ; $F481
     LDA a:$006C                         ; $F483
     CMP #$01                            ; $F486
     BNE loc_F48D                        ; $F488
@@ -5913,7 +5957,7 @@ loc_F412:
 loc_F48D:
     RTS                                 ; $F48D
 
-sub_F48E:
+NmiVramDma2:
     LDA #$00                            ; $F48E
     STA $11                             ; $F490
     LDA $31                             ; $F492
@@ -5944,7 +5988,7 @@ loc_F4A9:
     STA OAMDMA                          ; $F4BC
     RTS                                 ; $F4BF
 
-sub_F4C0:
+NmiVramDma3:
     LDA PPUSTATUS                       ; $F4C0
     LDA #$3F                            ; $F4C3
     STA PPUADDR                         ; $F4C5
@@ -5957,12 +6001,12 @@ loc_F4D0:
     STA VT_OAMDMA_ADDR                  ; $F4D2
     LDA #$04                            ; $F4D5
     STA OAMDMA                          ; $F4D7
-    LDA $05                             ; $F4DA
+    LDA NmiFlags                        ; $F4DA
     AND #$BF                            ; $F4DC
-    STA $05                             ; $F4DE
+    STA NmiFlags                        ; $F4DE
     RTS                                 ; $F4E0
 
-; Scanline IRQ handler.
+; Scanline IRQ: switches the BG CHR banks part-way down the screen (split menu screens).
 IRQ:
     PHP                                 ; $F4E1
     PHA                                 ; $F4E2
@@ -6007,28 +6051,30 @@ loc_F4FE:
     PLP                                 ; $F522
     RTI                                 ; $F523
 
-sub_F524:
-    LDA $1C                             ; $F524
+; If $1C = 1, call the routine at ($24) from inside NMI and clear $1C.
+RunDeferredJob:
+    LDA DeferredJob                     ; $F524
     CMP #$01                            ; $F526
     BEQ loc_F52E                        ; $F528
     CMP #$02                            ; $F52A
     BNE loc_F531                        ; $F52C
 
 loc_F52E:
-    JMP ($0024)                         ; $F52E
+    JMP (DeferredJobPtr)                ; $F52E
 
 loc_F531:
     RTS                                 ; $F531
 
-sub_F532:
-    LDA a:$0060                         ; $F532
+; Call the handler for state ($0060,$0061) through StateTables.
+RunState:
+    LDA a:Mode                          ; $F532
     ASL A                               ; $F535
     TAX                                 ; $F536
-    LDA tbl_D6CF,X                      ; $F537
+    LDA StateTables,X                   ; $F537
     STA $50                             ; $F53A
     LDA tbl_D6D0,X                      ; $F53C
     STA $51                             ; $F53F
-    LDA a:$0061                         ; $F541
+    LDA a:SubState                      ; $F541
     ASL A                               ; $F544
     ASL A                               ; $F545
     TAY                                 ; $F546
@@ -6039,25 +6085,30 @@ sub_F532:
     STA $53                             ; $F54E
     JMP ($0052)                         ; $F550
     RTS                                 ; $F553
+
+; UNUSED (nothing calls it): if the $412D jumper bits read 5 or 6, copy a stub
+; to $0700 that maps PRG above the 32 MiB flash ($412C=3) and jumps through its reset vector.
+BootExternalCartridge:
     LDA VT32_JUMPER                     ; $F554
     AND #$07                            ; $F557
     BEQ loc_F572                        ; $F559
     CMP #$05                            ; $F55B
     BNE loc_F568                        ; $F55D
-    JSR sub_D67A                        ; $F55F
-    JSR sub_F573                        ; $F562
+    JSR SilenceAll                      ; $F55F
+    JSR BootExternalCart5               ; $F562
     JMP loc_F572                        ; $F565
 
 loc_F568:
     CMP #$06                            ; $F568
     BNE loc_F572                        ; $F56A
-    JSR sub_D67A                        ; $F56C
-    JSR sub_F5BB                        ; $F56F
+    JSR SilenceAll                      ; $F56C
+    JSR BootExternalCart6               ; $F56F
 
 loc_F572:
     RTS                                 ; $F572
 
-sub_F573:
+; UNUSED: stub for jumper value 5 ($4100 = $08).
+BootExternalCart5:
     LDY #$00                            ; $F573
 
 loc_F575:
@@ -6094,7 +6145,8 @@ loc_F584:
     JMP (tbl_FFFC)                      ; $F5B7
     RTS                                 ; $F5BA
 
-sub_F5BB:
+; UNUSED: stub for jumper value 6 ($4100 = $8C).
+BootExternalCart6:
     LDY #$00                            ; $F5BB
 
 loc_F5BD:
@@ -6131,25 +6183,25 @@ loc_F5CC:
     JMP (tbl_FFFC)                      ; $F5FF
     RTS                                 ; $F602
 
-; UNUSED: copies the alternate hook at $FF00 to $6100.
-CopyNmiHookAlt:
+; Copy the in-game hook at $FF00 to $6100 before a game starts.
+CopyGameNmiHook:
     LDY #$00                            ; $F603
 
 loc_F605:
     LDA src_FF00,Y                      ; $F605
-    STA sub_6100,Y                      ; $F608
+    STA NmiHook,Y                       ; $F608
     INY                                 ; $F60B
     CPY #$4B                            ; $F60C
     BCC loc_F605                        ; $F60E
     RTS                                 ; $F610
 
-; Copy the NMI hook ($F629) to $6100.
+; Copy the menu's NMI hook ($F629) to $6100.
 CopyNmiHook:
     LDY #$00                            ; $F611
 
 loc_F613:
     LDA src_F629,Y                      ; $F613
-    STA sub_6100,Y                      ; $F616
+    STA NmiHook,Y                       ; $F616
     INY                                 ; $F619
     CPY #$4B                            ; $F61A
     BCC loc_F613                        ; $F61C
@@ -6157,7 +6209,7 @@ loc_F613:
 
 ; $4136 = VolumeTable[$6001].
 SetVolume:
-    LDY $6001                           ; $F61F
+    LDY VolumeLevel                     ; $F61F
     LDA src_F629+65,Y                   ; $F622
     STA VT32_VOLUME                     ; $F625
     RTS                                 ; $F628
@@ -6165,7 +6217,8 @@ SetVolume:
 src_F629:        ; copy source, ROM address $F629
 .base $6100   ; copied to RAM before it runs
 
-sub_6100:
+; Runs from RAM every NMI: reads the volume buttons on $412D.
+NmiHook:
     LDA VT32_JUMPER                     ; $6100
     EOR #$FF                            ; $6103
     AND #$03                            ; $6105
@@ -6176,23 +6229,23 @@ sub_6100:
     BEQ loc_6126                        ; $6111
     CMP #$02                            ; $6113
     BNE loc_613A                        ; $6115
-    LDA $6001                           ; $6117
+    LDA VolumeLevel                     ; $6117
     CMP #$03                            ; $611A
     BCS loc_613A                        ; $611C
     CLC                                 ; $611E
     ADC #$01                            ; $611F
-    STA $6001                           ; $6121
+    STA VolumeLevel                     ; $6121
     BNE loc_6131                        ; $6124
 
 loc_6126:
-    LDA $6001                           ; $6126
+    LDA VolumeLevel                     ; $6126
     BEQ loc_613A                        ; $6129
     SEC                                 ; $612B
     SBC #$01                            ; $612C
-    STA $6001                           ; $612E
+    STA VolumeLevel                     ; $612E
 
 loc_6131:
-    LDY $6001                           ; $6131
+    LDY VolumeLevel                     ; $6131
     LDA $6141,Y                         ; $6134
     STA VT32_VOLUME                     ; $6137
 
@@ -6342,7 +6395,8 @@ loc_613A:
 src_FF00:        ; copy source, ROM address $FF00
 .base $6100   ; copied to RAM before it runs
 
-sub_6100:
+; Runs from RAM every NMI: reads the volume buttons on $412D.
+NmiHook:
     .byte $AD, $2D, $41, $49, $FF, $29, $03, $CD, $00, $60, $F0, $2E, $8D, $00, $60, $C9
     .byte $01, $F0, $13, $C9, $02, $D0, $23, $AD, $01, $60, $C9, $03, $B0, $1C, $18, $69
     .byte $01, $8D, $01, $60, $D0, $0B

@@ -5,13 +5,129 @@
 # Hardware registers are in hardware.txt.
 
 F291 Reset ; Power-on entry.  Runs in plaintext until the JMP that turns on opcode encryption.
-F31C NMI ; Vertical-blank handler.
-F4E1 IRQ ; Scanline IRQ handler.
-F2AB ResetEncrypted ; First encrypted instruction: clear the stack page, initialise the hardware.
-C878 ReadJoypads ; Read both pads into $0E (pad 1) and $0F (pad 2).
-E3C0 LaunchGame ; Copy the selected game's 12-byte record to $0400 and start it.\nRecord: +0 PRG size ($410B) +2 CHR size ($201A) +4 PRG offset/4K\n+6 CHR offset/8K  +8,+9 initial CHR banks  +10 $411D mode  +11 mirroring.
-E49F ResetChrBanks ; Put the CHR bank registers back to the MMC3 power-on layout.
-F603 CopyNmiHookAlt ; UNUSED: copies the alternate hook at $FF00 to $6100.
-F611 CopyNmiHook ; Copy the NMI hook ($F629) to $6100.
+F31C NMI ; Vertical-blank handler: sprite DMA into the VT32's eight OAM pages, CHR banks,\nqueued VRAM DMA, PPU registers from the shadows, pads, sound, then the RAM hook at $6100.
+F4E1 IRQ ; Scanline IRQ: switches the BG CHR banks part-way down the screen (split menu screens).
+F2AB ResetEncrypted ; First encrypted instruction: clear the stack page, initialise the hardware,\nthen run the state machine forever.
+F316 MainLoop
+F532 RunState ; Call the handler for state ($0060,$0061) through StateTables.
+F554 BootExternalCartridge ; UNUSED (nothing calls it): if the $412D jumper bits read 5 or 6, copy a stub\nto $0700 that maps PRG above the 32 MiB flash ($412C=3) and jumps through its reset vector.
+F573 BootExternalCart5 ; UNUSED: stub for jumper value 5 ($4100 = $08).
+F5BB BootExternalCart6 ; UNUSED: stub for jumper value 6 ($4100 = $8C).
+F603 CopyGameNmiHook ; Copy the in-game hook at $FF00 to $6100 before a game starts.
+F611 CopyNmiHook ; Copy the menu's NMI hook ($F629) to $6100.
 F61F SetVolume ; $4136 = VolumeTable[$6001].
+F524 RunDeferredJob ; If $1C = 1, call the routine at ($24) from inside NMI and clear $1C.
+F40D NmiVramDma ; Queued VRAM transfer: DMA page $31 to PPU address ($32,$33) through $4034.
+F48E NmiVramDma2
+F4C0 NmiVramDma3
+C80F RequestState ; A = next mode, X = next sub-state; the current state handler exits.
+C81E TickTimer
+C839 InitApuPpu ; Silence the APU, reset the pads and the PPU, wait for the PPU to warm up.
+C85B InitPpuShadows ; Zero the PPU shadow registers $00-$07 and set the VT video mode.
+C877 ReturnStub
+C878 ReadJoypads ; Read both pads into Pad1 ($0E) and Pad2 ($0F).\nBits: A $80, B $40, Select $20, Start $10, Up $08, Down $04, Left $02, Right $01.
+C8D4 ClearRam
+C8EB LoadScreen ; Build screen $006A: banks, palettes, name tables, sprites, scanline split.
+C945 MapMenuBank ; $8000 = bank $38 (ROM $70000), the menu's tables.
+C94D GetScreenDescriptor ; ($34) = ScreenTable[$006A].
+C95D ReadScreenHeader
+C98F ReadScreenBanks
+C9C9 ClearScanlineSplit
+C9F7 SetScanlineSplit
+CA05 SetPpuAddress
+CA1A CopyNameTable
+CA64 LoadBgPalettes
+CAE4 LoadSpritePalettes
+CC13 ResetSpriteState
+CC25 HideAllSprites
+CC31 UpdateSprites
+CC4D AnimateSprites
+CD0E DrawMetaSprite
+CD8B DrawMetaSpriteFlipped
+CEDB ResetSelectors
+CEF3 EnterNextState ; Copy NextMode/NextSubState ($17,$18) to the state variables.
+CF07 ResetScreenState
+CF37 ScreenOn
+CF68 UpdateSelectorScreen ; Used only by the unused states 2 and 3.
+D1BB SilenceApu
+D1E6 WaitVblank
+D216 SpritesOn
+D21D SpritesOff
+D224 BackgroundOn
+D22B BackgroundOff
+D232 EnableNmi
+D366 DrawScreenText
+D3B1 RunScreenScript ; Interpret the screen's command list; a command can request a state change.
+D52B PlayPcmSample ; VT32 PCM/ADPCM channel ($4030-$4038).
+D56E StartPcmChannelA
+D598 StartPcmChannelB
+D5C6 StopPcmChannelA
+D5D9 StopPcmChannelB
+D5EC PlayCursorSound
+D61A PlayMenuMusic
+D64E UpdateSound
+D66D StopSoundA
+D671 StopSoundB
+D67A SilenceAll
+D6CF StateTables ; Pointer to each mode's sub-state table.  Only mode 0 exists.
+D6D1 StateTable0 ; Sub-state handlers.  Only sub-state 0 (the game menu) is ever entered;\n1-3 are complete but unreachable screens (see docs/unused.md).
+D709 InitScreen
+D71D State0_GameMenu ; The game menu.  ProductIndex ($0111) is always 0 here, so the\n220-in-1 list is used; screens 5-9 / lists 1-5 belong to single-game products.
+D7B8 State1_Unused ; UNUSED screen: Up/Down/Start choose one of four items ($0104).
+D7E3 State2_ProductSelect ; UNUSED screen: pick the product (ProductIndex 0-5) from a 3-column grid.\nA non-zero choice launches that single game; 0 opens the 220-in-1 menu.
+D820 State3_Unused ; UNUSED screen, also driven by ProductIndex.
+D879 State4_Empty ; UNUSED: just returns.
+D87A InitCursorSprite
+D8B9 State1_Input
+D8FF State2_Input
+D90B ProductSelectInput
+D9A1 SetProduct
+D9C7 LoadProductConfig ; $03D5 = ProductIndex; copy its 128-byte settings block from bank $3A.
+D9ED CheckTestModeCombo ; If Pad1 is exactly A+B+Start, copy TestModeStub to $0300 and run it.
+DA0D TestModeStub ; Copied to $0300: map the last 16 KiB of the flash and jump to its reset\nvector (the hidden factory test program, src/test/).
+DA42 DrawGameListPage
+DAB3 GameMenuInput ; Up/Down move the cursor, Left/Right turn the page, Start launches.
+DB2F CursorDown
+DBCE CursorUp
+DC3E NextPage
+DCF2 PreviousPage
+DDA7 PlayMoveSound
+DDD0 DrawGameMenu
+DEBF QueueVramJob
+DF07 UpdateGameMenu
+DFF8 DrawGameNumber
+E2A6 StartSelectedGame ; Fade out, silence everything, clear RAM and VRAM, then LaunchGame.
+E3C0 LaunchGame ; Copy the selected game's 12-byte record to $0400 and start it.\nRecord: +0 PRG size ($410B) +2 CHR size ($201A) +4 PRG offset/$1000\n+6 CHR offset word  +8,+9 initial CHR banks  +10 $411D mode  +11 mirroring.
+E49F ResetChrBanks ; Put the CHR bank registers back to the MMC3 power-on layout.
+E5EA DrawTextLine
+E823 UpdatePreviewPicture ; Load the selected game's preview picture when the cursor moves.
+E94C UploadPreviewPicture
 0408 GameLauncher ; Runs from RAM: program the VT banking from the record at $0400,\nturn off encryption and jump through the game's reset vector.
+6100 NmiHook ; Runs from RAM every NMI: reads the volume buttons on $412D.
+
+# ---------------------------------------------------------------- RAM
+0000 =PpuCtrlShadow
+0001 =PpuMaskShadow
+0002 =VideoModeShadow ; written to $2010 each NMI
+0003 =ScrollX
+0004 =ScrollY
+0005 =NmiFlags ; bit 7 queued VRAM DMA, bit 6 second DMA type
+0006 =FrameCounter
+0008 =Bank8000 ; shadow of $4107, restored at the end of NMI
+000E =Pad1
+000F =Pad2
+0017 =NextMode
+0018 =NextSubState
+001B =FrameDone ; set by the state loop after its per-frame work, cleared by NMI
+001C =DeferredJob
+0024 =DeferredJobPtr
+0060 =Mode
+0061 =SubState
+0062 =StateExit
+0068 =PadPrevious
+006A =ScreenIndex
+0111 =ProductIndex ; 0 = 220-in-1; 1-5 = single-game products (never set)
+03BA =CursorRow
+03BC =PageNumber
+03D5 =ProductConfig
+6001 =VolumeLevel
