@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Fairy's Treasure
+| image       = Rec_159_title.png
+| caption     = Title screen
+| record      = 159
+| menu        = menu #120
+| genre       = action
+| prg         = $0CA8000 (32 KiB)
+| chr         = $0F62000
+| data        = present
+}}
+'''Fairy's Treasure''' (shown in the menu's name table as "FAIRY'S TREASURE") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 159, and it is number 120 on the 220-game menu.
+
+== Description ==
+A game in the sky: catch falling treasures among clouds. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0CA8 || PRG offset ÷ $1000 → $0CA8000
+|-
+| 6-7 || $0F62 || CHR offset word → $0F62000 (2bpp) or $1EC4000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $01 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_159_title.png|Title screen
+Rec_159_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Action games]]

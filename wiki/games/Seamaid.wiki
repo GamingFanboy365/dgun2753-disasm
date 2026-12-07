@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Seamaid
+| image       = Rec_197_title.png
+| caption     = Title screen
+| record      = 197
+| menu        = menu #155
+| genre       = platform
+| prg         = $0DE0000 (32 KiB)
+| chr         = $0FCC000
+| data        = present
+}}
+'''Seamaid''' (shown in the menu's name table as "SEAMAID") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 197, and it is number 155 on the 220-game menu.
+
+== Description ==
+A platform game under water; the title reads "Sea-Maid". (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0DE0 || PRG offset ÷ $1000 → $0DE0000
+|-
+| 6-7 || $0FCC || CHR offset word → $0FCC000 (2bpp) or $1F98000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $01 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_197_title.png|Title screen
+Rec_197_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Platform games]]

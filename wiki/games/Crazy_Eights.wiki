@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Crazy Eights
+| image       = Rec_031_title.png
+| caption     = Title screen
+| record      = 31
+| menu        = menu #19
+| genre       = cards
+| prg         = $13F0000 (32 KiB)
+| chr         = $13E8000
+| data        = present
+}}
+'''Crazy Eights''' (shown in the menu's name table as "CRAZY EIGHTS") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 31, and it is number 19 on the 220-game menu.
+
+== Description ==
+Crazy Eights for four players. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $05 || CHR size bits (written to $201A)
+|-
+| 4-5 || $13F0 || PRG offset ÷ $1000 → $13F0000
+|-
+| 6-7 || $09F4 || CHR offset word → $09F4000 (2bpp) or $13E8000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_031_title.png|Title screen
+Rec_031_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Card games]]

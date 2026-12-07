@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Go Fish
+| image       = Rec_168_title.png
+| caption     = Title screen
+| record      = 168
+| menu        = menu #128
+| genre       = cards
+| prg         = $0CF8000 (32 KiB)
+| chr         = $0F82000
+| data        = present
+}}
+'''Go Fish''' (shown in the menu's name table as "GO FISH") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 168, and it is number 128 on the 220-game menu.
+
+== Description ==
+Go Fish for four players. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0CF8 || PRG offset ÷ $1000 → $0CF8000
+|-
+| 6-7 || $0F82 || CHR offset word → $0F82000 (2bpp) or $1F04000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_168_title.png|Title screen
+Rec_168_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Card games]]

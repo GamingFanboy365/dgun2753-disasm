@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Poleaxe
+| image       = Rec_062_title.png
+| caption     = Title screen
+| record      = 62
+| menu        = menu #50
+| genre       = action
+| prg         = $1570000 (32 KiB)
+| chr         = $1738000
+| data        = present
+}}
+'''Poleaxe''' (shown in the menu's name table as "POLEAXE") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 62, and it is number 50 on the 220-game menu.
+
+== Description ==
+A platform game on a lit stage; the title shows a doorway labelled "Poleaxe". (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $05 || CHR size bits (written to $201A)
+|-
+| 4-5 || $1570 || PRG offset ÷ $1000 → $1570000
+|-
+| 6-7 || $0B9C || CHR offset word → $0B9C000 (2bpp) or $1738000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_062_title.png|Title screen
+Rec_062_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Action games]]

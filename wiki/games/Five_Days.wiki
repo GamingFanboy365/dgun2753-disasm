@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Five Days
+| image       = Rec_092_title.png
+| caption     = Title screen
+| record      = 92
+| menu        = menu #76
+| genre       = action
+| prg         = $177C000 (16 KiB)
+| chr         = $16E0000
+| data        = present
+}}
+'''Five Days''' (shown in the menu's name table as "FIVE DAYS") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 92, and it is number 76 on the 220-game menu.
+
+== Description ==
+An overhead game on a field with walls and trees ("Five-Days"). (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $05 || PRG size: 16 KiB (written to $410B)
+|-
+| 2 || $05 || CHR size bits (written to $201A)
+|-
+| 4-5 || $177C || PRG offset ÷ $1000 → $177C000
+|-
+| 6-7 || $0B70 || CHR offset word → $0B70000 (2bpp) or $16E0000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_092_title.png|Title screen
+Rec_092_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Action games]]

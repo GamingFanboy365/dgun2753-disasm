@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Hunter Alone
+| image       = Rec_097_title.png
+| caption     = Title screen
+| record      = 97
+| menu        = menu #81
+| genre       = shooter
+| prg         = $1794000 (16 KiB)
+| chr         = $14B0000
+| data        = present
+}}
+'''Hunter Alone''' (shown in the menu's name table as "HUNTER ALONE") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 97, and it is number 81 on the 220-game menu.
+
+== Description ==
+An overhead action game in a fortress; the title shows a commando. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $05 || PRG size: 16 KiB (written to $410B)
+|-
+| 2 || $05 || CHR size bits (written to $201A)
+|-
+| 4-5 || $1794 || PRG offset ÷ $1000 → $1794000
+|-
+| 6-7 || $0A58 || CHR offset word → $0A58000 (2bpp) or $14B0000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_097_title.png|Title screen
+Rec_097_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Shooting games]]

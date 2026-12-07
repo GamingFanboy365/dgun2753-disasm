@@ -1,0 +1,49 @@
+{{Infobox game
+| title       = Sunken Ship
+| image       = Rec_123_title.png
+| caption     = Title screen
+| record      = 123
+| menu        = none (unlisted)
+| genre       = action
+| prg         = $08C0000 (256 KiB)
+| chr         = $0880000
+| data        = present
+}}
+'''Sunken Ship''' (shown in the menu's name table as "SUNKEN SHIP") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 123, and it is not in any of the menu's game lists, so it cannot be selected.
+
+== Description ==
+A side-scrolling action game inside a ship's hold; the title shows a fighter in a kick pose. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $01 || PRG size: 256 KiB (written to $410B)
+|-
+| 2 || $00 || CHR size bits (written to $201A)
+|-
+| 4-5 || $08C0 || PRG offset ÷ $1000 → $08C0000
+|-
+| 6-7 || $0880 || CHR offset word → $0880000 (2bpp) or $1100000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_123_title.png|Title screen
+Rec_123_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+* [[Unused content]]
+
+[[Category:Games]]
+[[Category:Action games]]
+[[Category:Unlisted games]]

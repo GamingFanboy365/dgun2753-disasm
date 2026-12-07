@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Primitive Woman
+| image       = Rec_122_title.png
+| caption     = Title screen
+| record      = 122
+| menu        = menu #193
+| genre       = platform
+| prg         = $0840000 (256 KiB)
+| chr         = $0800000
+| data        = present
+}}
+'''Primitive Woman''' (shown in the menu's name table as "PRIMITIVE WOMAN") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 122, and it is number 193 on the 220-game menu.
+
+== Description ==
+A side-scrolling platformer with a cavewoman through a snowy village. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $01 || PRG size: 256 KiB (written to $410B)
+|-
+| 2 || $00 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0840 || PRG offset ÷ $1000 → $0840000
+|-
+| 6-7 || $0800 || CHR offset word → $0800000 (2bpp) or $1000000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $01 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_122_title.png|Title screen
+Rec_122_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Platform games]]

@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Symbol Puzzle
+| image       = Rec_078_title.png
+| caption     = Title screen
+| record      = 78
+| menu        = menu #63
+| genre       = puzzle
+| prg         = $1638000 (32 KiB)
+| chr         = $1630000
+| data        = present
+}}
+'''Symbol Puzzle''' (shown in the menu's name table as "SYMBOL PUZZLE") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 78, and it is number 63 on the 220-game menu.
+
+== Description ==
+A tile-matching puzzle with symbols; the title shows a wizard. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $05 || CHR size bits (written to $201A)
+|-
+| 4-5 || $1638 || PRG offset ÷ $1000 → $1638000
+|-
+| 6-7 || $0B18 || CHR offset word → $0B18000 (2bpp) or $1630000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_078_title.png|Title screen
+Rec_078_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Puzzle games]]

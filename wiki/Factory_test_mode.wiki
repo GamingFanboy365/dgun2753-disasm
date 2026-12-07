@@ -1,0 +1,24 @@
+[[File:Test_mode.png|thumb|The test screen]]
+The '''factory test mode''' is a hidden program on the [[My Arcade Gamer V Portable]] for testing
+the controls. It is a separate 16 KiB program stored in the last 16 KiB of the flash
+($1FFC000-$1FFFFFF), with its own reset, NMI and IRQ vectors.
+
+== Opening it ==
+On the [[game menu]], press '''A + B + Start''' together. The menu checks for exactly that
+combination (controller value $D0) every frame. When it sees it, it copies a short routine to
+$0300 that maps the last 16 KiB of the flash at $C000, turns [[opcode encryption]] off and jumps
+through the new reset vector.
+
+== The test screen ==
+The screen shows two controller diagrams, labelled P1 and P2. Each has a D-pad, four round
+buttons, Start and Select. P1 also has the volume buttons V+ and V−. Each button lights up while
+it is pressed.
+
+At the top the screen reads "CHECKSUM 01234567". The number did not change in a 12,000-frame
+emulator run. Whether a checksum is ever calculated has not been worked out.
+
+== Source ==
+<code>src/test/code.s</code>. It is not encrypted.
+
+[[Category:Firmware]]
+[[Category:Unused content]]

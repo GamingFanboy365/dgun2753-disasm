@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Pindable
+| image       = Rec_188_title.png
+| caption     = Title screen
+| record      = 188
+| menu        = menu #147
+| genre       = action
+| prg         = $0D98000 (32 KiB)
+| chr         = $0FB6000
+| data        = present
+}}
+'''Pindable''' (shown in the menu's name table as "PINDABLE") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 188, and it is number 147 on the 220-game menu.
+
+== Description ==
+A ball game on a pinball-like board; the title carries a "Nature Clan" label and the subtitle "Crystal Ball". (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0D98 || PRG offset ÷ $1000 → $0D98000
+|-
+| 6-7 || $0FB6 || CHR offset word → $0FB6000 (2bpp) or $1F6C000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_188_title.png|Title screen
+Rec_188_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Action games]]

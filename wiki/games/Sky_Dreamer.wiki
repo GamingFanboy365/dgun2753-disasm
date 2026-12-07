@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Sky Dreamer
+| image       = Rec_015_title.png
+| caption     = Title screen
+| record      = 15
+| menu        = menu #216
+| genre       = platform
+| prg         = $1220000 (64 KiB)
+| chr         = $1310000
+| data        = present
+}}
+'''Sky Dreamer''' (shown in the menu's name table as "SKY DREAMER") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 15, and it is number 216 on the 220-game menu.
+
+== Description ==
+A side-scrolling platformer among floating grass islands and clouds. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $03 || PRG size: 64 KiB (written to $410B)
+|-
+| 2 || $04 || CHR size bits (written to $201A)
+|-
+| 4-5 || $1220 || PRG offset ÷ $1000 → $1220000
+|-
+| 6-7 || $0988 || CHR offset word → $0988000 (2bpp) or $1310000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_015_title.png|Title screen
+Rec_015_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Platform games]]

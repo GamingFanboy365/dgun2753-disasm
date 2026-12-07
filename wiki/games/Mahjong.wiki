@@ -1,0 +1,49 @@
+{{Infobox game
+| title       = Mahjong
+| image       = Rec_129_title.png
+| caption     = Title screen
+| record      = 129
+| menu        = none (unlisted)
+| genre       = puzzle
+| prg         = $0A80000 (128 KiB)
+| chr         = $0A60000
+| data        = present
+}}
+'''Mahjong''' (shown in the menu's name table as "MAHJONG") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 129, and it is not in any of the menu's game lists, so it cannot be selected.
+
+== Description ==
+Mahjong solitaire: choose a tile layout and tile style. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $02 || PRG size: 128 KiB (written to $410B)
+|-
+| 2 || $01 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0A80 || PRG offset ÷ $1000 → $0A80000
+|-
+| 6-7 || $0A60 || CHR offset word → $0A60000 (2bpp) or $14C0000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_129_title.png|Title screen
+Rec_129_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+* [[Unused content]]
+
+[[Category:Games]]
+[[Category:Puzzle games]]
+[[Category:Unlisted games]]

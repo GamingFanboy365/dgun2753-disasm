@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Invincible Girl
+| image       = Rec_046_title.png
+| caption     = Title screen
+| record      = 46
+| menu        = menu #34
+| genre       = platform
+| prg         = $14C0000 (32 KiB)
+| chr         = $14B8000
+| data        = present
+}}
+'''Invincible Girl''' (shown in the menu's name table as "INVINCIBLE GIRL") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 46, and it is number 34 on the 220-game menu.
+
+== Description ==
+A platform game in a castle with domed windows. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $05 || CHR size bits (written to $201A)
+|-
+| 4-5 || $14C0 || PRG offset ÷ $1000 → $14C0000
+|-
+| 6-7 || $0A5C || CHR offset word → $0A5C000 (2bpp) or $14B8000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_046_title.png|Title screen
+Rec_046_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Platform games]]

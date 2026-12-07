@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Aquarium
+| image       = Rec_214_title.png
+| caption     = Title screen
+| record      = 214
+| menu        = menu #171
+| genre       = action
+| prg         = $0E84000 (16 KiB)
+| chr         = $0F30000
+| data        = present
+}}
+'''Aquarium''' (shown in the menu's name table as "AQUARIUM") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 214, and it is number 171 on the 220-game menu.
+
+== Description ==
+An underwater game in an aquarium, two players. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $05 || PRG size: 16 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0E84 || PRG offset ÷ $1000 → $0E84000
+|-
+| 6-7 || $0F30 || CHR offset word → $0F30000 (2bpp) or $1E60000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_214_title.png|Title screen
+Rec_214_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Action games]]

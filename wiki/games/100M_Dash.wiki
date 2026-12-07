@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = 100M Dash
+| image       = Rec_104_title.png
+| caption     = Title screen
+| record      = 104
+| menu        = menu #87
+| genre       = sports
+| prg         = $17C0000 (16 KiB)
+| chr         = $17BC000
+| data        = present
+}}
+'''100M Dash''' (shown in the menu's name table as "100M DASH") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 104, and it is number 87 on the 220-game menu.
+
+== Description ==
+100 m dash (track and field set). (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $05 || PRG size: 16 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $17C0 || PRG offset ÷ $1000 → $17C0000
+|-
+| 6-7 || $0BDE || CHR offset word → $0BDE000 (2bpp) or $17BC000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_104_title.png|Title screen
+Rec_104_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Sports games]]

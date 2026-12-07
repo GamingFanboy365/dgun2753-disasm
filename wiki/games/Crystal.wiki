@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Crystal
+| image       = Rec_088_title.png
+| caption     = Title screen
+| record      = 88
+| menu        = menu #72
+| genre       = action
+| prg         = $1768000 (16 KiB)
+| chr         = $16C8000
+| data        = present
+}}
+'''Crystal''' (shown in the menu's name table as "CRYSTAL") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 88, and it is number 72 on the 220-game menu.
+
+== Description ==
+A digging game through brown rock; the title shows a miner. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $05 || PRG size: 16 KiB (written to $410B)
+|-
+| 2 || $05 || CHR size bits (written to $201A)
+|-
+| 4-5 || $1768 || PRG offset ÷ $1000 → $1768000
+|-
+| 6-7 || $0B64 || CHR offset word → $0B64000 (2bpp) or $16C8000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_088_title.png|Title screen
+Rec_088_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Action games]]

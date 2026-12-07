@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Submarine
+| image       = Rec_203_title.png
+| caption     = Title screen
+| record      = 203
+| menu        = menu #161
+| genre       = shooter
+| prg         = $0E10000 (32 KiB)
+| chr         = $0FDC000
+| data        = present
+}}
+'''Submarine''' (shown in the menu's name table as "SUBMARINE") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 203, and it is number 161 on the 220-game menu.
+
+== Description ==
+A submarine game under the sea. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0E10 || PRG offset ÷ $1000 → $0E10000
+|-
+| 6-7 || $0FDC || CHR offset word → $0FDC000 (2bpp) or $1FB8000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_203_title.png|Title screen
+Rec_203_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Shooting games]]

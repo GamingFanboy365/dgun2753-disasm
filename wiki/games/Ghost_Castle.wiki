@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Ghost Castle
+| image       = Rec_166_title.png
+| caption     = Title screen
+| record      = 166
+| menu        = menu #126
+| genre       = platform
+| prg         = $0CE8000 (32 KiB)
+| chr         = $0F7A000
+| data        = present
+}}
+'''Ghost Castle''' (shown in the menu's name table as "GHOST CASTLE") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 166, and it is number 126 on the 220-game menu.
+
+== Description ==
+A platform game in a haunted castle. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0CE8 || PRG offset ÷ $1000 → $0CE8000
+|-
+| 6-7 || $0F7A || CHR offset word → $0F7A000 (2bpp) or $1EF4000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_166_title.png|Title screen
+Rec_166_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Platform games]]

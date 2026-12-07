@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Toad in the Hole
+| image       = Rec_205_title.png
+| caption     = Title screen
+| record      = 205
+| menu        = menu #162
+| genre       = action
+| prg         = $0E20000 (32 KiB)
+| chr         = $0FE2000
+| data        = present
+}}
+'''Toad in the Hole''' (shown in the menu's name table as "TOAD IN THE HOLE") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 205, and it is number 162 on the 220-game menu.
+
+== Description ==
+Toad in the Hole: whack creatures that pop out of holes. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0E20 || PRG offset ÷ $1000 → $0E20000
+|-
+| 6-7 || $0FE2 || CHR offset word → $0FE2000 (2bpp) or $1FC4000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $01 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_205_title.png|Title screen
+Rec_205_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Action games]]

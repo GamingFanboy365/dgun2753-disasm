@@ -1,0 +1,9 @@
+== Background ==
+Curly Monkey 2 is Nice Code Software's sequel to [[Curly Monkey]], with the same kind of
+play and larger, more colourful graphics.<ref name="bg-ce">[https://bootleggames.fandom.com/wiki/Nice_Code_Software/8-bit_plug_%26_play_console_games_(C-E) Nice Code Software/8-bit plug & play console games (C-E)], BootlegGames Wiki.</ref>
+Fan databases list it as exclusive to the Gamer V Portable and dreamGEAR's Go Gamer.<ref name="bg-ce"/><ref>[https://gamesdb.launchbox-app.com/games/details/438002-curly-monkey-2 Curly Monkey 2], LaunchBox Games Database.</ref>
+It is record 5, the first game record after the five records that point at erased flash.
+See [[Curly Monkey (series)]].
+
+== References ==
+<references/>

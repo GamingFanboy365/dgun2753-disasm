@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Police vs Thief
+| image       = Rec_191_title.png
+| caption     = Title screen
+| record      = 191
+| menu        = menu #150
+| genre       = maze
+| prg         = $0DB0000 (32 KiB)
+| chr         = $0FC0000
+| data        = present
+}}
+'''Police vs Thief''' (shown in the menu's name table as "POLICE VS THIEF") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 191, and it is number 150 on the 220-game menu.
+
+== Description ==
+A two-player chase through a road maze: police against a thief. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0DB0 || PRG offset ÷ $1000 → $0DB0000
+|-
+| 6-7 || $0FC0 || CHR offset word → $0FC0000 (2bpp) or $1F80000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $01 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_191_title.png|Title screen
+Rec_191_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Maze games]]

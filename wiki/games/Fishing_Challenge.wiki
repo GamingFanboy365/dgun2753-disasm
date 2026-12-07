@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Fishing Challenge
+| image       = Rec_136_title.png
+| caption     = Title screen
+| record      = 136
+| menu        = menu #99
+| genre       = sports
+| prg         = $0BB0000 (64 KiB)
+| chr         = $0CC8000
+| data        = present
+}}
+'''Fishing Challenge''' (shown in the menu's name table as "FISHING CHALLENGE") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 136, and it is number 99 on the 220-game menu.
+
+== Description ==
+A fishing game ("Fishing Tournament 2003") under the sea. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $03 || PRG size: 64 KiB (written to $410B)
+|-
+| 2 || $04 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0BB0 || PRG offset ÷ $1000 → $0BB0000
+|-
+| 6-7 || $0CC8 || CHR offset word → $0CC8000 (2bpp) or $1990000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $01 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_136_title.png|Title screen
+Rec_136_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Sports games]]

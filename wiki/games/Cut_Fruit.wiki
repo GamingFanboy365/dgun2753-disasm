@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Cut Fruit
+| image       = Rec_118_title.png
+| caption     = Title screen
+| record      = 118
+| menu        = menu #2
+| genre       = action
+| prg         = $0300000 (512 KiB)
+| chr         = $0180000
+| data        = present
+}}
+'''Cut Fruit''' (shown in the menu's name table as "CUT FRUIT") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 118, and it is number 2 on the 220-game menu.
+
+== Description ==
+A fruit-cutting game: a samurai slices fruit thrown into the air. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $00 || PRG size: 512 KiB (written to $410B)
+|-
+| 2 || $00 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0300 || PRG offset ÷ $1000 → $0300000
+|-
+| 6-7 || $0180 || CHR offset word → $0180000 (2bpp) or $0300000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $10 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_118_title.png|Title screen
+Rec_118_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Action games]]

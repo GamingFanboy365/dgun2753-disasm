@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Mad Xmas
+| image       = Rec_053_title.png
+| caption     = Title screen
+| record      = 53
+| menu        = menu #41
+| genre       = action
+| prg         = $1508000 (32 KiB)
+| chr         = $1718000
+| data        = present
+}}
+'''Mad Xmas''' (shown in the menu's name table as "MAD XMAS") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 53, and it is number 41 on the 220-game menu.
+
+== Description ==
+A Christmas game: Santa throws presents from a cloud over a snowy forest. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $05 || CHR size bits (written to $201A)
+|-
+| 4-5 || $1508 || PRG offset ÷ $1000 → $1508000
+|-
+| 6-7 || $0B8C || CHR offset word → $0B8C000 (2bpp) or $1718000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_053_title.png|Title screen
+Rec_053_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Action games]]

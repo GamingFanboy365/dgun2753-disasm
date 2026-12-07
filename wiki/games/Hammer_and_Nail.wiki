@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Hammer and Nail
+| image       = Rec_170_title.png
+| caption     = Title screen
+| record      = 170
+| menu        = menu #130
+| genre       = action
+| prg         = $0D08000 (32 KiB)
+| chr         = $0F88000
+| data        = present
+}}
+'''Hammer and Nail''' (shown in the menu's name table as "HAMMER AND NAIL") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 170, and it is number 130 on the 220-game menu.
+
+== Description ==
+A hammer game on a checkerboard; the title shows a hammer and nail. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0D08 || PRG offset ÷ $1000 → $0D08000
+|-
+| 6-7 || $0F88 || CHR offset word → $0F88000 (2bpp) or $1F10000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_170_title.png|Title screen
+Rec_170_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Action games]]

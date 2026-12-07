@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Road Worker
+| image       = Rec_196_title.png
+| caption     = Title screen
+| record      = 196
+| menu        = menu #154
+| genre       = action
+| prg         = $0DD8000 (32 KiB)
+| chr         = $0F0C000
+| data        = present
+}}
+'''Road Worker''' (shown in the menu's name table as "ROAD WORKER") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 196, and it is number 154 on the 220-game menu.
+
+== Description ==
+An overhead road-building game. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $05 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0DD8 || PRG offset ÷ $1000 → $0DD8000
+|-
+| 6-7 || $0F0C || CHR offset word → $0F0C000 (2bpp) or $1E18000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $01 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_196_title.png|Title screen
+Rec_196_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Action games]]

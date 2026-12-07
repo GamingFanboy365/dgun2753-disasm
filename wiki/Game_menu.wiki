@@ -1,0 +1,52 @@
+[[File:Menu_page1.png|thumb|Page 1 of the menu]]
+[[File:Menu_page2.png|thumb|Page 2, after pressing Right]]
+The '''game menu''' is the program that starts when the [[My Arcade Gamer V Portable]] is switched
+on. It lists the 220 games and starts the one the player chooses.
+
+== Using the menu ==
+* The screen shows "220 IN 1", a preview picture of the selected game, and eight game names.
+* '''Up''' and '''Down''' move the cursor; '''Left''' and '''Right''' turn the page.
+* '''Start''' launches the selected game. (A does not.)
+* Holding '''A + B + Start''' opens the hidden [[factory test mode]].
+
+A cartoon monkey in a jungle scene fills the bottom left of the screen. In the
+[[Furbtendulator]] emulator the background is magenta; this has not been checked on real
+hardware.
+
+== Where it lives ==
+The menu occupies ROM $70000-$7FFFF:
+* $70000-$7BFFF: six 8 KiB data banks ($38-$3D), mapped at CPU $8000 through register $4107.
+  They hold the screen descriptions, the game lists, the game names, the [[launch record]]s,
+  the preview pictures and the product settings.
+* $7C000-$7FFFF: the 16 KiB program, fixed at CPU $C000-$FFFF. Almost all of it is protected by
+  [[opcode encryption]].
+The menu's tile graphics are read from the bottom of the flash ($0000000-$006FFFF). See [[ROM map]].
+
+== How it works ==
+=== Start-up ===
+The reset handler ($F291) turns on opcode encryption, clears RAM, sets up the VT32's video
+registers and the LCD controller (over $4140-$4142), silences the sound and copies a small
+routine to $6100 that the NMI handler calls every frame (it reads the volume buttons).
+
+=== State machine ===
+The main loop calls the handler for the current state through a table at $D6CF. The state is a
+mode ($0060, always 0) and a sub-state ($0061). Only sub-state 0, the game menu, is ever used;
+sub-states 1-4 are unused screens, among them a product picker (see [[Unused content]]).
+
+=== Game lists ===
+The list to show depends on the product index ($0111). Index 0 is the 220-in-1 list; indexes 1-5
+are the [[single-game product configurations]], which are never selected. Each list entry is four
+bytes: a pointer to the game's name, the launch record number and a zero. The main list has 226
+entries but the game count is 220, so the last six are [[hidden games]].
+
+=== Starting a game ===
+When Start is pressed, the menu fades out, stops the sound, clears RAM and video memory, and copies
+the selected game's 12-byte [[launch record]] to $0400. It then copies the game launcher to $0408
+and jumps to it. The launcher programs the VT32's PRG and CHR banking registers from the record,
+turns opcode encryption off and jumps through the game's reset vector.
+
+== Source ==
+The disassembly is in <code>src/menu/</code> (set 1) and <code>src/menu_set2/</code> (set 2).
+<code>build.py</code> reassembles it into a flash image identical to the original dump.
+
+[[Category:Firmware]]

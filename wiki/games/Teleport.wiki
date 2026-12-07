@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Teleport
+| image       = Rec_110_title.png
+| caption     = Title screen
+| record      = 110
+| menu        = menu #93
+| genre       = puzzle
+| prg         = $17EC000 (16 KiB)
+| chr         = $17E8000
+| data        = present
+}}
+'''Teleport''' (shown in the menu's name table as "TELEPORT") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 110, and it is number 93 on the 220-game menu.
+
+== Description ==
+A maze puzzle with teleporters. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $05 || PRG size: 16 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $17EC || PRG offset ÷ $1000 → $17EC000
+|-
+| 6-7 || $0BF4 || CHR offset word → $0BF4000 (2bpp) or $17E8000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_110_title.png|Title screen
+Rec_110_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Puzzle games]]

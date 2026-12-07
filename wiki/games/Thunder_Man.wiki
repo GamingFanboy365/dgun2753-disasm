@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Thunder Man
+| image       = Rec_006_title.png
+| caption     = Title screen
+| record      = 6
+| menu        = menu #4
+| genre       = action
+| prg         = $1020000 (128 KiB)
+| chr         = $1060000
+| data        = present
+}}
+'''Thunder Man''' (shown in the menu's name table as "THUNDER MAN") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 6, and it is number 4 on the 220-game menu.
+
+== Description ==
+A side-scrolling action game in a night-time city; the title shows a hero in a green headband. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $02 || PRG size: 128 KiB (written to $410B)
+|-
+| 2 || $02 || CHR size bits (written to $201A)
+|-
+| 4-5 || $1020 || PRG offset ÷ $1000 → $1020000
+|-
+| 6-7 || $0830 || CHR offset word → $0830000 (2bpp) or $1060000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_006_title.png|Title screen
+Rec_006_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Action games]]

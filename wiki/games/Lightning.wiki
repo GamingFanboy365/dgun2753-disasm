@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Lightning
+| image       = Rec_179_title.png
+| caption     = Title screen
+| record      = 179
+| menu        = menu #138
+| genre       = racing
+| prg         = $0D50000 (32 KiB)
+| chr         = $0FA0000
+| data        = present
+}}
+'''Lightning''' (shown in the menu's name table as "LIGHTNING") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 179, and it is number 138 on the 220-game menu.
+
+== Description ==
+A two-player vertical race on pink roads. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0D50 || PRG offset ÷ $1000 → $0D50000
+|-
+| 6-7 || $0FA0 || CHR offset word → $0FA0000 (2bpp) or $1F40000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $01 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_179_title.png|Title screen
+Rec_179_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Racing games]]

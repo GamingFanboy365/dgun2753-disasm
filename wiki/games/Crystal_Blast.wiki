@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Crystal Blast
+| image       = Rec_153_title.png
+| caption     = Title screen
+| record      = 153
+| menu        = menu #114
+| genre       = puzzle
+| prg         = $0C70000 (32 KiB)
+| chr         = $0F52000
+| data        = present
+}}
+'''Crystal Blast''' (shown in the menu's name table as "CRYSTAL BLAST") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 153, and it is number 114 on the 220-game menu.
+
+== Description ==
+A falling-pieces puzzle with crystals. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0C70 || PRG offset ÷ $1000 → $0C70000
+|-
+| 6-7 || $0F52 || CHR offset word → $0F52000 (2bpp) or $1EA4000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_153_title.png|Title screen
+Rec_153_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Puzzle games]]

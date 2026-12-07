@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Rural Goblin
+| image       = Rec_243_title.png
+| caption     = Title screen
+| record      = 243
+| menu        = menu #202
+| genre       = action
+| prg         = $0F10000 (16 KiB)
+| chr         = $0FCA000
+| data        = present
+}}
+'''Rural Goblin''' (shown in the menu's name table as "RURAL GOBLIN") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 243, and it is number 202 on the 220-game menu.
+
+== Description ==
+Whack-a-mole in a garden; the title shows a goblin. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $05 || PRG size: 16 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0F10 || PRG offset ÷ $1000 → $0F10000
+|-
+| 6-7 || $0FCA || CHR offset word → $0FCA000 (2bpp) or $1F94000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_243_title.png|Title screen
+Rec_243_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Action games]]

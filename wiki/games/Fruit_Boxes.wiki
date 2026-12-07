@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Fruit Boxes
+| image       = Rec_039_title.png
+| caption     = Title screen
+| record      = 39
+| menu        = menu #27
+| genre       = puzzle
+| prg         = $1460000 (32 KiB)
+| chr         = $1458000
+| data        = present
+}}
+'''Fruit Boxes''' (shown in the menu's name table as "FRUIT BOXES") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 39, and it is number 27 on the 220-game menu.
+
+== Description ==
+A puzzle game on a dotted grid; the title shows a fruit character. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $05 || CHR size bits (written to $201A)
+|-
+| 4-5 || $1460 || PRG offset ÷ $1000 → $1460000
+|-
+| 6-7 || $0A2C || CHR offset word → $0A2C000 (2bpp) or $1458000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_039_title.png|Title screen
+Rec_039_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Puzzle games]]

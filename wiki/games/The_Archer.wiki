@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = The Archer
+| image       = Rec_246_title.png
+| caption     = Title screen
+| record      = 246
+| menu        = menu #209
+| genre       = action
+| prg         = $0F20000 (16 KiB)
+| chr         = $0FDE000
+| data        = present
+}}
+'''The Archer''' (shown in the menu's name table as "THE ARCHER") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 246, and it is number 209 on the 220-game menu.
+
+== Description ==
+An archery game in a dungeon. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $05 || PRG size: 16 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0F20 || PRG offset ÷ $1000 → $0F20000
+|-
+| 6-7 || $0FDE || CHR offset word → $0FDE000 (2bpp) or $1FBC000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_246_title.png|Title screen
+Rec_246_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Action games]]

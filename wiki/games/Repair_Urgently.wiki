@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Repair Urgently
+| image       = Rec_067_title.png
+| caption     = Title screen
+| record      = 67
+| menu        = menu #54
+| genre       = racing
+| prg         = $15C0000 (32 KiB)
+| chr         = $15B8000
+| data        = present
+}}
+'''Repair Urgently''' (shown in the menu's name table as "REPAIR URGENTLY") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 67, and it is number 54 on the 220-game menu.
+
+== Description ==
+A car game with a road map and a side view of a purple car. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $05 || CHR size bits (written to $201A)
+|-
+| 4-5 || $15C0 || PRG offset ÷ $1000 → $15C0000
+|-
+| 6-7 || $0ADC || CHR offset word → $0ADC000 (2bpp) or $15B8000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_067_title.png|Title screen
+Rec_067_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Racing games]]

@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Lunation
+| image       = Rec_101_title.png
+| caption     = Title screen
+| record      = 101
+| menu        = menu #84
+| genre       = racing
+| prg         = $17B0000 (16 KiB)
+| chr         = $1710000
+| data        = present
+}}
+'''Lunation''' (shown in the menu's name table as "LUNATION") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 101, and it is number 84 on the 220-game menu.
+
+== Description ==
+An overhead road race along a beach; the title shows a red car. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $05 || PRG size: 16 KiB (written to $410B)
+|-
+| 2 || $05 || CHR size bits (written to $201A)
+|-
+| 4-5 || $17B0 || PRG offset ÷ $1000 → $17B0000
+|-
+| 6-7 || $0B88 || CHR offset word → $0B88000 (2bpp) or $1710000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_101_title.png|Title screen
+Rec_101_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Racing games]]

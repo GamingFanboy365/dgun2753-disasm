@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Road Mound
+| image       = Rec_069_title.png
+| caption     = Title screen
+| record      = 69
+| menu        = menu #56
+| genre       = puzzle
+| prg         = $15D8000 (32 KiB)
+| chr         = $15D0000
+| data        = present
+}}
+'''Road Mound''' (shown in the menu's name table as "ROAD MOUND") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 69, and it is number 56 on the 220-game menu.
+
+== Description ==
+A pipe-laying puzzle on a blue grid. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $05 || CHR size bits (written to $201A)
+|-
+| 4-5 || $15D8 || PRG offset ÷ $1000 → $15D8000
+|-
+| 6-7 || $0AE8 || CHR offset word → $0AE8000 (2bpp) or $15D0000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_069_title.png|Title screen
+Rec_069_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Puzzle games]]

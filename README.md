@@ -15,7 +15,7 @@ It also covers:
 ## Progress
 
 <!-- progress:start -->
-**Overall: 58.2%** `█████████████████░░░░░░░░░░░░░`
+**Overall: 69.1%** `█████████████████████░░░░░░░░░`
 
 | Area | Progress | % | Detail |
 |---|---|---:|---|
@@ -24,9 +24,9 @@ It also covers:
 | Firmware routines named | `████████░░░░░░░░░░░░` |  40.0% | 90 of 225 called routines |
 | Menu data decoded (vs. raw hex) | `███░░░░░░░░░░░░░░░░░` |  14.6% | 41,953 of 49,152 bytes still raw hex |
 | Launch records catalogued and booted | `████████████████████` | 100.0% | 248 of 248 |
-| Wiki articles written | `░░░░░░░░░░░░░░░░░░░░` |   0.0% | 0 of 261 planned pages |
+| Wiki articles written | `███████████░░░░░░░░░` |  54.9% | 18 of 18 topic pages; 248 of 248 game pages, 8 with more than a stub |
 
-_Weights: rom 15, firmware 20, firmware 15, menu 15, launch 15, wiki 20. Regenerate with `python3 tools/progress.py`._
+_Weights: rom 15, build 20, names 15, data 15, games 15, wiki 20. Regenerate with `python3 tools/progress.py`._
 <!-- progress:end -->
 
 ## Highlights

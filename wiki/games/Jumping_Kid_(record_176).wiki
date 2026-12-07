@@ -1,0 +1,51 @@
+''For the other game named Jumping Kid, see [[Jumping Kid (record 49)]].''
+
+{{Infobox game
+| title       = Jumping Kid
+| image       = Rec_176_title.png
+| caption     = Title screen
+| record      = 176
+| menu        = none (unlisted)
+| genre       = platform
+| prg         = $0D38000 (32 KiB)
+| chr         = $0F98000
+| data        = present
+}}
+'''Jumping Kid''' (shown in the menu's name table as "JUMPING KID") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 176, and it is not in any of the menu's game lists, so it cannot be selected.
+
+== Description ==
+"Amusement Park Jumping Kid": a different program from record 49, with a circus-tent stage. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0D38 || PRG offset ÷ $1000 → $0D38000
+|-
+| 6-7 || $0F98 || CHR offset word → $0F98000 (2bpp) or $1F30000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_176_title.png|Title screen
+Rec_176_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+* [[Unused content]]
+
+[[Category:Games]]
+[[Category:Platform games]]
+[[Category:Unlisted games]]

@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Enchanter 2
+| image       = Rec_213_title.png
+| caption     = Title screen
+| record      = 213
+| menu        = menu #170
+| genre       = platform
+| prg         = $0E80000 (16 KiB)
+| chr         = $0F2E000
+| data        = present
+}}
+'''Enchanter 2''' (shown in the menu's name table as "ENCHANTER 2") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 213, and it is number 170 on the 220-game menu.
+
+== Description ==
+A sequel to Enchanter: a platform game in a temple. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $05 || PRG size: 16 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0E80 || PRG offset ÷ $1000 → $0E80000
+|-
+| 6-7 || $0F2E || CHR offset word → $0F2E000 (2bpp) or $1E5C000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_213_title.png|Title screen
+Rec_213_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Platform games]]

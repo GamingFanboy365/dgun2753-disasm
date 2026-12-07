@@ -1,0 +1,49 @@
+{{Infobox game
+| title       = Oldmaid
+| image       = Rec_103_title.png
+| caption     = Title screen
+| record      = 103
+| menu        = none (unlisted)
+| genre       = cards
+| prg         = $17B8000 (16 KiB)
+| chr         = $11F0000
+| data        = present
+}}
+'''Oldmaid''' (shown in the menu's name table as "OLDMAID") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 103, and it is not in any of the menu's game lists, so it cannot be selected.
+
+== Description ==
+Old Maid for four players. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $05 || PRG size: 16 KiB (written to $410B)
+|-
+| 2 || $00 || CHR size bits (written to $201A)
+|-
+| 4-5 || $17B8 || PRG offset ÷ $1000 → $17B8000
+|-
+| 6-7 || $08F8 || CHR offset word → $08F8000 (2bpp) or $11F0000 (4bpp)
+|-
+| 8-9 || $E4 $7C || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_103_title.png|Title screen
+Rec_103_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+* [[Unused content]]
+
+[[Category:Games]]
+[[Category:Card games]]
+[[Category:Unlisted games]]

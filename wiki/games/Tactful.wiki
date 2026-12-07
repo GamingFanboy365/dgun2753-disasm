@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Tactful
+| image       = Rec_224_title.png
+| caption     = Title screen
+| record      = 224
+| menu        = menu #181
+| genre       = maze
+| prg         = $0EB8000 (16 KiB)
+| chr         = $0F58000
+| data        = present
+}}
+'''Tactful''' (shown in the menu's name table as "TACTFUL") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 224, and it is number 181 on the 220-game menu.
+
+== Description ==
+A maze game with tanks; the title shows a soldier. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $05 || PRG size: 16 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0EB8 || PRG offset ÷ $1000 → $0EB8000
+|-
+| 6-7 || $0F58 || CHR offset word → $0F58000 (2bpp) or $1EB0000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $01 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_224_title.png|Title screen
+Rec_224_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Maze games]]

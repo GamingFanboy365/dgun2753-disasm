@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Back Gammon
+| image       = Rec_023_title.png
+| caption     = Title screen
+| record      = 23
+| menu        = menu #12
+| genre       = board
+| prg         = $1390000 (32 KiB)
+| chr         = $1388000
+| data        = present
+}}
+'''Back Gammon''' (shown in the menu's name table as "BACK GAMMON") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 23, and it is number 12 on the 220-game menu.
+
+== Description ==
+Backgammon against the computer. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $05 || CHR size bits (written to $201A)
+|-
+| 4-5 || $1390 || PRG offset ÷ $1000 → $1390000
+|-
+| 6-7 || $09C4 || CHR offset word → $09C4000 (2bpp) or $1388000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_023_title.png|Title screen
+Rec_023_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Board games]]

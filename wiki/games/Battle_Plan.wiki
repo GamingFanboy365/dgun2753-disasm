@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Battle Plan
+| image       = Rec_008_title.png
+| caption     = Title screen
+| record      = 8
+| menu        = menu #6
+| genre       = shooter
+| prg         = $10E0000 (64 KiB)
+| chr         = $10D0000
+| data        = present
+}}
+'''Battle Plan''' (shown in the menu's name table as "BATTLE PLAN") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 8, and it is number 6 on the 220-game menu.
+
+== Description ==
+An overhead tank game on a desert map with bunkers. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $03 || PRG size: 64 KiB (written to $410B)
+|-
+| 2 || $04 || CHR size bits (written to $201A)
+|-
+| 4-5 || $10E0 || PRG offset ÷ $1000 → $10E0000
+|-
+| 6-7 || $0868 || CHR offset word → $0868000 (2bpp) or $10D0000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_008_title.png|Title screen
+Rec_008_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Shooting games]]

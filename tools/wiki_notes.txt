@@ -1,0 +1,251 @@
+# One line per launch record: NUMBER<TAB>genre<TAB>what the screenshots show.
+# Written from the bootgame.py screenshots (frames 1000-2399, Start pressed);
+# describe only what is visible.
+0	-	No game data: the record points at erased flash.
+1	-	No game data: the record points at erased flash.
+2	-	No game data: the record points at erased flash.
+3	-	No game data: the record points at erased flash.
+4	-	No game data: the record points at erased flash.
+5	platform	A side-scrolling platformer; a small hero runs across grass ledges and floating blocks.
+6	action	A side-scrolling action game in a night-time city; the title shows a hero in a green headband.
+7	shooter	An overhead tank game across dirt, grass and gun emplacements.
+8	shooter	An overhead tank game on a desert map with bunkers.
+9	racing	An overhead boat race along a winding river.
+10	platform	A side-scrolling platformer in a forest of tall trees.
+11	platform	A platform game on a screen of girders and ladders.
+12	sports	A fishing game; the player picks a fishing spot (1-6) on a map of a lake.
+13	platform	A side-scrolling jungle platformer; the title shows a giant gorilla.
+14	shooter	A vertical shooter over metal lattice; lives, power and score along the bottom.
+15	platform	A side-scrolling platformer among floating grass islands and clouds.
+16	shooter	A vertical shooter over jungle; the title shows a jet fighter.
+17	shooter	A shooter set on a space station with metal walkways.
+18	maze	An overhead maze game in a stone dungeon.
+19	maze	A two-player overhead maze game on a red board with fire hazards.
+20	shooter	A side-scrolling shooter; the title shows an armoured soldier against a planet.
+21	platform	An amusement-park platformer; the player rides a balloon past floating rings.
+22	shooter	A side-scrolling shooter with a jet over hills and clouds; the title screen is a 3-D corridor.
+23	board	Backgammon against the computer.
+24	sports	Swimming: a 100 m backstroke race seen from the side.
+25	maze	A maze game; the title shows a bear holding balloons.
+26	sports	Swimming: a 100 m breaststroke race.
+27	sports	Swimming: a 100 m butterfly race.
+28	board	Checkers against the computer.
+29	board	Chinese checkers on a star board for up to six players.
+30	casino	Craps on a casino table layout.
+31	cards	Crazy Eights for four players.
+32	puzzle	A puzzle game on a grid of blocks; the title shows a boxer.
+33	racing	An overhead road race; the title shows a police car.
+34	shooter	A two-player split-screen game with a train; the title reads "Distinction".
+35	board	Dominoes against the computer.
+36	shooter	A vertical shooter over a fortress; the title shows a fighter plane.
+37	sports	Swimming: a 100 m freestyle race.
+38	shooter	A first-person gun game: two gun barrels aim at a scrolling grass field.
+39	puzzle	A puzzle game on a dotted grid; the title shows a fruit character.
+40	shooter	A boat game on a river through green hills.
+41	action	A snake game in a walled arena; the title shows a green snake.
+42	platform	A platform game in a dark building with ladders and barrels.
+43	platform	A side-scrolling platformer with mice over a river and a farm.
+44	platform	A sequel to Heroes Mice; two players walk along a street of shops.
+45	maze	An overhead maze game; the title shows a chicken.
+46	platform	A platform game in a castle with domed windows.
+47	puzzle	A puzzle game about watering plants; the title shows a fish with a watering can.
+48	puzzle	A block-placing puzzle game; the title shows a stack of 3-D cubes.
+49	platform	A side-scrolling amusement-park platformer ("Amusement Park Jumping Kid").
+50	platform	A side-scrolling platformer over green pipes and water.
+51	action	A hammer game in the clouds; the title shows a mallet.
+52	action	Whack-a-mole: characters pop out of holes in a fairground.
+53	action	A Christmas game: Santa throws presents from a cloud over a snowy forest.
+54	action	An action game in which a figure dressed in red runs over mountains.
+55	action	A Christmas game with a sleigh on a board of trees and presents; the title shows Santa.
+56	maze	A maze game with a pig on a tiled board.
+57	maze	A two-player maze chase on a winding track.
+58	racing	A vertical jet-ski race; the title shows a motorboat.
+59	maze	A maze game with an octopus on a blue board.
+60	action	A frog-crossing game: dodge traffic and ride logs across a river; the title shows a boy climbing out of a window.
+61	puzzle	A matching game with falling pieces in two glass tubes.
+62	action	A platform game on a lit stage; the title shows a doorway labelled "Poleaxe".
+63	action	An overhead arena game with bouncing balls; the title shows two colliding cars.
+64	shooter	A helicopter game over desert hills.
+65	puzzle	A two-player tile-matching game between two puppets.
+66	puzzle	A block puzzle: fit falling shapes into a pattern.
+67	racing	A car game with a road map and a side view of a purple car.
+68	board	Reversi (Othello) against the computer.
+69	puzzle	A pipe-laying puzzle on a blue grid.
+70	casino	Roulette on a casino table layout.
+71	casino	A slot machine.
+72	puzzle	A ball-rolling puzzle on a grid of tiles; the title shows a creature pushing a snowball.
+73	cards	Spades, a trick-taking card game for four players.
+74	platform	A platform game in which the hero climbs a beanstalk.
+75	platform	A vertical climbing game; the title shows a jester on a spring.
+76	puzzle	Sudoku, with easy to hard levels, hints and a timer.
+77	action	A two-player game on a board of blocks and balls.
+78	puzzle	A tile-matching puzzle with symbols; the title shows a wizard.
+79	platform	A side-scrolling platformer over islands and green pipes.
+80	platform	A climbing game around a tall brick tower.
+81	shooter	A space shooter on a dark starfield.
+82	action	A game played inside a 3-D grid of girders, one player against the computer.
+83	action	A side-scrolling fighting game between two players over a rocky shore.
+84	maze	A maze game with a worm; the title shows a pink worm.
+85	sports	Archery: a two-player target-shooting event (one of the track and field set).
+86	puzzle	A falling-bubbles puzzle in a stone tower; the title shows a white dog and a rainbow.
+87	casino	Caribbean stud poker.
+88	action	A digging game through brown rock; the title shows a miner.
+89	sports	Discus throw (track and field set).
+90	shooter	A side-scrolling shooter over a city of colourful towers.
+91	shooter	A side-scrolling shooter over hills and a desert fort.
+92	action	An overhead game on a field with walls and trees ("Five-Days").
+93	maze	A maze game in a pink castle with green pipes.
+94	puzzle	A tile puzzle; the title shows a blue-haired girl.
+95	shooter	A shooter whose title shows a fighter plane over a harbour.
+96	sports	High jump (track and field set).
+97	shooter	An overhead action game in a fortress; the title shows a commando.
+98	shooter	A fixed shooter in the style of an alien-invasion game: rows of enemies over a red background.
+99	sports	Javelin (track and field set).
+100	sports	Long jump (track and field set).
+101	racing	An overhead road race along a beach; the title shows a red car.
+102	action	An underwater game in a pond; the title shows a shark.
+103	cards	Old Maid for four players.
+104	sports	100 m dash (track and field set).
+105	sports	110 m hurdles (track and field set).
+106	action	An underwater game in a reef; the title shows a shark.
+107	sports	Shooting (track and field set): targets over a grass range.
+108	sports	Shot put (track and field set).
+109	racing	An overhead motorcycle race; the title reads "Swift Rider".
+110	puzzle	A maze puzzle with teleporters.
+111	action	A game on ice; the title reads "Thinice".
+112	sports	Triple jump (track and field set).
+113	puzzle	A card-matching memory game; the title shows two children.
+114	puzzle	A matching game with fish under the sea.
+115	action	A game about protecting radishes on a winding path; the title shows an angry carrot-like radish.
+116	action	Rock-paper-scissors (jan-ken) for two players, red against blue.
+117	sports	Horse racing, seen from the side.
+118	action	A fruit-cutting game: a samurai slices fruit thrown into the air.
+119	sports	A fishing game with "Freedom" and "King Fish" modes and a pond, lake or gulf.
+120	shooter	A vertical shooter over islands and sea; the title shows an F-22 jet.
+121	platform	A side-scrolling platformer with a caveman; the title shows him by a fire.
+122	platform	A side-scrolling platformer with a cavewoman through a snowy village.
+123	action	A side-scrolling action game inside a ship's hold; the title shows a fighter in a kick pose.
+124	platform	A side-scrolling platformer; the title shows a superhero in red.
+125	platform	A side-scrolling platformer over brick ground; the title shows a figure in a dark room.
+126	racing	A two-player split-screen road race; the title shows a rally car.
+127	shooter	An overhead jeep game with a map briefing by an officer.
+128	racing	A motorcycle race on a road through towns.
+129	puzzle	Mahjong solitaire: choose a tile layout and tile style.
+130	racing	An overhead car race on a highway with traffic.
+131	racing	A side-view race on a track; the title shows a Formula car.
+132	sports	Tennis, with one-set or longer matches and a difficulty setting.
+133	shooter	An overhead tank game; another build of Vanguard with a different title screen.
+134	platform	A side-scrolling platformer; the title shows a kangaroo-like rabbit.
+135	shooter	A space shooter on a starfield.
+136	sports	A fishing game ("Fishing Tournament 2003") under the sea.
+137	platform	A platform game with ladders; the title shows a cat.
+138	racing	An overhead car race through trees; the title shows a blue sports car.
+139	shooter	A side-scrolling space shooter.
+140	shooter	A space shooter in which a ship flies past planets.
+141	puzzle	A tile-matching puzzle with animal tiles.
+142	action	A two-player game against the computer on a field with holes ("animals" counters).
+143	shooter	A shooting gallery: aim a cursor at targets over houses.
+144	puzzle	A block puzzle: fit falling shapes into a pattern.
+145	action	A game on a snowy field; the title is a single letter "R" on black.
+146	action	A bug-catching game in a night forest.
+147	action	A bartending game: serve drinks along bars.
+148	puzzle	A two-player candy-making game in a factory.
+149	platform	A climbing game up green pipes past clouds.
+150	shooter	A space game on a blue board ("Contest"), one player against the computer.
+151	maze	A dot-eating maze game.
+152	cards	Crazy Eights (spelled "Eightes") with scoring and reshuffle options.
+153	puzzle	A falling-pieces puzzle with crystals.
+154	puzzle	A game of ladders and bridges on a pink and orange stage.
+155	puzzle	A tile puzzle on a blue board with walls.
+156	puzzle	Spot the difference between two pictures.
+157	platform	A platform game about eggs; the title shows a hen on a sign.
+158	platform	A side-scrolling platformer with a red-haired hero.
+159	action	A game in the sky: catch falling treasures among clouds.
+160	puzzle	A falling-blocks puzzle with high score, lines and level counters.
+161	action	A sea battle; the title shows pirates on a beach.
+162	shooter	A first-person gun game over a dark grass field.
+163	action	An underwater action game.
+164	action	A two-player tile game with attack and defence ("1P attack!").
+165	puzzle	A matching game on a board of fruit.
+166	platform	A platform game in a haunted castle.
+167	cards	Gin Rummy against the computer.
+168	cards	Go Fish for four players.
+169	platform	A platform game in a dark building with ladders.
+170	action	A hammer game on a checkerboard; the title shows a hammer and nail.
+171	puzzle	Hangman: guess letters of a word.
+172	puzzle	A card-matching memory game.
+173	cards	High Card, a war-style card game for up to four players.
+174	action	A side-scrolling game on an icy sea under a pink sky.
+175	platform	A two-player platformer on islands in a waterfall.
+176	platform	"Amusement Park Jumping Kid": a different program from record 49, with a circus-tent stage.
+177	platform	A two-player vertical jumping game up a waterfall.
+178	puzzle	A grid puzzle on a blue background.
+179	racing	A two-player vertical race on pink roads.
+180	action	A side-scrolling game over a river under a purple sky.
+181	puzzle	A puzzle in a 3-D room; the title shows eggs.
+182	puzzle	A building game with train and house shapes ("Meccano").
+183	racing	An overhead car race with a fuel gauge; the title shows a red sports car.
+184	puzzle	A tile puzzle in a green-brick room; the title carries a "Nature Clan" label.
+185	puzzle	A puzzle on a grid of dots with counters.
+186	action	An overhead lawn-mowing game.
+187	action	An overhead game on a green table; the title shows a nutcracker.
+188	action	A ball game on a pinball-like board; the title carries a "Nature Clan" label and the subtitle "Crystal Ball".
+189	action	An overhead pizza-delivery game through a town.
+190	action	A game with a police dog; the title reads "Police Dog Lazy".
+191	maze	A two-player chase through a road maze: police against a thief.
+192	action	Pinball on a single table; the title shows a person at a machine.
+193	action	An overhead game in a town with rivers and buildings.
+194	action	A two-player game on cliffs with a catapult.
+195	action	A two-player vertical game up a river.
+196	action	An overhead road-building game.
+197	platform	A platform game under water; the title reads "Sea-Maid".
+198	shooter	A naval defence game; the title shows a warship.
+199	shooter	A submarine periscope game.
+200	cards	Solitaire (Klondike-style patience).
+201	puzzle	A dice game on a checkered diamond board.
+202	puzzle	A two-player puzzle with blocks on an orange board.
+203	shooter	A submarine game under the sea.
+204	maze	A maze game with pills; the title reads "Strong Pill".
+205	action	Toad in the Hole: whack creatures that pop out of holes.
+206	action	A toy-factory game with conveyor belts and hooks.
+207	shooter	A space shooter with planets.
+208	shooter	A vertical shooter over a grey landscape.
+209	maze	An overhead game in a maze; the title shows a soldier.
+210	puzzle	A pipe-laying puzzle against a water timer.
+211	action	A side-scrolling game with a worm over grass.
+212	action	A pinball-like ball game on a decorated board.
+213	platform	A sequel to Enchanter: a platform game in a temple.
+214	action	An underwater game in an aquarium, two players.
+215	shooter	A side-scrolling game in a dark forest.
+216	puzzle	A tile game on a board of shells.
+217	shooter	An underwater shooter with parachutes dropping from the surface.
+218	action	A digging game underground.
+219	shooter	A side-scrolling space shooter.
+220	-	Shows only its title screen in the test run ("Close Quarters").
+221	shooter	A side-scrolling plane game over the sea.
+222	puzzle	A tile puzzle on an ice board.
+223	maze	A maze game in a castle with a green dragon; the title shows a witch on a broom.
+224	maze	A maze game with tanks; the title shows a soldier.
+225	puzzle	A block-breaking puzzle on a grid of coloured bricks.
+226	action	A brick-breaker with a paddle and coloured bricks.
+227	shooter	A fixed shooter: rows of alien ships attack the player's base.
+228	action	A mouse game in the sky among clouds and leaves.
+229	cards	FreeCell solitaire.
+230	action	A fruit-catching game; the title shows a plate of fruit.
+231	maze	A maze game with gates.
+232	sports	A football (soccer) goalkeeping game.
+233	puzzle	A goblet-stacking puzzle with a target number of moves ("Optimal step" and "Your move").
+234	maze	An overhead maze game in an old building.
+235	action	An underwater game; the title shows a fisherman with a net.
+236	action	A side-scrolling game; the title shows a cartoon boy.
+237	puzzle	A puzzle in a walled garden with crates.
+238	shooter	A space shooter on the Moon.
+239	action	A game between brick towers over water.
+240	shooter	A vertical tank shooter through a desert.
+241	action	A vertical game among clouds.
+242	maze	A maze game in an ice cave; the title shows a man with a bat.
+243	action	Whack-a-mole in a garden; the title shows a goblin.
+244	action	A garden game with plant pots.
+245	action	A game with speed, game-select and rounds options; the title shows a mouse.
+246	action	An archery game in a dungeon.
+247	puzzle	A grid game under the sea with bombs: a Battleship-style hunt.

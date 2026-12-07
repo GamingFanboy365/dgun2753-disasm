@@ -1,0 +1,49 @@
+{{Infobox game
+| title       = Aviator
+| image       = Rec_022_title.png
+| caption     = Title screen
+| record      = 22
+| menu        = none (unlisted)
+| genre       = shooter
+| prg         = $1380000 (32 KiB)
+| chr         = $1378000
+| data        = present
+}}
+'''Aviator''' (shown in the menu's name table as "AVIATOR") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 22, and it is not in any of the menu's game lists, so it cannot be selected.
+
+== Description ==
+A side-scrolling shooter with a jet over hills and clouds; the title screen is a 3-D corridor. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $05 || CHR size bits (written to $201A)
+|-
+| 4-5 || $1380 || PRG offset ÷ $1000 → $1380000
+|-
+| 6-7 || $09BC || CHR offset word → $09BC000 (2bpp) or $1378000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_022_title.png|Title screen
+Rec_022_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+* [[Unused content]]
+
+[[Category:Games]]
+[[Category:Shooting games]]
+[[Category:Unlisted games]]

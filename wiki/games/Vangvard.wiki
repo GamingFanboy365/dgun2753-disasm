@@ -1,0 +1,49 @@
+{{Infobox game
+| title       = Vangvard
+| image       = Rec_133_title.png
+| caption     = Title screen
+| record      = 133
+| menu        = none (unlisted)
+| genre       = shooter
+| prg         = $0B20000 (128 KiB)
+| chr         = $0E70000
+| data        = present
+}}
+'''Vangvard''' (shown in the menu's name table as "VANGVARD") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 133, and it is not in any of the menu's game lists, so it cannot be selected.
+
+== Description ==
+An overhead tank game; another build of Vanguard with a different title screen. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $02 || PRG size: 128 KiB (written to $410B)
+|-
+| 2 || $04 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0B20 || PRG offset ÷ $1000 → $0B20000
+|-
+| 6-7 || $0E70 || CHR offset word → $0E70000 (2bpp) or $1CE0000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_133_title.png|Title screen
+Rec_133_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+* [[Unused content]]
+
+[[Category:Games]]
+[[Category:Shooting games]]
+[[Category:Unlisted games]]

@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Abscondee
+| image       = Rec_018_title.png
+| caption     = Title screen
+| record      = 18
+| menu        = menu #212
+| genre       = maze
+| prg         = $1348000 (32 KiB)
+| chr         = $1340000
+| data        = present
+}}
+'''Abscondee''' (shown in the menu's name table as "ABSCONDEE") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 18, and it is number 212 on the 220-game menu.
+
+== Description ==
+An overhead maze game in a stone dungeon. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $05 || CHR size bits (written to $201A)
+|-
+| 4-5 || $1348 || PRG offset ÷ $1000 → $1348000
+|-
+| 6-7 || $09A0 || CHR offset word → $09A0000 (2bpp) or $1340000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_018_title.png|Title screen
+Rec_018_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Maze games]]

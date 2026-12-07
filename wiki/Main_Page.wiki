@@ -1,0 +1,28 @@
+'''Welcome to the My Arcade Gamer V Portable wiki.''' It documents the firmware and games of
+dreamGEAR's [[My Arcade Gamer V Portable]] (DGUN-2573), based on a full disassembly of its menu
+firmware. The disassembly is in the <code>src/</code> folder of this repository.
+
+== The system ==
+* [[My Arcade Gamer V Portable]]: the handheld itself
+* [[VT32]]: the V.R. Technology chip it is built on
+* [[Opcode encryption]]: how the menu hides its code
+* [[ROM map]]: what is stored where on the 32 MiB flash
+
+== The firmware ==
+* [[Game menu]]: the 220-game menu and how it works
+* [[Launch record]]: the 12 bytes that start each game
+* [[Factory test mode]]: a hidden controller test (A + B + Start)
+* [[Single-game product configurations]]: five unused one-game versions of the menu
+
+== The games ==
+* [[List of games]]: all 248 launch records
+* [[Hidden games]]: 28 games the menu never shows
+* [[Track and field games]]: the panda athletics and swimming events
+* [[Curly Monkey (series)]]
+* [[Nice Code Software]]: the developer of some of the games
+
+== Unused content ==
+* [[Unused content]]: everything the firmware contains but never uses
+
+== Tools ==
+* [[Furbtendulator]]: the emulator used to run and test the firmware

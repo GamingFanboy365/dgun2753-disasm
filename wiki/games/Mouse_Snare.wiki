@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Mouse Snare
+| image       = Rec_185_title.png
+| caption     = Title screen
+| record      = 185
+| menu        = menu #144
+| genre       = puzzle
+| prg         = $0D80000 (32 KiB)
+| chr         = $0FAE000
+| data        = present
+}}
+'''Mouse Snare''' (shown in the menu's name table as "MOUSE SNARE") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 185, and it is number 144 on the 220-game menu.
+
+== Description ==
+A puzzle on a grid of dots with counters. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0D80 || PRG offset ÷ $1000 → $0D80000
+|-
+| 6-7 || $0FAE || CHR offset word → $0FAE000 (2bpp) or $1F5C000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_185_title.png|Title screen
+Rec_185_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Puzzle games]]

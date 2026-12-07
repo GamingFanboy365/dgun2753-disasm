@@ -1,0 +1,29 @@
+'''Furbtendulator''' is an emulator for NES-compatible hardware, including the VT "OneBus" chips
+such as the [[VT32]]. It is a fork of NintendulatorNRS.<ref name="furb">[https://github.com/FurblandChannel/Furbtendulator Furbtendulator] on GitHub; see also the README of the <code>furb</code> Linux port.</ref>
+This project used its Linux port, <code>furb_cli</code>, which runs a ROM headlessly with scripted
+input and writes frames, traces and RAM dumps.
+
+== Running the My Arcade Gamer V Portable ==
+Two things are needed:
+* '''A header.''' The raw flash dump is wrapped as an NES 2.0 file: mapper 296, console type VT32
+  ($09), 8 KiB PRG-RAM (the menu runs a routine from $6100) and 8 KiB CHR-RAM. <code>build.py</code>
+  writes these files; <code>tools/mkhdr.py</code> does it for any dump.
+* '''A fix.''' Without it, <code>furb_cli</code> crashes as soon as the screen is drawn: the
+  OneBus code only allocates its 16-bit CHR tables for the VT09 and VT369 console types. The
+  repository's <code>tools/furb/vt32-chr16.patch</code> adds the VT32 to both checks in
+  <code>h_OneBus.cpp</code>.
+
+With both, the menu, the [[factory test mode]] and all games with data run. The menu background
+shows as magenta; this has not been compared with real hardware.
+
+== How it was used ==
+* '''Coverage''': <code>--trace</code> output, de-duplicated, gave the list of every instruction the
+  menu runs, which seeded the disassembler.
+* '''Hidden games''': <code>tools/bootgame.py</code> boots any [[launch record]] and saves screenshots;
+  all 248 were run this way.
+* '''Unused states''': RAM was patched to force the menu into its unused screens.
+
+== References ==
+<references/>
+
+[[Category:Tools]]

@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Amusement Park2
+| image       = Rec_021_title.png
+| caption     = Title screen
+| record      = 21
+| menu        = menu #11
+| genre       = platform
+| prg         = $1370000 (32 KiB)
+| chr         = $1368000
+| data        = present
+}}
+'''Amusement Park2''' (shown in the menu's name table as "AMUSEMENT PARK2") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 21, and it is number 11 on the 220-game menu.
+
+== Description ==
+An amusement-park platformer; the player rides a balloon past floating rings. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $05 || CHR size bits (written to $201A)
+|-
+| 4-5 || $1370 || PRG offset ÷ $1000 → $1370000
+|-
+| 6-7 || $09B4 || CHR offset word → $09B4000 (2bpp) or $1368000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_021_title.png|Title screen
+Rec_021_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Platform games]]

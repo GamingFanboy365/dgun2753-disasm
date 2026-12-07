@@ -1,0 +1,88 @@
+The [[My Arcade Gamer V Portable]] has 28 '''hidden games''': [[launch record]]s that the
+[[game menu]] can never start. They fall into three groups. All were booted directly from their
+records in [[Furbtendulator]] (with <code>tools/bootgame.py</code>).
+
+== Past the end of the list ==
+The main game list has 226 entries, but the count at ROM $7023B is 220 ($DC), so the menu stops
+before the last six. All six are complete, working games.
+{| class="wikitable"
+! List entry !! Record !! Game
+|-
+| 221 || 245 || [[Shrew Mouse]]
+|-
+| 222 || 237 || [[Labyrinth]]
+|-
+| 223 || 239 || [[Magic Bubble]]
+|-
+| 224 || 227 || [[First Defender]]
+|-
+| 225 || 223 || [[Dark Castle]]
+|-
+| 226 || 233 || [[Goblet Tower]]
+|}
+
+== In no list ==
+These 17 records have a name and complete game data, but no game list points at them. All work.
+{| class="wikitable"
+! Record !! Game !! Notes
+|-
+| 14 || [[Hard Mission]] ||
+|-
+| 22 || [[Aviator]] ||
+|-
+| 30 || [[Craps]] ||
+|-
+| 66 || [[Puzzle Blocks]] ||
+|-
+| 70 || [[Roulette]] ||
+|-
+| 76 || [[Sudoku]] ||
+|-
+| 86 || [[Bubbles]] ||
+|-
+| 98 || [[Icarian]] ||
+|-
+| 103 || [[Oldmaid]] ||
+|-
+| 123 || [[Sunken Ship]] ||
+|-
+| 125 || [[The Hacker]] ||
+|-
+| 129 || [[Mahjong]] ||
+|-
+| 133 || [[Vangvard]] || another build of [[Vanguard]]: 74% of the program is identical, but the title screen differs
+|-
+| 144 || [[Blocks World]] ||
+|-
+| 152 || [[Crazy Eightes]] || spelled this way in the name table
+|-
+| 160 || [[Falling Blocks]] ||
+|-
+| 176 || [[Jumping Kid (record 176)|Jumping Kid]] || a different program from the listed [[Jumping Kid (record 49)|Jumping Kid]]
+|}
+
+== Missing ==
+These five records describe 512 KiB games at $380000-$5FFFFF, but that area is erased (all $FF)
+in both dumps, so they show a black screen. Three of them belong to the unused
+[[single-game product configurations]].
+{| class="wikitable"
+! Record !! Game !! Used by
+|-
+| 0 || [[Pick Apples]] || product 4
+|-
+| 1 || [[Sketchpad]] || product 3
+|-
+| 2 || [[Got On]] || nothing
+|-
+| 3 || [[Merry Christmas (record 3)|Merry Christmas]] || nothing (the playable Merry Christmas is [[Merry Christmas (record 55)|record 55]])
+|-
+| 4 || [[Frog Home]] || product 5
+|}
+
+== Playing them ==
+<code>tools/bootgame.py ROM N OUTDIR</code> changes the first entry of the menu list to record N in
+a copy of the ROM and starts it through the real launcher. On hardware, the same can be done by
+patching the first list entry at ROM $702D8 (four bytes: name pointer, record number, 0).
+
+[[Category:Unused content]]
+[[Category:Lists]]

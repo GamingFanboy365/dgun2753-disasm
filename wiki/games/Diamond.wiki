@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Diamond
+| image       = Rec_226_title.png
+| caption     = Title screen
+| record      = 226
+| menu        = menu #183
+| genre       = action
+| prg         = $0EC0000 (16 KiB)
+| chr         = $0F5C000
+| data        = present
+}}
+'''Diamond''' (shown in the menu's name table as "DIAMOND") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 226, and it is number 183 on the 220-game menu.
+
+== Description ==
+A brick-breaker with a paddle and coloured bricks. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $05 || PRG size: 16 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0EC0 || PRG offset ÷ $1000 → $0EC0000
+|-
+| 6-7 || $0F5C || CHR offset word → $0F5C000 (2bpp) or $1EB8000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_226_title.png|Title screen
+Rec_226_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Action games]]

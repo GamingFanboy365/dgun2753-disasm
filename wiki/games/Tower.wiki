@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Tower
+| image       = Rec_080_title.png
+| caption     = Title screen
+| record      = 80
+| menu        = menu #65
+| genre       = platform
+| prg         = $1660000 (32 KiB)
+| chr         = $1658000
+| data        = present
+}}
+'''Tower''' (shown in the menu's name table as "TOWER") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 80, and it is number 65 on the 220-game menu.
+
+== Description ==
+A climbing game around a tall brick tower. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $05 || CHR size bits (written to $201A)
+|-
+| 4-5 || $1660 || PRG offset ÷ $1000 → $1660000
+|-
+| 6-7 || $0B2C || CHR offset word → $0B2C000 (2bpp) or $1658000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_080_title.png|Title screen
+Rec_080_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Platform games]]

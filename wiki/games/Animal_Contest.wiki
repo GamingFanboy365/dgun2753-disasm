@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Animal Contest
+| image       = Rec_142_title.png
+| caption     = Title screen
+| record      = 142
+| menu        = menu #105
+| genre       = action
+| prg         = $0C18000 (32 KiB)
+| chr         = $0F2C000
+| data        = present
+}}
+'''Animal Contest''' (shown in the menu's name table as "ANIMAL CONTEST") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 142, and it is number 105 on the 220-game menu.
+
+== Description ==
+A two-player game against the computer on a field with holes ("animals" counters). (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0C18 || PRG offset ÷ $1000 → $0C18000
+|-
+| 6-7 || $0F2C || CHR offset word → $0F2C000 (2bpp) or $1E58000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_142_title.png|Title screen
+Rec_142_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Action games]]

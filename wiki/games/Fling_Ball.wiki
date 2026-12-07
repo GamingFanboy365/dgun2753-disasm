@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Fling Ball
+| image       = Rec_164_title.png
+| caption     = Title screen
+| record      = 164
+| menu        = menu #124
+| genre       = action
+| prg         = $0CD8000 (32 KiB)
+| chr         = $0F6E000
+| data        = present
+}}
+'''Fling Ball''' (shown in the menu's name table as "FLING BALL") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 164, and it is number 124 on the 220-game menu.
+
+== Description ==
+A two-player tile game with attack and defence ("1P attack!"). (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0CD8 || PRG offset ÷ $1000 → $0CD8000
+|-
+| 6-7 || $0F6E || CHR offset word → $0F6E000 (2bpp) or $1EDC000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_164_title.png|Title screen
+Rec_164_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Action games]]

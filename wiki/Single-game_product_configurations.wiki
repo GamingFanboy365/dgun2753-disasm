@@ -1,0 +1,35 @@
+The [[game menu]] of the [[My Arcade Gamer V Portable]] contains settings for six products. Product
+0 is the 220-in-1 menu that the system uses. Products 1-5 are '''single-game configurations''',
+each with a menu screen and a game list of one game:
+{| class="wikitable"
+! Product !! Game !! Game data
+|-
+| 1 || [[Cut Fruit]] || present (record 118, also on the 220-game menu)
+|-
+| 2 || [[Jan Ken Punch]] || present (record 116, also on the 220-game menu)
+|-
+| 3 || [[Sketchpad]] || erased
+|-
+| 4 || [[Pick Apples]] || erased
+|-
+| 5 || [[Frog Home]] || erased
+|}
+
+== How it works ==
+The product index is at $0111. The routine at $D9C7 copies it to $03D5 and loads that product's
+128-byte settings block from menu bank $3A. The screen shown is product index + 4, and the game
+list comes from the table at ROM $70202.
+
+The settings blocks contain the codes NCC308315, NCC309315 and NCC505315.
+
+== Why they are unused ==
+The product index is cleared at start-up and never changed, so the 220-in-1 menu is always used.
+Setting it to 1-5 in an emulator gives an empty blue menu screen.
+
+An unused menu state ([[Unused content#Unused menu states|sub-state 2]]) draws a three-column grid
+that sets the product index: a product picker, perhaps for testing. Three of the five products
+would launch games whose data is not on the flash, which suggests the same menu code was shared
+with other products that had these games.
+
+[[Category:Firmware]]
+[[Category:Unused content]]

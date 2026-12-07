@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Puppet Show
+| image       = Rec_065_title.png
+| caption     = Title screen
+| record      = 65
+| menu        = menu #53
+| genre       = puzzle
+| prg         = $15A0000 (32 KiB)
+| chr         = $1598000
+| data        = present
+}}
+'''Puppet Show''' (shown in the menu's name table as "PUPPET SHOW") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 65, and it is number 53 on the 220-game menu.
+
+== Description ==
+A two-player tile-matching game between two puppets. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $05 || CHR size bits (written to $201A)
+|-
+| 4-5 || $15A0 || PRG offset ÷ $1000 → $15A0000
+|-
+| 6-7 || $0ACC || CHR offset word → $0ACC000 (2bpp) or $1598000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_065_title.png|Title screen
+Rec_065_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Puzzle games]]

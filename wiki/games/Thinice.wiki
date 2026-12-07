@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Thinice
+| image       = Rec_111_title.png
+| caption     = Title screen
+| record      = 111
+| menu        = menu #94
+| genre       = action
+| prg         = $17F0000 (16 KiB)
+| chr         = $1650000
+| data        = present
+}}
+'''Thinice''' (shown in the menu's name table as "THINICE") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 111, and it is number 94 on the 220-game menu.
+
+== Description ==
+A game on ice; the title reads "Thinice". (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $05 || PRG size: 16 KiB (written to $410B)
+|-
+| 2 || $05 || CHR size bits (written to $201A)
+|-
+| 4-5 || $17F0 || PRG offset ÷ $1000 → $17F0000
+|-
+| 6-7 || $0B28 || CHR offset word → $0B28000 (2bpp) or $1650000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_111_title.png|Title screen
+Rec_111_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Action games]]

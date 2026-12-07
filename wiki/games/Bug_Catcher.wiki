@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Bug Catcher
+| image       = Rec_146_title.png
+| caption     = Title screen
+| record      = 146
+| menu        = menu #108
+| genre       = action
+| prg         = $0C38000 (32 KiB)
+| chr         = $0F3A000
+| data        = present
+}}
+'''Bug Catcher''' (shown in the menu's name table as "BUG CATCHER") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 146, and it is number 108 on the 220-game menu.
+
+== Description ==
+A bug-catching game in a night forest. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0C38 || PRG offset ÷ $1000 → $0C38000
+|-
+| 6-7 || $0F3A || CHR offset word → $0F3A000 (2bpp) or $1E74000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_146_title.png|Title screen
+Rec_146_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Action games]]

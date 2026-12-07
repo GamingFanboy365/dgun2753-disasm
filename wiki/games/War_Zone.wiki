@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = War Zone
+| image       = Rec_209_title.png
+| caption     = Title screen
+| record      = 209
+| menu        = menu #166
+| genre       = maze
+| prg         = $0E40000 (32 KiB)
+| chr         = $0FEC000
+| data        = present
+}}
+'''War Zone''' (shown in the menu's name table as "WAR ZONE") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 209, and it is number 166 on the 220-game menu.
+
+== Description ==
+An overhead game in a maze; the title shows a soldier. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0E40 || PRG offset ÷ $1000 → $0E40000
+|-
+| 6-7 || $0FEC || CHR offset word → $0FEC000 (2bpp) or $1FD8000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_209_title.png|Title screen
+Rec_209_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Maze games]]

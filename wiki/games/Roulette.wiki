@@ -1,0 +1,49 @@
+{{Infobox game
+| title       = Roulette
+| image       = Rec_070_title.png
+| caption     = Title screen
+| record      = 70
+| menu        = none (unlisted)
+| genre       = casino
+| prg         = $15E0000 (32 KiB)
+| chr         = $1210000
+| data        = present
+}}
+'''Roulette''' (shown in the menu's name table as "ROULETTE") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 70, and it is not in any of the menu's game lists, so it cannot be selected.
+
+== Description ==
+Roulette on a casino table layout. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $00 || CHR size bits (written to $201A)
+|-
+| 4-5 || $15E0 || PRG offset ÷ $1000 → $15E0000
+|-
+| 6-7 || $0908 || CHR offset word → $0908000 (2bpp) or $1210000 (4bpp)
+|-
+| 8-9 || $24 $84 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_070_title.png|Title screen
+Rec_070_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+* [[Unused content]]
+
+[[Category:Games]]
+[[Category:Casino games]]
+[[Category:Unlisted games]]

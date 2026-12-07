@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Horse Racing
+| image       = Rec_117_title.png
+| caption     = Title screen
+| record      = 117
+| menu        = menu #215
+| genre       = sports
+| prg         = $0280000 (256 KiB)
+| chr         = unknown
+| data        = present
+}}
+'''Horse Racing''' (shown in the menu's name table as "HORSE RACING") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 117, and it is number 215 on the 220-game menu.
+
+== Description ==
+Horse racing, seen from the side. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $01 || PRG size: 256 KiB (written to $410B)
+|-
+| 2 || $00 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0280 || PRG offset ÷ $1000 → $0280000
+|-
+| 6-7 || $0140 || CHR offset word → $0140000 (2bpp) or $0280000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $10 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_117_title.png|Title screen
+Rec_117_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Sports games]]

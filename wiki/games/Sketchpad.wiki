@@ -1,0 +1,42 @@
+{{Infobox game
+| title       = Sketchpad
+| image       = 
+| caption     = 
+| record      = 1
+| menu        = product 3 only
+| genre       = 
+| prg         = $0580000 (512 KiB)
+| chr         = unknown
+| data        = erased
+}}
+'''Sketchpad''' (shown in the menu's name table as "SKETCHPAD") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 1, and it is listed only in single-game product configuration 3, which the 220-in-1 menu never uses.
+
+The record points at ROM $0580000, but that area of the flash is erased in both known dumps, so the game is not on the system. Launching it gives a black screen. See [[Unused content]].
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $00 || PRG size: 512 KiB (written to $410B)
+|-
+| 2 || $00 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0580 || PRG offset ÷ $1000 → $0580000
+|-
+| 6-7 || $02C0 || CHR offset word → $02C0000 (2bpp) or $0580000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $10 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+* [[Unused content]]
+
+[[Category:Games]]
+[[Category:Product-only games]]
+[[Category:Missing games]]

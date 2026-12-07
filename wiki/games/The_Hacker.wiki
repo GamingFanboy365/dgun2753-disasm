@@ -1,0 +1,49 @@
+{{Infobox game
+| title       = The Hacker
+| image       = Rec_125_title.png
+| caption     = Title screen
+| record      = 125
+| menu        = none (unlisted)
+| genre       = platform
+| prg         = $0980000 (256 KiB)
+| chr         = $09C0000
+| data        = present
+}}
+'''The Hacker''' (shown in the menu's name table as "THE HACKER") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 125, and it is not in any of the menu's game lists, so it cannot be selected.
+
+== Description ==
+A side-scrolling platformer over brick ground; the title shows a figure in a dark room. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $01 || PRG size: 256 KiB (written to $410B)
+|-
+| 2 || $00 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0980 || PRG offset ÷ $1000 → $0980000
+|-
+| 6-7 || $09C0 || CHR offset word → $09C0000 (2bpp) or $1380000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $01 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_125_title.png|Title screen
+Rec_125_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+* [[Unused content]]
+
+[[Category:Games]]
+[[Category:Platform games]]
+[[Category:Unlisted games]]

@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Undersea Arena
+| image       = Rec_247_title.png
+| caption     = Title screen
+| record      = 247
+| menu        = menu #210
+| genre       = puzzle
+| prg         = $0F24000 (16 KiB)
+| chr         = $0FE6000
+| data        = present
+}}
+'''Undersea Arena''' (shown in the menu's name table as "UNDERSEA ARENA") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 247, and it is number 210 on the 220-game menu.
+
+== Description ==
+A grid game under the sea with bombs: a Battleship-style hunt. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $05 || PRG size: 16 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0F24 || PRG offset ÷ $1000 → $0F24000
+|-
+| 6-7 || $0FE6 || CHR offset word → $0FE6000 (2bpp) or $1FCC000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_247_title.png|Title screen
+Rec_247_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Puzzle games]]

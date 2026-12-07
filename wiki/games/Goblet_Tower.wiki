@@ -1,0 +1,60 @@
+{{Infobox game
+| title       = Goblet Tower
+| image       = Rec_233_title.png
+| caption     = Title screen
+| record      = 233
+| menu        = hidden (main list #226)
+| genre       = puzzle
+| prg         = $0EE0000 (16 KiB)
+| chr         = $0F80000
+| data        = present
+}}
+'''Goblet Tower''' (shown in the menu's name table as "GOBLET TOWER") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 233, and it is entry 226 of the main game list, past the menu's 220-game count, so the menu never shows it.
+
+== Description ==
+A goblet-stacking puzzle with a target number of moves ("Optimal step" and "Your move"). (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Background ==
+The BootlegGames Wiki lists Goblet Tower among Nice Code Software's plug & play games and
+records several versions: an alternate revision that uses CHR-ROM and drops the background
+music (the version most often found on plug & plays), a "Cans" version with soda cans instead
+of wine glasses, and a title-screen variant called "Cup Tower".<ref>[https://bootleggames.fandom.com/wiki/Nice_Code_Software/8-bit_plug_%26_play_console_games_(G-L) Nice Code Software/8-bit plug & play console games (G-L)], BootlegGames Wiki.</ref>
+Which version this is has not been checked. On this system it is one of the six
+[[hidden games]].
+
+== References ==
+<references/>
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $05 || PRG size: 16 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0EE0 || PRG offset ÷ $1000 → $0EE0000
+|-
+| 6-7 || $0F80 || CHR offset word → $0F80000 (2bpp) or $1F00000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $01 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_233_title.png|Title screen
+Rec_233_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+* [[Unused content]]
+
+[[Category:Games]]
+[[Category:Puzzle games]]
+[[Category:Hidden games]]

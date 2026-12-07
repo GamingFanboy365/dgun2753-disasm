@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Polar Bat
+| image       = Rec_242_title.png
+| caption     = Title screen
+| record      = 242
+| menu        = menu #207
+| genre       = maze
+| prg         = $0F08000 (16 KiB)
+| chr         = $0FBC000
+| data        = present
+}}
+'''Polar Bat''' (shown in the menu's name table as "POLAR BAT") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 242, and it is number 207 on the 220-game menu.
+
+== Description ==
+A maze game in an ice cave; the title shows a man with a bat. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $05 || PRG size: 16 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0F08 || PRG offset ÷ $1000 → $0F08000
+|-
+| 6-7 || $0FBC || CHR offset word → $0FBC000 (2bpp) or $1F78000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_242_title.png|Title screen
+Rec_242_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Maze games]]

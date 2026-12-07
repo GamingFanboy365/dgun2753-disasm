@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Spring Jester
+| image       = Rec_075_title.png
+| caption     = Title screen
+| record      = 75
+| menu        = menu #61
+| genre       = platform
+| prg         = $1610000 (32 KiB)
+| chr         = $1608000
+| data        = present
+}}
+'''Spring Jester''' (shown in the menu's name table as "SPRING JESTER") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 75, and it is number 61 on the 220-game menu.
+
+== Description ==
+A vertical climbing game; the title shows a jester on a spring. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $05 || CHR size bits (written to $201A)
+|-
+| 4-5 || $1610 || PRG offset ÷ $1000 → $1610000
+|-
+| 6-7 || $0B04 || CHR offset word → $0B04000 (2bpp) or $1608000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_075_title.png|Title screen
+Rec_075_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Platform games]]

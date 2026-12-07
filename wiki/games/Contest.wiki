@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Contest
+| image       = Rec_150_title.png
+| caption     = Title screen
+| record      = 150
+| menu        = menu #112
+| genre       = shooter
+| prg         = $0C58000 (32 KiB)
+| chr         = $0F4C000
+| data        = present
+}}
+'''Contest''' (shown in the menu's name table as "CONTEST") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 150, and it is number 112 on the 220-game menu.
+
+== Description ==
+A space game on a blue board ("Contest"), one player against the computer. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0C58 || PRG offset ÷ $1000 → $0C58000
+|-
+| 6-7 || $0F4C || CHR offset word → $0F4C000 (2bpp) or $1E98000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_150_title.png|Title screen
+Rec_150_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Shooting games]]

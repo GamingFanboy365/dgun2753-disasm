@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Rabbit Village
+| image       = Rec_194_title.png
+| caption     = Title screen
+| record      = 194
+| menu        = menu #153
+| genre       = action
+| prg         = $0DC8000 (32 KiB)
+| chr         = $0FC6000
+| data        = present
+}}
+'''Rabbit Village''' (shown in the menu's name table as "RABBIT VILLAGE") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 194, and it is number 153 on the 220-game menu.
+
+== Description ==
+A two-player game on cliffs with a catapult. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0DC8 || PRG offset ÷ $1000 → $0DC8000
+|-
+| 6-7 || $0FC6 || CHR offset word → $0FC6000 (2bpp) or $1F8C000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_194_title.png|Title screen
+Rec_194_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Action games]]

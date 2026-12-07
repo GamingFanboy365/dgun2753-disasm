@@ -32,11 +32,15 @@ METRICS = [
 ]
 # Topic pages planned besides one page per game.
 WIKI_TOPICS = [
-    'My_Arcade_Gamer_V_Portable', 'VT32', 'Opcode_encryption', 'Game_menu',
+    'Main_Page', 'My_Arcade_Gamer_V_Portable', 'VT32', 'Opcode_encryption', 'Game_menu',
     'Launch_record', 'Factory_test_mode', 'Single-game_product_configurations',
-    'Unused_content', 'List_of_games', 'Hidden_games', 'ROM_map',
-    'Furbtendulator', 'Main_Page',
+    'Unused_content', 'List_of_games', 'Hidden_games', 'ROM_map', 'Furbtendulator',
+    'Nice_Code_Software', 'Curly_Monkey_(series)', 'Track_and_field_games',
+    'Template_Infobox_game', 'Template_Main',
 ]
+# A game page counts as written once it has more than the generated stub:
+# a Background or Gameplay section (wiki/extra/) besides the screenshot note.
+GAME_DONE = ('== Background ==', '== Gameplay ==')
 
 
 def read(p):
@@ -84,23 +88,21 @@ def m_games():
     return n / 248, '%d of 248' % n
 
 
-def planned_wiki():
-    t = read('docs/games.md')
-    games = re.findall(r'^\| (\d+) \| ([^|]+) \|', t, re.M)
-    return WIKI_TOPICS + ['Game:%s' % n.strip() for _, n in games]
-
-
 def m_wiki():
     d = os.path.join(ROOT, 'wiki')
-    have = set()
-    if os.path.isdir(d):
-        for dp, _, fs in os.walk(d):
-            for f in fs:
-                if f.endswith('.wiki'):
-                    have.add(f[:-5])
-    plan = planned_wiki()
-    done = sum(1 for p in plan if p.replace(':', '_').replace(' ', '_') in have or p in have)
-    return done / len(plan), '%d of %d planned pages' % (done, len(plan))
+    topics = sum(os.path.exists(os.path.join(d, t + '.wiki')) for t in WIKI_TOPICS)
+    gdir = os.path.join(d, 'games')
+    games = full = 0
+    if os.path.isdir(gdir):
+        for f in os.listdir(gdir):
+            if f.endswith('.wiki'):
+                games += 1
+                t = open(os.path.join(gdir, f), encoding='utf-8').read()
+                full += any(h in t for h in GAME_DONE) or 'erased in both' in t
+    # topics and game stubs count fully; written-up game pages are the rest
+    score = (topics + games * 0.5 + full * 0.5) / (len(WIKI_TOPICS) + 248)
+    return score, ('%d of %d topic pages; %d of 248 game pages, %d with more than a stub'
+                   % (topics, len(WIKI_TOPICS), games, full))
 
 
 def bar(f, width=20):
@@ -117,7 +119,7 @@ def table():
     overall = total / sum(w for _, _, w in METRICS)
     out = ['**Overall: %.1f%%** `%s`' % (100 * overall, bar(overall, 30)), '',
            '| Area | Progress | % | Detail |', '|---|---|---:|---|'] + rows
-    out += ['', '_Weights: ' + ', '.join('%s %d' % (l.split(' ')[0].lower(), w) for _, l, w in METRICS) +
+    out += ['', '_Weights: ' + ', '.join('%s %d' % (k, w) for k, _, w in METRICS) +
             '. Regenerate with `python3 tools/progress.py`._']
     return '\n'.join(out)
 

@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Outrun
+| image       = Rec_060_title.png
+| caption     = Title screen
+| record      = 60
+| menu        = menu #48
+| genre       = action
+| prg         = $1558000 (32 KiB)
+| chr         = $1550000
+| data        = present
+}}
+'''Outrun''' (shown in the menu's name table as "OUTRUN") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 60, and it is number 48 on the 220-game menu.
+
+== Description ==
+A frog-crossing game: dodge traffic and ride logs across a river; the title shows a boy climbing out of a window. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $05 || CHR size bits (written to $201A)
+|-
+| 4-5 || $1558 || PRG offset ÷ $1000 → $1558000
+|-
+| 6-7 || $0AA8 || CHR offset word → $0AA8000 (2bpp) or $1550000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_060_title.png|Title screen
+Rec_060_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Action games]]

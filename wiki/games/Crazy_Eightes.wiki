@@ -1,0 +1,49 @@
+{{Infobox game
+| title       = Crazy Eightes
+| image       = Rec_152_title.png
+| caption     = Title screen
+| record      = 152
+| menu        = none (unlisted)
+| genre       = cards
+| prg         = $0C68000 (32 KiB)
+| chr         = $0F50000
+| data        = present
+}}
+'''Crazy Eightes''' (shown in the menu's name table as "CRAZY EIGHTES") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 152, and it is not in any of the menu's game lists, so it cannot be selected.
+
+== Description ==
+Crazy Eights (spelled "Eightes") with scoring and reshuffle options. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0C68 || PRG offset ÷ $1000 → $0C68000
+|-
+| 6-7 || $0F50 || CHR offset word → $0F50000 (2bpp) or $1EA0000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_152_title.png|Title screen
+Rec_152_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+* [[Unused content]]
+
+[[Category:Games]]
+[[Category:Card games]]
+[[Category:Unlisted games]]

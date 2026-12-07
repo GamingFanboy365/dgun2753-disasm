@@ -1,0 +1,9 @@
+== Background ==
+Curly Monkey was made by Nice Code Software, a developer of games for plug & play
+systems.<ref name="bg-ce">[https://bootleggames.fandom.com/wiki/Nice_Code_Software/8-bit_plug_%26_play_console_games_(C-E) Nice Code Software/8-bit plug & play console games (C-E)], BootlegGames Wiki.</ref>
+It is described as a side-scrolling platformer in which a monkey jumps between platforms
+and throws a boomerang at enemies, written for the VT03 chip.<ref name="bg-ce"/><ref>[https://www.spriters-resource.com/plug_play/curlymonkeyvt03bootleg/page-1/ Curly Monkey (VT03, Bootleg)], The Spriters Resource.</ref>
+The sequel, [[Curly Monkey2]], is also on this system. See [[Curly Monkey (series)]].
+
+== References ==
+<references/>

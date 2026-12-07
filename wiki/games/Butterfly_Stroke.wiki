@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Butterfly Stroke
+| image       = Rec_027_title.png
+| caption     = Title screen
+| record      = 27
+| menu        = menu #16
+| genre       = sports
+| prg         = $13C0000 (32 KiB)
+| chr         = $1100000
+| data        = present
+}}
+'''Butterfly Stroke''' (shown in the menu's name table as "BUTTERFLY STROKE") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 27, and it is number 16 on the 220-game menu.
+
+== Description ==
+Swimming: a 100 m butterfly race. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $04 || CHR size bits (written to $201A)
+|-
+| 4-5 || $13C0 || PRG offset ÷ $1000 → $13C0000
+|-
+| 6-7 || $0880 || CHR offset word → $0880000 (2bpp) or $1100000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_027_title.png|Title screen
+Rec_027_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Sports games]]

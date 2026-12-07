@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Back Stroke
+| image       = Rec_024_title.png
+| caption     = Title screen
+| record      = 24
+| menu        = menu #13
+| genre       = sports
+| prg         = $1398000 (32 KiB)
+| chr         = $10C0000
+| data        = present
+}}
+'''Back Stroke''' (shown in the menu's name table as "BACK STROKE") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 24, and it is number 13 on the 220-game menu.
+
+== Description ==
+Swimming: a 100 m backstroke race seen from the side. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $04 || CHR size bits (written to $201A)
+|-
+| 4-5 || $1398 || PRG offset ÷ $1000 → $1398000
+|-
+| 6-7 || $0860 || CHR offset word → $0860000 (2bpp) or $10C0000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_024_title.png|Title screen
+Rec_024_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Sports games]]

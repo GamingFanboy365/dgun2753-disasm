@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Police Dog
+| image       = Rec_190_title.png
+| caption     = Title screen
+| record      = 190
+| menu        = menu #149
+| genre       = action
+| prg         = $0DA8000 (32 KiB)
+| chr         = $0FBE000
+| data        = present
+}}
+'''Police Dog''' (shown in the menu's name table as "POLICE DOG") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 190, and it is number 149 on the 220-game menu.
+
+== Description ==
+A game with a police dog; the title reads "Police Dog Lazy". (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0DA8 || PRG offset ÷ $1000 → $0DA8000
+|-
+| 6-7 || $0FBE || CHR offset word → $0FBE000 (2bpp) or $1F7C000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_190_title.png|Title screen
+Rec_190_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Action games]]

@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Speed Challenge
+| image       = Rec_131_title.png
+| caption     = Title screen
+| record      = 131
+| menu        = menu #199
+| genre       = racing
+| prg         = $0AC0000 (128 KiB)
+| chr         = $0E68000
+| data        = present
+}}
+'''Speed Challenge''' (shown in the menu's name table as "SPEED CHALLENGE") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 131, and it is number 199 on the 220-game menu.
+
+== Description ==
+A side-view race on a track; the title shows a Formula car. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $02 || PRG size: 128 KiB (written to $410B)
+|-
+| 2 || $04 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0AC0 || PRG offset ÷ $1000 → $0AC0000
+|-
+| 6-7 || $0E68 || CHR offset word → $0E68000 (2bpp) or $1CD0000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $01 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_131_title.png|Title screen
+Rec_131_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Racing games]]

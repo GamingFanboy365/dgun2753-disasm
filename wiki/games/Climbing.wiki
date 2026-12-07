@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Climbing
+| image       = Rec_149_title.png
+| caption     = Title screen
+| record      = 149
+| menu        = menu #111
+| genre       = platform
+| prg         = $0C50000 (32 KiB)
+| chr         = $0F46000
+| data        = present
+}}
+'''Climbing''' (shown in the menu's name table as "CLIMBING") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 149, and it is number 111 on the 220-game menu.
+
+== Description ==
+A climbing game up green pipes past clouds. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0C50 || PRG offset ÷ $1000 → $0C50000
+|-
+| 6-7 || $0F46 || CHR offset word → $0F46000 (2bpp) or $1E8C000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $01 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_149_title.png|Title screen
+Rec_149_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Platform games]]

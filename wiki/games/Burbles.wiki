@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Burbles
+| image       = Rec_217_title.png
+| caption     = Title screen
+| record      = 217
+| menu        = menu #174
+| genre       = shooter
+| prg         = $0E94000 (16 KiB)
+| chr         = $0F3C000
+| data        = present
+}}
+'''Burbles''' (shown in the menu's name table as "BURBLES") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 217, and it is number 174 on the 220-game menu.
+
+== Description ==
+An underwater shooter with parachutes dropping from the surface. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $05 || PRG size: 16 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0E94 || PRG offset ÷ $1000 → $0E94000
+|-
+| 6-7 || $0F3C || CHR offset word → $0F3C000 (2bpp) or $1E78000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $01 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_217_title.png|Title screen
+Rec_217_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Shooting games]]

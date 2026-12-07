@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Frontline Gallop
+| image       = Rec_127_title.png
+| caption     = Title screen
+| record      = 127
+| menu        = menu #195
+| genre       = shooter
+| prg         = $0A20000 (128 KiB)
+| chr         = $0B80000
+| data        = present
+}}
+'''Frontline Gallop''' (shown in the menu's name table as "FRONTLINE GALLOP") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 127, and it is number 195 on the 220-game menu.
+
+== Description ==
+An overhead jeep game with a map briefing by an officer. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $02 || PRG size: 128 KiB (written to $410B)
+|-
+| 2 || $01 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0A20 || PRG offset ÷ $1000 → $0A20000
+|-
+| 6-7 || $0B80 || CHR offset word → $0B80000 (2bpp) or $1700000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $01 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_127_title.png|Title screen
+Rec_127_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Shooting games]]

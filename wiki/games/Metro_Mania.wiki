@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Metro Mania
+| image       = Rec_183_title.png
+| caption     = Title screen
+| record      = 183
+| menu        = menu #142
+| genre       = racing
+| prg         = $0D70000 (32 KiB)
+| chr         = $0BE0000
+| data        = present
+}}
+'''Metro Mania''' (shown in the menu's name table as "METRO MANIA") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 183, and it is number 142 on the 220-game menu.
+
+== Description ==
+An overhead car race with a fuel gauge; the title shows a red sports car. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $04 || PRG size: 32 KiB (written to $410B)
+|-
+| 2 || $02 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0D70 || PRG offset ÷ $1000 → $0D70000
+|-
+| 6-7 || $0BE0 || CHR offset word → $0BE0000 (2bpp) or $17C0000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_183_title.png|Title screen
+Rec_183_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Racing games]]

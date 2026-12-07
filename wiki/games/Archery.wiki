@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Archery
+| image       = Rec_085_title.png
+| caption     = Title screen
+| record      = 85
+| menu        = menu #70
+| genre       = sports
+| prg         = $175C000 (16 KiB)
+| chr         = $1758000
+| data        = present
+}}
+'''Archery''' (shown in the menu's name table as "ARCHERY") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 85, and it is number 70 on the 220-game menu.
+
+== Description ==
+Archery: a two-player target-shooting event (one of the track and field set). (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $05 || PRG size: 16 KiB (written to $410B)
+|-
+| 2 || $06 || CHR size bits (written to $201A)
+|-
+| 4-5 || $175C || PRG offset ÷ $1000 → $175C000
+|-
+| 6-7 || $0BAC || CHR offset word → $0BAC000 (2bpp) or $1758000 (4bpp)
+|-
+| 8-9 || $04 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_085_title.png|Title screen
+Rec_085_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Sports games]]

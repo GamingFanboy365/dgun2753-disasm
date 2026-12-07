@@ -1,0 +1,47 @@
+{{Infobox game
+| title       = Racing Fighter
+| image       = Rec_130_title.png
+| caption     = Title screen
+| record      = 130
+| menu        = menu #198
+| genre       = racing
+| prg         = $0AA0000 (128 KiB)
+| chr         = $0BF0000
+| data        = present
+}}
+'''Racing Fighter''' (shown in the menu's name table as "RACING FIGHTER") is a game on the [[My Arcade Gamer V Portable]]. Its [[launch record]] is number 130, and it is number 198 on the 220-game menu.
+
+== Description ==
+An overhead car race on a highway with traffic. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
+
+== Technical data ==
+{| class="wikitable"
+! Byte !! Value !! Meaning
+|-
+| 0 || $02 || PRG size: 128 KiB (written to $410B)
+|-
+| 2 || $02 || CHR size bits (written to $201A)
+|-
+| 4-5 || $0AA0 || PRG offset ÷ $1000 → $0AA0000
+|-
+| 6-7 || $0BF0 || CHR offset word → $0BF0000 (2bpp) or $17E0000 (4bpp)
+|-
+| 8-9 || $00 $00 || initial CHR banks (0 = keep MMC3 defaults)
+|-
+| 10 || $00 || mapper mode ($411D)
+|-
+| 11 || $00 || mirroring ($A000); bit 4: CHR word ÷ 2 is left in $FB for the game
+|}
+
+== Gallery ==
+<gallery>
+Rec_130_title.png|Title screen
+Rec_130_game.png|About 40 seconds in
+</gallery>
+
+== See also ==
+* [[List of games]]
+* [[Launch record]]
+
+[[Category:Games]]
+[[Category:Racing games]]
