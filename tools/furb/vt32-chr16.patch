@@ -1,0 +1,20 @@
+--- src-mappers/src/Hardware/h_OneBus.cpp	2026-12-07 19:35:35.370315770 +0000
++++ src-mappers/src/Hardware/h_OneBus.cpp	2026-12-07 19:35:35.371904418 +0000
+@@ -295,7 +295,7 @@
+ 	
+ 	chrLow    =new uint8_t[CHRROMSize >>1];
+ 	chrHigh   =new uint8_t[CHRROMSize >>1];
+-	if (ROM->ConsoleType ==CONSOLE_VT09 || ROM->ConsoleType ==CONSOLE_VT369) {
++	if (ROM->ConsoleType ==CONSOLE_VT09 || ROM->ConsoleType ==CONSOLE_VT32 || ROM->ConsoleType ==CONSOLE_VT369) {
+ 		chrLow16  =new uint8_t[CHRROMSize >>1];
+ 		chrHigh16 =new uint8_t[CHRROMSize >>1];
+ 	}	
+@@ -311,7 +311,7 @@
+ 			else
+ 				chrLow[shiftedAddress] =chrData[i];
+ 		}
+-		if (ROM->ConsoleType ==CONSOLE_VT09 || ROM->ConsoleType ==CONSOLE_VT369) for (unsigned int i =0; i <CHRROMSize; i++) {
++		if (ROM->ConsoleType ==CONSOLE_VT09 || ROM->ConsoleType ==CONSOLE_VT32 || ROM->ConsoleType ==CONSOLE_VT369) for (unsigned int i =0; i <CHRROMSize; i++) {
+ 			if (i &0x1)
+ 				chrHigh16[i >>1] =chrData[i];
+ 			else

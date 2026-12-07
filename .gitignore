@@ -1,0 +1,4 @@
+# ROM images and emulator output are never committed
+*.bin
+*.nes
+build/
