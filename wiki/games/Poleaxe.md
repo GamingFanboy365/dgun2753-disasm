@@ -1,4 +1,4 @@
-<table align="right"><tr><th colspan="2">Poleaxe</th></tr><tr><td colspan="2" align="center"><img src="../images/Rec_062_title.png" width="256"><br><sub>Title screen</sub></td></tr><tr><td><b>Launch record</b></td><td>62</td></tr><tr><td><b>Menu</b></td><td>menu #50</td></tr><tr><td><b>Genre</b></td><td>action</td></tr><tr><td><b>Program (PRG)</b></td><td><code>$1570000</code> (32 KiB)</td></tr><tr><td><b>Graphics (CHR)</b></td><td><code>$1738000</code></td></tr><tr><td><b>Data</b></td><td>present</td></tr></table>
+<table align="right"><tr><th colspan="2">Poleaxe</th></tr><tr><td colspan="2" align="center"><img src="../images/Rec_062_title.png" width="256"><br><sub>Title screen</sub></td></tr><tr><td><b>Launch record</b></td><td>62</td></tr><tr><td><b>Menu</b></td><td>menu #50</td></tr><tr><td><b>Genre</b></td><td>shooter</td></tr><tr><td><b>Program (PRG)</b></td><td><code>$1570000</code> (32 KiB)</td></tr><tr><td><b>Graphics (CHR)</b></td><td><code>$1738000</code></td></tr><tr><td><b>Data</b></td><td>present</td></tr></table>
 
 **Poleaxe** (shown in the menu's name table as "POLEAXE") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 62, and it is number 50 on the 220-game menu.
 
@@ -26,4 +26,4 @@ In [Furbtendulator](../Furbtendulator.md), the title screen shows "POLEAXE" in a
 - [Launch record](../Launch_record.md)
 
 ---
-*Categories: Games, Action games*
+*Categories: Games, Shooting games*

@@ -1,4 +1,4 @@
-<table align="right"><tr><th colspan="2">Spring World</th></tr><tr><td colspan="2" align="center"><img src="../images/Rec_202_title.png" width="256"><br><sub>Title screen</sub></td></tr><tr><td><b>Launch record</b></td><td>202</td></tr><tr><td><b>Menu</b></td><td>menu #160</td></tr><tr><td><b>Genre</b></td><td>puzzle</td></tr><tr><td><b>Program (PRG)</b></td><td><code>$0E08000</code> (32 KiB)</td></tr><tr><td><b>Graphics (CHR)</b></td><td><code>$0FDA000</code></td></tr><tr><td><b>Data</b></td><td>present</td></tr></table>
+<table align="right"><tr><th colspan="2">Spring World</th></tr><tr><td colspan="2" align="center"><img src="../images/Rec_202_title.png" width="256"><br><sub>Title screen</sub></td></tr><tr><td><b>Launch record</b></td><td>202</td></tr><tr><td><b>Menu</b></td><td>menu #160</td></tr><tr><td><b>Genre</b></td><td>action</td></tr><tr><td><b>Program (PRG)</b></td><td><code>$0E08000</code> (32 KiB)</td></tr><tr><td><b>Graphics (CHR)</b></td><td><code>$0FDA000</code></td></tr><tr><td><b>Data</b></td><td>present</td></tr></table>
 
 **Spring World** (shown in the menu's name table as "SPRING WORLD") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 202, and it is number 160 on the 220-game menu.
 
@@ -26,4 +26,4 @@ In [Furbtendulator](../Furbtendulator.md), the title screen shows a "NATURE CLAN
 - [Launch record](../Launch_record.md)
 
 ---
-*Categories: Games, Puzzle games*
+*Categories: Games, Action games*

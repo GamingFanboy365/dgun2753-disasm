@@ -1,4 +1,4 @@
-<table align="right"><tr><th colspan="2">Star</th></tr><tr><td colspan="2" align="center"><img src="../images/Rec_042_title.png" width="256"><br><sub>Title screen</sub></td></tr><tr><td><b>Launch record</b></td><td>42</td></tr><tr><td><b>Menu</b></td><td>menu #30</td></tr><tr><td><b>Genre</b></td><td>platform</td></tr><tr><td><b>Program (PRG)</b></td><td><code>$1480000</code> (16 KiB)</td></tr><tr><td><b>Graphics (CHR)</b></td><td><code>$11B0000</code></td></tr><tr><td><b>Data</b></td><td>present</td></tr></table>
+<table align="right"><tr><th colspan="2">Star</th></tr><tr><td colspan="2" align="center"><img src="../images/Rec_042_title.png" width="256"><br><sub>Title screen</sub></td></tr><tr><td><b>Launch record</b></td><td>42</td></tr><tr><td><b>Menu</b></td><td>menu #30</td></tr><tr><td><b>Genre</b></td><td>shooter</td></tr><tr><td><b>Program (PRG)</b></td><td><code>$1480000</code> (16 KiB)</td></tr><tr><td><b>Graphics (CHR)</b></td><td><code>$11B0000</code></td></tr><tr><td><b>Data</b></td><td>present</td></tr></table>
 
 **Star** (shown in the menu's name table as "STAR") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 42, and it is number 30 on the 220-game menu.
 
@@ -26,4 +26,4 @@ In [Furbtendulator](../Furbtendulator.md), the title screen reads "STAR" and "ST
 - [Launch record](../Launch_record.md)
 
 ---
-*Categories: Games, Platform games*
+*Categories: Games, Shooting games*

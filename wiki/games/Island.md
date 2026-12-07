@@ -1,4 +1,4 @@
-<table align="right"><tr><th colspan="2">Island</th></tr><tr><td colspan="2" align="center"><img src="../images/Rec_175_title.png" width="256"><br><sub>Title screen</sub></td></tr><tr><td><b>Launch record</b></td><td>175</td></tr><tr><td><b>Menu</b></td><td>menu #135</td></tr><tr><td><b>Genre</b></td><td>platform</td></tr><tr><td><b>Program (PRG)</b></td><td><code>$0D30000</code> (32 KiB)</td></tr><tr><td><b>Graphics (CHR)</b></td><td><code>$0F96000</code></td></tr><tr><td><b>Data</b></td><td>present</td></tr></table>
+<table align="right"><tr><th colspan="2">Island</th></tr><tr><td colspan="2" align="center"><img src="../images/Rec_175_title.png" width="256"><br><sub>Title screen</sub></td></tr><tr><td><b>Launch record</b></td><td>175</td></tr><tr><td><b>Menu</b></td><td>menu #135</td></tr><tr><td><b>Genre</b></td><td>action</td></tr><tr><td><b>Program (PRG)</b></td><td><code>$0D30000</code> (32 KiB)</td></tr><tr><td><b>Graphics (CHR)</b></td><td><code>$0F96000</code></td></tr><tr><td><b>Data</b></td><td>present</td></tr></table>
 
 **Island** (shown in the menu's name table as "ISLAND") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 175, and it is number 135 on the 220-game menu.
 
@@ -26,4 +26,4 @@ In [Furbtendulator](../Furbtendulator.md), the title screen reads "NATURE CLAN" 
 - [Launch record](../Launch_record.md)
 
 ---
-*Categories: Games, Platform games*
+*Categories: Games, Action games*

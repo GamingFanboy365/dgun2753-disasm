@@ -1,4 +1,4 @@
-<table align="right"><tr><th colspan="2">Distinction</th></tr><tr><td colspan="2" align="center"><img src="../images/Rec_034_title.png" width="256"><br><sub>Title screen</sub></td></tr><tr><td><b>Launch record</b></td><td>34</td></tr><tr><td><b>Menu</b></td><td>menu #22</td></tr><tr><td><b>Genre</b></td><td>shooter</td></tr><tr><td><b>Program (PRG)</b></td><td><code>$1410000</code> (32 KiB)</td></tr><tr><td><b>Graphics (CHR)</b></td><td><code>$1408000</code></td></tr><tr><td><b>Data</b></td><td>present</td></tr></table>
+<table align="right"><tr><th colspan="2">Distinction</th></tr><tr><td colspan="2" align="center"><img src="../images/Rec_034_title.png" width="256"><br><sub>Title screen</sub></td></tr><tr><td><b>Launch record</b></td><td>34</td></tr><tr><td><b>Menu</b></td><td>menu #22</td></tr><tr><td><b>Genre</b></td><td>puzzle</td></tr><tr><td><b>Program (PRG)</b></td><td><code>$1410000</code> (32 KiB)</td></tr><tr><td><b>Graphics (CHR)</b></td><td><code>$1408000</code></td></tr><tr><td><b>Data</b></td><td>present</td></tr></table>
 
 **Distinction** (shown in the menu's name table as "DISTINCTION") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 34, and it is number 22 on the 220-game menu.
 
@@ -26,4 +26,4 @@ In [Furbtendulator](../Furbtendulator.md), the title screen shows "DISTINCTION" 
 - [Launch record](../Launch_record.md)
 
 ---
-*Categories: Games, Shooting games*
+*Categories: Games, Puzzle games*
