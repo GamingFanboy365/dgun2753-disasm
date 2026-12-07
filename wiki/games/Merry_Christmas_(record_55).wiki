@@ -16,6 +16,15 @@
 == Description ==
 A Christmas game with a sleigh on a board of trees and presents; the title shows Santa. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
 
+== Background ==
+The BootlegGames Wiki lists ''Merry Christmas (VT03)'' as a version of ''Pizza Boy'', one of the games of [[Nice Code Software]].<ref name="bgw">[https://bootleggames.fandom.com/wiki/Nice_Code_Software/8-bit_plug_%26_play_console_games_(P)#Merry_Christmas_(VT03) Nice Code Software/8-bit plug & play console games (P)], BootlegGames Wiki (text CC BY-SA 3.0).</ref> It describes the original game and this version as follows:
+<blockquote>Originally produced for (and credited to) Power Joy Ltd. The player controls a pizza delivery guy, and must deliver pizzas to customers while navigating a maze. Uses a rendition of the ''Clu Clu Land'' theme.</blockquote>
+''Merry Christmas (VT03)'':
+<blockquote>A VT03 conversion; changes the player to Santa Claus delivering presents to children. The music is changed and all sound effects are removed.</blockquote>
+
+== References ==
+<references/>
+
 == Technical data ==
 {| class="wikitable"
 ! Byte !! Value !! Meaning

@@ -14,6 +14,17 @@
 == Description ==
 Roulette on a casino table layout. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
 
+== Background ==
+The BootlegGames Wiki lists ''Roulette (VT32)'' in the ''Techno Source casino games'' section of its page on [[Nice Code Software]]'s casino and casual games.<ref name="bgw">[https://bootleggames.fandom.com/wiki/Nice_Code_Software/Casino_and_casual_games#Roulette_(VT32) Nice Code Software/Casino and casual games], BootlegGames Wiki (text CC BY-SA 3.0).</ref>
+It describes that group of games as follows:
+<blockquote>A set of casino and card simulation games were released as part of a few plug and play systems sold by Techno Source between 2004 and 2005.</blockquote>
+and this version:
+<blockquote>VT32 conversion of the "alternate" revision of the game. Likely originates from a VT03 conversion.</blockquote>
+''This entry was matched by name. Whether this record is exactly the version described has not been checked.''
+
+== References ==
+<references/>
+
 == Technical data ==
 {| class="wikitable"
 ! Byte !! Value !! Meaning

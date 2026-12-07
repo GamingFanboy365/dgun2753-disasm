@@ -14,6 +14,15 @@
 == Description ==
 A side-scrolling platformer; the title shows a kangaroo-like rabbit. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
 
+== Background ==
+The BootlegGames Wiki lists ''Wonder Rabbit (Power Joy)'' as a version of ''Pikachu ("Pikachu5")'', one of the games of [[Nice Code Software]].<ref name="bgw">[https://bootleggames.fandom.com/wiki/Nice_Code_Software/8-bit_plug_%26_play_console_games_(P)#Wonder_Rabbit_(Power_Joy) Nice Code Software/8-bit plug & play console games (P)], BootlegGames Wiki (text CC BY-SA 3.0).</ref> It describes the original game and this version as follows:
+<blockquote>''Pikachu'' is a ''Pokémon''-themed platforming-adventure game. The player controls five characters, each of which have different abilities: Pikachu can shoot, Nuzleaf can climb, Combusken can fly, Marshtomp can swim, and Hariyama can punch.</blockquote>
+''Wonder Rabbit (Power Joy)'':
+<blockquote>Changes the players to five rabbits; some of the background graphics are also altered. Only features levels 1 and 2; likely released as a "pair" with ''Diveman''.</blockquote>
+
+== References ==
+<references/>
+
 == Technical data ==
 {| class="wikitable"
 ! Byte !! Value !! Meaning

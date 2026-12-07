@@ -14,6 +14,15 @@
 == Description ==
 A tile puzzle; the title shows a blue-haired girl. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
 
+== Background ==
+The BootlegGames Wiki lists ''Girl (VT03)'' as a version of ''Maze Maid'', one of the games of [[Nice Code Software]].<ref name="bgw">[https://bootleggames.fandom.com/wiki/Nice_Code_Software/8-bit_plug_%26_play_console_games_(M-O)#Girl_(VT03) Nice Code Software/8-bit plug & play console games (M-O)], BootlegGames Wiki (text CC BY-SA 3.0).</ref> It describes the original game and this version as follows:
+<blockquote>A girl automatically walks until she stops at a sign. The player must navigate the girl through the maze according to the signs to get to the exit.</blockquote>
+''Girl (VT03)'':
+<blockquote>VT03 conversion of the original ''Maze Maid''; graphics are given added colors/shading. Uses similar background graphics to the original, with a fully-redrawn player sprite and title screen.</blockquote>
+
+== References ==
+<references/>
+
 == Technical data ==
 {| class="wikitable"
 ! Byte !! Value !! Meaning

@@ -14,6 +14,15 @@
 == Description ==
 An underwater shooter with parachutes dropping from the surface. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
 
+== Background ==
+The BootlegGames Wiki lists ''Burbles'' as a version of ''Falling'', one of the games of [[Nice Code Software]].<ref name="bgw">[https://bootleggames.fandom.com/wiki/Nice_Code_Software/8-bit_plug_%26_play_console_games_(F)#Burbles Nice Code Software/8-bit plug & play console games (F)], BootlegGames Wiki (text CC BY-SA 3.0).</ref> It describes the original game and this version as follows:
+<blockquote>A game similar to ''Astrosmash'' (but not actually based on Nice Code's Intellivision port). The player controls a vehicle with two military men inside of it, and must shoot at soldiers parachuting downward.</blockquote>
+''Burbles'':
+<blockquote>Basic title screen variant of ''Falling''; credited to Power Joy Ltd. The built-in ''Five Days'' and ''Final'' code is partially intact. This variant is considerably more common to find than the original Falling version.</blockquote>
+
+== References ==
+<references/>
+
 == Technical data ==
 {| class="wikitable"
 ! Byte !! Value !! Meaning

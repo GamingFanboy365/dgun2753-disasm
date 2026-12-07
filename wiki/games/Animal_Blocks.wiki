@@ -14,6 +14,15 @@
 == Description ==
 A tile-matching puzzle with animal tiles. (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
 
+== Background ==
+The BootlegGames Wiki lists ''Animal Blocks'' as a version of ''Animal Blockes'', one of the games of [[Nice Code Software]].<ref name="bgw">[https://bootleggames.fandom.com/wiki/Nice_Code_Software/8-bit_plug_%26_play_console_games_(0-A)#Animal_Blocks Nice Code Software/8-bit plug & play console games (0-A)], BootlegGames Wiki (text CC BY-SA 3.0).</ref> It describes the original game and this version as follows:
+<blockquote>A Mahjong matching game where the tiles use pictures of animals instead of traditional tile symbols. All known versions feature no copyright notation.</blockquote>
+''Animal Blocks'':
+<blockquote>Basic title screen variant that updates the name. Identical to the original game otherwise.</blockquote>
+
+== References ==
+<references/>
+
 == Technical data ==
 {| class="wikitable"
 ! Byte !! Value !! Meaning

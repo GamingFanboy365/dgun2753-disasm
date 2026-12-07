@@ -1,0 +1,10 @@
+== Background ==
+The BootlegGames Wiki lists ''Crazy Eights'' in the ''Techno Source casual games'' section of its page on [[Nice Code Software]]'s casino and casual games.<ref name="bgw">[https://bootleggames.fandom.com/wiki/Nice_Code_Software/Casino_and_casual_games#Crazy_Eights Nice Code Software/Casino and casual games], BootlegGames Wiki (text CC BY-SA 3.0).</ref>
+It describes that group of games as follows:
+<blockquote>A series of casual games that were released on a few plug & play models by Techno Source in 2005. These include the "Hoyle Family TV Gaming System" (11-in-1) and the "Sudoku TV Gaming System" (6-in-1); an alternate "Hoyle TV Mahjong Plus Solitaire" console was also announced, but was seemingly canceled.</blockquote>
+and this version:
+<blockquote>The original Techno Source version opens with a settings menu, and lists each player's score in the far corners of the screen. The variant with added music appears to be based on an earlier build of the game; lacking the options screen (with "Start" and "Home" buttons appearing in its place), and having the players' score counters placed somewhat haphazardly on the screen.</blockquote>
+''This entry was matched by name. Whether this record is exactly the version described has not been checked.''
+
+== References ==
+<references/>

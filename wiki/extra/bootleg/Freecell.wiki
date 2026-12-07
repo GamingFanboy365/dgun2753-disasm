@@ -1,0 +1,8 @@
+== Background ==
+The BootlegGames Wiki lists ''Freecell'' in the ''Other casual games'' section of its page on [[Nice Code Software]]'s casino and casual games.<ref name="bgw">[https://bootleggames.fandom.com/wiki/Nice_Code_Software/Casino_and_casual_games#Freecell Nice Code Software/Casino and casual games], BootlegGames Wiki (text CC BY-SA 3.0).</ref>
+It describes this version as follows:
+<blockquote>Largely modeled after the classic Windows version(s). The game uses single-patterned cards (i.e. only one symbol in the card's center), with the card's number written in its top-left corner.</blockquote>
+''This entry was matched by name. Whether this record is exactly the version described has not been checked.''
+
+== References ==
+<references/>

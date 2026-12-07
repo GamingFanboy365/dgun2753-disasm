@@ -1,0 +1,138 @@
+# Which BootlegGames Wiki entry describes each launch record.
+# record <TAB> page <TAB> section (== level 2 ==) <TAB> variant (=== level 3 ===, or -) <TAB> confidence
+# Chosen by hand from the wiki's Nice Code Software pages. "sure": the wiki's
+# description matches the screenshots and the record's graphics format (records
+# 5-110 use 4bpp VT03-style graphics, later ones 2bpp NES graphics); "likely":
+# the name matches but the variant was not checked against the game.
+6	8-bit plug & play console games (G-L)	Justice	Thunder Man (VT03)	likely
+8	8-bit plug & play console games (Q-S)	Sky Wing	Battle Plan (VT03)	likely
+11	8-bit plug & play console games (M-O)	Magic Jony	Enchanter (VT03)	sure
+12	8-bit plug & play console games (0-A)	Atlantic Fishing Tournament 2005	Fishing (VT03)	sure
+16	8-bit plug & play console games (Q-S)	Sky Wing	Sky Wing (VT03)	sure
+18	8-bit plug & play console games (0-A)	Abscondee	Abscondee (VT03)	likely
+19	8-bit plug & play console games (M-O)	Mowing	Agile Mice (VT03)	likely
+20	8-bit plug & play console games (Q-S)	Space War	Alone (VT03)	sure
+21	8-bit plug & play console games (0-A)	Amusement Park 2 (VT03)	-	sure
+23	Casino and casual games	Techno Source casual games	Backgammon (VT03)	sure
+25	8-bit plug & play console games (G-L)	Hallihoo	Balloon Labyrinth (VT03)	likely
+28	Casino and casual games	Techno Source casual games	Checkers (VT03)	sure
+29	Casino and casual games	Techno Source casual games	Chinese Checkers (VT03)	sure
+30	Casino and casual games	Techno Source casino games	Craps (VT32)	likely
+31	Casino and casual games	Techno Source casual games	Crazy Eights (VT03)	likely
+33	8-bit plug & play console games (G-L)	Lightning	Deformable (VT03)	likely
+35	Casino and casual games	Techno Source casual games	Dominoes (VT03)	sure
+36	8-bit plug & play console games (Q-S)	Seaport Guarl	Fateful Battle (VT03)	likely
+39	Casino and casual games	Excalibur casual games	Fruit Boxes (VT03)	likely
+40	8-bit plug & play console games (Q-S)	Space War	Gallagant (VT03)	likely
+41	8-bit plug & play console games (G-L)	Greedy	Greedy (VT03)	likely
+43	8-bit plug & play console games (M-O)	Mouse Hero	Heroes Mice (VT03)	sure
+44	8-bit plug & play console games (G-L)	Heroes Mice II (VT03)	-	sure
+46	8-bit plug & play console games (G-L)	Ice Ocean	Invincible Girl (VT03)	likely
+47	8-bit plug & play console games (G-L)	Hammer and Nail	Irrigate (VT03)	sure
+48	8-bit plug & play console games (G-L)	Jig Chick (VT03)	-	sure
+49	8-bit plug & play console games (0-A)	Amusement Park: Jumping Kid	Amusement Park: Jumping Kid (VT03)	sure
+51	8-bit plug & play console games (G-L)	Hit-Mouse	Knocking (VT03)	sure
+52	8-bit plug & play console games (Q-S)	Season Garden	Knock It (VT03)	sure
+53	8-bit plug & play console games (M-O)	Mad Xmas	Mad Xmas (VT03)	likely
+55	8-bit plug & play console games (P)	Pizza Boy	Merry Christmas (VT03)	sure
+58	8-bit plug & play console games (F)	Fly on Cloud	Motorboat (VT03)	sure
+59	8-bit plug & play console games (M-O)	Octopus	-	likely
+60	8-bit plug & play console games (M-O)	Out Run (VT03)	-	sure
+61	8-bit plug & play console games (F)	Fruit Gift	Patternmaker (VT03)	sure
+63	8-bit plug & play console games (P)	PongPong	PongPong (VT03)	sure
+64	8-bit plug & play console games (Q-S)	Submarine	Prey! (VT03)	sure
+65	8-bit plug & play console games (F)	Fling Ball	Puppet Show (VT03)	sure
+67	8-bit plug & play console games (Q-S)	Road Worker	Repair Urgently (VT03)	sure
+68	Casino and casual games	Techno Source casual games	Reversi (VT03)	sure
+70	Casino and casual games	Techno Source casino games	Roulette (VT32)	likely
+71	Casino and casual games	Techno Source casino games	Slots (Waixing, VT03)	likely
+73	Casino and casual games	Techno Source casino games	Spades (VT03)	likely
+74	8-bit plug & play console games (F)	Fly on Cloud	Speed Man (VT03)	sure
+75	8-bit plug & play console games (P)	Power Robot	Spring Jester (VT03)	sure
+76	Casino and casual games	Other casual games	Sudoku (VT03)	likely
+78	8-bit plug & play console games (0-A)	Animal Blockes	Symbol Puzzle (VT03)	sure
+83	8-bit plug & play console games (Q-S)	Spider Man	Warrior (VT03)	likely
+86	8-bit plug & play console games (M-O)	Magic Bubble	Bubbles (VT03)	likely
+87	Casino and casual games	Other casino games	Caribbean Poker	sure
+88	8-bit plug & play console games (P)	Pathway	Crystal (VT03)	sure
+91	8-bit plug & play console games (F)	Falling	Falling (Qi Sheng Long, VT03)	likely
+92	8-bit plug & play console games (F)	Five Days	Five Days (VT03)	likely
+93	8-bit plug & play console games (P)	Polar Bat	-	likely
+94	8-bit plug & play console games (M-O)	Maze Maid	Girl (VT03)	sure
+97	8-bit plug & play console games (0-A)	The Archer	Hunter Alone (VT03)	likely
+101	8-bit plug & play console games (F)	Fly on Cloud	Lunation (VT03)	sure
+102	8-bit plug & play console games (0-A)	Antiquarium	Magic Pond (VT03)	sure
+103	Casino and casual games	Techno Source casual games	Old Maid (VT03)	likely
+109	8-bit plug & play console games (F)	Fly on Cloud	Swift Rider (VT03)	sure
+110	8-bit plug & play console games (G-L)	Gate	Teleport (VT03)	likely
+119	8-bit plug & play console games (F)	Fishing	-	sure
+123	8-bit plug & play console games (Q-S)	Sunken Ship	-	sure
+127	8-bit plug & play console games (F)	Frontline Gallop	-	sure
+129	Casino and casual games	Techno Source casual games	Mahjong	likely
+130	8-bit plug & play console games (Q-S)	Racing Fighter	-	sure
+131	8-bit plug & play console games (Q-S)	Speed Challenge	-	sure
+134	8-bit plug & play console games (P)	Pikachu ("Pikachu5")	Wonder Rabbit (Power Joy)	sure
+136	8-bit plug & play console games (0-A)	Atlantic Fishing Tournament 2005	Fishing Challenge	likely
+137	8-bit plug & play console games (M-O)	Magic Jony	-	sure
+138	8-bit plug & play console games (Q-S)	Seething	-	sure
+140	8-bit plug & play console games (0-A)	Aim Cruise	-	sure
+141	8-bit plug & play console games (0-A)	Animal Blockes	Animal Blocks	sure
+142	8-bit plug & play console games (0-A)	Animal Contest	-	sure
+150	8-bit plug & play console games (Q-S)	Spider Man 2	Contest 2004	sure
+152	Casino and casual games	Techno Source casual games	Crazy Eights	likely
+159	8-bit plug & play console games (F)	Fairy's Treasure	-	sure
+160	8-bit plug & play console games (P)	Pikachu ("Poké Tetris")	Falling Blocks (Power Joy)	likely
+161	8-bit plug & play console games (F)	Fated Pirate	-	sure
+163	8-bit plug & play console games (F)	Fish Story	-	sure
+164	8-bit plug & play console games (F)	Fling Ball	-	sure
+165	8-bit plug & play console games (F)	Fruit Gift	-	sure
+167	Casino and casual games	Techno Source casino games	Gin Rummy	likely
+168	Casino and casual games	Techno Source casual games	Go Fish	likely
+169	8-bit plug & play console games (G-L)	Golden Bird	-	sure
+170	8-bit plug & play console games (G-L)	Hammer and Nail	-	sure
+171	Casino and casual games	Excalibur casual games	Hangman	likely
+172	8-bit plug & play console games (G-L)	Happy Match	-	sure
+173	Casino and casual games	Techno Source casual games	High Card	sure
+174	8-bit plug & play console games (G-L)	Ice Ocean	-	sure
+176	8-bit plug & play console games (0-A)	Amusement Park: Jumping Kid	-	sure
+177	8-bit plug & play console games (G-L)	Jump-Jump	-	sure
+178	Casino and casual games	Excalibur casual games	Lattice Winner	likely
+179	8-bit plug & play console games (G-L)	Lightning	-	sure
+180	8-bit plug & play console games (G-L)	Little-Witch	-	sure
+181	8-bit plug & play console games (M-O)	Magic Egg	-	sure
+182	8-bit plug & play console games (M-O)	Meccano	-	sure
+183	8-bit plug & play console games (G-L)	Hot Racing	Metro Mania (Power Joy)	sure
+185	8-bit plug & play console games (M-O)	Mine	Mouse Snare	sure
+186	8-bit plug & play console games (M-O)	Mowing	-	sure
+189	8-bit plug & play console games (P)	Pizza Boy	-	sure
+190	8-bit plug & play console games (P)	Police Dog Lasy	-	sure
+191	8-bit plug & play console games (P)	Police vs Thief - Violent Chasing	Police vs Thief (title hack)	sure
+194	8-bit plug & play console games (Q-S)	Rabbit Village	-	sure
+195	8-bit plug & play console games (Q-S)	River Jump	-	likely
+196	8-bit plug & play console games (Q-S)	Road Worker	-	sure
+197	8-bit plug & play console games (Q-S)	Sea-Maid	-	likely
+198	8-bit plug & play console games (Q-S)	Seaport Guarl	-	sure
+199	8-bit plug & play console games (Q-S)	Sea Wolf	-	sure
+200	Casino and casual games	Other casual games	Solitaire	likely
+203	8-bit plug & play console games (Q-S)	Submarine	-	sure
+214	8-bit plug & play console games (0-A)	Aquarium	-	sure
+215	8-bit plug & play console games (F)	The Farmer	Arena (Power Joy)	sure
+216	8-bit plug & play console games (P)	Pathway	-	likely
+217	8-bit plug & play console games (F)	Falling	Burbles	sure
+224	8-bit plug & play console games (G-L)	Jungly Guy	Tactful	likely
+228	8-bit plug & play console games (F)	Frantic Mouse	-	sure
+229	Casino and casual games	Other casual games	Freecell	likely
+230	8-bit plug & play console games (F)	Fruit Dish	-	sure
+231	8-bit plug & play console games (G-L)	Gate	-	sure
+232	8-bit plug & play console games (G-L)	Goal Keeper	-	likely
+233	8-bit plug & play console games (G-L)	Goblet Tower	-	likely
+234	8-bit plug & play console games (G-L)	Hallihoo	-	sure
+237	8-bit plug & play console games (M-O)	Maze Maid	Labyrinth (Power Joy)	sure
+238	8-bit plug & play console games (Q-S)	Space War	-	likely
+239	8-bit plug & play console games (M-O)	Magic Bubble	-	sure
+240	8-bit plug & play console games (0-A)	The Archer	Panzer Attack	sure
+241	8-bit plug & play console games (F)	Fly on Cloud	Pobble	sure
+242	8-bit plug & play console games (P)	Polar Bat	-	sure
+243	8-bit plug & play console games (Q-S)	Rural Goblin	-	sure
+244	8-bit plug & play console games (Q-S)	Season Garden	-	sure
+246	8-bit plug & play console games (0-A)	The Archer	-	sure

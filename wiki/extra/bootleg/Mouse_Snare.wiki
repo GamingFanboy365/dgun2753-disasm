@@ -1,0 +1,8 @@
+== Background ==
+The BootlegGames Wiki lists ''Mouse Snare'' as a version of ''Mine'', one of the games of [[Nice Code Software]].<ref name="bgw">[https://bootleggames.fandom.com/wiki/Nice_Code_Software/8-bit_plug_%26_play_console_games_(M-O)#Mouse_Snare Nice Code Software/8-bit plug & play console games (M-O)], BootlegGames Wiki (text CC BY-SA 3.0).</ref> It describes the original game and this version as follows:
+<blockquote>A clone of ''Minesweeper''; it appears to be based on ''Wa Di Lei'' (挖地雷), a program that was developed by Gamesoft for Famiclone-based educational computer systems. The player is allowed to hit four mines until the game is over, rather than instantly losing upon hitting one mine.</blockquote>
+''Mouse Snare'':
+<blockquote>A further modified version of ''Mouse'', seemingly intended to remove visual similarities to Windows UI. All square tiles are changed to circles; the cat and mouse sprites are redrawn to fit within the circular tiles.</blockquote>
+
+== References ==
+<references/>

@@ -6,7 +6,8 @@ Usage: gen_wiki.py ROM [--shots DIR]
 DIR holds bootgame.py output (NNN_f1000.png ... NNN_f2399.png). When it is
 given, one title and one gameplay picture per game are copied to wiki/images/.
 Descriptions come from tools/wiki_notes.txt; extra hand-written text for a game
-goes in wiki/extra/<page name>.wiki and is pasted into its page.
+goes in wiki/extra/<page name>.wiki and is pasted into its page, followed by
+wiki/extra/bootleg/<page name>.wiki (written by gen_bootleg.py).
 """
 import argparse
 import os
@@ -129,9 +130,10 @@ def main():
                   'See [[Unused content]].' % r.prg, '']
         else:
             L += ['== Description ==', desc + ' (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)', '']
-        extra = os.path.join(ROOT, 'wiki', 'extra', fname(page))
-        if os.path.exists(extra):
-            L += [open(extra, encoding='utf-8').read().rstrip(), '']
+        for sub in ('', 'bootleg'):
+            extra = os.path.join(ROOT, 'wiki', 'extra', sub, fname(page))
+            if os.path.exists(extra):
+                L += [open(extra, encoding='utf-8').read().rstrip(), '']
         L += ['== Technical data ==',
               '{| class="wikitable"',
               '! Byte !! Value !! Meaning',

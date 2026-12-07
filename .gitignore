@@ -3,3 +3,4 @@
 *.nes
 build/
 __pycache__/
+*.xml

@@ -14,6 +14,15 @@
 == Description ==
 Solitaire (Klondike-style patience). (From the [[Furbtendulator]] screenshots; the game has not been documented in detail yet.)
 
+== Background ==
+The BootlegGames Wiki lists ''Solitaire'' in the ''Other casual games'' section of its page on [[Nice Code Software]]'s casino and casual games.<ref name="bgw">[https://bootleggames.fandom.com/wiki/Nice_Code_Software/Casino_and_casual_games#Solitaire Nice Code Software/Casino and casual games], BootlegGames Wiki (text CC BY-SA 3.0).</ref>
+It describes this version as follows:
+<blockquote>Largely modeled after the classic Windows (pre-95) version(s). It is directly based on the Beijing XKD port of ''Solitaire'', which was originally designed for Famiclone-based educational computer systems; it notably retains the specifications of a Subor 24-bit mouse for input, and uses the same music when the player completes a game.</blockquote>
+''This entry was matched by name. Whether this record is exactly the version described has not been checked.''
+
+== References ==
+<references/>
+
 == Technical data ==
 {| class="wikitable"
 ! Byte !! Value !! Meaning

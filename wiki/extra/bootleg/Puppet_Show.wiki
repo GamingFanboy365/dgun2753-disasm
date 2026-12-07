@@ -1,0 +1,8 @@
+== Background ==
+The BootlegGames Wiki lists ''Puppet Show (VT03)'' as a version of ''Fling Ball'', one of the games of [[Nice Code Software]].<ref name="bgw">[https://bootleggames.fandom.com/wiki/Nice_Code_Software/8-bit_plug_%26_play_console_games_(F)#Puppet_Show_(VT03) Nice Code Software/8-bit plug & play console games (F)], BootlegGames Wiki (text CC BY-SA 3.0).</ref> It describes the original game and this version as follows:
+<blockquote>Originally produced for (and credited to) Power Joy Ltd. The game plays similarly to a soccer goalkeeping game, with a very different graphical theme. The player and the CPU alternate turns between a tank at the bottom of the screen, and a robot guarding a wall.</blockquote>
+''Puppet Show (VT03)'':
+<blockquote>A VT03 conversion of ''Fling Ball''; most of the graphics are completely redrawn in comparison (though the wall icons are only given added colors/shading).</blockquote>
+
+== References ==
+<references/>
