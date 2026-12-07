@@ -7,22 +7,22 @@ graphics run from its CHR offset up to the next known region.
 | Class | Bytes | Share |
 |---|---:|---:|
 | Menu firmware | 65,536 | 0.20% |
-| Menu graphics | 458,752 | 1.37% |
+| Menu graphics | 540,672 | 1.61% |
 | Factory test program | 24,576 | 0.07% |
 | Game program (PRG) | 11,681,792 | 34.81% |
 | Game graphics (CHR, estimated) | 8,339,456 | 24.85% |
 | PCM sound samples | 1,339,392 | 3.99% |
 | Erased ($FF) | 11,563,008 | 34.46% |
-| Not yet identified | 81,920 | 0.24% |
+| Not yet identified | 0 | 0.00% |
 
 | Start | End | Class | Contents |
 |---|---|---|---|
 | `$0000000` | `$006FFFF` | menugfx | menu graphics: the menu reads CHR with $4100 = 0 and $2018 = 0 (bottom of the flash) |
 | `$0070000` | `$007FFFF` | menu | menu program and data (src/menu/) |
 | `$0080000` | `$008BFFF` | erased |  |
-| `$008C000` | `$009BFFF` | unknown |  |
+| `$008C000` | `$009BFFF` | menugfx | tile graphics (4bpp) in the CHR window that unused menu state 2 selects ($2018 = $10, flash $80000-$FFFFF); the rest of that window is erased, so probably leftovers of the product picker's missing graphics (see docs/menu.md) |
 | `$009C000` | `$00EBFFF` | erased |  |
-| `$00EC000` | `$00EFFFF` | unknown |  |
+| `$00EC000` | `$00EFFFF` | menugfx | tile graphics (4bpp) with fonts and picture pieces, in the same CHR window as $8C000 |
 | `$00F0000` | `$00FFFFF` | erased |  |
 | `$0100000` | `$017FFFF` | prg | rec 115 GUARD RADISH |
 | `$0180000` | `$0256FFF` | chr | rec 118 CUT FRUIT |

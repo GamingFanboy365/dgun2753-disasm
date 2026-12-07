@@ -19,7 +19,7 @@ It also covers:
 
 | Area | Progress | % | Detail |
 |---|---|---:|---|
-| ROM contents identified | `████████████████████` |  99.8% | 81,920 of 32 MiB unidentified |
+| ROM contents identified | `████████████████████` | 100.0% | 0 of 32 MiB unidentified |
 | Firmware reassembles byte-for-byte | `████████████████████` | 100.0% | 3 of 3 parts (set 1 menu, set 2 menu, test program); SHA-1 checked by build.py |
 | Firmware routines named | `████████████████████` | 100.0% | 226 of 226 called routines |
 | Menu data decoded (vs. raw hex) | `████████████████████` |  99.9% | 71 of 49,152 bytes still raw hex |

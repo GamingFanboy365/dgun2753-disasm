@@ -137,8 +137,16 @@ longer fits together.
 
 Forcing state 2 (change the encrypted `STA SubState` at ROM `$7F2EE` from
 `$2C` to `$8D`, a `BIT`, so the cold-boot value 2 stays) shows the animation
-running, but with the wrong graphics: the tile numbers refer to a CHR set
-that is not in the flash.
+running, but with the wrong graphics. State 2 writes `$10` straight to
+`$2018` (CHR address bits 18-20), but the NMI handler copies the shadow
+`$0B` (still 0) to `$2018` every frame, so the normal menu graphics are used.
+With the shadow set to `$10` as well (operand of the `STA` at ROM `$7F7E6`
+changed to `$000B`), the tiles come from the flash window `$80000-$FFFFF`,
+which is erased apart from two blocks of tile graphics (`$8C000-$9BFFF` and
+`$EC000-$EFFFF`): the upper part of the screen turns blank in
+Furbtendulator, while the part below the raster split still shows old tiles.
+Furbtendulator's handling of these address bits is not verified, but either
+way the picker's graphics are not in the flash.
 
 ## Sound (VT32 PCM)
 

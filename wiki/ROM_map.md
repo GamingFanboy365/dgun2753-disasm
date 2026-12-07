@@ -23,6 +23,7 @@ missing games should be (see [Hidden games](Hidden_games.md)).
 | Address | Contents |
 |---|---|
 | `$0000000-$006FFFF` | menu tile graphics |
+| `$008C000-$009BFFF`, `$00EC000-$00EFFFF` | more tile graphics, in the graphics window of the [unused product picker](Unused_content.md#unused-menu-states); probably leftovers of its missing graphics |
 | `$0070000-$007BFFF` | menu data: screens, game lists, names, [launch records](Launch_record.md), preview pictures |
 | `$007C000-$007FFFF` | menu program (encrypted, see [opcode encryption](Opcode_encryption.md)) |
 | `$0100000` onwards | games, each with its graphics and program |

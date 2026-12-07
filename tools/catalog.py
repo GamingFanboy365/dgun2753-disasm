@@ -20,6 +20,12 @@ SIZE = 0x2000000
 KNOWN = [
     (0x0000000, 0x70000, 'menugfx',
      'menu graphics: the menu reads CHR with $4100 = 0 and $2018 = 0 (bottom of the flash)'),
+    (0x008C000, 0x10000, 'menugfx',
+     'tile graphics (4bpp) in the CHR window that unused menu state 2 selects ($2018 = $10, '
+     'flash $80000-$FFFFF); the rest of that window is erased, so probably leftovers of the '
+     'product picker\'s missing graphics (see docs/menu.md)'),
+    (0x00EC000, 0x4000, 'menugfx',
+     'tile graphics (4bpp) with fonts and picture pieces, in the same CHR window as $8C000'),
     (0x1880000, 0x147000, 'pcm',
      'VT32 PCM samples (unsigned 8-bit), played by the menu: menu music $1880000-$194EDE5, '
      'unused sample $1950000-$19C593E, cursor sound $19C5A00-$19C6203 (see docs/menu.md)'),
