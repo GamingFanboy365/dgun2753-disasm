@@ -1,0 +1,46 @@
+# Code never seen executing in emulator traces, found by tools/scan_static.py:
+# each gap starts right after RTS/RTI/JMP and decodes cleanly with the $A1
+# opcode XOR up to a terminating instruction.  See docs/unused.md.
+C806
+C809
+C80C
+C812
+C815
+C818
+C8A3
+CB85
+CBBE
+CF68
+D026
+D1C1
+D1DA
+D209
+D210
+D215
+D44C
+D55B
+D71C
+D7B8
+D7E3
+D820
+D879
+D886
+D892
+D9B9
+DA0D
+DA41
+DAA5
+E013
+E2A4
+E2A5
+E5E5
+E7AF
+E94B
+F553
+F554
+F583
+F584
+F5BA
+F5CB
+F5CC
+F602

@@ -1,0 +1,66 @@
+# Hardware register names shared by every disassembly target.
+#   ADDR NAME ; comment      label at a ROM code/data address
+#   ADDR =NAME ; comment     constant (RAM variable or hardware register)
+#   ADDR ; comment           comment only
+# A comment containing \n is split over several lines.
+
+# ---------------------------------------------------------------- PPU
+2000 =PPUCTRL
+2001 =PPUMASK
+2002 =PPUSTATUS
+2003 =OAMADDR
+2004 =OAMDATA
+2005 =PPUSCROLL
+2006 =PPUADDR
+2007 =PPUDATA
+2010 =VT_VIDEO_MODE ; bit1 BK16EN (4bpp BG), bit2 SP16EN (4bpp sprites), bit6 V16BEN (16-bit CHR bus)
+2012 =VT_CHR_R2 ; MMC3-style CHR bank registers (R2..R5, R0, R1)
+2013 =VT_CHR_R3
+2014 =VT_CHR_R4
+2015 =VT_CHR_R5
+2016 =VT_CHR_R0
+2017 =VT_CHR_R1
+2018 =VT_CHR_HIGH ; bits 4-6 VA18-20, bits 0-2 VRWB
+201A =VT_CHR_SIZE ; bits 0-2 VB0S (CHR window size), bits 3-7 RV6 (outer CHR bank)
+2040 =VT32_2040 ; VT32 extended video register (written once at boot)
+2041 =VT32_2041
+2043 =VT32_2043
+2044 =VT32_2044
+2045 =VT32_2045
+2046 =VT32_2046
+2047 =VT32_2047
+2048 =VT32_2048
+2049 =VT32_2049
+# ---------------------------------------------------------------- APU / IO
+4014 =OAMDMA
+4015 =APU_STATUS
+4016 =JOY1
+4017 =JOY2
+4034 =VT_OAMDMA_ADDR ; VT32: OAM DMA destination within the extended sprite RAM
+# ---------------------------------------------------------------- VT banking
+4100 =VT_OUTER_BANK ; bits 0-3 VA21-24 (CHR outer), bits 4-7 PA21-24 (PRG outer)
+4101 =VT_IRQ_RELOAD
+4102 =VT_IRQ_RELOAD_NOW
+4103 =VT_IRQ_DISABLE
+4104 =VT_IRQ_ENABLE
+4105 =VT_MMC3_CTRL
+4106 =VT_MIRROR
+4107 =VT_PRG_8000 ; PQ0: 8 KiB PRG bank at $8000
+4108 =VT_PRG_A000 ; PQ1: 8 KiB PRG bank at $A000
+4109 =VT_PRG_C000 ; PQ2
+410A =VT_PRG_OUTER ; PQ3: PRG outer bank bits
+410B =VT_PRG_SIZE ; bits 0-2 PS (PRG window size)
+411D =VT_MAPPER_MODE ; VT32: 0 MMC3, 1 MMC1, 2 UNROM, 3 CNROM; bit2 CHR-RAM
+411E =VT_ENCRYPT ; VT32: nonzero enables opcode XOR $A1 after the next JMP
+412C =VT32_OUTER_PRG ; extra PRG/CHR address bits above 16 MiB
+412D =VT32_JUMPER ; bit3 jumper cartridge, bit1 Volume+, bit0 Volume- (0 = pressed)
+4134 =VT32_4134
+4136 =VT32_VOLUME ; master volume
+4137 =VT32_4137
+4140 =VT32_SPI_4140 ; serial port used to initialise the LCD
+4141 =VT32_SPI_4141
+4142 =VT32_SPI_4142
+4147 =VT32_4147
+4149 =VT32_4149
+A000 =MMC3_MIRROR
+

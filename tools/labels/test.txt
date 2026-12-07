@@ -1,0 +1,5 @@
+# Names and comments for the hidden factory test program (ROM $1FFC000-$1FFFFFF).
+# It is started from the menu by holding A+B+Start (menu routine CheckTestModeCombo).
+EE20 TestReset ; Entry point (reset vector).  Entered from the menu's stub at $0300\nwith the PRG window pointing at the last 16 KiB of the flash.
+EF11 TestNMI
+F04F TestIRQ

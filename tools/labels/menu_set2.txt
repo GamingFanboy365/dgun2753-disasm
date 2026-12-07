@@ -1,0 +1,17 @@
+# Names and comments for the set-2 (dgun2573a) menu disassembly.
+#   ADDR NAME ; comment      label at a ROM code/data address
+#   ADDR =NAME ; comment     constant (RAM variable)
+#   ADDR ; comment           comment only       (\n splits a comment over lines)
+# Hardware registers are in hardware.txt.
+
+F291 Reset ; Power-on entry.  Runs in plaintext until the JMP that turns on opcode encryption.
+F31C NMI ; Vertical-blank handler.
+F4E1 IRQ ; Scanline IRQ handler.
+F2AB ResetEncrypted ; First encrypted instruction: clear the stack page, initialise the hardware.
+C878 ReadJoypads ; Read both pads into $0E (pad 1) and $0F (pad 2).
+E3C0 LaunchGame ; Copy the selected game's 12-byte record to $0400 and start it.\nRecord: +0 PRG size ($410B) +2 CHR size ($201A) +4 PRG offset/4K\n+6 CHR offset/8K  +8,+9 initial CHR banks  +10 $411D mode  +11 mirroring.
+E49F ResetChrBanks ; Put the CHR bank registers back to the MMC3 power-on layout.
+F603 CopyNmiHookAlt ; UNUSED: copies the alternate hook at $FF00 to $6100.
+F611 CopyNmiHook ; Copy the NMI hook ($F629) to $6100.
+F61F SetVolume ; $4136 = VolumeTable[$6001].
+0408 GameLauncher ; Runs from RAM: program the VT banking from the record at $0400,\nturn off encryption and jump through the game's reset vector.
