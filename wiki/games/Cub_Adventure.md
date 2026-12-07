@@ -2,8 +2,8 @@
 
 **Cub Adventure** (shown in the menu's name table as "CUB ADVENTURE") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 222, and it is number 179 on the 220-game menu.
 
-## Description
-A tile puzzle on an ice board. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "CUB ADVENTURE" with "START" below. After Start, a screen shows "STAGE 1" and "1P×3". The game takes place on an island of ice tiles in the sea, seen from above. The player's white polar bear cub moves around the tiles with the D-pad, while dark blue seals move around and a second white bear stays near the top edge. Red items are scattered over the ice, and the bottom bar shows "1P × 3" and three white icons. The goal could not be confirmed, but it may be to collect the red items while avoiding the seals.
 
 ## Technical data
 

@@ -2,8 +2,8 @@
 
 **Coast Guard** (shown in the menu's name table as "COAST GUARD") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 221, and it is number 178 on the 220-game menu.
 
-## Description
-A side-scrolling plane game over the sea. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "COASTGUARD" over a purple plane with a star on it, against an orange sky. After Start, a screen shows "STAGE 1", "1P×3" and "SCORE 000000". The player's red plane flies left and right along the horizon above a sea with tropical islands, and A and B appear to drop bombs on the boats sailing below. Hitting a boat gave 100 points. "TIME" at the top counts down from 1000, with the lives (3) and "SCORE" below it, and Start pauses the game ("paused").
 
 ## Technical data
 

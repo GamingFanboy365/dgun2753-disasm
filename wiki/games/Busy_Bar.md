@@ -2,8 +2,8 @@
 
 **Busy Bar** (shown in the menu's name table as "BUSY BAR") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 147, and it is number 109 on the 220-game menu.
 
-## Description
-A bartending game: serve drinks along bars. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "Busy Bar" above a bear in a bow tie, with "START" below. After Start, a screen shows "STAGE 1", "1P× 3" and "SCORE 001000", and the game shows a long bar counter with a bartender at the right end. Animal customers sit at the bar and show speech bubbles with the drink they want. Left and Right move a marker under three drinks in the top-right box, which appears to select the drink, and holding A slid a drink along the bar. The bottom panel has a "MIN–MAX" strength gauge, a row of icons, and a counter reading "05", and the score at the top left fell from 1000 to 900 during the test run.
 
 ## Technical data
 

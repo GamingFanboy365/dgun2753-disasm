@@ -2,8 +2,8 @@
 
 **Breast Stroke** (shown in the menu's name table as "BREAST STROKE") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 26, and it is number 15 on the 220-game menu.
 
-## Description
-Swimming: a 100 m breaststroke race. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the game starts straight away with two swimmers on starting blocks beside two lanes, under the banner "100METER BREAST", with the "CPU" swimmer in the upper lane and the player ("1P") in the lower one. The scoreboard shows "QUALIFY 14sec00", a race clock, and a power bar and a row of hearts for each swimmer. Unlike in [Back Stroke](Back_Stroke.md), the player has to dive in: the swimmer stays on the block until Up or Right is pressed. In the water, pressing A and B in turn makes the player swim. Markers on the lane rope count the distance in 5 m steps.
 
 ## Technical data
 

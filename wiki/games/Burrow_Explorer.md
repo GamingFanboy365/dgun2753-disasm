@@ -2,8 +2,8 @@
 
 **Burrow Explorer** (shown in the menu's name table as "BURROW EXPLORER") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 218, and it is number 175 on the 220-game menu.
 
-## Description
-A digging game underground. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "BURROW EXPLORER" with a small orange machine with a flame behind it above the title and "PRESS START BUTTON" below. Pressing Start shows "STAGE 1" and "1P×3", but the game screen that follows is almost entirely black. Only a small character near the bottom, a white shape next to it, a small torch-like item, a bell-shaped icon in the top-left corner, a heart counter ("×03") and a clock counting down from 59 are visible. The character moved a short way left and right with the D-pad, but no tunnels or background appeared, which may be an emulation problem. The goal could not be worked out.
 
 ## Technical data
 

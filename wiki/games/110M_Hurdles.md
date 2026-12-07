@@ -2,8 +2,8 @@
 
 **110M Hurdles** (shown in the menu's name table as "110M HURDLES") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 105, and it is number 88 on the 220-game menu.
 
-## Description
-110 m hurdles (track and field set). (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the game starts straight away on the same two-lane track as [100M Dash](100M_Dash.md), with the "CPU" runner on top, the player ("1P") below, and hurdles in both lanes. The scoreboard reads "QUALIFY 15sec50" and shows a race clock and each runner's speed in cm/sec. As in the dash, pressing A and B in turn after the start lights makes the player run. The CPU runner clears its hurdles, but in every test run the player ran into each hurdle and fell, which almost stopped the runner. Holding Up or Down, or pressing A and B together, did not make the runner jump, so the jump control was not found.
 
 ## Technical data
 

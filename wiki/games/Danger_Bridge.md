@@ -2,8 +2,8 @@
 
 **Danger Bridge** (shown in the menu's name table as "DANGER BRIDGE") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 154, and it is number 115 on the 220-game menu.
 
-## Description
-A game of ladders and bridges on a pink and orange stage. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "DANGER BRIDGE" on a light blue background with a pattern of blue figures. After Start, "STAGE 01" appears over the game screen, which shows a structure of orange girders over water, with pink blocks on some of the posts. Little people in mushroom-shaped hats walk along the girders from the top. A panel on the right has a smiling face and a sad face, each with a counter, and two pairs of left and right arrows. In the test runs the sad-face counter rose to 05 as people fell, and an orange creature moved around near the water. The D-pad and buttons had no clear effect, so how the player saves the walkers was not worked out.
 
 ## Technical data
 

@@ -2,8 +2,8 @@
 
 **Bug Catcher** (shown in the menu's name table as "BUG CATCHER") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 146, and it is number 108 on the 220-game menu.
 
-## Description
-A bug-catching game in a night forest. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "BUG CATCHER" with a frog-like creature in a frame of leaves, and "START" below. After Start, a screen shows "STAGE 1", "1P ×3" and "TOTAL SCORE 000000", and the game takes place in a forest at night under a crescent moon. The player is a yellow creature that walks left and right along the ground while small coloured worms come down from the trees, and catching them adds points (the score reached 600 in the test run). One description of the game says the creature must collect worms of the same colour as itself to fill its life meter.[^n1] The bottom panel shows the lives (×3), a row of dots that appears to be that meter, and the "SCORE".
 
 ## Technical data
 
@@ -27,3 +27,5 @@ A bug-catching game in a night forest. (From the [Furbtendulator](../Furbtendula
 
 ---
 *Categories: Games, Action games*
+
+[^n1]: [Bug Catcher](https://gamesdb.launchbox-app.com/games/details/76372-bug-catcher), LaunchBox Games Database.

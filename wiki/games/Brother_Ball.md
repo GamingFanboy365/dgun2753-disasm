@@ -2,8 +2,8 @@
 
 **Brother Ball** (shown in the menu's name table as "BROTHER BALL") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 145, and it is number 107 on the 220-game menu.
 
-## Description
-A game on a snowy field; the title is a single letter "R" on black. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the game opens with a large white letter on a black screen (an "R" in one screenshot), followed by a title screen reading "BROTHER B LL" with an egg-shaped character in place of the "A". After Start, the player controls a group of three egg-shaped brothers on a stage under four hanging pipes. Left and Right move the group, and A or B changes how they stand: stacked in a tower, as a triangle, or side by side. Eggs appear at the mouths of the pipes, some saying "HELP", and a small green bird flies around. The bottom bar shows a counter reading "00/05" and a score, and the goal appears to be rescuing five of the eggs, though no rescue happened in the test runs.
 
 ## Technical data
 

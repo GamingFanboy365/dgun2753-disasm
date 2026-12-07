@@ -2,8 +2,8 @@
 
 **Archery** (shown in the menu's name table as "ARCHERY") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 85, and it is number 70 on the 220-game menu.
 
-## Description
-Archery: a two-player target-shooting event (one of the track and field set). (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the game starts straight away with no title screen: a yellow bird-like archer stands at the left edge of a pink field, and a round target moves up and down along the right edge. The top board reads "QUALIFY 2500" and has "1P" and "CPU" rows and scores for the "1st TRY", "2nd TRY" and "3rd TRY". Other panels show the arrows left, a "WIND" value with an up or down arrow, a picture of the target, an "ANGLE" reading in degrees, and a "SCORE" box. In the test runs arrows flew across the field and the angle changed from 0.00° to 6.46° or 9.23° while a direction was held, but the exact aiming and shooting controls were not worked out. Start pauses the game ("PAUSED").
 
 ## Technical data
 

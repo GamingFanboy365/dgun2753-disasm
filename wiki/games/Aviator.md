@@ -8,6 +8,9 @@
 The menu keeps a 64×64 preview picture for every launch record, and shows the one for the game under the cursor. This game is never on a menu page, so its picture is never shown. It was viewed by patching the menu's game list in an emulator. See [Unused content#Unused preview pictures](../Unused_content.md#unused-preview-pictures).
 <br clear="all">
 
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title sequence includes a 3-D stone corridor and a screen showing a blond man in sunglasses between stone pillars, with the word "AVIATOR"; the game has no entry in the menu (see [Unused content](../Unused_content.md)). After Start, the player controls that blond man in a red suit, flying sideways over a scrolling landscape of hills, bushes and stone towers. He can be steered in all directions, and A fires shots ahead of him. Shooting the birds that fly at him gives 10 points each. The top bar shows the lives (starting at "1P×5") and "SCORE", and a "STAGE 1" screen with the lives left appears after each lost life. The first stage appears to end at a castle with red roofs.
+
 ## Technical data
 
 | Byte | Value | Meaning |

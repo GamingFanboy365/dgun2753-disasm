@@ -1,0 +1,2 @@
+== Gameplay ==
+In [[Furbtendulator]], the title screen reads "CANNONADE" on a starfield with a planet, with "START" below. After Start, the player controls a blue cannon on a rail at the bottom of the screen and moves it left and right. A fires shots straight up at pink and red alien ships that fly around above. Each hit gave 10 points to the score at the top, and icons at the top left show the lives left. It is a fixed-screen shooter rather than a side-scrolling one, and Start pauses the game ("PAUSE").

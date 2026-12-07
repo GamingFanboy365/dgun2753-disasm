@@ -2,8 +2,8 @@
 
 **Climbing** (shown in the menu's name table as "CLIMBING") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 149, and it is number 111 on the 220-game menu.
 
-## Description
-A climbing game up green pipes past clouds. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "CLIMBING" three times in different sizes, with a boy lying at the foot of a tall pole; before that, the boy is shown climbing and falling off. After Start, a screen shows "STAGE 01", "1P ×03" and "SCORE 000000". The player climbs a very tall pole with Up as the screen scrolls upward, and Left and Right move the boy around to the other side of the pole. Hazards include fire in windows on the pole, a storm cloud that drops lightning, birds and balloons. The top right shows the lives (×3) and three hearts, and a cloud with the number "01" appears near the start.
 
 ## Technical data
 

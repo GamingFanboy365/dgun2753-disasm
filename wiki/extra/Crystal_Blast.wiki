@@ -1,0 +1,2 @@
+== Gameplay ==
+In [[Furbtendulator]], the title screen reads "CRYSTAL BLAST" under a crystal ball with a gem, with "START" below. After Start, a screen shows "STAGE 01" and "SCORE 000000". A purple airship flies across the top of the screen above columns of red balls, with some blue crystals among them. Pressing A drops a bomb from the airship, and a bomb that hits a column removes some of its balls and gives 50 points. The score is shown at the top. The goal appears to be clearing the columns, and Start pauses the game ("PAUSE").

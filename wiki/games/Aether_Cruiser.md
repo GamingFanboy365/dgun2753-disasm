@@ -2,8 +2,8 @@
 
 **Aether Cruiser** (shown in the menu's name table as "AETHER CRUISER") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 139, and it is number 102 on the 220-game menu.
 
-## Description
-A side-scrolling space shooter. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "AETHER CRUISER" with a spaceship crossing a beam of light and the word "START", and it plays a demo if left alone. Pressing Start shows "STAGE 1", "1P × 3" and "TOTAL SCORE 0", then the game begins. It is not a side-scrolling game: the player's blue ship sits at the bottom of a starfield, moves left and right, and fires upward with A at asteroids and small enemy craft. Shooting an asteroid gave 320 points. The pink panel at the bottom shows the lives left, a green energy bar that shrinks when the ship is hit, the score, a small radar screen, and an "ENEMY" counter.
 
 ## Technical data
 

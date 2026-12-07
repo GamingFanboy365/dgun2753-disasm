@@ -2,8 +2,8 @@
 
 **Cookies Labyrinth** (shown in the menu's name table as "COOKIES LABYRINTH") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 151, and it is number 113 on the 220-game menu.
 
-## Description
-A dot-eating maze game. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "COOKIES LABYRINTH" in coloured letters inside a maze-like border, with "START" below. After Start, the player guides a small red animal through a maze with the D-pad, picking up round cookies scattered around it. A gift box in the middle of the maze has a counter under it that goes up by one for each cookie, and each cookie adds 5 to the score. The bar at the top shows "TIME" (counting down from 60), "LEVEL 1" and "SCORE". Start pauses the game ("PAUSE").
 
 ## Technical data
 

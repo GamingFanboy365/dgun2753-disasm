@@ -2,8 +2,8 @@
 
 **Aether Mission** (shown in the menu's name table as "AETHER MISSION") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 135, and it is number 98 on the 220-game menu.
 
-## Description
-A space shooter on a starfield. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "AETHER MISSION" over a large blue jet, with "START" below, and it alternates with a demo marked "DEMO". Pressing Start while the title is showing begins the game. The player's white jet flies up a scrolling starfield, moving left and right near the bottom of the screen and firing upward with A. Enemies include diamond-shaped objects, small red and purple fighters, and a larger green bat-winged craft, and shooting one gave 75 points. The panel at the bottom shows the lives (×3), a striped energy bar, and the score.
 
 ## Technical data
 

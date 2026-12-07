@@ -2,8 +2,8 @@
 
 **Crystal Blast** (shown in the menu's name table as "CRYSTAL BLAST") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 153, and it is number 114 on the 220-game menu.
 
-## Description
-A falling-pieces puzzle with crystals. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "CRYSTAL BLAST" under a crystal ball with a gem, with "START" below. After Start, a screen shows "STAGE 01" and "SCORE 000000". A purple airship flies across the top of the screen above columns of red balls, with some blue crystals among them. Pressing A drops a bomb from the airship, and a bomb that hits a column removes some of its balls and gives 50 points. The score is shown at the top. The goal appears to be clearing the columns, and Start pauses the game ("PAUSE").
 
 ## Technical data
 

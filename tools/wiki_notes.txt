@@ -23,7 +23,7 @@
 19	maze	A two-player overhead maze game on a red board with fire hazards.
 20	shooter	A side-scrolling shooter; the title shows an armoured soldier against a planet.
 21	platform	An amusement-park platformer; the player rides a balloon past floating rings.
-22	shooter	A side-scrolling shooter with a jet over hills and clouds; the title screen is a 3-D corridor.
+22	shooter	A shooter in which a flying man shoots birds over hills and clouds; the title screen is a 3-D corridor.
 23	board	Backgammon against the computer.
 24	sports	Swimming: a 100 m backstroke race seen from the side.
 25	maze	A maze game; the title shows a bear holding balloons.
@@ -140,16 +140,16 @@
 136	sports	A fishing game ("Fishing Tournament 2003") under the sea.
 137	platform	A platform game with ladders; the title shows a cat.
 138	racing	An overhead car race through trees; the title shows a blue sports car.
-139	shooter	A side-scrolling space shooter.
+139	shooter	A fixed-screen space shooter: the ship at the bottom fires upwards.
 140	shooter	A space shooter in which a ship flies past planets.
 141	puzzle	A tile-matching puzzle with animal tiles.
 142	action	A two-player game against the computer on a field with holes ("animals" counters).
 143	shooter	A shooting gallery: aim a cursor at targets over houses.
 144	puzzle	A block puzzle: fit falling shapes into a pattern.
-145	action	A game on a snowy field; the title is a single letter "R" on black.
+145	action	Three egg brothers on a snowy field rescue eggs; the title reads "Brother B LL" with an egg for the A.
 146	action	A bug-catching game in a night forest.
 147	action	A bartending game: serve drinks along bars.
-148	puzzle	A two-player candy-making game in a factory.
+148	action	A bear catches candies flying from chutes in a candy workshop.
 149	platform	A climbing game up green pipes past clouds.
 150	shooter	A space game on a blue board ("Contest"), one player against the computer.
 151	maze	A dot-eating maze game.
@@ -220,11 +220,11 @@
 216	puzzle	A tile game on a board of shells.
 217	shooter	An underwater shooter with parachutes dropping from the surface.
 218	action	A digging game underground.
-219	shooter	A side-scrolling space shooter.
+219	shooter	A fixed-screen shooter: a cannon on a rail fires up at alien ships.
 220	-	Shows only its title screen in the test run ("Close Quarters").
-221	shooter	A side-scrolling plane game over the sea.
+221	shooter	A plane over the sea bombs boats against a timer.
 222	puzzle	A tile puzzle on an ice board.
-223	maze	A maze game in a castle with a green dragon; the title shows a witch on a broom.
+223	maze	A maze game among bushes with dragons and a castle; the title shows a hooded figure with a staff.
 224	maze	A maze game with tanks; the title shows a soldier.
 225	puzzle	A block-breaking puzzle on a grid of coloured bricks.
 226	action	A brick-breaker with a paddle and coloured bricks.

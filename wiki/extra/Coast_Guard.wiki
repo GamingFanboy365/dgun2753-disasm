@@ -1,0 +1,2 @@
+== Gameplay ==
+In [[Furbtendulator]], the title screen reads "COASTGUARD" over a purple plane with a star on it, against an orange sky. After Start, a screen shows "STAGE 1", "1P×3" and "SCORE 000000". The player's red plane flies left and right along the horizon above a sea with tropical islands, and A and B appear to drop bombs on the boats sailing below. Hitting a boat gave 100 points. "TIME" at the top counts down from 1000, with the lives (3) and "SCORE" below it, and Start pauses the game ("paused").

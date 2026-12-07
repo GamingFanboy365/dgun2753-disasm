@@ -2,8 +2,8 @@
 
 **Champion Boat** (shown in the menu's name table as "CHAMPION BOAT") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 9, and it is number 7 on the 220-game menu.
 
-## Description
-An overhead boat race along a winding river. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows a colourful speedboat with the words "CHAMPION BOAT" and "START". After Start, four boats line up at a starting line beside a set of lights, on a winding water course around grassy islands seen from above. The player's red boat moves when A is held and is steered with the D-pad; with only B held, it did not leave the start. Each boat has a position label ("1st", "2nd" and so on). A "STATE" gauge in the top-left corner starts at 100% and dropped to 060% after the boat hit the banks, so it appears to show damage. Start pauses the race ("PAUSE").
 
 ## Technical data
 

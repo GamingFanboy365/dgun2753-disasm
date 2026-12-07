@@ -2,8 +2,8 @@
 
 **Cannonade** (shown in the menu's name table as "CANNONADE") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 219, and it is number 176 on the 220-game menu.
 
-## Description
-A side-scrolling space shooter. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "CANNONADE" on a starfield with a planet, with "START" below. After Start, the player controls a blue cannon on a rail at the bottom of the screen and moves it left and right. A fires shots straight up at pink and red alien ships that fly around above. Each hit gave 10 points to the score at the top, and icons at the top left show the lives left. It is a fixed-screen shooter rather than a side-scrolling one, and Start pauses the game ("PAUSE").
 
 ## Technical data
 

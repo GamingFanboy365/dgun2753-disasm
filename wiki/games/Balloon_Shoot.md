@@ -2,8 +2,8 @@
 
 **Balloon Shoot** (shown in the menu's name table as "BALLOON SHOOT") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 143, and it is number 106 on the 220-game menu.
 
-## Description
-A shooting gallery: aim a cursor at targets over houses. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen is the game's own background (a house, a fence and green mushrooms under a blue sky) with "START" written above a crosshair. Pressing Start begins a timed round in which red balloons with cat-like faces float up the screen. The player moves the crosshair with the D-pad and shoots with A, and each balloon popped adds one to the counter at the bottom right. A timer at the bottom left counts down from 60 seconds, and when it runs out the game returns to the "START" screen. An "EXIT" sign also sits on the fence at the bottom.
 
 ## Technical data
 

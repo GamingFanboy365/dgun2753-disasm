@@ -8,6 +8,9 @@
 The menu keeps a 64×64 preview picture for every launch record, and shows the one for the game under the cursor. This game is never on a menu page, so its picture is never shown. It was viewed by patching the menu's game list in an emulator. See [Unused content#Unused preview pictures](../Unused_content.md#unused-preview-pictures).
 <br clear="all">
 
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "Dark Castle" in red over a hooded figure holding a staff, rather than a witch on a broom. The game is hidden from the normal menu (see [Unused content](../Unused_content.md)). After Start, the player controls a small man in a maze of dark green bushes, seen from above, that also holds a green castle. Green dragons and other creatures roam the maze, and red items and bonus numbers (such as "20" and "50") appear in it. The player moved with the D-pad but only slowly, and A appeared to fire a small shot. The display shows a score ("000") and the lives (starting at 5 and going down during play), and the maze layout changed after each life.
+
 ## Technical data
 
 | Byte | Value | Meaning |

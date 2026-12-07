@@ -2,8 +2,8 @@
 
 **Close Quarters** (shown in the menu's name table as "CLOSE QUARTERS") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 220, and it is number 177 on the 220-game menu.
 
-## Description
-Shows only its title screen in the test run ("Close Quarters"). (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "CLOSE QUARTERS" with "START" below. After Start, the game shows a 3-D view over a green checkered plain with hills on the horizon. Jets fly in from all sides, and the player moves a green crosshair with the D-pad and fires with A. A number at the top left starts at 10 and went down to 09 after a jet was shot, so it appears to count the enemies left. The number at the top right starts at 3 and goes down as the player is hit, so it appears to be the lives. When it reaches 0, "GAME OVER" appears.
 
 ## Technical data
 

@@ -1,0 +1,2 @@
+== Gameplay ==
+In [[Furbtendulator]], the title screen reads "CUB ADVENTURE" with "START" below. After Start, a screen shows "STAGE 1" and "1P×3". The game takes place on an island of ice tiles in the sea, seen from above. The player's white polar bear cub moves around the tiles with the D-pad, while dark blue seals move around and a second white bear stays near the top edge. Red items are scattered over the ice, and the bottom bar shows "1P × 3" and three white icons. The goal could not be confirmed, but it may be to collect the red items while avoiding the seals.

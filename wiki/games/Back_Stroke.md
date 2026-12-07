@@ -2,8 +2,8 @@
 
 **Back Stroke** (shown in the menu's name table as "BACK STROKE") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 24, and it is number 13 on the 220-game menu.
 
-## Description
-Swimming: a 100 m backstroke race seen from the side. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the game starts straight away with a side view of two lanes under the banner "100METER BACKSTROKE", with the "CPU" swimmer in the upper lane and the player ("1P") in the lower one. The scoreboard shows "QUALIFY 14sec00", a race clock, and a power bar and a row of hearts for each swimmer. Both swimmers start in the water. Pressing A and B in turn makes the player swim and fills the power bar. Markers on the lane rope count the distance in 5 m steps, and the pool appears to be 50 m long, so the race includes a turn at the far wall. [Breast Stroke](Breast_Stroke.md) and [Butterfly Stroke](Butterfly_Stroke.md) use the same setup.
 
 ## Technical data
 

@@ -1,0 +1,2 @@
+== Gameplay ==
+In [[Furbtendulator]], the title screen reads "AETHER MISSION" over a large blue jet, with "START" below, and it alternates with a demo marked "DEMO". Pressing Start while the title is showing begins the game. The player's white jet flies up a scrolling starfield, moving left and right near the bottom of the screen and firing upward with A. Enemies include diamond-shaped objects, small red and purple fighters, and a larger green bat-winged craft, and shooting one gave 75 points. The panel at the bottom shows the lives (×3), a striped energy bar, and the score.

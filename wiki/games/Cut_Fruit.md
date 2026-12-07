@@ -2,8 +2,8 @@
 
 **Cut Fruit** (shown in the menu's name table as "CUT FRUIT") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 118, and it is number 2 on the 220-game menu.
 
-## Description
-A fruit-cutting game: a samurai slices fruit thrown into the air. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "CUT FRUIT" next to a running ninja, above a large ornate gate. After Start, the player controls a ninja standing on the ground in front of a forest while fruit (apples, oranges, pears, bananas and melons) are thrown up into the sky. Left and Right move the ninja, and A swings his sword. Cutting a piece of fruit adds one to the counter at the top left, and the number 3 at the top right appears to be the lives. Bombs are sometimes thrown up along with the fruit and appear to be something to avoid.
 
 ## Technical data
 

@@ -8,6 +8,9 @@
 The menu keeps a 64×64 preview picture for every launch record, and shows the one for the game under the cursor. This game is never on a menu page, so its picture is never shown. It was viewed by patching the menu's game list in an emulator. See [Unused content#Unused preview pictures](../Unused_content.md#unused-preview-pictures).
 <br clear="all">
 
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows only "BLOCKS WORLD" in large letters made of yellow blocks; the game has no entry in the menu (see [Unused content](../Unused_content.md)). The title alternates with a demo in which pieces are taken from a column of shapes on the right and fitted into dark, oddly shaped holes in a green grid, which matches a description of the game as a puzzle where blocks are fitted into oddly shaped spaces.[^n1] The game only started after Start was pressed several times, showing "STAGE 1", "1P × 3" and "TOTAL SCORE 00000". During play the D-pad moves an arrow cursor over the board, and the top shows "LEVEL", "SCORE", "CHANCE" (three marks) and a time bar that slowly gets shorter. Start pauses ("PAUSE"), but pressing A on the board did not pick anything up, so how pieces are chosen and placed was not worked out.
+
 ## Technical data
 
 | Byte | Value | Meaning |
@@ -31,3 +34,5 @@ The menu keeps a 64×64 preview picture for every launch record, and shows the o
 
 ---
 *Categories: Games, Puzzle games, Unlisted games*
+
+[^n1]: [Blocks World](https://gamesdb.launchbox-app.com/games/details/412224-blocks-world), LaunchBox Games Database.

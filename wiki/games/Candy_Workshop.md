@@ -1,9 +1,9 @@
-<table align="right"><tr><th colspan="2">Candy Workshop</th></tr><tr><td colspan="2" align="center"><img src="../images/Rec_148_title.png" width="256"><br><sub>Title screen</sub></td></tr><tr><td><b>Launch record</b></td><td>148</td></tr><tr><td><b>Menu</b></td><td>menu #110</td></tr><tr><td><b>Genre</b></td><td>puzzle</td></tr><tr><td><b>Program (PRG)</b></td><td><code>$0C48000</code> (32 KiB)</td></tr><tr><td><b>Graphics (CHR)</b></td><td><code>$0F42000</code></td></tr><tr><td><b>Data</b></td><td>present</td></tr></table>
+<table align="right"><tr><th colspan="2">Candy Workshop</th></tr><tr><td colspan="2" align="center"><img src="../images/Rec_148_title.png" width="256"><br><sub>Title screen</sub></td></tr><tr><td><b>Launch record</b></td><td>148</td></tr><tr><td><b>Menu</b></td><td>menu #110</td></tr><tr><td><b>Genre</b></td><td>action</td></tr><tr><td><b>Program (PRG)</b></td><td><code>$0C48000</code> (32 KiB)</td></tr><tr><td><b>Graphics (CHR)</b></td><td><code>$0F42000</code></td></tr><tr><td><b>Data</b></td><td>present</td></tr></table>
 
 **Candy Workshop** (shown in the menu's name table as "CANDY WORKSHOP") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 148, and it is number 110 on the 220-game menu.
 
-## Description
-A two-player candy-making game in a factory. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "CANDY WORKSHOP" above a bear holding a gift box, with "START" below, and it alternates with a demo. Pressing Start while the title is showing leads to a "STAGE 01" screen. The player's bear moves freely around a dark room with the D-pad. Candies such as lollipops come out of five coloured chutes on the right and travel toward a green column on the left. A counter at the top left counted down from 20 while the score stayed at zero; in the demo, the score went up to 20 when the bear was next to the column. A panel at the bottom shows four kinds of candy, and the goal appears to be catching candies, but this was not confirmed.
 
 ## Technical data
 
@@ -26,4 +26,4 @@ A two-player candy-making game in a factory. (From the [Furbtendulator](../Furbt
 - [Launch record](../Launch_record.md)
 
 ---
-*Categories: Games, Puzzle games*
+*Categories: Games, Action games*

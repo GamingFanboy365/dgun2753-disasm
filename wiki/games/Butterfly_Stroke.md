@@ -2,8 +2,8 @@
 
 **Butterfly Stroke** (shown in the menu's name table as "BUTTERFLY STROKE") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 27, and it is number 16 on the 220-game menu.
 
-## Description
-Swimming: a 100 m butterfly race. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the game starts straight away with two swimmers on starting blocks beside two lanes, under the banner "100METER BUTTERFLY", with the "CPU" swimmer in the upper lane and the player ("1UP") in the lower one. The scoreboard shows "QUALIFY 14sec00", a race clock, and a power bar and a row of hearts for each swimmer. It works like [Breast Stroke](Breast_Stroke.md): the player's swimmer stays on the block until Up is pressed to dive. In the water, pressing A and B in turn makes the player swim and fills the power bar. Markers on the lane rope count the distance in 5 m steps. See also [Back Stroke](Back_Stroke.md).
 
 ## Technical data
 
