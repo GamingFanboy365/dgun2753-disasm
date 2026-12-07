@@ -64,8 +64,8 @@ D22B BackgroundOff
 D232 EnableNmi
 D366 DrawScreenText
 D3B1 RunScreenScript ; Interpret the screen's command list; a command can request a state change.
-D52B PlayPcmSample ; VT32 PCM/ADPCM channel ($4030-$4038).
-D56E StartPcmChannelA
+D52B Multiply8x8 ; $0136-$0137 = $0134 × $0135 (shift-and-add).
+D56E StartPcmChannelA ; VT32 PCM channel A: address from $C4-$C6 into $4012/$4035/$4036.
 D598 StartPcmChannelB
 D5C6 StopPcmChannelA
 D5D9 StopPcmChannelB

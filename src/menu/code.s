@@ -2514,8 +2514,8 @@ loc_D50F:
     BNE loc_D4DC                        ; $D528
     RTS                                 ; $D52A
 
-; VT32 PCM/ADPCM channel ($4030-$4038).
-PlayPcmSample:
+; $0136-$0137 = $0134 × $0135 (shift-and-add).
+Multiply8x8:
     CLD                                 ; $D52B
     LDA #$00                            ; $D52C
     STA $011D                           ; $D52E
@@ -2548,6 +2548,7 @@ loc_D54F:
     STA $4010                           ; $D56A
     RTS                                 ; $D56D
 
+; VT32 PCM channel A: address from $C4-$C6 into $4012/$4035/$4036.
 StartPcmChannelA:
     LDA #$80                            ; $D56E
     STA $4031                           ; $D570
@@ -3626,7 +3627,7 @@ PlayMoveSound:
     STA $0134                           ; $DDB0
     LDA CursorRow                       ; $DDB3
     STA $0135                           ; $DDB6
-    JSR PlayPcmSample                   ; $DDB9
+    JSR Multiply8x8                     ; $DDB9
     LDA $0136                           ; $DDBC
     STA $0174                           ; $DDBF
     LDA $035B                           ; $DDC2
