@@ -2,8 +2,8 @@
 
 **Enchanter 2** (shown in the menu's name table as "ENCHANTER 2") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 213, and it is number 170 on the 220-game menu.
 
-## Description
-A sequel to Enchanter: a platform game in a temple. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen reads only "ENCHANTER", above a hooded figure holding a green orb and the word "START". Pressing Start shows "STAGE 1", "1P×3" and "SCORE 00000", then a temple room with two pillars and three frames topped by gargoyles, which appear to be portals. The player is a hooded wizard who walks along the floor with Left and Right; A fires a small white spark upward and B jumps. Green spider-like creatures come out of the frames, and fireballs and blue drops fall from above. The bar at the bottom shows the lives ("×3") and the score; compare [Enchanter](Enchanter.md).
 
 ## Technical data
 

@@ -2,8 +2,8 @@
 
 **Dice** (shown in the menu's name table as "DICE") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 201, and it is number 159 on the 220-game menu.
 
-## Description
-A dice game on a checkered diamond board. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows the word "DiCe" in blue bubble letters and "START"; pressing Start begins the game. The board is an isometric checkerboard of green and magenta squares, with a brown panel at the top left showing four diagonal arrows. The D-pad rolls a white die one square diagonally at a time, and its faces turn as it rolls; one face has a red star, and a second die with a red star on top stands in the middle of the board. "SCORE" (00000) and "TIME" (counting down from 70) are shown at the bottom. Rolling the die up to and beside the starred die did not change the score in these tests, so the goal could not be worked out.
 
 ## Technical data
 

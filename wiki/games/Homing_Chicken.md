@@ -2,8 +2,8 @@
 
 **Homing Chicken** (shown in the menu's name table as "HOMING CHICKEN") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 45, and it is number 33 on the 220-game menu.
 
-## Description
-An overhead maze game; the title shows a chicken. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows a cartoon chicken, the "HOMING CHICKEN" logo and "start"; pressing Start shows "STAGE 01" over the playfield. The playfield is an overhead maze of orange brick paths and blue water, with round huts, grey cannon-like towers and a pink house, and small blue chicks walk along the paths by themselves. The panel at the right shows "PASS 00", "LOST 00" and two switches with left and right arrows; pressing A or B changed which arrow on a switch was lit, and pink tiles in the maze moved at the same time. The goal appears to be to guide the chicks home by changing these switches, with "PASS" counting chicks that make it and "LOST" those that do not. Start pauses the game.
 
 ## Technical data
 

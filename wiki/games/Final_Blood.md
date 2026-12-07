@@ -2,8 +2,8 @@
 
 **Final Blood** (shown in the menu's name table as "FINAL BLOOD") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 162, and it is number 122 on the 220-game menu.
 
-## Description
-A first-person gun game over a dark grass field. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "Final Blood" in orange over jungle hills and a watchtower, with "START", and a demonstration of play runs if it is left alone; in the run that worked, the game began after Start, A and Start had been pressed in turn. A "STAGE 01" screen with "SCORE 00000000" comes first. The view is first-person, with two guns at the bottom aimed at a grass field below a line of trees, where tanks drive along the horizon. The D-pad moves a small orange sight and A fires, with a muzzle flash and explosions on the horizon. The top of the screen shows a soldier's portrait, "SCORE", an "HP" bar and "TIME" (03.5 at the start); the game looks almost the same as [Frontal Fire](Frontal_Fire.md).
 
 ## Technical data
 

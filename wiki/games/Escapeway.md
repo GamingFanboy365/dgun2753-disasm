@@ -2,8 +2,8 @@
 
 **Escapeway** (shown in the menu's name table as "ESCAPEWAY") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 158, and it is number 119 on the 220-game menu.
 
-## Description
-A side-scrolling platformer with a red-haired hero. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "NATURE CLAN" above the "ESCAPEWAY" logo and "START", and a demonstration of play runs before it. The player is a stack of three red balls with faces, one of them wearing sunglasses, rather than a red-haired hero. Right moves the stack forward through a side-scrolling landscape of hills and pillars, A jumps (for example onto a pillar), and Up and Down appeared to change the order of the three balls. Enemies include a walking black bomb and small blue carts. The top left shows a three-ball icon with "× 3" (lives), and a number at the top right counts down from about 100, apparently a timer.
 
 ## Technical data
 

@@ -2,8 +2,8 @@
 
 **Earth Fighter** (shown in the menu's name table as "EARTH FIGHTER") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 90, and it is number 74 on the 220-game menu.
 
-## Description
-A side-scrolling shooter over a city of colourful towers. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "EARTH FIGHTER" over rows of coloured stars and the word "START", and pressing Start begins the game. The player controls a small yellow-green vehicle on a road at the bottom of the screen, which Left and Right move along the road. A fires shots upward at the enemies flying over the coast, such as round creatures with eyes on stalks, saucers and small birds. Each enemy hit added 10 points to the score at the top centre, and two small icons at the top left appear to be spare lives. Start pauses the game ("PAUSE").
 
 ## Technical data
 

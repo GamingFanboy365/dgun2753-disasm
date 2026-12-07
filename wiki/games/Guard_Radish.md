@@ -2,8 +2,8 @@
 
 **Guard Radish** (shown in the menu's name table as "GUARD RADISH") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 115, and it is number 86 on the 220-game menu.
 
-## Description
-A game about protecting radishes on a winding path; the title shows an angry carrot-like radish. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "GUARD RADISH" with a frightened carrot-like radish and flying saucers; Start shows a "Help!!!" picture of the radish, and A then starts "LEVEL 1". The radish sits on a seat at the end of a dirt path that comes from a hole, and six small red flags next to the path appear to mark places to build defences. The D-pad moves a silver glove cursor between the flags, but pressing A or B there did not visibly build anything in these tests. Red furry creatures come out of the hole and walk down the path, and each one that reached the radish lowered the heart counter (from 5 to 3). The top bar shows two small icons, the hearts and "SCORE" (10 at the start); the game appears to be a tower-defence game.
 
 ## Technical data
 

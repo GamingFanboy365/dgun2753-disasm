@@ -2,8 +2,8 @@
 
 **Defier** (shown in the menu's name table as "DEFIER") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 32, and it is number 20 on the 220-game menu.
 
-## Description
-A puzzle game on a grid of blocks; the title shows a boxer. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows a man in a red cap raising a gloved fist, the word "Defier" and "START"; pressing Start begins the game. The player is a small man on a dark walkway at the bottom of the screen, below five green lanes divided by striped rails, in which red round mines, small blue figures and spinning star-shaped blades slide sideways; at the top is a grey strip with machines. Left and Right move the man along the walkway, and at one point he stepped up into the lowest lane, where he was soon hit and the lives counter dropped. The goal appears to be to climb through the lanes to the top while avoiding the moving objects. The bar at the bottom shows "TIME" counting down from about 6:00 and a heart with "×3" (lives); Start pauses the game.
 
 ## Technical data
 

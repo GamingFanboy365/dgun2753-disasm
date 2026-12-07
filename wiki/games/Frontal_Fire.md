@@ -2,8 +2,8 @@
 
 **Frontal Fire** (shown in the menu's name table as "FRONTAL FIRE") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 38, and it is number 26 on the 220-game menu.
 
-## Description
-A first-person gun game: two gun barrels aim at a scrolling grass field. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), this game has no separate title screen: after launching it shows a demonstration of play, and pressing Start shows "STAGE 01", "1P×3" and "SCORE 00000000". The view is first-person, with two gun barrels at the bottom of the screen aimed at a grass field with trees and hills behind it, where military trucks drive along the horizon. A small orange dot appears to be the aiming point, and A fires (a muzzle flash appears). The top of the screen shows a soldier's portrait, "SCORE", an "HP" bar and "TIME" (03.5 at the start). [Final Blood](Final_Blood.md) looks almost the same, and Start pauses the game.
 
 ## Technical data
 

@@ -8,6 +8,9 @@
 The menu keeps a 64×64 preview picture for every launch record, and shows the one for the game under the cursor. This game is never on a menu page, so its picture is never shown. It was viewed by patching the menu's game list in an emulator. See [Unused content#Unused preview pictures](../Unused_content.md#unused-preview-pictures).
 <br clear="all">
 
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "FIRST DEFENDER" with part of the Earth and a brown flying saucer, and pressing Start begins the game. It plays like *Space Invaders*: four rows of six aliens (white saucers, purple bat-like ships, yellow round ships and brown octopus-like ships) sit above three purple shields. The player's orange cannon at the bottom moves with Left and Right and A fires upward, while the aliens drop shots and a red saucer sometimes crosses the top of the screen. "1×" is shown at the bottom right, and when the cannon was hit a "0000" score and a row of small icons briefly appeared at the bottom. Start pauses the game. The game is one of the [Hidden games](../Hidden_games.md).
+
 ## Technical data
 
 | Byte | Value | Meaning |

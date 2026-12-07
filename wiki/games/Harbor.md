@@ -2,8 +2,8 @@
 
 **Harbor** (shown in the menu's name table as "HARBOR") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 95, and it is number 79 on the 220-game menu.
 
-## Description
-A shooter whose title shows a fighter plane over a harbour. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "HARBOR" in green letters over a picture of a propeller fighter plane, with "START" below. The game is set in a harbour at night, with a burning battleship and a quay at the bottom of the screen. The player moves a green square sight around the screen with the D-pad and presses A to fire at enemy planes, some of which dive toward the harbour. Two numbers are shown at the top: the left one went from 10 to 09 during play and appears to count enemy planes, and the right one went from 3 down to 0, when "GAME OVER" appeared, so it appears to be lives.
 
 ## Technical data
 

@@ -2,8 +2,8 @@
 
 **Freestyle Stroke** (shown in the menu's name table as "FREESTYLE STROKE") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 37, and it is number 25 on the 220-game menu.
 
-## Description
-Swimming: a 100 m freestyle race. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), this game has no title screen; it starts on the swimming screen used by the [Track and field games](../Track_and_field_games.md), with "QUALIFY 14sec00", "1P" and "CPU", a race clock, "CPU" and "1UP" bars with small hearts, and a "100METER FREESTYLE" banner. The pool has two lanes: the computer's swimmer starts at once in the upper lane, while the player's panda waits on a starting block in the lower lane. After pressing A and then pressing Left and Right in turn, the player's swimmer dived in and moved slowly along its lane, while distance markers (15, 20, 25 ...) scrolled past. The race clock appeared to start as soon as the game was launched.
 
 ## Technical data
 

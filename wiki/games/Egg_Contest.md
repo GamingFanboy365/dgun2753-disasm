@@ -2,8 +2,8 @@
 
 **Egg Contest** (shown in the menu's name table as "EGG CONTEST") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 157, and it is number 118 on the 220-game menu.
 
-## Description
-A platform game about eggs; the title shows a hen on a sign. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen is a film strip showing a hen and a wooden "EGG CONTEST" sign, with "PRESS START BUTTON" below. Pressing Start shows "STAGE 01", "1P×3", an egg-bag icon with "×08", and "SCORE 0000000". In the stage a hen walks along a rail at the top and drops eggs, which fall through several floating platforms; the player controls an orange fox-like animal on the ground, which Left and Right move. The goal appears to be to catch the falling eggs, since one that reached the ground broke. A counter at the top left read "00/30" and later "00/27", and three hearts at the top right appear to be lives; Start pauses the game.
 
 ## Technical data
 

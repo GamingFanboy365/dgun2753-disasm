@@ -2,8 +2,8 @@
 
 **Dejectile** (shown in the menu's name table as "DEJECTILE") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 155, and it is number 116 on the 220-game menu.
 
-## Description
-A tile puzzle on a blue board with walls. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "DEJECTILE", with a small soldier next to "START", and pressing Start shows "STAGE 1" with pictures of the enemies. The game is an overhead maze in the style of *Bomberman*: the player is a green-helmeted soldier among blocks with smiling green faces and round blue tiles, with red propeller robots, a pink capsule and a small green tank as enemies. The D-pad moves the soldier and B dropped a black bomb; soon after it went off the soldier disappeared, apparently caught in the blast, and the stage started again. A timer at the top counts down from 4:00 (it showed 6:00 before play began).
 
 ## Technical data
 

@@ -2,8 +2,8 @@
 
 **Distinction** (shown in the menu's name table as "DISTINCTION") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 34, and it is number 22 on the 220-game menu.
 
-## Description
-A two-player split-screen game with a train; the title reads "Distinction". (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "DISTINCTION" inside a magnifying glass over a starfield, with "START"; if left alone it runs a demonstration of play. It is a spot-the-difference game, not a shooter: two almost identical pictures (a house, a traffic light, a red ball, trees and a train) are shown side by side, with "SPOT×5" at the top. The D-pad moves a magic-wand cursor over the left picture while a ring follows the same spot on the right one, and A appears to choose a spot. Pressing B marked one difference with a ring and lowered both "SPOT" and the "HITS" count at the bottom right without scoring, so "HITS" appears to count hints. The bottom panel also shows "SCORE" and a shrinking bar that appears to be a timer; the game is the same as [Difference](Difference.md) with other pictures.
 
 ## Technical data
 

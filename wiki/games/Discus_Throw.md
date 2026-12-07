@@ -2,8 +2,8 @@
 
 **Discus Throw** (shown in the menu's name table as "DISCUS THROW") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 89, and it is number 73 on the 220-game menu.
 
-## Description
-Discus throw (track and field set). (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), this game has no title screen; it starts on the stadium screen used by the [Track and field games](../Track_and_field_games.md), with "QUALIFY 64m50", "1P" and "CPU", rows for the 1st, 2nd and 3rd "TRY", a "POWER" bar and a "DISCUS PUT" banner. The athlete is a panda standing in the throwing circle, with an angle box reading "20°". Pressing A starts the panda turning, and tapping A or B quickly fills the POWER bar. No way to release the discus was found in these tests; one attempt ended with "FOUL" and the game moved on to the "2nd TRY". Start pauses the game.
 
 ## Technical data
 

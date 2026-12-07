@@ -8,6 +8,9 @@
 The menu keeps a 64×64 preview picture for every launch record, and shows the one for the game under the cursor. This game is never on a menu page, so its picture is never shown. It was viewed by patching the menu's game list in an emulator. See [Unused content#Unused preview pictures](../Unused_content.md#unused-preview-pictures).
 <br clear="all">
 
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), this game has no title screen: it starts in play as soon as it is launched. It is a vertical shooter over a blue metal lattice between two green walls, with saucers, drones and small ships as enemies. The player's ship at the bottom moves in all directions with the D-pad and A fires; shooting enemies raised the score to 500 within about seven seconds. The bar at the bottom shows a ship icon with "×3" (lives), a row of six orange pips that changed during play, and "SCORE". Start pauses the game ("PAUSE"). The game is not on any menu list; see [Hidden games](../Hidden_games.md).
+
 ## Technical data
 
 | Byte | Value | Meaning |

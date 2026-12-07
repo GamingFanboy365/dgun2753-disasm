@@ -2,8 +2,8 @@
 
 **High Jump** (shown in the menu's name table as "HIGH JUMP") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 96, and it is number 80 on the 220-game menu.
 
-## Description
-High jump (track and field set). (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), this game has no title screen; it starts on the stadium screen used by the [Track and field games](../Track_and_field_games.md), with "QUALIFY 02m26", "1P" and "CPU", rows for the 1st, 2nd and 3rd "TRY", a "POWER" bar in cm/sec and a "HIGH JUMP" banner. The athlete is a panda on a pink run-up track, with an angle box reading "90°". Tapping A quickly makes the panda run toward the bar while the POWER figure rises (to 1459 cm/sec in one test). In that test the panda ran into the bar without jumping, the try was marked "FOUL" and the game moved on to the "2nd TRY", so the button for the jump itself was not found.
 
 ## Technical data
 

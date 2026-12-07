@@ -2,8 +2,8 @@
 
 **Diamond** (shown in the menu's name table as "DIAMOND") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 226, and it is number 183 on the 220-game menu.
 
-## Description
-A brick-breaker with a paddle and coloured bricks. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "1UP 00" and "HIGH SCORE 50000" above the "DIAMOND" logo and "START". Pressing Start goes straight to a brick-breaking game: a paddle at the bottom of a tall playfield, five rows of coloured bricks, and a gold diamond above the bricks. Left and Right move the paddle and A launches the ball; each brick hit was worth 10 points, and after the first hits the ball was seen resting on the paddle again. The panel at the right shows "HIGH SCORE" (05000 in-game), the "1UP" score, three paddle icons that appear to be spare lives, and "STAGE 1". The goal appears to be to clear the bricks, possibly to reach the diamond.
 
 ## Technical data
 

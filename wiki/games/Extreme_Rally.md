@@ -2,8 +2,8 @@
 
 **Extreme Rally** (shown in the menu's name table as "EXTREME RALLY") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 126, and it is number 194 on the 220-game menu.
 
-## Description
-A two-player split-screen road race; the title shows a rally car. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows the "EXTREME RALLY" logo and a rally car, and pressing Start shows a "SECTION 1" screen with "RESULT" and "TOTAL" times for "1P" and "2P". The race is split-screen, with player 1's view on top and player 2's below, each with a yellow car and a green car on a road and a traffic light at the start. Holding A accelerates (the "1P" speed in km/h rose to 189) and Up and Down move the car across the road; without a second player the other car drove off by itself. The road has hazards such as a stretch of purple water with a ramp, and "GO ON!" signs; a "TIME" counter at the top counts up. [Highway Rider](Highway_Rider.md) has the same layout with motorcycles.
 
 ## Technical data
 

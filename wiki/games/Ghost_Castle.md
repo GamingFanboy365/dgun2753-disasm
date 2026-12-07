@@ -2,8 +2,8 @@
 
 **Ghost Castle** (shown in the menu's name table as "GHOST CASTLE") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 166, and it is number 126 on the 220-game menu.
 
-## Description
-A platform game in a haunted castle. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "GHOST CASTLE" beside a black castle in front of a blue moon, with a small bat and "START". Pressing Start shows "STAGE 01" and "SCORE 0000000", then a cross-section of the castle with five floors joined by staircases. The player is a small green-clad hero holding a weapon raised, who walks along a floor with Left and Right, while blue and purple hooded ghosts move across the floors and use the stairs. The panel at the bottom shows "PLAYER" with a health bar, a row of bat icons and the score. What A and B do could not be seen in these short tests; Start pauses the game.
 
 ## Technical data
 

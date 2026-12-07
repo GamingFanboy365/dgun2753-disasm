@@ -2,8 +2,8 @@
 
 **Hexapod War** (shown in the menu's name table as "HEXAPOD WAR") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 235, and it is number 203 on the 220-game menu.
 
-## Description
-An underwater game; the title shows a fisherman with a net. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "HEXAPOD WAR" and a boy holding a net and a box, and pressing Start begins the game. The scene is underwater, with seaweed and dark leaves along the bottom; the player controls a small orange six-legged bug that moves in all directions with the D-pad. Other creatures include a black centipede-like animal, snails, an orange worm, a small blue bug and a blue zigzag shape. Two numbers are shown at the top: 5 at the left and 0 at the right. In about half a minute of moving around and pressing A neither number changed, so the goal could not be worked out; Start pauses the game.
 
 ## Technical data
 

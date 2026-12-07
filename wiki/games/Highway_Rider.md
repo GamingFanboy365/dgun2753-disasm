@@ -2,8 +2,8 @@
 
 **Highway Rider** (shown in the menu's name table as "HIGHWAY RIDER") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 128, and it is number 196 on the 220-game menu.
 
-## Description
-A motorcycle race on a road through towns. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows a motorcyclist and the "HIGHWAY RIDER" logo, and pressing Start shows "STAGE 1" with "TIME", "1P 00:00" and "COM 00:00". The race is split-screen: the player's yellow motorcycle on the top road and a computer rider ("COM") on the bottom road, each with a speed in km/h and a race clock between them. After a traffic light, holding A makes the player's bike accelerate; when A was not held, the player's bike stayed at the start line while the computer rider rode away. The roadside is a snowy town with trees, benches and "GO" signs. The layout is the same as [Extreme Rally](Extreme_Rally.md).
 
 ## Technical data
 

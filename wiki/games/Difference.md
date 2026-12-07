@@ -2,8 +2,8 @@
 
 **Difference** (shown in the menu's name table as "DIFFERENCE") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 156, and it is number 117 on the 220-game menu.
 
-## Description
-Spot the difference between two pictures. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "DIFFERENCE" over a starfield with "START"; pressing Start on the title screen shows "STAGE 01" and "TOTAL SCORE 0000000". The game shows two almost identical pictures side by side, such as a castle or a city at night, and "SPOT×5" at the top is the number of differences to find. The D-pad moves a magic-wand cursor over the left picture while a ring follows the same spot on the right one, and A appears to choose a spot. Pressing B made a ring appear on one difference and lowered both the "SPOT" count and the "HITS" count at the bottom right by one without adding points, so "HITS" appears to count hints. The bottom panel also shows "SCORE" and a coloured bar that shrinks over time. [Distinction](Distinction.md) is the same game with other pictures.
 
 ## Technical data
 

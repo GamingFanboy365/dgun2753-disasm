@@ -2,8 +2,8 @@
 
 **Devildom Doom** (shown in the menu's name table as "DEVILDOM DOOM") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 225, and it is number 182 on the 220-game menu.
 
-## Description
-A block-breaking puzzle on a grid of coloured bricks. (From the [Furbtendulator](../Furbtendulator.md) screenshots; the game has not been documented in detail yet.)
+## Gameplay
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "DEVILDOM DOOM" in orange letters and "START", and pressing Start begins the game. It is an overhead single-screen maze: walls made of orange, blue, green and pale-blue blocks inside an orange brick border, with a red devil, bats and a small bug-like creature moving through it. The player controls a small round brown character with the D-pad, and A fired a small spark ahead of it. An orange square with a sun symbol disappeared when the character walked over it, and a new one appeared elsewhere later, so it appears to be an item to collect. Start pauses the game.
 
 ## Technical data
 
