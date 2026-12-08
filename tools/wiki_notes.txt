@@ -18,7 +18,7 @@
 14	shooter	A vertical shooter over metal lattice; lives, power and score along the bottom.
 15	platform	A side-scrolling platformer among floating grass islands and clouds.
 16	shooter	A vertical shooter over jungle; the title shows a jet fighter.
-17	shooter	A shooter set on a space station with metal walkways.
+17	action	A vertically scrolling game set on a space station with metal walkways.
 18	maze	An overhead maze game in a stone dungeon.
 19	maze	A two-player overhead maze game on a red board with fire hazards.
 20	shooter	A side-scrolling shooter; the title shows an armoured soldier against a planet.
@@ -82,7 +82,7 @@
 78	puzzle	A tile-matching puzzle with symbols; the title shows a wizard.
 79	platform	A side-scrolling platformer over islands and green pipes.
 80	platform	A climbing game around a tall brick tower.
-81	shooter	A space shooter on a dark starfield.
+81	action	The player steers a small ship around a dark starfield, avoiding hazards; it has no weapon.
 82	action	A game played inside a 3-D grid of girders, one player against the computer.
 83	action	A side-scrolling fighting game between two players over a rocky shore.
 84	maze	A maze game with a worm; the title shows a pink worm.
@@ -219,7 +219,7 @@
 215	shooter	A side-scrolling game in a dark forest.
 216	puzzle	A tile game on a board of shells.
 217	shooter	An underwater shooter with parachutes dropping from the surface.
-218	action	A digging game underground.
+218	action	A maze game in dark underground tunnels.
 219	shooter	A fixed-screen shooter: a cannon on a rail fires up at alien ships.
 220	-	Shows only its title screen in the test run ("Close Quarters").
 221	shooter	A plane over the sea bombs boats against a timer.

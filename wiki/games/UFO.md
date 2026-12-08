@@ -1,9 +1,11 @@
-<table align="right"><tr><th colspan="2">UFO</th></tr><tr><td colspan="2" align="center"><img src="../images/Rec_081_title.png" width="256"><br><sub>Title screen</sub></td></tr><tr><td><b>Launch record</b></td><td>81</td></tr><tr><td><b>Menu</b></td><td>menu #66</td></tr><tr><td><b>Genre</b></td><td>shooter</td></tr><tr><td><b>Program (PRG)</b></td><td><code>$1680000</code> (32 KiB)</td></tr><tr><td><b>Graphics (CHR)</b></td><td><code>$1678000</code></td></tr><tr><td><b>Data</b></td><td>present</td></tr></table>
+<table align="right"><tr><th colspan="2">UFO</th></tr><tr><td colspan="2" align="center"><img src="../images/Rec_081_title.png" width="256"><br><sub>Title screen</sub></td></tr><tr><td><b>Launch record</b></td><td>81</td></tr><tr><td><b>Menu</b></td><td>menu #66</td></tr><tr><td><b>Genre</b></td><td>action</td></tr><tr><td><b>Program (PRG)</b></td><td><code>$1680000</code> (32 KiB)</td></tr><tr><td><b>Graphics (CHR)</b></td><td><code>$1678000</code></td></tr><tr><td><b>Data</b></td><td>present</td></tr></table>
 
 **UFO** (shown in the menu's name table as "U F O") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 81, and it is number 66 on the 220-game menu.
 
 ## Gameplay
-In [Furbtendulator](../Furbtendulator.md), a demo in a dark, scrolling starfield plays first, then the title screen shows "UFO" over a flying saucer, with "start". Pressing A and then Start on the title shows "STAGE 01" and begins the game in the same dim starfield with faint planets. The corner shows a blue crystal with "×00" and a heart with "×03" (apparently lives). A blue crystal, a blue saucer, an orange blob and small coloured balls drift about the screen, but in the tests it was not clear which of them the player controls, as none clearly followed the D-pad; Start pauses the game ("PAUSE").
+In [Furbtendulator](../Furbtendulator.md), the title screen shows "UFO" over a flying saucer, with "start". Left alone, it switches to a demo in a dark starfield after a few seconds and back to the title later. Pressing Start on the title (not during the demo) shows "STAGE 01" and begins the game in the same dim starfield with faint planets. The corner shows a blue crystal with "×00" and a heart with "×03" (apparently lives).
+
+The player is the small red ship that starts in the middle of the screen. It flies in all four directions with the D-pad, about two pixels a frame, and stops at the screen edges. A and B do nothing: pressing them changed nothing in the game's memory. Blue crystals, a blue saucer, an orange blob and small coloured balls drift about the screen. In one test the ship flew into the orange blob, broke up, and the heart counter dropped from 3 to 2, so the blob is a hazard; the crystal counter presumably counts crystals picked up. Start pauses the game ("PAUSE").
 
 ## Technical data
 
@@ -26,4 +28,4 @@ In [Furbtendulator](../Furbtendulator.md), a demo in a dark, scrolling starfield
 - [Launch record](../Launch_record.md)
 
 ---
-*Categories: Games, Shooting games*
+*Categories: Games, Action games*
