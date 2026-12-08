@@ -117,6 +117,13 @@ real menu launcher and saves PNG frames.
   `src/menu/code.s`.
 * The game list, the names and the records are tables in `src/menu/data.s`.
 
+## License
+
+The repository is released under [CC0 1.0](LICENSE), **except for the images**.
+The pictures in `wiki/images/` are screenshots and graphics from the
+copyrighted games and menu on the device. They are included under fair use, to
+document and illustrate the firmware, and are not covered by CC0.
+
 ## Credits
 
 * The dumps and the hardware notes come from MAME (`nes_vt32.cpp`, driver by
