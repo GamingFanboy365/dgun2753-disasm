@@ -155,7 +155,7 @@
 151	maze	A dot-eating maze game.
 152	cards	Crazy Eights (spelled "Eightes") with scoring and reshuffle options.
 153	puzzle	A falling-pieces puzzle with crystals.
-154	puzzle	A game of ladders and bridges on a pink and orange stage.
+154	puzzle	The player slides rows of bridge blocks so that walkers can cross a structure of girders over water.
 155	action	A maze game in which a soldier drops bombs, in the style of Bomberman.
 156	puzzle	Spot the difference between two pictures.
 157	platform	A platform game about eggs; the title shows a hen on a sign.
@@ -213,7 +213,7 @@
 209	maze	An overhead game in a maze; the title shows a soldier.
 210	puzzle	A pipe-laying puzzle against a water timer.
 211	action	A side-scrolling game with a worm over grass.
-212	action	A pinball-like ball game on a decorated board.
+212	action	A timing game: balls roll into holes on a board, and pressing A while one rests in a hole scores it.
 213	platform	A sequel to Enchanter: a platform game in a temple.
 214	action	An underwater game in an aquarium, two players.
 215	shooter	A side-scrolling game in a dark forest.
