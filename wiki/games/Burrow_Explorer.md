@@ -3,7 +3,9 @@
 **Burrow Explorer** (shown in the menu's name table as "BURROW EXPLORER") is a game on the [My Arcade Gamer V Portable](../My_Arcade_Gamer_V_Portable.md). Its [launch record](../Launch_record.md) is number 218, and it is number 175 on the 220-game menu.
 
 ## Gameplay
-In [Furbtendulator](../Furbtendulator.md), the title screen reads "BURROW EXPLORER" with a small orange machine with a flame behind it above the title and "PRESS START BUTTON" below. Pressing Start shows "STAGE 1" and "1P×3", but the game screen that follows is almost entirely black. Only a small character near the bottom, a white shape next to it, a small torch-like item, a bell-shaped icon in the top-left corner, a heart counter ("×03") and a clock counting down from 59 are visible. The character moved a short way left and right with the D-pad, but no tunnels or background appeared, which may be an emulation problem. The goal could not be worked out.
+In [Furbtendulator](../Furbtendulator.md), the title screen reads "BURROW EXPLORER" with a small orange machine with a flame behind it above the title and "PRESS START BUTTON" below. Pressing Start shows "STAGE 1" and "1P×3", then the game screen, which is almost entirely black. Visible are the explorer near the bottom, a white beam of light in front of them, a small torch-like item, an egg- or bell-shaped icon in the top-left corner, a heart counter ("×03") and a clock counting down from 59. The explorer moves with the D-pad and the beam turns with them.
+
+The darkness is part of the game, not an emulation fault. The tunnels are a maze drawn on the background, but the walls use a colour that the game's only palette sets to black, the same as the empty background. Every stage in the game's stage table uses that palette, and no code ever brightens it. With that colour changed to blue in a test copy, the maze shows up. The patch of mesh pattern inside the white beam matches the walls under it, so the beam is how the player sees the walls nearby. The goal of each stage was not worked out.
 
 ## Technical data
 
