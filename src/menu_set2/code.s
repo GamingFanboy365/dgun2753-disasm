@@ -3044,7 +3044,7 @@ SilenceAll:
 Pcm4032Table:
     .byte $6F, $DE, $69, $5E, $54, $4F, $46, $3F, $38
 
-; 3 VT32 PCM samples, 4 bytes each: 24-bit start in 64-byte units, 0.  0 = unused sample ($1950000), 1 = cursor sound ($19C5A00), 2 = menu music ($1880000).
+; 3 VT32 PCM samples, 4 bytes each: 24-bit start in 64-byte units, 0.  0 = unused song, by ear "What Does the Fox Say?" ($1950000), 1 = cursor sound ($19C5A00), 2 = menu music ($1880000).
 PcmSampleTable:
     .byte $00
 

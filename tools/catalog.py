@@ -27,8 +27,8 @@ KNOWN = [
     (0x00EC000, 0x4000, 'menugfx',
      'tile graphics (4bpp) with fonts and picture pieces, in the same CHR window as $8C000'),
     (0x1880000, 0x147000, 'pcm',
-     'VT32 PCM samples (unsigned 8-bit), played by the menu: menu music $1880000-$194EDE5, '
-     'unused sample $1950000-$19C593E, cursor sound $19C5A00-$19C6203 (see docs/menu.md)'),
+     'VT32 PCM samples (unsigned 8-bit), played by the menu: jungle-style menu music $1880000-$194EDE5, '
+     'unused song ("What Does the Fox Say?" by ear) $1950000-$19C593E, cursor sound $19C5A00-$19C6203 (see docs/menu.md)'),
     (0x1FFA000, 0x2000, 'test', 'factory test program font tiles'),
 ]
 

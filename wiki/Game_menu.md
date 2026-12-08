@@ -58,9 +58,9 @@ each recording starts in the flash, in 64-byte units:
 
 | Entry | ROM | Length (bytes) | Use |
 |---:|---|---:|---|
-| 0 | `$1950000` | 481,599 | never played ([unused](Unused_content.md#unused-sound-sample)) |
+| 0 | `$1950000` | 481,599 | never played; sounds like "The Fox (What Does the Fox Say?)" ([unused](Unused_content.md#unused-sound-sample)) |
 | 1 | `$19C5A00` | 2,052 | cursor sound, channel A |
-| 2 | `$1880000` | 847,334 | menu music, channel B, restarted whenever it ends |
+| 2 | `$1880000` | 847,334 | menu music (a jungle-style tune), channel B, restarted whenever it ends |
 
 The PCM registers (`$4012`, `$4032-$4038`) are not described in public documentation; the NESdev
 Wiki's VT02+ sound page covers only `$4030`, `$4031` and `$4035`.[^vt02snd] What they do here was worked out

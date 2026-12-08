@@ -52,8 +52,9 @@ there. This looks like support for a second flash chip or a cartridge slot.
 The menu's sound table has three PCM recordings, but only two are ever played: the cursor sound and
 the menu music. The first entry points at a 481,599-byte recording at ROM `$1950000`, a little over
 half as long as the menu music and loud from start to end. The menu sets the music to this entry only
-at reset and always replaces it with the real menu music before playing. What the recording is
-(another tune or something else) has not been checked by ear yet. See [Game menu#Sound](Game_menu.md#sound).
+at reset and always replaces it with the real menu music before playing. Listened to, the recording
+sounds like "The Fox (What Does the Fox Say?)", the novelty song Ylvis released on 3 September
+2013,[^fox] while the menu music that is played is a jungle-style tune. See [Game menu#Sound](Game_menu.md#sound).
 
 ### Other code
 - A copy routine at `$F603` that would copy 75 bytes from `$FF00` to `$6100`. The menu uses the similar routine at `$F611` instead.
@@ -83,3 +84,5 @@ graphics were not updated to the "Panda" theme of the sports games.[^n1]
 *Categories: Unused content*
 
 [^n1]: [nes_vt32.cpp](https://github.com/mamedev/mame/blob/master/src/mame/nintendo/nes_vt32.cpp), MAME source.
+
+[^fox]: [The Fox (What Does the Fox Say?)](https://en.wikipedia.org/wiki/The_Fox_(What_Does_the_Fox_Say%3F)), Wikipedia.

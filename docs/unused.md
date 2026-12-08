@@ -185,8 +185,12 @@ second flash chip or an external cartridge port.
 plays entries 1 (the cursor sound) and 2 (the menu music); `MusicIndex`
 (`$00CA`) is 0 only between reset and the start of the menu. Entry 0 is a
 481,599-byte sample at ROM `$1950000-$19C593E`, about 57% as long as the menu
-music, and loud throughout. Its sample rate is not known, so its length in
-seconds is not known either. The data is the same in both dumps. See
+music, and loud throughout. Played back as 8-bit audio, it sounds like
+"The Fox (What Does the Fox Say?)", the song Ylvis released in September
+2013 (identified by ear; the menu music itself is a jungle-style tune). The
+song may once have been the menu music: `MusicIndex` still starts at 0, the
+index of this entry. The sample rate is not known, so the exact length in seconds is not known
+either. The data is the same in both dumps. See
 [menu.md](menu.md#sound-vt32-pcm).
 
 ### Other code

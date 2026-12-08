@@ -165,9 +165,9 @@ with byte 1's top bit. `StartPcmChannelA`/`B` write these three bytes to
 
 | Entry | Table bytes | Start | End | Length | Use |
 |---:|---|---|---|---:|---|
-| 0 | `00 54 06 00` | `$1950000` | `$19C593E` | 481,599 | never played (see [unused.md](unused.md)) |
+| 0 | `00 54 06 00` | `$1950000` | `$19C593E` | 481,599 | never played; sounds like "The Fox (What Does the Fox Say?)", the 2013 Ylvis song (see [unused.md](unused.md)) |
 | 1 | `68 71 06 00` | `$19C5A00` | `$19C6203` | 2,052 | `PlayCursorSound`, channel A: the cursor/page sound |
-| 2 | `00 20 06 00` | `$1880000` | `$194EDE5` | 847,334 | `PlayMenuMusic`, channel B: the menu music |
+| 2 | `00 20 06 00` | `$1880000` | `$194EDE5` | 847,334 | `PlayMenuMusic`, channel B: the menu music, a jungle-style tune |
 
 Each sample is followed by `$FF` bytes up to the next one, and the table
 gives no lengths, so `$FF` probably marks the end of a sample. The bytes

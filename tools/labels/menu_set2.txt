@@ -78,7 +78,7 @@ D66D StopSoundA
 D671 StopSoundB
 D67A SilenceAll
 D6AE Pcm4032Table ; Channel B start writes the first byte to $4032; the other 8 are never read.
-D6B7 PcmSampleTable ; 3 VT32 PCM samples, 4 bytes each: 24-bit start in 64-byte units, 0.  0 = unused sample ($1950000), 1 = cursor sound ($19C5A00), 2 = menu music ($1880000).
+D6B7 PcmSampleTable ; 3 VT32 PCM samples, 4 bytes each: 24-bit start in 64-byte units, 0.  0 = unused song, by ear "What Does the Fox Say?" ($1950000), 1 = cursor sound ($19C5A00), 2 = menu music ($1880000).
 D6CF StateTables ; Pointer to each mode's sub-state table.  Only mode 0 exists.
 D6D1 StateTable0 ; Sub-state handlers.  Only sub-state 0 (the game menu) is ever entered;\n1-3 are complete but unreachable screens (see docs/unused.md).
 D709 InitScreen
