@@ -185,7 +185,7 @@
 181	puzzle	A puzzle in a 3-D room; the title shows eggs.
 182	puzzle	A building game with train and house shapes ("Meccano").
 183	racing	An overhead car race with a fuel gauge; the title shows a red sports car.
-184	puzzle	A Nature Clan game whose title reads "Mirror Devil World": a ball bounces round a room of mirrors.
+184	action	A Nature Clan game whose title reads "Mirror Devil World": a ball bounces round a room of mirrors.
 185	puzzle	A puzzle on a grid of dots with counters.
 186	action	An overhead lawn-mowing game.
 187	action	An overhead game on a green table; the title shows a nutcracker.
