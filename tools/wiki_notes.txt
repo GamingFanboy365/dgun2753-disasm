@@ -107,7 +107,7 @@
 103	cards	Old Maid for four players.
 104	sports	100 m dash (track and field set).
 105	sports	110 m hurdles (track and field set).
-106	action	An underwater game in a reef; the title shows a shark.
+106	action	The player is a small fish in a reef that eats other fish while a shark swims about.
 107	sports	Shooting (track and field set): a panda fires at moving red targets.
 108	sports	Shot put (track and field set).
 109	racing	An overhead motorcycle race; the title reads "Swift Rider".
@@ -236,7 +236,7 @@
 232	sports	A football (soccer) goalkeeping game.
 233	puzzle	A goblet-stacking puzzle with a target number of moves ("Optimal step" and "Your move").
 234	maze	An overhead maze game in an old building.
-235	action	An underwater game; the title shows a fisherman with a net.
+235	action	The player is a small underwater bug that eats worms and avoids other creatures.
 236	action	A side-scrolling game; the title shows a cartoon boy.
 237	puzzle	A puzzle in a walled garden with crates.
 238	shooter	A space shooter on the Moon.
